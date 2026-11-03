@@ -1,0 +1,19 @@
+# Cài torch bản CPU trước:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+transformers>=4.40
+sentencepiece
+protobuf
+networkx>=3.0
+pyyaml
+pandas
+numpy
+scipy
+streamlit
+pytest
+pypdf          # đọc chữ từ PDF College ESL Writers (ngày 4)
+matplotlib     # biểu đồ E_p ngày 9
+# Phần mở rộng (người dùng cho phép 2026-12-04)
+gymnasium      # MR2: môi trường RL quanh SimLearner
+sb3-contrib    # MR2: MaskablePPO (kéo theo stable-baselines3)
+errant         # MR1: gán nhãn lỗi ERRANT; cần thêm: python -m spacy download en_core_web_sm
+pyBKT          # MR4: ước lượng tham số BKT từ dữ liệu làm bài thật

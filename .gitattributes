@@ -1,0 +1,5 @@
+data/processed/**/results*.csv filter=lfs diff=lfs merge=lfs -text
+*.safetensors filter=lfs diff=lfs merge=lfs -text
+*.bin filter=lfs diff=lfs merge=lfs -text
+*.pdf filter=lfs diff=lfs merge=lfs -text
+data/processed/exercises_errant.jsonl filter=lfs diff=lfs merge=lfs -text

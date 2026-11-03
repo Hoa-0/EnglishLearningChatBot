@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Bí mật và ghi chú riêng
+.env
+.local/
+
+# Dữ liệu
+data/*.db
+*.db
+# Bản thừa: archive đã giải nén, sao lưu trước MR3, bản chạy thử nhanh
+data/raw/*.tar.gz
+data/raw/*.zip
+data/processed/_kc12_backup/
+data/processed/*_quick/
+models/*_quick/
+# Không dùng trong pipeline, giấy phép chặt (W&I 2024: chỉ LLM cục bộ; NUCLE: không phân phối lại)
+data/raw/write-and-improve-corpus-2024-v2/
+data/raw/nucle/
