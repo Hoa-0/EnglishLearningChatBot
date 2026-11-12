@@ -1,0 +1,23 @@
+# Đồ thị kép. Đề xuất ban đầu — duyệt lại ngày 1.
+# prerequisite: src -> dst nghĩa là nên vững src trước khi học dst (có hướng, không chu trình,
+#               cấp CEFR của src không cao hơn dst).
+# similar: hai KC dễ nhầm, dùng cho S-Agent (vô hướng).
+
+prerequisite:
+  - [K2, K9]
+  - [K6, K8]
+  - [K7, K8]
+  - [K9, K10]
+  - [K3, K10]
+  - [K4, K10]
+  - [K10, K11]
+  - [K11, K12]
+  - [K7, K14]      # MR3: chọn đúng động từ trước khi học cụm động từ
+
+similar:
+  - [K1, K6]
+  - [K6, K7]
+  - [K3, K4]
+  - [K5, K13]      # MR3 (thay K4–K5): đếm được / không đếm được quyết định mạo từ
+  - [K4, K13]      # MR3: cùng là hòa hợp về số (động từ / danh từ)
+  - [K8, K14]      # MR3: giới từ và tiểu từ cụm động từ dễ nhầm
