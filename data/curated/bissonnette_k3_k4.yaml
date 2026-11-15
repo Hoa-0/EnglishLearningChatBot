@@ -1,0 +1,1209 @@
+- kc: K3
+  type: fill
+  prompt: My son (come) ___ home from school now.
+  options: null
+  answer:
+  - is coming
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.06 Present Continuous Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.06%3A_Present_Continuous_Tense
+    exercise: EX 26
+    page: 66
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: My wife (sit) ___ on the sofa now.
+  options: null
+  answer:
+  - is sitting
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.06 Present Continuous Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.06%3A_Present_Continuous_Tense
+    exercise: EX 26
+    page: 66
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: He (sing) ___ a song in the shower now.
+  options: null
+  answer:
+  - is singing
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.06 Present Continuous Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.06%3A_Present_Continuous_Tense
+    exercise: EX 26
+    page: 66
+    item: 9
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: I (carry) ___ my books to class now.
+  options: null
+  answer:
+  - am carrying
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.06 Present Continuous Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.06%3A_Present_Continuous_Tense
+    exercise: EX 26
+    page: 66
+    item: 14
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: We sometimes ___ (spend) too much money when we go shopping with our friends.
+  options: null
+  answer:
+  - spend
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 44
+    page: 91
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: Look!  I see a man, and he ___ (walk) with three dogs.
+  options: null
+  answer:
+  - is walking
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 44
+    page: 91
+    item: 2
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: As I write this, my wife ___ (sleep) in our bedroom.
+  options: null
+  answer:
+  - is sleeping
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 44
+    page: 91
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: I always ___ (pay) my bills at the end of the month.
+  options: null
+  answer:
+  - pay
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 44
+    page: 91
+    item: 4
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: My sons aren’t doing their homework right now because they ___ (watch) television in the living room.
+  options: null
+  answer:
+  - are watching
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 44
+    page: 91
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: Every morning right after I wake up, I ___ (have) two cups of coffee and something to eat.
+  options: null
+  answer:
+  - have
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 44
+    page: 91
+    item: 7
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: My sister ___ (not live) with me anymore because she lives in R. I.
+  options: null
+  answer:
+  - doesn't live
+  - does not live
+  - isn't living
+  - is not living
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 44
+    page: 91
+    item: 8
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: While I ___ (type) this exercise, my sons are sleeping downstairs.
+  options: null
+  answer:
+  - am typing
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 44
+    page: 91
+    item: 9
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: You ___ (think) about the answers to these questions.
+  options: null
+  answer:
+  - are thinking
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 44
+    page: 91
+    item: 11
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: People ___ (think) a lot about their relatives who have died.
+  options: null
+  answer:
+  - think
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 44
+    page: 91
+    item: 12
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: I am sitting in this chair, and my dog ___ (wag) its tail.
+  options: null
+  answer:
+  - is wagging
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 44
+    page: 91
+    item: 17
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: My son ___ (not drive) to his brother’s house right now.
+  options: null
+  answer:
+  - isn't driving
+  - is not driving
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.2.10 Present Continuous (Progressive) Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.02%3A_Review_Exercises/2.2.10%3A_Present_Continuous_(Progressive)_Tense
+    exercise: EX 12
+    page: 53
+    item: 2
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: It ___ (snow) outside now.
+  options: null
+  answer:
+  - is snowing
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.2.10 Present Continuous (Progressive) Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.02%3A_Review_Exercises/2.2.10%3A_Present_Continuous_(Progressive)_Tense
+    exercise: EX 12
+    page: 53
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: I ___ (not listen) to the news at this time.
+  options: null
+  answer:
+  - am not listening
+  - '''m not listening'
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.2.10 Present Continuous (Progressive) Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.02%3A_Review_Exercises/2.2.10%3A_Present_Continuous_(Progressive)_Tense
+    exercise: EX 12
+    page: 53
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: The boy  ___ (throw up) in the toilet now.
+  options: null
+  answer:
+  - is throwing up
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.2.10 Present Continuous (Progressive) Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.02%3A_Review_Exercises/2.2.10%3A_Present_Continuous_(Progressive)_Tense
+    exercise: EX 12
+    page: 53
+    item: 20
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: My friend ___  (hold) his baby for 20 minutes.
+  options: null
+  answer:
+  - has been holding
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.01 Present Perfect Continuous Explanation and Formation
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation
+    exercise: EX 15
+    page: 92
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: Microsoft ___  (sell) computer software since the early 1980s.
+  options: null
+  answer:
+  - has been selling
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.01 Present Perfect Continuous Explanation and Formation
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation
+    exercise: EX 15
+    page: 92
+    item: 6
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: Scientists ___  (think about) going to Mars for a number of years.
+  options: null
+  answer:
+  - have been thinking about
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.01 Present Perfect Continuous Explanation and Formation
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation
+    exercise: EX 15
+    page: 92
+    item: 9
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: I ___ (do) many things in my life.
+  options: null
+  answer:
+  - have done
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.01 Present Perfect Continuous Explanation and Formation
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation
+    exercise: EX 17
+    page: 94
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: I ___ (teach) many classes at this college for many years.
+  options: null
+  answer:
+  - have taught
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.01 Present Perfect Continuous Explanation and Formation
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation
+    exercise: EX 17
+    page: 94
+    item: 19
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: Lately, however, I ___ (teach) higher level grammar because it is also a lot of fun.
+  options: null
+  answer:
+  - have taught
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.01 Present Perfect Continuous Explanation and Formation
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation
+    exercise: EX 17
+    page: 94
+    item: 29
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: My wife and sons (come) ___ into the room while I was studying last night.
+  options: null
+  answer:
+  - came
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.01 Present Perfect Continuous Explanation and Formation
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation
+    exercise: EX 20
+    page: 97
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: My friend gave me my car just before she died last year, and I (drive) ___ it since then.
+  options: null
+  answer:
+  - have driven
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.01 Present Perfect Continuous Explanation and Formation
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation
+    exercise: EX 20
+    page: 97
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: My students (not enjoy) ___ taking tests for as long as I can remember.
+  options: null
+  answer:
+  - haven't enjoyed
+  - have not enjoyed
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.01 Present Perfect Continuous Explanation and Formation
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation
+    exercise: EX 20
+    page: 97
+    item: 6
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: My wife (need) ___ some money, so she withdrew $200 from the bank last Friday.
+  options: null
+  answer:
+  - needed
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.01 Present Perfect Continuous Explanation and Formation
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation
+    exercise: EX 20
+    page: 97
+    item: 13
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: I (write) ___ many exams in the last 41 years.  I wonder when I will be finished.
+  options: null
+  answer:
+  - have written
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.01 Present Perfect Continuous Explanation and Formation
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation
+    exercise: EX 20
+    page: 97
+    item: 14
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: My wife, as always, (prepare) ___ a wonderful meal last night.
+  options: null
+  answer:
+  - prepared
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.01 Present Perfect Continuous Explanation and Formation
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation
+    exercise: EX 20
+    page: 97
+    item: 17
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: You (finish) ___ answering 18 questions so far.
+  options: null
+  answer:
+  - have finished
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.01 Present Perfect Continuous Explanation and Formation
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation
+    exercise: EX 20
+    page: 97
+    item: 18
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: You (finish) ___ answering 18 questions less than a minute ago.
+  options: null
+  answer:
+  - finished
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.01 Present Perfect Continuous Explanation and Formation
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation
+    exercise: EX 20
+    page: 97
+    item: 19
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: My sister ___ (take care of) my brother for many years.  He’s dead now.
+  options: null
+  answer:
+  - took care of
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.1.1.01 Past Perfect Tense Form
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation/3.7.1.01%3A_Present_Perfect_Tense_Writing_Passages/3.7.1.1.01%3A_Past_Perfect_Tense_Form
+    exercise: EX 22
+    page: 105
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: While my son ___ (play) the piano, my wife told him to clean up his room.
+  options: null
+  answer:
+  - was playing
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.1.1.01 Past Perfect Tense Form
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation/3.7.1.01%3A_Present_Perfect_Tense_Writing_Passages/3.7.1.1.01%3A_Past_Perfect_Tense_Form
+    exercise: EX 22
+    page: 105
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: While a girl ___ (look) at an apple, it fell to the ground.
+  options: null
+  answer:
+  - was looking
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.1.1.01 Past Perfect Tense Form
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation/3.7.1.01%3A_Present_Perfect_Tense_Writing_Passages/3.7.1.1.01%3A_Past_Perfect_Tense_Form
+    exercise: EX 22
+    page: 105
+    item: 8
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: The boys ___ (finish) their homework, by the time their father got home from work.
+  options: null
+  answer:
+  - had finished
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.1.1.01 Past Perfect Tense Form
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation/3.7.1.01%3A_Present_Perfect_Tense_Writing_Passages/3.7.1.1.01%3A_Past_Perfect_Tense_Form
+    exercise: EX 22
+    page: 105
+    item: 9
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: My wife ___ (make) dinner for our family many times.
+  options: null
+  answer:
+  - has made
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.1.1.01 Past Perfect Tense Form
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation/3.7.1.01%3A_Present_Perfect_Tense_Writing_Passages/3.7.1.1.01%3A_Past_Perfect_Tense_Form
+    exercise: EX 22
+    page: 105
+    item: 10
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: I ___ (never smoke) in my life.
+  options: null
+  answer:
+  - have never smoked
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.1.1.01 Past Perfect Tense Form
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation/3.7.1.01%3A_Present_Perfect_Tense_Writing_Passages/3.7.1.1.01%3A_Past_Perfect_Tense_Form
+    exercise: EX 22
+    page: 105
+    item: 12
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: Your teacher ___ (write) this exercise for 10 minutes.
+  options: null
+  answer:
+  - has been writing
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.1.1.01 Past Perfect Tense Form
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation/3.7.1.01%3A_Present_Perfect_Tense_Writing_Passages/3.7.1.1.01%3A_Past_Perfect_Tense_Form
+    exercise: EX 22
+    page: 105
+    item: 14
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K3
+  type: fill
+  prompt: The weather ___ (be) nice lately.
+  options: null
+  answer:
+  - has been
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.7.1.1.01 Past Perfect Tense Form
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English/3.7.01%3A_Present_Perfect_Continuous_Explanation_and_Formation/3.7.1.01%3A_Present_Perfect_Tense_Writing_Passages/3.7.1.1.01%3A_Past_Perfect_Tense_Form
+    exercise: EX 22
+    page: 105
+    item: 19
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K13
+  type: fill
+  prompt: 'Plural of "woman": ___'
+  options: null
+  answer:
+  - women
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 4
+    page: 22
+    item: 2
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K13
+  type: fill
+  prompt: 'Plural of "baby": ___'
+  options: null
+  answer:
+  - babies
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 4
+    page: 22
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K13
+  type: fill
+  prompt: 'Plural of "knife": ___'
+  options: null
+  answer:
+  - knives
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 4
+    page: 22
+    item: 9
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K13
+  type: fill
+  prompt: 'Plural of "tooth": ___'
+  options: null
+  answer:
+  - teeth
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 4
+    page: 22
+    item: 17
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K13
+  type: fill
+  prompt: 'Plural of "shelf": ___'
+  options: null
+  answer:
+  - shelves
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 4
+    page: 22
+    item: 28
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K13
+  type: fill
+  prompt: 'Plural of "attorney": ___'
+  options: null
+  answer:
+  - attorneys
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 4
+    page: 22
+    item: 40
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: My son ___ (like) to play music.
+  options: null
+  answer:
+  - likes
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 36
+    page: 83
+    item: 2
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: Talking on the phone ___ (bother) me when I am working.
+  options: null
+  answer:
+  - bothers
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 36
+    page: 83
+    item: 6
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: Smoking cigarettes ___ (make) a person stink.
+  options: null
+  answer:
+  - makes
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 36
+    page: 83
+    item: 7
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: Old people ___ (walk) slowly down the street.
+  options: null
+  answer:
+  - walk
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 36
+    page: 83
+    item: 8
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: My wife ___ (wash) the kitchen floor every day.
+  options: null
+  answer:
+  - washes
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 36
+    page: 83
+    item: 10
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: All of you ___ (want) to learn English quickly.
+  options: null
+  answer:
+  - want
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 36
+    page: 83
+    item: 11
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: Not studying ___ (hurt) students’ grades.
+  options: null
+  answer:
+  - hurts
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.07 Simple Present Tense
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.07%3A_Simple_Present_Tense
+    exercise: EX 36
+    page: 83
+    item: 17
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: My neighbor’s child ___ (not go) to school yet.
+  options: null
+  answer:
+  - doesn't go
+  - does not go
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 24
+    page: 73
+    item: 6
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: A boy and a girl who live across the street from me ___ (play) with my dog.
+  options: null
+  answer:
+  - play
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 24
+    page: 73
+    item: 7
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: A man near my house ___ (have) a lot of money.
+  options: null
+  answer:
+  - has
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 24
+    page: 73
+    item: 9
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: An apple a day ___ (keep) the doctor away.
+  options: null
+  answer:
+  - keeps
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 24
+    page: 73
+    item: 11
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: The president of the U. S. and his/her family ___ (live) in the White House.
+  options: null
+  answer:
+  - live
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 24
+    page: 73
+    item: 16
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: One of my plants ___ (have) big red flowers.
+  options: null
+  answer:
+  - has
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 24
+    page: 73
+    item: 19
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: A book from a library ___ (cost) nothing.
+  options: null
+  answer:
+  - costs
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 24
+    page: 73
+    item: 24
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: Swimming and running ___ (be) good exercises for young people.
+  options: null
+  answer:
+  - are
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 25
+    page: 74
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: Smoking cigarettes and drinking alcohol ___ (be) bad for a person’s health.
+  options: null
+  answer:
+  - are
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 25
+    page: 74
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: To play sports and to study hard by children ___ (make) children well rounded.
+  options: null
+  answer:
+  - make
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 25
+    page: 74
+    item: 13
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: To eat blue berries and cherries ___ (cause) my wife to be happy.
+  options: null
+  answer:
+  - causes
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 25
+    page: 74
+    item: 14
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: Doing physics and studying economics ___ (involve) a lot of mathematics.
+  options: null
+  answer:
+  - involve
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 25
+    page: 74
+    item: 22
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: The boy’s brothers along with his sister ___ (go) to the same school.
+  options: null
+  answer:
+  - go
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 26
+    page: 75
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: My neighbor who has four cars ___ (have) trouble walking.
+  options: null
+  answer:
+  - has
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 26
+    page: 75
+    item: 4
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: Either I or my student ___ (erase) the white board every day.
+  options: null
+  answer:
+  - erases
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 26
+    page: 75
+    item: 12
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: Neither my father nor my mother ___ (be) alive anymore.
+  options: null
+  answer:
+  - is
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 26
+    page: 75
+    item: 13
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: Nobody ___ (speak) 10 languages fluently.
+  options: null
+  answer:
+  - speaks
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 26
+    page: 75
+    item: 22
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: My student along with students from other classes ___ (help) me daily.
+  options: null
+  answer:
+  - helps
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 26
+    page: 75
+    item: 24
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: The students in the next three classrooms ___ (make) a lot of noise.
+  options: null
+  answer:
+  - make
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 27
+    page: 76
+    item: 12
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: The classroom with 10 tables ___ (have) 25 chairs.
+  options: null
+  answer:
+  - has
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 27
+    page: 76
+    item: 13
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: After every computer class, there ___ (be) a lot of students who stay in the lab.
+  options: null
+  answer:
+  - are
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 27
+    page: 76
+    item: 18
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: Whenever I go there, there ___ (not be) a lot of people hanging around.
+  options: null
+  answer:
+  - aren't
+  - are not
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 27
+    page: 76
+    item: 20
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: Four miles ___ (be) a long way to walk in the mountains.
+  options: null
+  answer:
+  - is
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 28
+    page: 77
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: Each student in the class ___ (need) to buy a calculator.
+  options: null
+  answer:
+  - needs
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 28
+    page: 77
+    item: 7
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: Neither the teacher nor the students ___ (be) happy about the test results.
+  options: null
+  answer:
+  - are
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 28
+    page: 77
+    item: 12
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K4
+  type: fill
+  prompt: Economics ___ (not be) an easy subject in college.
+  options: null
+  answer:
+  - isn't
+  - is not
+  source:
+    book: bissonnette
+    volume: 2
+    section: 2.03 Special Present Tense Grammar Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.03%3A_Special_Present_Tense_Grammar_Rules
+    exercise: EX 28
+    page: 77
+    item: 16
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key

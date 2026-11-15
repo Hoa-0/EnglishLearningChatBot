@@ -1,0 +1,1372 @@
+# British Council LearnEnglish Writing B2 (© British Council, personal study use only)
+- kc: K6
+  type: fill
+  prompt: 'Write the correct form of the word in brackets: I have a proven ___ to deliver successful marketing campaigns. (able)'
+  options: null
+  answer:
+  - ability
+  source:
+    book: british_council
+    level: B2
+    title: A CV
+    file: LearnEnglish-Writing-B2-A-CV.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 1
+- kc: K6
+  type: fill
+  prompt: 'Write the correct form of the word in brackets: I am a strong ___ . (collaborate)'
+  options: null
+  answer:
+  - collaborator
+  source:
+    book: british_council
+    level: B2
+    title: A CV
+    file: LearnEnglish-Writing-B2-A-CV.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 2
+- kc: K6
+  type: fill
+  prompt: 'Write the correct form of the word in brackets: I have specialist ___ of marketing. (know)'
+  options: null
+  answer:
+  - knowledge
+  source:
+    book: british_council
+    level: B2
+    title: A CV
+    file: LearnEnglish-Writing-B2-A-CV.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 3
+- kc: K6
+  type: fill
+  prompt: 'Write the correct form of the word in brackets: I use my ___ in analytics to assess the success of campaigns. (expert)'
+  options: null
+  answer:
+  - expertise
+  source:
+    book: british_council
+    level: B2
+    title: A CV
+    file: LearnEnglish-Writing-B2-A-CV.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 4
+- kc: K6
+  type: fill
+  prompt: 'Write the correct form of the word in brackets: I was ___ for the overall social media strategy. (responsibility)'
+  options: null
+  answer:
+  - responsible
+  source:
+    book: british_council
+    level: B2
+    title: A CV
+    file: LearnEnglish-Writing-B2-A-CV.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 5
+- kc: K6
+  type: fill
+  prompt: 'Write the correct form of the word in brackets: I played a key role in ___ campaigns. (number)'
+  options: null
+  answer:
+  - numerous
+  source:
+    book: british_council
+    level: B2
+    title: A CV
+    file: LearnEnglish-Writing-B2-A-CV.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 6
+- kc: K6
+  type: fill
+  prompt: 'Write the correct form of the word in brackets: I started to ___ my blog through sponsored posts. (money)'
+  options: null
+  answer:
+  - monetise
+  - monetize
+  source:
+    book: british_council
+    level: B2
+    title: A CV
+    file: LearnEnglish-Writing-B2-A-CV.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 7
+- kc: K6
+  type: fill
+  prompt: 'Write the correct form of the word in brackets: I worked on several initiatives to boost customer ___ . (engage)'
+  options: null
+  answer:
+  - engagement
+  source:
+    book: british_council
+    level: B2
+    title: A CV
+    file: LearnEnglish-Writing-B2-A-CV.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 8
+- kc: K10
+  type: fill
+  prompt: 'Rewrite using the passive to avoid saying the pharmacist: The pharmacist served me within ten minutes. → I ___ within ten minutes.'
+  options: null
+  answer:
+  - was served
+  source:
+    book: british_council
+    level: B2
+    title: A letter of complaint
+    file: LearnEnglish-Writing-B2-A-letter-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 1
+- kc: K10
+  type: fill
+  prompt: 'Rewrite using the passive to avoid saying the pharmacist: I realised the pharmacist had given me the wrong medicine. → I realised I ___ the wrong medicine.'
+  options: null
+  answer:
+  - had been given
+  - ’d been given
+  source:
+    book: british_council
+    level: B2
+    title: A letter of complaint
+    file: LearnEnglish-Writing-B2-A-letter-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 2
+- kc: K10
+  type: fill
+  prompt: 'Rewrite using the passive to avoid saying the pharmacist: The pharmacist should have checked the prescription more carefully. → The prescription should ___ more carefully.'
+  options: null
+  answer:
+  - have been checked
+  - ’ve been checked
+  source:
+    book: british_council
+    level: B2
+    title: A letter of complaint
+    file: LearnEnglish-Writing-B2-A-letter-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 3
+- kc: K10
+  type: fill
+  prompt: 'Rewrite using the passive to avoid saying the pharmacist: The pharmacist corrected the mistake. → The mistake ___ .'
+  options: null
+  answer:
+  - was corrected
+  source:
+    book: british_council
+    level: B2
+    title: A letter of complaint
+    file: LearnEnglish-Writing-B2-A-letter-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 4
+- kc: K10
+  type: fill
+  prompt: 'Rewrite using the passive to avoid saying the pharmacist: The pharmacist must not make this mistake again. → This mistake must ___ again.'
+  options: null
+  answer:
+  - not be made
+  - n’t be made
+  source:
+    book: british_council
+    level: B2
+    title: A letter of complaint
+    file: LearnEnglish-Writing-B2-A-letter-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 5
+- kc: K11
+  type: fill
+  prompt: 'Volunteering can develop a range of new skills for students. ___ , there may not be many local volunteering opportunities so some students would need personal transport to attend. [box: if, However, Also, so, Therefore]'
+  options: null
+  answer:
+  - However
+  source:
+    book: british_council
+    level: B2
+    title: A report on working abroad
+    file: LearnEnglish-Writing-B2-A-report-on-working-abroad.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 1
+- kc: K11
+  type: fill
+  prompt: 'However, there may not be many local volunteering opportunities ___ some students would need personal transport to attend. [box: if, However, Also, so, Therefore]'
+  options: null
+  answer:
+  - so
+  source:
+    book: british_council
+    level: B2
+    title: A report on working abroad
+    file: LearnEnglish-Writing-B2-A-report-on-working-abroad.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 2
+- kc: K11
+  type: fill
+  prompt: 'However, there may not be many local volunteering opportunities so some students would need personal transport to attend. ___ , individuals may have specific training needs and gaps in their skill set that only certain volunteering opportunities can fulfil. [box: if, However, Also, so, Therefore]'
+  options: null
+  answer:
+  - Also
+  source:
+    book: british_council
+    level: B2
+    title: A report on working abroad
+    file: LearnEnglish-Writing-B2-A-report-on-working-abroad.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 3
+- kc: K11
+  type: fill
+  prompt: 'Also, individuals may have specific training needs and gaps in their skill set that only certain volunteering opportunities can fulfil. ___ , careers advisers should only recommend volunteering if the right role and transport is available. [box: if, However, Also, so, Therefore]'
+  options: null
+  answer:
+  - Therefore
+  source:
+    book: british_council
+    level: B2
+    title: A report on working abroad
+    file: LearnEnglish-Writing-B2-A-report-on-working-abroad.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 4
+- kc: K11
+  type: fill
+  prompt: 'Therefore, careers advisers should only recommend volunteering ___ the right role and transport is available. [box: if, However, Also, so, Therefore]'
+  options: null
+  answer:
+  - if
+  source:
+    book: british_council
+    level: B2
+    title: A report on working abroad
+    file: LearnEnglish-Writing-B2-A-report-on-working-abroad.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 5
+- kc: K7
+  type: fill
+  prompt: 'Sales of PCs ___ increased from 1984 to 2010. (in a gradual and regular way) [box: overtook, dramatically, steadily, peaked, shrank, sharp, doubled, contrast]'
+  options: null
+  answer:
+  - steadily
+  source:
+    book: british_council
+    level: B2
+    title: A summary of a line graph
+    file: LearnEnglish-Writing-B2-A-summary-of-a-line-graph.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 1
+- kc: K7
+  type: fill
+  prompt: 'Smartphone sales ___ PC sales in 2010. (went past) [box: overtook, dramatically, steadily, peaked, shrank, sharp, doubled, contrast]'
+  options: null
+  answer:
+  - overtook
+  source:
+    book: british_council
+    level: B2
+    title: A summary of a line graph
+    file: LearnEnglish-Writing-B2-A-summary-of-a-line-graph.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 2
+- kc: K8
+  type: fill
+  prompt: 'There was a ___ rise in smartphone sales between 2009 and 2015. (sudden and dramatic) [box: overtook, dramatically, steadily, peaked, shrank, sharp, doubled, contrast]'
+  options: null
+  answer:
+  - sharp
+  source:
+    book: british_council
+    level: B2
+    title: A summary of a line graph
+    file: LearnEnglish-Writing-B2-A-summary-of-a-line-graph.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 3
+- kc: K7
+  type: fill
+  prompt: 'PC sales ___ in 2010. (reached their highest point) [box: overtook, dramatically, steadily, peaked, shrank, sharp, doubled, contrast]'
+  options: null
+  answer:
+  - peaked
+  source:
+    book: british_council
+    level: B2
+    title: A summary of a line graph
+    file: LearnEnglish-Writing-B2-A-summary-of-a-line-graph.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 4
+- kc: K7
+  type: fill
+  prompt: 'Smartphone sales continued to grow ___ from 2010 to 2013. (suddenly and obviously) [box: overtook, dramatically, steadily, peaked, shrank, sharp, doubled, contrast]'
+  options: null
+  answer:
+  - dramatically
+  source:
+    book: british_council
+    level: B2
+    title: A summary of a line graph
+    file: LearnEnglish-Writing-B2-A-summary-of-a-line-graph.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 5
+- kc: K11
+  type: fill
+  prompt: 'In ___ , PC sales started a slow decline around the same time. (on the other hand) [box: overtook, dramatically, steadily, peaked, shrank, sharp, doubled, contrast]'
+  options: null
+  answer:
+  - contrast
+  source:
+    book: british_council
+    level: B2
+    title: A summary of a line graph
+    file: LearnEnglish-Writing-B2-A-summary-of-a-line-graph.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 6
+- kc: K7
+  type: fill
+  prompt: 'PC sales ___ as the popularity of the smartphone grew. (got smaller) [box: overtook, dramatically, steadily, peaked, shrank, sharp, doubled, contrast]'
+  options: null
+  answer:
+  - shrank
+  source:
+    book: british_council
+    level: B2
+    title: A summary of a line graph
+    file: LearnEnglish-Writing-B2-A-summary-of-a-line-graph.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 7
+- kc: K7
+  type: fill
+  prompt: 'Smartphone sales ___ in five years, then continued to increase dramatically. (became twice as many) [box: overtook, dramatically, steadily, peaked, shrank, sharp, doubled, contrast]'
+  options: null
+  answer:
+  - doubled
+  source:
+    book: british_council
+    level: B2
+    title: A summary of a line graph
+    file: LearnEnglish-Writing-B2-A-summary-of-a-line-graph.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 8
+- kc: K9
+  type: fill
+  prompt: 'Write the words that have been left out of this advert sentence: ___ Beautiful leather sofa in excellent condition.'
+  options: null
+  answer:
+  - A
+  - It’s a
+  - It is a
+  source:
+    book: british_council
+    level: B2
+    title: An advert
+    file: LearnEnglish-Writing-B2-An-advert.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 1
+- kc: K9
+  type: fill
+  prompt: 'Write the words that have been left out of this advert sentence: ___ In immaculate condition.'
+  options: null
+  answer:
+  - It’s
+  - It is
+  source:
+    book: british_council
+    level: B2
+    title: An advert
+    file: LearnEnglish-Writing-B2-An-advert.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 2
+- kc: K9
+  type: fill
+  prompt: 'Write the words that have been left out of this advert sentence: ___ Keeps its shape when you wash it.'
+  options: null
+  answer:
+  - It
+  source:
+    book: british_council
+    level: B2
+    title: An advert
+    file: LearnEnglish-Writing-B2-An-advert.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 3
+- kc: K9
+  type: fill
+  prompt: 'Write the words that have been left out of this advert sentence: ___ No wear and tear.'
+  options: null
+  answer:
+  - There’s
+  - There is
+  source:
+    book: british_council
+    level: B2
+    title: An advert
+    file: LearnEnglish-Writing-B2-An-advert.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 4
+- kc: K9
+  type: fill
+  prompt: 'Write the words that have been left out of this advert sentence: ___ From a smoke-free house.'
+  options: null
+  answer:
+  - It comes
+  - It’s
+  - It is
+  source:
+    book: british_council
+    level: B2
+    title: An advert
+    file: LearnEnglish-Writing-B2-An-advert.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 5
+- kc: K9
+  type: fill
+  prompt: 'Write the words that have been left out of this advert sentence: ___ Only selling due to lack of space.'
+  options: null
+  answer:
+  - We’re
+  - We are
+  - I’m
+  - I am
+  source:
+    book: british_council
+    level: B2
+    title: An advert
+    file: LearnEnglish-Writing-B2-An-advert.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 6
+- kc: K8
+  type: fill
+  prompt: 'Beautiful, large, white coffee table for ___ sale. [box: nearest, design, due to, Square, immediate, wear and tear, collection, Perfect]'
+  options: null
+  answer:
+  - immediate
+  source:
+    book: british_council
+    level: B2
+    title: An advert
+    file: LearnEnglish-Writing-B2-An-advert.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 1
+- kc: K7
+  type: fill
+  prompt: 'Sleek, modern ___ , with a solid wood base and a glass top. [box: nearest, design, due to, Square, immediate, wear and tear, collection, Perfect]'
+  options: null
+  answer:
+  - design
+  source:
+    book: british_council
+    level: B2
+    title: An advert
+    file: LearnEnglish-Writing-B2-An-advert.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 2
+- kc: K7
+  type: fill
+  prompt: '___ shape, 120 x 120 x 50 cm. [box: nearest, design, due to, Square, immediate, wear and tear, collection, Perfect]'
+  options: null
+  answer:
+  - Square
+  source:
+    book: british_council
+    level: B2
+    title: An advert
+    file: LearnEnglish-Writing-B2-An-advert.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 3
+- kc: K7
+  type: fill
+  prompt: '___ for books, magazines, drinks or plates of snacks. [box: nearest, design, due to, Square, immediate, wear and tear, collection, Perfect]'
+  options: null
+  answer:
+  - Perfect
+  source:
+    book: british_council
+    level: B2
+    title: An advert
+    file: LearnEnglish-Writing-B2-An-advert.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 4
+- kc: K8
+  type: fill
+  prompt: 'Minor ___ , not really noticeable. [box: nearest, design, due to, Square, immediate, wear and tear, collection, Perfect]'
+  options: null
+  answer:
+  - wear and tear
+  source:
+    book: british_council
+    level: B2
+    title: An advert
+    file: LearnEnglish-Writing-B2-An-advert.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 5
+- kc: K8
+  type: fill
+  prompt: 'Selling ___ moving house. [box: nearest, design, due to, Square, immediate, wear and tear, collection, Perfect]'
+  options: null
+  answer:
+  - due to
+  source:
+    book: british_council
+    level: B2
+    title: An advert
+    file: LearnEnglish-Writing-B2-An-advert.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 6
+- kc: K8
+  type: fill
+  prompt: 'Asking price £50 or ___ offer. [box: nearest, design, due to, Square, immediate, wear and tear, collection, Perfect]'
+  options: null
+  answer:
+  - nearest
+  source:
+    book: british_council
+    level: B2
+    title: An advert
+    file: LearnEnglish-Writing-B2-An-advert.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 7
+- kc: K7
+  type: fill
+  prompt: 'For ___ only. [box: nearest, design, due to, Square, immediate, wear and tear, collection, Perfect]'
+  options: null
+  answer:
+  - collection
+  source:
+    book: british_council
+    level: B2
+    title: An advert
+    file: LearnEnglish-Writing-B2-An-advert.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 8
+- kc: K7
+  type: fill
+  prompt: 'I am writing to ___ for some time off from Monday 22 July through to Friday 26 July. [box: cover, advance, leave, approval, considering, ask, taken, ensure, reachable, receiving]'
+  options: null
+  answer:
+  - ask
+  source:
+    book: british_council
+    level: B2
+    title: An email to request time off
+    file: LearnEnglish-Writing-B2-An-email-to-request-time-off.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 1
+- kc: K8
+  type: fill
+  prompt: 'It has been a while since I have ___ time off work and I wish to use some of my annual leave to spend some much needed time with my family. [box: cover, advance, leave, approval, considering, ask, taken, ensure, reachable, receiving]'
+  options: null
+  answer:
+  - taken
+  source:
+    book: british_council
+    level: B2
+    title: An email to request time off
+    file: LearnEnglish-Writing-B2-An-email-to-request-time-off.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 2
+- kc: K8
+  type: fill
+  prompt: 'It has been a while since I have taken time off work and I wish to use some of my annual ___ to spend some much needed time with my family. [box: cover, advance, leave, approval, considering, ask, taken, ensure, reachable, receiving]'
+  options: null
+  answer:
+  - leave
+  source:
+    book: british_council
+    level: B2
+    title: An email to request time off
+    file: LearnEnglish-Writing-B2-An-email-to-request-time-off.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 3
+- kc: K7
+  type: fill
+  prompt: 'Upon your ___, I will make plans to arrange for cover of my responsibilities and I will also ensure that all pending work will be completed in advance before I leave. [box: cover, advance, leave, approval, considering, ask, taken, ensure, reachable, receiving]'
+  options: null
+  answer:
+  - approval
+  source:
+    book: british_council
+    level: B2
+    title: An email to request time off
+    file: LearnEnglish-Writing-B2-An-email-to-request-time-off.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 4
+- kc: K7
+  type: fill
+  prompt: 'Upon your approval, I will make plans to arrange for ___ of my responsibilities and I will also ensure that all pending work will be completed in advance before I leave. [box: cover, advance, leave, approval, considering, ask, taken, ensure, reachable, receiving]'
+  options: null
+  answer:
+  - cover
+  source:
+    book: british_council
+    level: B2
+    title: An email to request time off
+    file: LearnEnglish-Writing-B2-An-email-to-request-time-off.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 5
+- kc: K7
+  type: fill
+  prompt: 'Upon your approval, I will make plans to arrange for cover of my responsibilities and I will also ___ that all pending work will be completed in advance before I leave. [box: cover, advance, leave, approval, considering, ask, taken, ensure, reachable, receiving]'
+  options: null
+  answer:
+  - ensure
+  source:
+    book: british_council
+    level: B2
+    title: An email to request time off
+    file: LearnEnglish-Writing-B2-An-email-to-request-time-off.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 6
+- kc: K8
+  type: fill
+  prompt: 'Upon your approval, I will make plans to arrange for cover of my responsibilities and I will also ensure that all pending work will be completed in ___ before I leave. [box: cover, advance, leave, approval, considering, ask, taken, ensure, reachable, receiving]'
+  options: null
+  answer:
+  - advance
+  source:
+    book: british_council
+    level: B2
+    title: An email to request time off
+    file: LearnEnglish-Writing-B2-An-email-to-request-time-off.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 7
+- kc: K7
+  type: fill
+  prompt: 'I will be checking my email every day when I’m off and will be ___ if urgently needed. [box: cover, advance, leave, approval, considering, ask, taken, ensure, reachable, receiving]'
+  options: null
+  answer:
+  - reachable
+  source:
+    book: british_council
+    level: B2
+    title: An email to request time off
+    file: LearnEnglish-Writing-B2-An-email-to-request-time-off.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 8
+- kc: K7
+  type: fill
+  prompt: 'Thank you for ___ my request and I look forward to receiving your response. [box: cover, advance, leave, approval, considering, ask, taken, ensure, reachable, receiving]'
+  options: null
+  answer:
+  - considering
+  source:
+    book: british_council
+    level: B2
+    title: An email to request time off
+    file: LearnEnglish-Writing-B2-An-email-to-request-time-off.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 9
+- kc: K7
+  type: fill
+  prompt: 'Thank you for considering my request and I look forward to ___ your response. [box: cover, advance, leave, approval, considering, ask, taken, ensure, reachable, receiving]'
+  options: null
+  answer:
+  - receiving
+  source:
+    book: british_council
+    level: B2
+    title: An email to request time off
+    file: LearnEnglish-Writing-B2-An-email-to-request-time-off.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 10
+- kc: K7
+  type: fill
+  prompt: I am writing to ___ you of a change of address. (inform / warn / instruct)
+  options: null
+  answer:
+  - inform
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 1
+- kc: K7
+  type: fill
+  prompt: I sent an email last week to ___ information about the Philosophy course. (demand / ask / request)
+  options: null
+  answer:
+  - request
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 2
+- kc: K7
+  type: fill
+  prompt: I ___ seven classes before I had to take time off for sickness. (assisted / attended / appeared)
+  options: null
+  answer:
+  - attended
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 3
+- kc: K7
+  type: fill
+  prompt: I am ___ about managing the workload of the course at the same time as my other responsibilities. (bothered / concerned / upset)
+  options: null
+  answer:
+  - concerned
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 4
+- kc: K7
+  type: fill
+  prompt: I think one ___ has been the difficulty in accessing the library as a distance student. (mess / subject / issue)
+  options: null
+  answer:
+  - issue
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 5
+- kc: K7
+  type: fill
+  prompt: ___ , family circumstances mean it is difficult for me to study in the evenings. (Currently / Actually / Momentarily)
+  options: null
+  answer:
+  - Currently
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 6
+- kc: K7
+  type: fill
+  prompt: I would like to request your ___ for a change of timetable. (toleration / promise / approval)
+  options: null
+  answer:
+  - approval
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 7
+- kc: K7
+  type: fill
+  prompt: I would be happy to come in and ___ it with you. (discuss / argue / dispute)
+  options: null
+  answer:
+  - discuss
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 2
+    item: 8
+- kc: K8
+  type: fill
+  prompt: Many thanks ___ your feedback on my assignment.
+  options: null
+  answer:
+  - for
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 2
+- kc: K10
+  type: fill
+  prompt: I’m writing ___ inform you that, unfortunately, I have had to postpone my current module until next term.
+  options: null
+  answer:
+  - to
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 3
+- kc: K10
+  type: fill
+  prompt: I’m writing to inform you that, unfortunately, I have had ___ postpone my current module until next term.
+  options: null
+  answer:
+  - to
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 4
+- kc: K8
+  type: fill
+  prompt: I requested approval ___ the English department for this and I have their permission, as long as I am able to catch up with the work.
+  options: null
+  answer:
+  - from
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 5
+- kc: K8
+  type: fill
+  prompt: I requested approval from the English department ___ this and I have their permission, as long as I am able to catch up with the work.
+  options: null
+  answer:
+  - for
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 6
+- kc: K11
+  type: fill
+  prompt: I requested approval from the English department for this and I have their permission, as long ___ I am able to catch up with the work.
+  options: null
+  answer:
+  - as
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 8
+- kc: K3
+  type: fill
+  prompt: I ___ very much enjoyed your module and I hope to be able to rejoin the course in January, after a small operation on my foot.
+  options: null
+  answer:
+  - have
+  - ’ve
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 9
+- kc: K8
+  type: fill
+  prompt: I have very much enjoyed your module and I hope to be able to rejoin the course ___ January, after a small operation on my foot.
+  options: null
+  answer:
+  - in
+  - by
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 11
+- kc: K5
+  type: fill
+  prompt: I have very much enjoyed your module and I hope to be able to rejoin the course in January, after ___ small operation on my foot.
+  options: null
+  answer:
+  - a
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 12
+- kc: K5
+  type: fill
+  prompt: I wanted to explain ___ situation and to assure you that I will use my recovery time to keep up with the reading for the course.
+  options: null
+  answer:
+  - the
+  - my
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 13
+- kc: K14
+  type: fill
+  prompt: I wanted to explain the situation and to assure you that I will use my recovery time to keep ___ with the reading for the course.
+  options: null
+  answer:
+  - up
+  - going
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 15
+- kc: K10
+  type: fill
+  prompt: I would be happy ___ come in and discuss the matter further.
+  options: null
+  answer:
+  - to
+  source:
+    book: british_council
+    level: B2
+    title: An email to your professor
+    file: LearnEnglish-Writing-B2-An-email-to-your-professor.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 17
+- kc: K8
+  type: fill
+  prompt: Sorry I haven’t been ___ touch for such a long time.
+  options: null
+  answer:
+  - in
+  source:
+    book: british_council
+    level: B2
+    title: An informal email to a friend
+    file: LearnEnglish-Writing-B2-An-informal-email-to-a-friend.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 1
+- kc: K8
+  type: fill
+  prompt: I’ve been meaning to write to you ___ ages.
+  options: null
+  answer:
+  - for
+  source:
+    book: british_council
+    level: B2
+    title: An informal email to a friend
+    file: LearnEnglish-Writing-B2-An-informal-email-to-a-friend.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 2
+- kc: K8
+  type: fill
+  prompt: How did your exams ___ ?
+  options: null
+  answer:
+  - go
+  source:
+    book: british_council
+    level: B2
+    title: An informal email to a friend
+    file: LearnEnglish-Writing-B2-An-informal-email-to-a-friend.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 3
+- kc: K8
+  type: fill
+  prompt: I felt like I didn’t know what I was doing ___ first!
+  options: null
+  answer:
+  - at
+  source:
+    book: british_council
+    level: B2
+    title: An informal email to a friend
+    file: LearnEnglish-Writing-B2-An-informal-email-to-a-friend.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 4
+- kc: K8
+  type: fill
+  prompt: Anyway, I’d better ___ back to work.
+  options: null
+  answer:
+  - get
+  - go
+  source:
+    book: british_council
+    level: B2
+    title: An informal email to a friend
+    file: LearnEnglish-Writing-B2-An-informal-email-to-a-friend.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 5
+- kc: K10
+  type: fill
+  prompt: Can’t wait ___ see you!
+  options: null
+  answer:
+  - to
+  source:
+    book: british_council
+    level: B2
+    title: An informal email to a friend
+    file: LearnEnglish-Writing-B2-An-informal-email-to-a-friend.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 6
+- kc: K14
+  type: fill
+  prompt: We really need a good catch ___ !
+  options: null
+  answer:
+  - up
+  source:
+    book: british_council
+    level: B2
+    title: An informal email to a friend
+    file: LearnEnglish-Writing-B2-An-informal-email-to-a-friend.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 7
+- kc: K8
+  type: fill
+  prompt: I can’t believe we haven’t seen each other ___ Carl’s wedding.
+  options: null
+  answer:
+  - since
+  source:
+    book: british_council
+    level: B2
+    title: An informal email to a friend
+    file: LearnEnglish-Writing-B2-An-informal-email-to-a-friend.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 8
+- kc: K12
+  type: order
+  prompt: 'Put the essay paragraphs in order. Question: Information will soon be so easy to find on the internet that people will not need to remember anything. Do you agree?'
+  options:
+  - Main point – the advantages of using memory over searching online
+  - Main point – the negative social effects of internet use
+  - Introduction – an explanation of the essay question in other words
+  - Conclusion – the internet cannot replace memory
+  - Main point – the difficulty of finding good quality information online
+  answer:
+  - Introduction – an explanation of the essay question in other words
+  - Main point – the advantages of using memory over searching online
+  - Main point – the difficulty of finding good quality information online
+  - Main point – the negative social effects of internet use
+  - Conclusion – the internet cannot replace memory
+  source:
+    book: british_council
+    level: B2
+    title: An opinion essay
+    file: LearnEnglish-Writing-B2-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 1
+    item: 1
+- kc: K11
+  type: fill
+  prompt: '___ , people are living longer and staying active until later in their lives. [box: other hand, Moreover, Finally, Nowadays, However, whereas, more, conclusion, As well as]'
+  options: null
+  answer:
+  - Nowadays
+  source:
+    book: british_council
+    level: B2
+    title: An opinion essay
+    file: LearnEnglish-Writing-B2-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 1
+- kc: K11
+  type: fill
+  prompt: 'Most people agree that living longer is a good thing. ___ , an ageing population presents some challenges for society. [box: other hand, Moreover, Finally, Nowadays, However, whereas, more, conclusion, As well as]'
+  options: null
+  answer:
+  - However
+  source:
+    book: british_council
+    level: B2
+    title: An opinion essay
+    file: LearnEnglish-Writing-B2-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 2
+- kc: K11
+  type: fill
+  prompt: 'In the past, people lived on average 14 years past retirement age, ___ now they can expect to live 30. [box: other hand, Moreover, Finally, Nowadays, However, whereas, more, conclusion, As well as]'
+  options: null
+  answer:
+  - whereas
+  source:
+    book: british_council
+    level: B2
+    title: An opinion essay
+    file: LearnEnglish-Writing-B2-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 3
+- kc: K11
+  type: fill
+  prompt: 'People’s retirement savings have to last longer. ___ , there may be little or no support available from a state pension. [box: other hand, Moreover, Finally, Nowadays, However, whereas, more, conclusion, As well as]'
+  options: null
+  answer:
+  - Moreover
+  source:
+    book: british_council
+    level: B2
+    title: An opinion essay
+    file: LearnEnglish-Writing-B2-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 4
+- kc: K11
+  type: fill
+  prompt: 'On the ___, many companies can benefit from the experience and expertise of older workers. What’s more, many retired people say they enjoy working occasionally on one-off projects. [box: other hand, Moreover, Finally, Nowadays, However, whereas, more, conclusion, As well as]'
+  options: null
+  answer:
+  - other hand
+  source:
+    book: british_council
+    level: B2
+    title: An opinion essay
+    file: LearnEnglish-Writing-B2-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 5
+- kc: K11
+  type: fill
+  prompt: 'On the other hand, many companies can benefit from the experience and expertise of older workers. What’s ___, many retired people say they enjoy working occasionally on one-off projects. [box: other hand, Moreover, Finally, Nowadays, However, whereas, more, conclusion, As well as]'
+  options: null
+  answer:
+  - more
+  source:
+    book: british_council
+    level: B2
+    title: An opinion essay
+    file: LearnEnglish-Writing-B2-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 5
+- kc: K11
+  type: fill
+  prompt: '___ contributing to the workplace, older members of society can spend valuable time with their children and grandchildren. [box: other hand, Moreover, Finally, Nowadays, However, whereas, more, conclusion, As well as]'
+  options: null
+  answer:
+  - As well as
+  source:
+    book: british_council
+    level: B2
+    title: An opinion essay
+    file: LearnEnglish-Writing-B2-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 6
+- kc: K11
+  type: fill
+  prompt: '___ , caring for the elderly is also an issue. Financial and practical support should be available to help people look after their loved ones. [box: other hand, Moreover, Finally, Nowadays, However, whereas, more, conclusion, As well as]'
+  options: null
+  answer:
+  - Finally
+  source:
+    book: british_council
+    level: B2
+    title: An opinion essay
+    file: LearnEnglish-Writing-B2-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 7
+- kc: K11
+  type: fill
+  prompt: 'In ___ , living longer can bring many opportunities but also some challenges. [box: other hand, Moreover, Finally, Nowadays, However, whereas, more, conclusion, As well as]'
+  options: null
+  answer:
+  - conclusion
+  source:
+    book: british_council
+    level: B2
+    title: An opinion essay
+    file: LearnEnglish-Writing-B2-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 8
+- kc: K11
+  type: fill
+  prompt: 'Both tablet usage and smartphone usage are growing. ___ , they are used in very different ways. [box: Instead, Similarly, contrast, However, while, as well]'
+  options: null
+  answer:
+  - However
+  source:
+    book: british_council
+    level: B2
+    title: Comparing two charts
+    file: LearnEnglish-Writing-B2-Comparing-two-charts.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 1
+- kc: K11
+  type: fill
+  prompt: 'Fewer people watch television in the evenings now. ___ , for entertainment, they use their tablets. [box: Instead, Similarly, contrast, However, while, as well]'
+  options: null
+  answer:
+  - Instead
+  source:
+    book: british_council
+    level: B2
+    title: Comparing two charts
+    file: LearnEnglish-Writing-B2-Comparing-two-charts.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 2
+- kc: K11
+  type: fill
+  prompt: 'Over a quarter of time spent on smartphones is on social networking sites. In ___ , only 15% of tablet time is used for social media. [box: Instead, Similarly, contrast, However, while, as well]'
+  options: null
+  answer:
+  - contrast
+  source:
+    book: british_council
+    level: B2
+    title: Comparing two charts
+    file: LearnEnglish-Writing-B2-Comparing-two-charts.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 3
+- kc: K11
+  type: fill
+  prompt: 'Younger people like shopping on their tablets, but they often use their smartphones to buy things ___ . [box: Instead, Similarly, contrast, However, while, as well]'
+  options: null
+  answer:
+  - as well
+  source:
+    book: british_council
+    level: B2
+    title: Comparing two charts
+    file: LearnEnglish-Writing-B2-Comparing-two-charts.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 4
+- kc: K11
+  type: fill
+  prompt: 'Tablet users spend the majority of their time on the device playing games. ___ , gaming is the top use for smartphones. [box: Instead, Similarly, contrast, However, while, as well]'
+  options: null
+  answer:
+  - Similarly
+  source:
+    book: british_council
+    level: B2
+    title: Comparing two charts
+    file: LearnEnglish-Writing-B2-Comparing-two-charts.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 5
+- kc: K11
+  type: fill
+  prompt: 'People use smartphones more for communication, ___ tablets are preferred for entertainment. [box: Instead, Similarly, contrast, However, while, as well]'
+  options: null
+  answer:
+  - while
+  source:
+    book: british_council
+    level: B2
+    title: Comparing two charts
+    file: LearnEnglish-Writing-B2-Comparing-two-charts.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 6
+- kc: K10
+  type: fill
+  prompt: 'The plants ___ watering twice a week. [box: Would you mind, Don’t forget to, Help yourself, Feel free to, can you, otherwise, need]'
+  options: null
+  answer:
+  - need
+  source:
+    book: british_council
+    level: B2
+    title: Giving instructions by email
+    file: LearnEnglish-Writing-B2-Giving-instructions-by-email.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 3
+- kc: K11
+  type: fill
+  prompt: 'Would you mind keeping the curtains closed if it’s sunny? It gets very hot ___ . [box: Would you mind, Don’t forget to, Help yourself, Feel free to, can you, otherwise, need]'
+  options: null
+  answer:
+  - otherwise
+  source:
+    book: british_council
+    level: B2
+    title: Giving instructions by email
+    file: LearnEnglish-Writing-B2-Giving-instructions-by-email.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b2
+    exercise: Task 3
+    item: 4

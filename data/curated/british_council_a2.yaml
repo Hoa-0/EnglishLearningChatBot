@@ -1,0 +1,983 @@
+# Bỏ Accommodation form Task 3 (6 bài): suy luận nội dung (không hút thuốc -> phòng không hút thuốc), không kiểm chọn từ K7.
+- kc: K7
+  type: fill
+  prompt: 'I’m a ___ person. [box: share, prefer, talkative, bored, especially, love to]'
+  options: null
+  answer:
+  - talkative
+  source:
+    book: british_council
+    level: A2
+    title: A personal profile
+    file: LearnEnglish-Writing-A2-A-personal-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 1
+- kc: K7
+  type: fill
+  prompt: 'I read a lot, ___ true life stories. [box: share, prefer, talkative, bored, especially, love to]'
+  options: null
+  answer:
+  - especially
+  source:
+    book: british_council
+    level: A2
+    title: A personal profile
+    file: LearnEnglish-Writing-A2-A-personal-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 2
+- kc: K7
+  type: fill
+  prompt: 'I ___ travel to other countries. [box: share, prefer, talkative, bored, especially, love to]'
+  options: null
+  answer:
+  - love to
+  source:
+    book: british_council
+    level: A2
+    title: A personal profile
+    file: LearnEnglish-Writing-A2-A-personal-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 3
+- kc: K7
+  type: fill
+  prompt: 'I ___ an active holiday. [box: share, prefer, talkative, bored, especially, love to]'
+  options: null
+  answer:
+  - prefer
+  source:
+    book: british_council
+    level: A2
+    title: A personal profile
+    file: LearnEnglish-Writing-A2-A-personal-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 4
+- kc: K7
+  type: fill
+  prompt: 'I get ___ lying on the beach. [box: share, prefer, talkative, bored, especially, love to]'
+  options: null
+  answer:
+  - bored
+  source:
+    book: british_council
+    level: A2
+    title: A personal profile
+    file: LearnEnglish-Writing-A2-A-personal-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 5
+- kc: K7
+  type: fill
+  prompt: 'I’d really love to ___ the holiday with someone. [box: share, prefer, talkative, bored, especially, love to]'
+  options: null
+  answer:
+  - share
+  source:
+    book: british_council
+    level: A2
+    title: A personal profile
+    file: LearnEnglish-Writing-A2-A-personal-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 6
+- kc: K8
+  type: fill
+  prompt: 'Thanks ___ offering me the opportunity to attend the marketing technology conference last week. [box: talks, attend, know, Dear, particularly, made, regards, further, for, attaching, again]'
+  options: null
+  answer:
+  - for
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 2
+- kc: K7
+  type: fill
+  prompt: 'Thanks for offering me the opportunity to ___ the marketing technology conference last week. [box: talks, attend, know, Dear, particularly, made, regards, further, for, attaching, again]'
+  options: null
+  answer:
+  - attend
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 3
+- kc: K7
+  type: fill
+  prompt: 'As you know, I was ___ interested in the digital marketing presentations. [box: talks, attend, know, Dear, particularly, made, regards, further, for, attaching, again]'
+  options: null
+  answer:
+  - particularly
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 5
+- kc: K7
+  type: fill
+  prompt: 'I saw some very useful ___ and I’ve made some new contacts that will be good for our company. [box: talks, attend, know, Dear, particularly, made, regards, further, for, attaching, again]'
+  options: null
+  answer:
+  - talks
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 6
+- kc: K8
+  type: fill
+  prompt: 'I saw some very useful talks and I’ve ___ some new contacts that will be good for our company. [box: talks, attend, know, Dear, particularly, made, regards, further, for, attaching, again]'
+  options: null
+  answer:
+  - made
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 7
+- kc: K7
+  type: fill
+  prompt: 'I’m ___ information on two new digital marketing applications that I think we could use. [box: talks, attend, know, Dear, particularly, made, regards, further, for, attaching, again]'
+  options: null
+  answer:
+  - attaching
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 8
+- kc: K7
+  type: fill
+  prompt: 'I’m happy to discuss the applications ___ if you’re interested. [box: talks, attend, know, Dear, particularly, made, regards, further, for, attaching, again]'
+  options: null
+  answer:
+  - further
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 10
+- kc: K10
+  type: fill
+  prompt: Thanks for making it possible for me ___ go to the national planning meeting in Manchester on Monday.
+  options: null
+  answer:
+  - to
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 2
+- kc: K8
+  type: fill
+  prompt: Thanks for making it possible for me to go to the national planning meeting ___ Manchester on Monday.
+  options: null
+  answer:
+  - in
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 3
+- kc: K5
+  type: fill
+  prompt: As you know, it was ___ important meeting for our team.
+  options: null
+  answer:
+  - an
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 6
+- kc: K5
+  type: fill
+  prompt: I learned ___ lot and made some new contacts from other offices.
+  options: null
+  answer:
+  - a
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 7
+- kc: K8
+  type: fill
+  prompt: I learned a lot and ___ some new contacts from other offices.
+  options: null
+  answer:
+  - made
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 8
+- kc: K8
+  type: fill
+  prompt: I focused ___ the digital marketing plan.
+  options: null
+  answer:
+  - 'on'
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 9
+- kc: K8
+  type: fill
+  prompt: The possibility of new influencers is particularly interesting for us ___ the moment.
+  options: null
+  answer:
+  - at
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 11
+- kc: K3
+  type: fill
+  prompt: I ___ attaching a detailed report on the new digital marketing plan.
+  options: null
+  answer:
+  - am
+  - ’m
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 12
+- kc: K8
+  type: fill
+  prompt: I’m attaching a detailed report ___ the new digital marketing plan.
+  options: null
+  answer:
+  - 'on'
+  - about
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 13
+- kc: K8
+  type: fill
+  prompt: Thanks again ___ this opportunity.
+  options: null
+  answer:
+  - for
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 14
+- kc: K10
+  type: fill
+  prompt: I’m happy ___ discuss the plans further if you’re interested.
+  options: null
+  answer:
+  - to
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 15
+- kc: K11
+  type: fill
+  prompt: I’m happy to discuss the plans further ___ you’re interested.
+  options: null
+  answer:
+  - if
+  source:
+    book: british_council
+    level: A2
+    title: An email about a business event
+    file: LearnEnglish-Writing-A2-An-email-about-a-business-event_0.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 16
+- kc: K12
+  type: order
+  prompt: Put the parts of the email in the correct order.
+  options:
+  - Best regards,
+  - I look forward to hearing from you soon about a possible job interview.
+  - Please see my attached CV for more information about my qualifications and experience.
+  - Taukif Ali
+  - Dear Ms Tan,
+  - I’m writing with regards to the position of lead engineer you advertised on your website. I have many of the qualifications you are looking for and am interested in applying for the above job.
+  - I have a Master’s in Engineering and ten years’ experience leading an engineering project based in Dubai. I have the ability to work under pressure and excellent problem-solving skills.
+  answer:
+  - Dear Ms Tan,
+  - I’m writing with regards to the position of lead engineer you advertised on your website. I have many of the qualifications you are looking for and am interested in applying for the above job.
+  - I have a Master’s in Engineering and ten years’ experience leading an engineering project based in Dubai. I have the ability to work under pressure and excellent problem-solving skills.
+  - Please see my attached CV for more information about my qualifications and experience.
+  - I look forward to hearing from you soon about a possible job interview.
+  - Best regards,
+  - Taukif Ali
+  source:
+    book: british_council
+    level: A2
+    title: An email cover letter
+    file: LearnEnglish-Writing-A2-An-email-cover-letter.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 1
+- kc: K8
+  type: fill
+  prompt: I’m writing ___ response to your job advertisement for an outreach worker.
+  options: null
+  answer:
+  - in
+  source:
+    book: british_council
+    level: A2
+    title: An email cover letter
+    file: LearnEnglish-Writing-A2-An-email-cover-letter.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 2
+- kc: K8
+  type: fill
+  prompt: I’m writing in response ___ your job advertisement for an outreach worker.
+  options: null
+  answer:
+  - to
+  source:
+    book: british_council
+    level: A2
+    title: An email cover letter
+    file: LearnEnglish-Writing-A2-An-email-cover-letter.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 3
+- kc: K8
+  type: fill
+  prompt: I have six years’ experience working ___ the charity sector.
+  options: null
+  answer:
+  - in
+  - for
+  source:
+    book: british_council
+    level: A2
+    title: An email cover letter
+    file: LearnEnglish-Writing-A2-An-email-cover-letter.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 4
+- kc: K8
+  type: fill
+  prompt: I have worked ___ three years as a social worker.
+  options: null
+  answer:
+  - for
+  source:
+    book: british_council
+    level: A2
+    title: An email cover letter
+    file: LearnEnglish-Writing-A2-An-email-cover-letter.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 5
+- kc: K8
+  type: fill
+  prompt: I have worked for three years ___ a social worker.
+  options: null
+  answer:
+  - as
+  source:
+    book: british_council
+    level: A2
+    title: An email cover letter
+    file: LearnEnglish-Writing-A2-An-email-cover-letter.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 6
+- kc: K5
+  type: fill
+  prompt: I also worked as ___ volunteer for three years in a centre for the homeless.
+  options: null
+  answer:
+  - a
+  source:
+    book: british_council
+    level: A2
+    title: An email cover letter
+    file: LearnEnglish-Writing-A2-An-email-cover-letter.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 7
+- kc: K8
+  type: fill
+  prompt: I also worked as a volunteer for three years ___ a centre for the homeless.
+  options: null
+  answer:
+  - in
+  - at
+  - for
+  - with
+  source:
+    book: british_council
+    level: A2
+    title: An email cover letter
+    file: LearnEnglish-Writing-A2-An-email-cover-letter.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 8
+- kc: K8
+  type: fill
+  prompt: I have good experience of working ___ a team and organising my own workload.
+  options: null
+  answer:
+  - in
+  - with
+  source:
+    book: british_council
+    level: A2
+    title: An email cover letter
+    file: LearnEnglish-Writing-A2-An-email-cover-letter.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 9
+- kc: K8
+  type: fill
+  prompt: Please find attached my CV ___ more information.
+  options: null
+  answer:
+  - with
+  - for
+  source:
+    book: british_council
+    level: A2
+    title: An email cover letter
+    file: LearnEnglish-Writing-A2-An-email-cover-letter.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 10
+- kc: K8
+  type: fill
+  prompt: I am looking forward ___ hearing from you.
+  options: null
+  answer:
+  - to
+  source:
+    book: british_council
+    level: A2
+    title: An email cover letter
+    file: LearnEnglish-Writing-A2-An-email-cover-letter.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 11
+- kc: K8
+  type: fill
+  prompt: I am looking forward to hearing ___ you.
+  options: null
+  answer:
+  - from
+  source:
+    book: british_council
+    level: A2
+    title: An email cover letter
+    file: LearnEnglish-Writing-A2-An-email-cover-letter.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 12
+- kc: K7
+  type: fill
+  prompt: 'I’ve ___ a copy of the letter from the hospital. [box: Dear, back, writing, could, attached, can’t, understanding, know]'
+  options: null
+  answer:
+  - attached
+  source:
+    book: british_council
+    level: A2
+    title: An email explaining a problem
+    file: LearnEnglish-Writing-A2-An-email-explaining-a-problem.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 5
+- kc: K14
+  type: fill
+  prompt: 'Fortunately, it is only a minor operation and hopefully I will be able to come ___ to class on Friday. [box: Dear, back, writing, could, attached, can’t, understanding, know]'
+  options: null
+  answer:
+  - back
+  source:
+    book: british_council
+    level: A2
+    title: An email explaining a problem
+    file: LearnEnglish-Writing-A2-An-email-explaining-a-problem.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 6
+- kc: K8
+  type: fill
+  prompt: Thanks very much ___ your help.
+  options: null
+  answer:
+  - for
+  source:
+    book: british_council
+    level: A2
+    title: An email to ask a colleague to do something
+    file: LearnEnglish-Writing-A2-An-email-to-ask-a-colleague-to-do-something.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 6
+- kc: K8
+  type: fill
+  prompt: I’m writing to ___ my interest in a travel grant.
+  options: null
+  answer:
+  - express
+  source:
+    book: british_council
+    level: A2
+    title: An expression of interest
+    file: LearnEnglish-Writing-A2-An-expression-of-interest.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 2
+- kc: K14
+  type: fill
+  prompt: I look ___ to hearing from you.
+  options: null
+  answer:
+  - forward
+  source:
+    book: british_council
+    level: A2
+    title: An expression of interest
+    file: LearnEnglish-Writing-A2-An-expression-of-interest.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 6
+- kc: K12
+  type: order
+  prompt: Put the sentences in order to make instructions for a procedure.
+  options:
+  - Finally, pay attention to the dietary requirements of the team and make sure the catering service know.
+  - Next, remember to book the room in the meeting room booking tool.
+  - First, look at the team calendar to find a day and time when most people are available.
+  - After you’ve finished booking the room, make sure you tell the catering service that we’ll need lunch brought in for everyone.
+  - When you’ve identified a good day and time, send out invites to all project team members. Don’t forget to include the head of the department, just in case they feel like attending.
+  answer:
+  - First, look at the team calendar to find a day and time when most people are available.
+  - When you’ve identified a good day and time, send out invites to all project team members. Don’t forget to include the head of the department, just in case they feel like attending.
+  - Next, remember to book the room in the meeting room booking tool.
+  - After you’ve finished booking the room, make sure you tell the catering service that we’ll need lunch brought in for everyone.
+  - Finally, pay attention to the dietary requirements of the team and make sure the catering service know.
+  source:
+    book: british_council
+    level: A2
+    title: Instructions for a colleague
+    file: LearnEnglish-Writing-A2-Instructions-for-a-colleague.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 1
+- kc: K8
+  type: fill
+  prompt: 'Make ___ you always answer the phone, even if it rings after the shop has closed. [box: out, Don’t, attention, Remember, sure, forget]'
+  options: null
+  answer:
+  - sure
+  source:
+    book: british_council
+    level: A2
+    title: Instructions for a colleague
+    file: LearnEnglish-Writing-A2-Instructions-for-a-colleague.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 1
+- kc: K7
+  type: fill
+  prompt: 'Don’t ___ to put returned products in the storeroom. [box: out, Don’t, attention, Remember, sure, forget]'
+  options: null
+  answer:
+  - forget
+  source:
+    book: british_council
+    level: A2
+    title: Instructions for a colleague
+    file: LearnEnglish-Writing-A2-Instructions-for-a-colleague.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 2
+- kc: K7
+  type: fill
+  prompt: '___ not to count cash in the main shop where customers can see you. [box: out, Don’t, attention, Remember, sure, forget]'
+  options: null
+  answer:
+  - Remember
+  source:
+    book: british_council
+    level: A2
+    title: Instructions for a colleague
+    file: LearnEnglish-Writing-A2-Instructions-for-a-colleague.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 3
+- kc: K7
+  type: fill
+  prompt: '___ turn off any lights until all customers have left the building. [box: out, Don’t, attention, Remember, sure, forget]'
+  options: null
+  answer:
+  - Don’t
+  source:
+    book: british_council
+    level: A2
+    title: Instructions for a colleague
+    file: LearnEnglish-Writing-A2-Instructions-for-a-colleague.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 4
+- kc: K14
+  type: fill
+  prompt: 'Watch ___ for customers who may be in the toilets or car park. [box: out, Don’t, attention, Remember, sure, forget]'
+  options: null
+  answer:
+  - out
+  source:
+    book: british_council
+    level: A2
+    title: Instructions for a colleague
+    file: LearnEnglish-Writing-A2-Instructions-for-a-colleague.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 5
+- kc: K8
+  type: fill
+  prompt: 'Pay ___ to who is in the building before closing. [box: out, Don’t, attention, Remember, sure, forget]'
+  options: null
+  answer:
+  - attention
+  source:
+    book: british_council
+    level: A2
+    title: Instructions for a colleague
+    file: LearnEnglish-Writing-A2-Instructions-for-a-colleague.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 6
+- kc: K7
+  type: fill
+  prompt: 'Are you ___ on Saturday? [box: fancy, busy, free, Shall, how, works, like, pick]'
+  options: null
+  answer:
+  - free
+  source:
+    book: british_council
+    level: A2
+    title: Messaging to make plans
+    file: LearnEnglish-Writing-A2-Messaging-to-make-plans.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 1
+- kc: K7
+  type: fill
+  prompt: 'I’m ___ on Saturday, but how about Sunday? [box: fancy, busy, free, Shall, how, works, like, pick]'
+  options: null
+  answer:
+  - busy
+  source:
+    book: british_council
+    level: A2
+    title: Messaging to make plans
+    file: LearnEnglish-Writing-A2-Messaging-to-make-plans.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 2
+- kc: K7
+  type: fill
+  prompt: 'Sunday ___ for me. [box: fancy, busy, free, Shall, how, works, like, pick]'
+  options: null
+  answer:
+  - works
+  source:
+    book: british_council
+    level: A2
+    title: Messaging to make plans
+    file: LearnEnglish-Writing-A2-Messaging-to-make-plans.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 3
+- kc: K8
+  type: fill
+  prompt: 'I can ___ you up about 9 if you like. [box: fancy, busy, free, Shall, how, works, like, pick]'
+  options: null
+  answer:
+  - pick
+  source:
+    book: british_council
+    level: A2
+    title: Messaging to make plans
+    file: LearnEnglish-Writing-A2-Messaging-to-make-plans.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 4
+- kc: K7
+  type: fill
+  prompt: 'Do you ___ a picnic? [box: fancy, busy, free, Shall, how, works, like, pick]'
+  options: null
+  answer:
+  - fancy
+  source:
+    book: british_council
+    level: A2
+    title: Messaging to make plans
+    file: LearnEnglish-Writing-A2-Messaging-to-make-plans.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 6
+- kc: K10
+  type: fill
+  prompt: Do you fancy ___ to the cinema on Monday? (go)
+  options: null
+  answer:
+  - going
+  source:
+    book: british_council
+    level: A2
+    title: Messaging to make plans
+    file: LearnEnglish-Writing-A2-Messaging-to-make-plans.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 1
+- kc: K10
+  type: fill
+  prompt: Shall we ___ by the main door at six? (meet)
+  options: null
+  answer:
+  - meet
+  source:
+    book: british_council
+    level: A2
+    title: Messaging to make plans
+    file: LearnEnglish-Writing-A2-Messaging-to-make-plans.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 2
+- kc: K10
+  type: fill
+  prompt: How about ___ dinner in that new Thai restaurant? (have)
+  options: null
+  answer:
+  - having
+  source:
+    book: british_council
+    level: A2
+    title: Messaging to make plans
+    file: LearnEnglish-Writing-A2-Messaging-to-make-plans.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 3
+- kc: K10
+  type: fill
+  prompt: Do you want to ___ round for lunch on Sunday? (come)
+  options: null
+  answer:
+  - come
+  source:
+    book: british_council
+    level: A2
+    title: Messaging to make plans
+    file: LearnEnglish-Writing-A2-Messaging-to-make-plans.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 4
+- kc: K10
+  type: fill
+  prompt: Shall we ___ to see Emily on Thursday? (go)
+  options: null
+  answer:
+  - go
+  source:
+    book: british_council
+    level: A2
+    title: Messaging to make plans
+    file: LearnEnglish-Writing-A2-Messaging-to-make-plans.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 5
+- kc: K10
+  type: fill
+  prompt: How about ___ her a plant for her birthday? (give)
+  options: null
+  answer:
+  - giving
+  source:
+    book: british_council
+    level: A2
+    title: Messaging to make plans
+    file: LearnEnglish-Writing-A2-Messaging-to-make-plans.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 3
+    item: 6
+- kc: K11
+  type: fill
+  prompt: 'We were tired when we arrived, ___ we had dinner in the hotel and got an early night. [box: and, because, but, but, because, so, so, and]'
+  options: null
+  answer:
+  - so
+  source:
+    book: british_council
+    level: A2
+    title: My last holiday
+    file: LearnEnglish-Writing-A2-My-last-holiday.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 1
+- kc: K11
+  type: fill
+  prompt: 'Our room was small ___ beautiful, with views over the city. [box: and, because, but, but, because, so, so, and]'
+  options: null
+  answer:
+  - but
+  source:
+    book: british_council
+    level: A2
+    title: My last holiday
+    file: LearnEnglish-Writing-A2-My-last-holiday.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 2
+- kc: K11
+  type: fill
+  prompt: 'On the first day we walked around the old town ___ saw the clock tower. [box: and, because, but, but, because, so, so, and]'
+  options: null
+  answer:
+  - and
+  source:
+    book: british_council
+    level: A2
+    title: My last holiday
+    file: LearnEnglish-Writing-A2-My-last-holiday.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 3
+- kc: K11
+  type: fill
+  prompt: 'It rained a lot on the second day, ___ we visited the art gallery to stay dry. [box: and, because, but, but, because, so, so, and]'
+  options: null
+  answer:
+  - so
+  source:
+    book: british_council
+    level: A2
+    title: My last holiday
+    file: LearnEnglish-Writing-A2-My-last-holiday.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 4
+- kc: K11
+  type: fill
+  prompt: 'The museum was very interesting ___ there were a lot of people and long queues. [box: and, because, but, but, because, so, so, and]'
+  options: null
+  answer:
+  - but
+  source:
+    book: british_council
+    level: A2
+    title: My last holiday
+    file: LearnEnglish-Writing-A2-My-last-holiday.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 5
+- kc: K11
+  type: fill
+  prompt: 'We went shopping ___ I wanted to get presents for my family. [box: and, because, but, but, because, so, so, and]'
+  options: null
+  answer:
+  - because
+  source:
+    book: british_council
+    level: A2
+    title: My last holiday
+    file: LearnEnglish-Writing-A2-My-last-holiday.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 6
+- kc: K11
+  type: fill
+  prompt: 'I didn’t buy anything for myself ___ it was expensive. [box: and, because, but, but, because, so, so, and]'
+  options: null
+  answer:
+  - because
+  source:
+    book: british_council
+    level: A2
+    title: My last holiday
+    file: LearnEnglish-Writing-A2-My-last-holiday.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 7
+- kc: K11
+  type: fill
+  prompt: 'I loved this holiday ___ would recommend it to anyone. [box: and, because, but, but, because, so, so, and]'
+  options: null
+  answer:
+  - and
+  source:
+    book: british_council
+    level: A2
+    title: My last holiday
+    file: LearnEnglish-Writing-A2-My-last-holiday.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/a2
+    exercise: Task 2
+    item: 8

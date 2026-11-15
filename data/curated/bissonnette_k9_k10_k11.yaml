@@ -1,0 +1,1280 @@
+- kc: K9
+  type: fix
+  prompt: I can speak French but I can’t write it well.
+  options: null
+  answer: I can speak French, but I can’t write it well.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.07 Conjunctions
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.07%3A_Conjunctions
+    exercise: EX 18
+    page: 52
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: My students do their homework and I correct it.
+  options: null
+  answer: My students do their homework, and I correct it.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.07 Conjunctions
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.07%3A_Conjunctions
+    exercise: EX 18
+    page: 52
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: She felt sick so she went to the hospital.
+  options: null
+  answer: She felt sick, so she went to the hospital.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.07 Conjunctions
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.07%3A_Conjunctions
+    exercise: EX 18
+    page: 52
+    item: 10
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: He had a lot of money in his pocket yet he stole something from the store.
+  options: null
+  answer: He had a lot of money in his pocket, yet he stole something from the store.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.07 Conjunctions
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.07%3A_Conjunctions
+    exercise: EX 18
+    page: 52
+    item: 11
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: She was very tired yet she had to go to work.
+  options: null
+  answer: She was very tired, yet she had to go to work.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.07 Conjunctions
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.07%3A_Conjunctions
+    exercise: EX 18
+    page: 52
+    item: 15
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: I will go home after I finish this student handout for I am getting tired.
+  options: null
+  answer: I will go home after I finish this student handout, for I am getting tired.
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.14 Conjunctions
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.14%3A_Conjunctions
+    exercise: EX 33
+    page: 134
+    item: 6
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: They had a party for today was her birthday.
+  options: null
+  answer: They had a party, for today was her birthday.
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.14 Conjunctions
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.14%3A_Conjunctions
+    exercise: EX 33
+    page: 134
+    item: 14
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the sentence to a WH question with “What color hair”: The woman has long, blond hair.'
+  options: null
+  answer: What color hair does the woman have?
+  source:
+    book: bissonnette
+    volume: 2
+    section: '2.2.14 WH Question Formation Exercise: Simple Present Tense and the Present Continuous Tense'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.02%3A_Review_Exercises/2.2.14%3A_WH_Question_Formation_Exercise-__Simple_Present_Tense_and_the_Present_Continuous_Tense
+    exercise: EX 23
+    page: 70
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the sentence to a WH question with “When”: The sun shines every day in the summer.'
+  options: null
+  answer: When does the sun shine?
+  source:
+    book: bissonnette
+    volume: 2
+    section: '2.2.14 WH Question Formation Exercise: Simple Present Tense and the Present Continuous Tense'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.02%3A_Review_Exercises/2.2.14%3A_WH_Question_Formation_Exercise-__Simple_Present_Tense_and_the_Present_Continuous_Tense
+    exercise: EX 23
+    page: 70
+    item: 7
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the sentence to a WH question with “How much”: A bus driver has a lot of responsibility.'
+  options: null
+  answer: How much responsibility does a bus driver have?
+  source:
+    book: bissonnette
+    volume: 2
+    section: '2.2.14 WH Question Formation Exercise: Simple Present Tense and the Present Continuous Tense'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.02%3A_Review_Exercises/2.2.14%3A_WH_Question_Formation_Exercise-__Simple_Present_Tense_and_the_Present_Continuous_Tense
+    exercise: EX 23
+    page: 70
+    item: 8
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the sentence to a WH question with “Which”: We are using the blue dishes for the party.'
+  options: null
+  answer: Which dishes are we using for the party?
+  source:
+    book: bissonnette
+    volume: 2
+    section: '2.2.14 WH Question Formation Exercise: Simple Present Tense and the Present Continuous Tense'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.02%3A_Review_Exercises/2.2.14%3A_WH_Question_Formation_Exercise-__Simple_Present_Tense_and_the_Present_Continuous_Tense
+    exercise: EX 23
+    page: 70
+    item: 9
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the statement to a simple yes/no question (keep the word order of the embedded clause): He assumed that she was telling the truth.'
+  options: null
+  answer: Did he assume that she was telling the truth?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 21
+    page: 59
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the statement to a simple yes/no question (keep the word order of the embedded clause): He forgot what he told her.'
+  options: null
+  answer: Did he forget what he told her?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 21
+    page: 59
+    item: 2
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the statement to a simple yes/no question (keep the word order of the embedded clause): Boys know how to play sports.'
+  options: null
+  answer: Do boys know how to play sports?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 21
+    page: 59
+    item: 4
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the statement to a simple yes/no question (keep the word order of the embedded clause): My son remembers who gave him the knife.'
+  options: null
+  answer: Does my son remember who gave him the knife?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 21
+    page: 59
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the statement to a simple yes/no question (keep the word order of the embedded clause): My wife is talking to the woman who was in her class.'
+  options: null
+  answer: Is my wife talking to the woman who was in her class?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 21
+    page: 59
+    item: 6
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the statement to a simple yes/no question (keep the word order of the embedded clause): I know what time it is.'
+  options: null
+  answer: Do I know what time it is?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 21
+    page: 59
+    item: 7
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the statement to a simple yes/no question (keep the word order of the embedded clause): She has forgotten where she put the pliers.'
+  options: null
+  answer: Has she forgotten where she put the pliers?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 21
+    page: 59
+    item: 8
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the statement to a simple yes/no question (keep the word order of the embedded clause): I had to explain where Ballard was.'
+  options: null
+  answer: Did I have to explain where Ballard was?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 21
+    page: 59
+    item: 10
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the statement to a simple yes/no question (keep the word order of the embedded clause): My wife wants to know how far away Bellingham is.'
+  options: null
+  answer: Does my wife want to know how far away Bellingham is?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 21
+    page: 59
+    item: 11
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the statement to a simple yes/no question (keep the word order of the embedded clause): He wonders how long it will take.'
+  options: null
+  answer: Does he wonder how long it will take?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 21
+    page: 59
+    item: 12
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the statement to a simple yes/no question (keep the word order of the embedded clause): I can imagine why she wants to go there.'
+  options: null
+  answer: Can I imagine why she wants to go there?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 21
+    page: 59
+    item: 13
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the statement to a simple yes/no question (keep the word order of the embedded clause): The police assumed that the boy stole the keys and knife.'
+  options: null
+  answer: Did the police assume that the boy stole the keys and knife?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 21
+    page: 59
+    item: 14
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the statement to a simple yes/no question (keep the word order of the embedded clause): His mother repeated where he had to go.'
+  options: null
+  answer: Did his mother repeat where he had to go?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 21
+    page: 59
+    item: 15
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K9
+  type: fix
+  prompt: 'Change the statement to a simple yes/no question (keep the word order of the embedded clause): He promised that he would be back on time.'
+  options: null
+  answer: Did he promise that he would be back on time?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 21
+    page: 59
+    item: 17
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If it snowed a lot, my brother, sister, and I ___ (go) sledding.
+  options: null
+  answer:
+  - went
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If the weather was nice after school, I ___ (walk) home from school.
+  options: null
+  answer:
+  - walked
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 2
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If there was a cowboy movie on television, I always ___ (watch) it.
+  options: null
+  answer:
+  - watched
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If my father took my mother shopping, I ___ (stay) in the car with him.
+  options: null
+  answer:
+  - stayed
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 4
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If I got good grades on my report card at school, my parents ___ (be) very happy.
+  options: null
+  answer:
+  - were
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If my sister cried when she was a little girl, my father ___ (comfort) her.
+  options: null
+  answer:
+  - comforted
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 6
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If we took our lunches to school, we ___ (not have to) buy lunch.
+  options: null
+  answer:
+  - didn't have to
+  - did not have to
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 7
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If we watched scary movies on TV, we ___ (have) a hard time falling asleep.
+  options: null
+  answer:
+  - had
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 8
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If it was a holiday, our grandfather always ___ (give) us some old coins.
+  options: null
+  answer:
+  - gave
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 9
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If children were bad in school when I was a boy, teachers ___ (hit) them without worrying.
+  options: null
+  answer:
+  - hit
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 10
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If I bought candy with five cents as a boy, I always ___ (get) at least five pieces of candy.
+  options: null
+  answer:
+  - got
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 11
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If a student fell asleep in class, the teacher ___ (slap) the back of his head to wake him up.
+  options: null
+  answer:
+  - slapped
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 12
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If it was a major holiday, my grandmother and mother ___ (cook) both Italian food and American food.
+  options: null
+  answer:
+  - cooked
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 13
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If one of my dogs slept in bed with me, my mother ___ (yell) at me and the dog.
+  options: null
+  answer:
+  - yelled
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 14
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If my father had a day off from work, we ___ (be) very happy.
+  options: null
+  answer:
+  - were
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 15
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If my Uncle Carl took me to a baseball game, I ___ (eat) a lot of junk food.
+  options: null
+  answer:
+  - ate
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 16
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fill
+  prompt: If I caught big fish when I went fishing, I always ___ (bring) the fish home to eat for dinner.
+  options: null
+  answer:
+  - brought
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 46
+    page: 94
+    item: 17
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Change the IF clause to a SHOULD clause: If you win the lottery, you will become very rich.'
+  options: null
+  answer: Should you win the lottery, you will become very rich.
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 47
+    page: 95
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Change the IF clause to a SHOULD clause: If it rains next Friday, you will get wet.'
+  options: null
+  answer: Should it rain next Friday, you will get wet.
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 47
+    page: 95
+    item: 2
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Change the IF clause to a SHOULD clause: If I catch a cold, I might have a runny nose.'
+  options: null
+  answer: Should I catch a cold, I might have a runny nose.
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 47
+    page: 95
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Change the IF clause to a SHOULD clause: If my car breaks down on my way home, I will call Triple A (AAA) for help.'
+  options: null
+  answer: Should my car break down on my way home, I will call Triple A (AAA) for help.
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 47
+    page: 95
+    item: 4
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Change the IF clause to a SHOULD clause: If my son gets a better job, he will make more money.'
+  options: null
+  answer: Should my son get a better job, he will make more money.
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 47
+    page: 95
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Change the IF clause to a SHOULD clause: If I go to Montreal, Canada, for a vacation, I will visit some of my relatives.'
+  options: null
+  answer: Should I go to Montreal, Canada, for a vacation, I will visit some of my relatives.
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 47
+    page: 95
+    item: 8
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Change the IF clause to a SHOULD clause: If my son André buys a house, we will give him some furniture.'
+  options: null
+  answer: Should my son André buy a house, we will give him some furniture.
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 47
+    page: 95
+    item: 10
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Change the IF clause to a SHOULD clause: If my sister has enough money, she and her son and daughter-in-law will come to Seattle for a vacation next summer.'
+  options: null
+  answer: Should my sister have enough money, she and her son and daughter-in-law will come to Seattle for a vacation next summer.
+  source:
+    book: bissonnette
+    volume: 4
+    section: 4.08 Conditional/Hypothetical Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.08%3A_Conditional_Hypothetical_Clauses
+    exercise: EX 47
+    page: 95
+    item: 12
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/04%3A_Book_4/4.12%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Answer the question with the words given (use an embedded question): Who drank Dad’s coffee? I don’t know –'
+  options: null
+  answer: I don’t know who drank Dad’s coffee.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 22
+    page: 60
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Answer the question with the words given (use an embedded question): How tall is the Space Needle? I can only guess –'
+  options: null
+  answer: I can only guess how tall the Space Needle is.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 22
+    page: 60
+    item: 4
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Answer the question with the words given (use an embedded question): What did he find? Did he tell you –'
+  options: null
+  answer: Did he tell you what he found?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 22
+    page: 60
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Answer the question with the words given (use an embedded question): How many students are there in your English class? I know –'
+  options: null
+  answer: I know how many students there are in my English class.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 22
+    page: 60
+    item: 6
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Answer the question with the words given (use an embedded question): What did your brother cook for his girlfriend? Do you know –'
+  options: null
+  answer: Do you know what your brother cooked for his girlfriend?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 22
+    page: 60
+    item: 7
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Answer the question with the words given (use an embedded question): Where can I buy some good shoes? Can you suggest –'
+  options: null
+  answer: Can you suggest where I can buy some good shoes?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 22
+    page: 60
+    item: 9
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Answer the question with the words given (use an embedded question): What did your friend want? I am not sure –'
+  options: null
+  answer: I am not sure what my friend wanted.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 22
+    page: 60
+    item: 10
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Answer the question with the words given (use an embedded question): What is the population of the United States? I don’t remember –'
+  options: null
+  answer: I don’t remember what the population of the United States is.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 22
+    page: 60
+    item: 11
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Answer the question with the words given (use an embedded question): Where is the closest gas station? I wonder -'
+  options: null
+  answer: I wonder where the closest gas station is.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 22
+    page: 60
+    item: 12
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Answer the question with the words given (use an embedded question): How much did his new car cost? He didn’t say –'
+  options: null
+  answer: He didn’t say how much his new car cost.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 22
+    page: 60
+    item: 14
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Answer the question with the words given (use an embedded question): How much did she pay for this new set of dishes? Guess –'
+  options: null
+  answer: Guess how much she paid for this new set of dishes.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 22
+    page: 60
+    item: 15
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Answer with “I don’t know” and an embedded question: Is he 24 or 25 years old?'
+  options: null
+  answer: I don’t know how old he is.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 23
+    page: 61
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Answer with “I don’t know” and an embedded question: Will your friend come tomorrow or next week?'
+  options: null
+  answer: I don’t know when my friend will come.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 23
+    page: 61
+    item: 2
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Answer with “I don’t know” and an embedded question: Was your friend’s appointment at 3:00 o’clock or 4:00 o’clock?'
+  options: null
+  answer: I don’t know what time my friend’s appointment was.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 23
+    page: 61
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K10
+  type: fix
+  prompt: 'Answer with “I don’t know” and an embedded question: Who shot President Kennedy?'
+  options: null
+  answer: I don’t know who shot President Kennedy.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.05 Noun Clauses
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.05%3A_Noun_Clauses
+    exercise: EX 23
+    page: 61
+    item: 6
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: fix
+  prompt: We lost our camera, nor did we lose our money.
+  options: null
+  answer: We didn’t lose our camera, nor did we lose our money.
+  source:
+    book: bissonnette
+    volume: 3
+    section: 3.14 Conjunctions
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.14%3A_Conjunctions
+    exercise: EX 33
+    page: 134
+    item: 9
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.12%3A_Answer_Key
+- kc: K11
+  type: fill
+  prompt: My friend Roger and I are going to go to Nashville soon, ___ (but, additionally, as a result) we can’t decide if we will go by car or by bus.
+  options: null
+  answer:
+  - but
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 39
+    page: 90
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: fill
+  prompt: Roger, who doesn’t like to drive, prefers traveling by bus. I, ___ (thus, on the other hand, as a result) prefer to drive my car.
+  options: null
+  answer:
+  - on the other hand
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 39
+    page: 90
+    item: 2
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: fill
+  prompt: Roger has his own reasons for going by bus ___ (because, therefore, as opposed to) driving there.
+  options: null
+  answer:
+  - as opposed to
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 39
+    page: 90
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: fill
+  prompt: Roger has his own reasons for going by bus as opposed to driving there. ___ (First, Second, But), it costs much less; indeed, it is much more economical to go by bus than by car.
+  options: null
+  answer:
+  - first
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 39
+    page: 90
+    item: 4
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: fill
+  prompt: First, it costs much less; ___ (indeed, so, however), it is much more economical to go by bus than by car.
+  options: null
+  answer:
+  - indeed
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 39
+    page: 90
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: fill
+  prompt: First, it costs much less; indeed, it is much more economical to go by bus than by car. The price of gasoline these days is not really cheap. ___ (Yet, Nevertheless, Second), traveling by bus would give both of us a better chance to see the cities and countryside along the way; neither of us would have to look at the road.
+  options: null
+  answer:
+  - second
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 39
+    page: 90
+    item: 6
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: fill
+  prompt: Second, traveling by bus would give both of us a better chance to see the cities and countryside along the way; neither of us would have to look at the road. ___ (In addition, However, As a matter of fact), we could take naps on the bus when there is nothing of interest to look at.
+  options: null
+  answer:
+  - in addition
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 39
+    page: 90
+    item: 7
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: fill
+  prompt: Second, traveling by bus would give both of us a better chance to see the cities and countryside along the way; neither of us would have to look at the road. … ___ (Yet, Unfortunately, Third), as Roger and I are both in our seventies, he feels there would be more people our age whom we could talk to along the way to kill the time.
+  options: null
+  answer:
+  - third
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 39
+    page: 90
+    item: 8
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: fill
+  prompt: Third, as Roger and I are both in our seventies, he feels there would be more people our age whom we could talk to along the way to kill the time. Roger, ___ (nonetheless, in fact, however), loves to talk all the time.
+  options: null
+  answer:
+  - in fact
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 39
+    page: 90
+    item: 9
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: fill
+  prompt: Roger, in fact, loves to talk all the time. I, ___ (in contrast, similarly, likewise), don’t enjoy talking to strangers all that much.
+  options: null
+  answer:
+  - in contrast
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 39
+    page: 90
+    item: 10
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: fill
+  prompt: ___ (Unlike, Instead, In fact) Roger, I enjoy the quiet of a car and the lack of distractions that other passengers sometimes force upon me.
+  options: null
+  answer:
+  - unlike
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 39
+    page: 90
+    item: 11
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: fill
+  prompt: Unlike Roger, I enjoy the quiet of a car and the lack of distractions that other passengers sometimes force upon me. ___ (Moreover, On the contrary, Consequently), I like the freedom to listen to music or books on tape while traveling along on a long journey.
+  options: null
+  answer:
+  - moreover
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 39
+    page: 90
+    item: 12
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: fill
+  prompt: Moreover, I like the freedom to listen to music or books on tape while traveling along on a long journey. ___ (However, Still, Indeed), with just the two of us, we can listen and comment on whatever we listen to without worrying about bothering the ride for others.
+  options: null
+  answer:
+  - indeed
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 39
+    page: 90
+    item: 13
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: fill
+  prompt: ___ (Thus, Yet, For instance), Roger and I are going to have to decide soon how we are going to go to Nashville.
+  options: null
+  answer:
+  - thus
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 39
+    page: 90
+    item: 14
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: choose
+  prompt: In the past, many people immigrated to the United States with almost nothing in their pockets. ___, nowadays people often come with money to invest.
+  options:
+  - in contrast
+  - on the contrary
+  answer: in contrast
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 40
+    page: 92
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: choose
+  prompt: Many Italian people immigrated to America for economic reasons. ___, Jewish people came for religious or political reasons, especially after World War Two.
+  options:
+  - in contrast
+  - on the contrary
+  answer: in contrast
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 40
+    page: 92
+    item: 2
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: choose
+  prompt: Many people think that there was a lot more immigration a long time ago than there is now. ___, we have had more immigration in the last 20 years than at any other time in American history.
+  options:
+  - in contrast
+  - on the contrary
+  answer: on the contrary
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 40
+    page: 92
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: choose
+  prompt: A lot of people believe that immigrants take away jobs from people who already live in the US. ___, new immigrants tend to create more jobs than they take away.
+  options:
+  - in contrast
+  - on the contrary
+  answer: on the contrary
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 40
+    page: 92
+    item: 4
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: choose
+  prompt: Many university researchers have shown that immigrants are not lazy. ___, they tend to be very hard workers and strong supporters of the economy.
+  options:
+  - in contrast
+  - on the contrary
+  answer: on the contrary
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 40
+    page: 92
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: choose
+  prompt: A funny thing about first generation immigrants in the early 20th century versus those in the later 20th and 21st centuries was that they tried to assimilate as fast as possible and often tried to forget "the old country" and language. ___, immigrants nowadays try to keep their former culture and language.
+  options:
+  - in contrast
+  - on the contrary
+  answer: in contrast
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 40
+    page: 92
+    item: 6
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: choose
+  prompt: Some immigrant families in the past changed their last names to sound more "American." My family, ___, never changed our name. On the contrary, we have always kept our name and been proud of it.
+  options:
+  - in contrast
+  - on the contrary
+  answer: in contrast
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 40
+    page: 92
+    item: 7
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K11
+  type: choose
+  prompt: Some immigrant families in the past changed their last names to sound more "American." My family, in contrast, never changed our name. ___, we have always kept our name and been proud of it.
+  options:
+  - in contrast
+  - on the contrary
+  answer: on the contrary
+  source:
+    book: bissonnette
+    volume: 5
+    section: '5.13.1.1.01 Transitions Exercise: Traveling to Nashville by Bus or by Car'
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.13%3A_Transition_Words_(Review)/5.13.01%3A_Transition_Words_Used_as_Conjunctive_Adverbs_versus__Introducers_and_Interrupters/5.13.1.01%3A_Conjunctive_Adverbs-_Sentence_Connectors_versus_Inserters/5.13.1.1.01%3A_Transitions_Exercise-__Traveling_to_Nashville_by_Bus_or_by_Car
+    exercise: EX 40
+    page: 92
+    item: 7
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key

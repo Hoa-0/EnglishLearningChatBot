@@ -1,0 +1,649 @@
+- kc: K5
+  type: choose
+  prompt: ___ animal
+  options:
+  - a
+  - an
+  answer: an
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ taxi cab
+  options:
+  - a
+  - an
+  answer: a
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 2
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ box
+  options:
+  - a
+  - an
+  answer: a
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ uniform
+  options:
+  - a
+  - an
+  answer: a
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 4
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ elephant
+  options:
+  - a
+  - an
+  answer: an
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ dog
+  options:
+  - a
+  - an
+  answer: a
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 6
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ small egg
+  options:
+  - a
+  - an
+  answer: a
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 7
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ hour
+  options:
+  - a
+  - an
+  answer: an
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 8
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ hat
+  options:
+  - a
+  - an
+  answer: a
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 9
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ funny man
+  options:
+  - a
+  - an
+  answer: a
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 10
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ unusual house
+  options:
+  - a
+  - an
+  answer: an
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 11
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ old car
+  options:
+  - a
+  - an
+  answer: an
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 12
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ smelly onion
+  options:
+  - a
+  - an
+  answer: a
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 13
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ egg sandwich
+  options:
+  - a
+  - an
+  answer: an
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 14
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ good university
+  options:
+  - a
+  - an
+  answer: a
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 16
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ orange sweater
+  options:
+  - a
+  - an
+  answer: an
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 17
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ apple pie
+  options:
+  - a
+  - an
+  answer: an
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 18
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ American citizen
+  options:
+  - a
+  - an
+  answer: an
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 19
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: choose
+  prompt: ___ black horse
+  options:
+  - a
+  - an
+  answer: a
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 2
+    page: 17
+    item: 20
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: ___ boy was walking down a dark street.  The boy was named Mohammed.  The street was near the boy’s house.
+  options: &id001
+  - a
+  - an
+  - the
+  - no article
+  answer: a
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 3
+    page: 17
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: A boy was walking down a dark street.  ___ boy was named Mohammed.  The street was near the boy’s house.
+  options: *id001
+  answer: the
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 3
+    page: 17
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: ___ moon can be very beautiful on a cold clear night.
+  options: *id001
+  answer: the
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 3
+    page: 17
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: In ___ morning, I drive a friend to school.  The friend lives near my house.  I pick up the friend on the corner of 85th Street N. and Greenwood Avenue N.
+  options: *id001
+  answer: the
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 3
+    page: 17
+    item: 4
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: In the morning, I drive a friend to school.  ___ friend lives near my house.  I pick up the friend on the corner of 85th Street N. and Greenwood Avenue N.
+  options: *id001
+  answer: the
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 3
+    page: 17
+    item: 4
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: ___ old lady lives next door to my family.  The old lady and my wife don’t like each other.  I try to stay away from the old lady.
+  options: *id001
+  answer: an
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 3
+    page: 17
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: An old lady lives next door to my family.  ___ old lady and my wife don’t like each other.  I try to stay away from the old lady.
+  options: *id001
+  answer: the
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 3
+    page: 17
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: I had to go to ___ SSC library on Friday to copy this exercise.
+  options: *id001
+  answer: the
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 3
+    page: 17
+    item: 6
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: My wife made ___ cake last night.  We ate the cake after dinner.
+  options: *id001
+  answer: a
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 3
+    page: 17
+    item: 8
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: My wife made a cake last night.  We ate ___ cake after dinner.
+  options: *id001
+  answer: the
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 3
+    page: 17
+    item: 8
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: I do my homework in ___ evening and always go to bed late at night.
+  options: *id001
+  answer: the
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 3
+    page: 17
+    item: 7
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K8
+  type: fill
+  prompt: I do my homework in the evening and always go to bed late (in, on, at) ___ night.
+  options: null
+  answer:
+  - at
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.01 Articles
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.01%3A_Articles
+    exercise: EX 3
+    page: 17
+    item: 7
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: I am very thirsty, but I don’t want ___ juice.  I only want some water.
+  options: &id002
+  - some
+  - any
+  - a
+  - an
+  answer: any
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 7
+    page: 25
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: Can I have ___ bottle of soda?  I drank a glass of water, but now I want to drink some soda.
+  options: *id002
+  answer: a
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 7
+    page: 25
+    item: 2
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: I ate ___ orange this morning, but now I want to eat a sandwich.
+  options: *id002
+  answer: an
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 7
+    page: 25
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: There are some stools in my kitchen, but there aren’t ___ chairs.
+  options: *id002
+  answer: any
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 7
+    page: 25
+    item: 4
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: We didn’t have ___ homework last night, but we have some tonight.
+  options: *id002
+  answer: any
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 7
+    page: 25
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: My friend has some chickens and ___ rooster.  Some people call a rooster a cock.
+  options: *id002
+  answer: a
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 7
+    page: 25
+    item: 6
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: My sister drank ___ cup of coffee this morning.  She usually drinks two cups of coffee every morning.
+  options: *id002
+  answer: a
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 7
+    page: 25
+    item: 8
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: Some animals are very dangerous.  For example, a tiger and ___ elephant can be very dangerous.
+  options: *id002
+  answer: an
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 7
+    page: 25
+    item: 10
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: My wife ate a banana, ___ apple, some cherries, and some ice cream after dinner last night.
+  options: *id002
+  answer: an
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 7
+    page: 25
+    item: 11
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: My students sometimes need ___ advice about what classes to take in college.
+  options: *id002
+  answer: some
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 7
+    page: 25
+    item: 12
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: I have ___ old pencil and a new pen.
+  options: *id002
+  answer: an
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 7
+    page: 25
+    item: 14
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K5
+  type: mcq4
+  prompt: This is ___ easy exercise.
+  options: *id002
+  answer: an
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.5.02 Nouns
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns
+    exercise: EX 7
+    page: 25
+    item: 15
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key

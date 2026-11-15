@@ -1,0 +1,546 @@
+- kc: K2
+  type: fix
+  prompt: mary and bob went up the space needle at seattle center two weeks ago.
+  options: null
+  answer: Mary and Bob went up the Space Needle at Seattle Center two weeks ago.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.11 Capitalization Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.11%3A_Capitalization_Rules
+    exercise: EX 62
+    page: 122
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: on top of mount baker near the city of bellingham, washington, there is always snow, even in summer.
+  options: null
+  answer: On top of Mount Baker near the city of Bellingham, Washington, there is always snow, even in summer.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.11 Capitalization Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.11%3A_Capitalization_Rules
+    exercise: EX 62
+    page: 122
+    item: 2
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: i drive a ford taurus to school every monday through friday.
+  options: null
+  answer: I drive a Ford Taurus to school every Monday through Friday.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.11 Capitalization Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.11%3A_Capitalization_Rules
+    exercise: EX 62
+    page: 122
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: both of my sons, alex and andré, were born in group health hospital on capitol hill.
+  options: null
+  answer: Both of my sons, Alex and André, were born in Group Health Hospital on Capitol Hill.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.11 Capitalization Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.11%3A_Capitalization_Rules
+    exercise: EX 62
+    page: 122
+    item: 4
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: the university of washington is the most famous university in the state of washington.
+  options: null
+  answer: The University of Washington is the most famous university in the state of Washington.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.11 Capitalization Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.11%3A_Capitalization_Rules
+    exercise: EX 62
+    page: 122
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: my sister’s birthday is december 18, and on her next birthday she will be 70 years old.
+  options: null
+  answer: My sister’s birthday is December 18, and on her next birthday she will be 70 years old.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.11 Capitalization Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.11%3A_Capitalization_Rules
+    exercise: EX 62
+    page: 122
+    item: 6
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: the faces of four united states’ presidents are carved on mount rushmore in north dakota, which is directly north of south dakota.
+  options: null
+  answer: The faces of four United States’ presidents are carved on Mount Rushmore in North Dakota, which is directly north of South Dakota.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.11 Capitalization Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.11%3A_Capitalization_Rules
+    exercise: EX 62
+    page: 122
+    item: 9
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: martin luther king junior was a very brave man and a wonderful speaker.
+  options: null
+  answer: Martin Luther King Junior was a very brave man and a wonderful speaker.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.11 Capitalization Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.11%3A_Capitalization_Rules
+    exercise: EX 62
+    page: 122
+    item: 10
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: my favorite season is spring because the days get longer, the weather warms up a lot, and the seattle mariners begin to play baseball at safeco field.
+  options: null
+  answer: My favorite season is spring because the days get longer, the weather warms up a lot, and the Seattle Mariners begin to play baseball at Safeco Field.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.11 Capitalization Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.11%3A_Capitalization_Rules
+    exercise: EX 62
+    page: 122
+    item: 11
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: elliot bay is the name of the water near the center of seattle across from the pike place market in downtown seattle.
+  options: null
+  answer: Elliot Bay is the name of the water near the center of Seattle across from the Pike Place Market in downtown Seattle.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.11 Capitalization Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.11%3A_Capitalization_Rules
+    exercise: EX 62
+    page: 122
+    item: 12
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: my family and i went to australia, indonesia, and singapore during the summer of 1999 for a long vacation.
+  options: null
+  answer: My family and I went to Australia, Indonesia, and Singapore during the summer of 1999 for a long vacation.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.11 Capitalization Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.11%3A_Capitalization_Rules
+    exercise: EX 62
+    page: 122
+    item: 13
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: chinese new year (tet in vietnam) will be celebrated later on, either in the month of january or in the month of february during the winter season.
+  options: null
+  answer: Chinese New Year (Tet in Vietnam) will be celebrated later on, either in the month of January or in the month of February during the winter season.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.11 Capitalization Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.11%3A_Capitalization_Rules
+    exercise: EX 62
+    page: 122
+    item: 14
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: the pacific ocean is bigger than the atlantic ocean, and both oceans are on either side of the united states, separating america from asia and from europe.
+  options: null
+  answer: The Pacific Ocean is bigger than the Atlantic Ocean, and both oceans are on either side of the United States, separating America from Asia and from Europe.
+  source:
+    book: bissonnette
+    volume: 1
+    section: 1.11 Capitalization Rules
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.11%3A_Capitalization_Rules
+    exercise: EX 62
+    page: 122
+    item: 15
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.13%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: while i was walking down the road i saw a little boy on the corner of pine street and fifth avenue near the benson building
+  options: null
+  answer: While I was walking down the road, I saw a little boy on the corner of Pine Street and Fifth Avenue near the Benson Building.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 43
+    page: 117
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: dr jones wanted to do three things before he went home make a phone call study a report and lock his medicine cabinet
+  options: null
+  answer: 'Dr. Jones wanted to do three things before he went home: make a phone call, study a report, and lock his medicine cabinet.'
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 43
+    page: 117
+    item: 2
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: although john f kennedy was a rich man many poor people loved him
+  options: null
+  answer: Although John F. Kennedy was a rich man, many poor people loved him.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 43
+    page: 117
+    item: 4
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: wow did you see the 1947 cadillac which the andersons just bought
+  options: null
+  answer: Wow! Did you see the 1947 Cadillac which the Andersons just bought?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 43
+    page: 117
+    item: 7
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: i know theyve tried to fix the problem many times but it still hasnt improved at all
+  options: null
+  answer: I know they’ve tried to fix the problem many times, but it still hasn’t improved at all.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 43
+    page: 117
+    item: 9
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: i saw a beautiful girl named ellen at my high school basketball game
+  options: null
+  answer: I saw a beautiful girl named Ellen at my high school basketball game.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 43
+    page: 117
+    item: 14
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: have you ever seen a baseball game in seattle
+  options: null
+  answer: Have you ever seen a baseball game in Seattle?
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 43
+    page: 117
+    item: 16
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: my grandparents came from canada and italy but my parents were born in america
+  options: null
+  answer: My grandparents came from Canada and Italy, but my parents were born in America.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 43
+    page: 117
+    item: 17
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: my father whom i loved very much spoke french before he spoke english
+  options: null
+  answer: My father, whom I loved very much, spoke French before he spoke English.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 43
+    page: 117
+    item: 18
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: we went into the building next to cascade court last friday
+  options: null
+  answer: We went into the building next to Cascade Court last Friday.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 1
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: my sister and i often played in the snow in winter in massachusetts
+  options: null
+  answer: My sister and I often played in the snow in winter in Massachusetts.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 2
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: the ocean i swam in when i was a boy was the atlantic ocean
+  options: null
+  answer: The ocean I swam in when I was a boy was the Atlantic Ocean.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 3
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: my students come to school from monday through friday during winter
+  options: null
+  answer: My students come to school from Monday through Friday during winter.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 4
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: on veterans day on november 11th many veterans march in parades
+  options: null
+  answer: On Veterans Day on November 11th, many veterans march in parades.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 5
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: in the cascade mountains to the east of seattle there are some very beautiful mountains and lakes
+  options: null
+  answer: In the Cascade Mountains to the east of Seattle, there are some very beautiful mountains and lakes.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 6
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: i first went to mount rainier in 1980 with my friends lisa and lance
+  options: null
+  answer: I first went to Mount Rainier in 1980 with my friends Lisa and Lance.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 7
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: i swam in the mediterranean sea this past summer with my wife and friends
+  options: null
+  answer: I swam in the Mediterranean Sea this past summer with my wife and friends.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 8
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: the seattle mariners the home baseball team in seattle will begin playing baseball in safeco field in seattle in april and will continue until october
+  options: null
+  answer: The Seattle Mariners, the home baseball team in Seattle, will begin playing baseball in Safeco Field in Seattle in April and will continue until October.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 9
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: my friend a mechanic works for matt’s auto center in the greenwood area of the city which is located near green lake
+  options: null
+  answer: My friend, a mechanic, works for Matt’s Auto Center in the Greenwood area of the city, which is located near Green Lake.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 10
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: independence day in america is celebrated on the fourth of july
+  options: null
+  answer: Independence Day in America is celebrated on the Fourth of July.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 11
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: seattle central college is located to the east of the center of the city and is the only college on capitol hill
+  options: null
+  answer: Seattle Central College is located to the east of the center of the city and is the only college on Capitol Hill.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 13
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: teachers often ask students in school to do a lot of homework during the week
+  options: null
+  answer: Teachers often ask students in school to do a lot of homework during the week.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 14
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: my sister rosanne who lives in the state of rhode island loves to swim in the ocean during the summer
+  options: null
+  answer: My sister Rosanne, who lives in the state of Rhode Island, loves to swim in the ocean during the summer.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 15
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: i saw president obama on television on monday evening
+  options: null
+  answer: I saw President Obama on television on Monday evening.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 17
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: george bush was the 43rd president of the united states
+  options: null
+  answer: George Bush was the 43rd president of the United States.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 18
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key
+- kc: K2
+  type: fix
+  prompt: all of you are taking esl 095 this quarter
+  options: null
+  answer: All of you are taking ESL 095 this quarter.
+  source:
+    book: bissonnette
+    volume: 5
+    section: 5.10.1.1 Rules of Capitalization
+    url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.10%3A_English_Punctuation_Rules_and_Capitalization_Rules/5.10.01%3A_English_Punctuation_Rules/5.10.1.01%3A_Rules_of_Capitalization
+    exercise: EX 44
+    page: 118
+    item: 19
+    answer_key_url: https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key

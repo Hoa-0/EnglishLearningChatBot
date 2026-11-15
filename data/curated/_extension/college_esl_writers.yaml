@@ -1,0 +1,350 @@
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - I told her about the broken vase.
+  - Told her about the broken vase.
+  answer: I told her about the broken vase.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 49
+    printed_page: 48
+    example: 'Fragment: Told her about the broken vase.'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - The store down on Main Street.
+  - The store down on Main Street sells music.
+  answer: The store down on Main Street sells music.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 49
+    printed_page: 48
+    example: 'Fragment: The store down on Main Street.'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - After walking over two miles, John remembered his wallet.
+  - After walking over two miles. John remembered his wallet.
+  answer: After walking over two miles, John remembered his wallet.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 51
+    printed_page: 50
+    example: 'Incorrect/Correct (1): After walking over two miles'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - After walking over two miles. John remembered his wallet.
+  - John remembered his wallet after walking over two miles.
+  answer: John remembered his wallet after walking over two miles.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 51
+    printed_page: 50
+    example: 'Incorrect/Correct (2): After walking over two miles'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - The dog growled at the vacuum cleaner when it was switched on.
+  - The dog growled at the vacuum cleaner. When it was switched on.
+  answer: The dog growled at the vacuum cleaner when it was switched on.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 51
+    printed_page: 50
+    example: 'Incorrect/Correct (2): When it was switched on'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - Because we lost power. The entire family overslept.
+  - Because we lost power, the entire family overslept.
+  answer: Because we lost power, the entire family overslept.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 53
+    printed_page: 52
+    example: 'Incorrect/Correct (1): Because we lost power'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - The entire family overslept because we lost power.
+  - Because we lost power. The entire family overslept.
+  answer: The entire family overslept because we lost power.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 53
+    printed_page: 52
+    example: 'Incorrect/Correct (2): Because we lost power'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - He has been seeing a physical therapist. Since his accident.
+  - Since his accident, he has been seeing a physical therapist.
+  answer: Since his accident, he has been seeing a physical therapist.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 53
+    printed_page: 52
+    example: 'Incorrect/Correct (1): Since his accident'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - He has been seeing a physical therapist since his accident.
+  - He has been seeing a physical therapist. Since his accident.
+  answer: He has been seeing a physical therapist since his accident.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 53
+    printed_page: 52
+    example: 'Incorrect/Correct (2): Since his accident'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - Taking deep breaths. Saul prepared for his presentation.
+  - Taking deep breaths, Saul prepared for his presentation.
+  answer: Taking deep breaths, Saul prepared for his presentation.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 53
+    printed_page: 52
+    example: 'Incorrect/Correct (1): Taking deep breaths'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - She was congratulating the entire team. Sarah raised her glass to toast their success.
+  - Congratulating the entire team. Sarah raised her glass to toast their success.
+  answer: She was congratulating the entire team. Sarah raised her glass to toast their success.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 54
+    printed_page: 53
+    example: 'Incorrect/Correct (1): Congratulating the entire team'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - Congratulating the entire team. Sarah raised her glass to toast their success.
+  - Congratulating the entire team, Sarah raised her glass to toast their success.
+  answer: Congratulating the entire team, Sarah raised her glass to toast their success.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 54
+    printed_page: 53
+    example: 'Incorrect/Correct (2): Congratulating the entire team'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - We needed to make three hundred more paper cranes to reach the one thousand mark.
+  - We needed to make three hundred more paper cranes. To reach the one thousand mark.
+  answer: We needed to make three hundred more paper cranes to reach the one thousand mark.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 56
+    printed_page: 55
+    example: 'Incorrect/Correct (1): To reach the one thousand mark'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - We needed to make three hundred more paper cranes. To reach the one thousand mark.
+  - We needed to make three hundred more paper cranes. We wanted to reach the one thousand mark.
+  answer: We needed to make three hundred more paper cranes. We wanted to reach the one thousand mark.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 56
+    printed_page: 55
+    example: 'Incorrect/Correct (2): To reach the one thousand mark'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - There were no seats left. We had to stand in the back.
+  - There were no seats left, we had to stand in the back.
+  answer: There were no seats left. We had to stand in the back.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 57
+    printed_page: 56
+    example: 'Run-on/Correct: There were no seats left (period)'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - The accident closed both lanes of traffic we waited an hour for the wreckage to be cleared.
+  - The accident closed both lanes of traffic; we waited an hour for the wreckage to be cleared.
+  answer: The accident closed both lanes of traffic; we waited an hour for the wreckage to be cleared.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 57
+    printed_page: 56
+    example: 'Run-on/Complete sentence: The accident closed both lanes (semicolon)'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - The project was put on hold; however, we didn’t have time to slow down, so we kept working.
+  - The project was put on hold we didn’t have time to slow down, so we kept working.
+  answer: The project was put on hold; however, we didn’t have time to slow down, so we kept working.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 57
+    printed_page: 56
+    example: 'Run-on/Complete sentence: The project was put on hold (semicolon + transition)'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - The new printer was installed, no one knew how to use it.
+  - The new printer was installed, but no one knew how to use it.
+  answer: The new printer was installed, but no one knew how to use it.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 58
+    printed_page: 57
+    example: 'Run-on/Complete sentence: The new printer (FANBOYS)'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - Cobwebs covered the furniture because the room hadn’t been used in years.
+  - Cobwebs covered the furniture, the room hadn’t been used in years.
+  answer: Cobwebs covered the furniture because the room hadn’t been used in years.
+  source:
+    book: college_esl_writers
+    section: 2.3 Sentence Structure Boundaries and Associated Errors
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 58
+    printed_page: 57
+    example: 'Run-on/Complete sentence: Cobwebs covered the furniture (dependent word)'
+- kc: K9
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - Be sure to wear clean, well-pressed clothes to the interview, appearances are important.
+  - Be sure to wear clean, well-pressed clothes to the interview; appearances are important.
+  answer: Be sure to wear clean, well-pressed clothes to the interview; appearances are important.
+  source:
+    book: college_esl_writers
+    section: 8.2 Semicolons
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 259
+    printed_page: 258
+    example: 'Correct/Incorrect: semicolon between independent clauses'
+- kc: K10
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - When I walk the dog, I like listening to music and talking to friends on the phone.
+  - When I walk the dog, I like to listen to music and talking to friends on the phone.
+  answer: When I walk the dog, I like listening to music and talking to friends on the phone.
+  source:
+    book: college_esl_writers
+    section: 2.4 Parallelism
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 62
+    printed_page: 61
+    example: 'Faulty/Correct parallelism: When I walk the dog'
+- kc: K10
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - This committee needs to decide whether the company should reduce its workforce, cut its benefits, or lowering workers’ wages.
+  - This committee needs to decide whether the company should reduce its workforce, cut its benefits, or lower workers’ wages.
+  answer: This committee needs to decide whether the company should reduce its workforce, cut its benefits, or lower workers’ wages.
+  source:
+    book: college_esl_writers
+    section: 2.4 Parallelism
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 62
+    printed_page: 61
+    example: 'Faulty/Correct parallelism: This committee needs to decide'
+- kc: K10
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - We can neither wait for something to happen nor take evasive action.
+  - We can neither wait for something to happen nor can we take evasive action.
+  answer: We can neither wait for something to happen nor take evasive action.
+  source:
+    book: college_esl_writers
+    section: 2.4 Parallelism
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 64
+    printed_page: 63
+    example: 'Faulty/Correct parallelism: neither...nor'
+- kc: K2
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - The color combinations we can choose from are black, white, and grey, green, brown, and black, or red, green, and brown.
+  - The color combinations we can choose from are black, white, and grey; green, brown, and black; or red, green, and brown.
+  answer: The color combinations we can choose from are black, white, and grey; green, brown, and black; or red, green, and brown.
+  source:
+    book: college_esl_writers
+    section: 8.2 Semicolons
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 260
+    printed_page: 259
+    example: 'Correct/Incorrect: semicolons in a list'
+- kc: K2
+  type: choose
+  prompt: Chọn câu viết đúng.
+  options:
+  - 'Our company offers many publishing services: writing, editing, and reviewing.'
+  - 'Our company offers many publishing services, such as: writing, editing, and reviewing.'
+  answer: 'Our company offers many publishing services: writing, editing, and reviewing.'
+  source:
+    book: college_esl_writers
+    section: 8.3 Colons
+    url: https://oer.galileo.usg.edu/english-textbooks/14/
+    pdf_page: 261
+    printed_page: 260
+    example: 'Correct/Incorrect: no colon after such as'
