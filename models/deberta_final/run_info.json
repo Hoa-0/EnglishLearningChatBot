@@ -1,0 +1,114 @@
+{
+  "exp_name": "deberta_final",
+  "date": "2026-12-03T05:55:18",
+  "base_model": "microsoft/deberta-v3-base",
+  "transformers": "5.25.1",
+  "hyperparams": {
+    "max_len": 1024,
+    "grad_ckpt": true,
+    "crop_prob": 0.35,
+    "crop_words": [
+      150,
+      300
+    ],
+    "enc_lr": 2e-05,
+    "head_lr": 0.001,
+    "llrd": 0.9,
+    "weight_decay": 0.01,
+    "epochs": 3,
+    "batch": 8,
+    "warmup_ratio": 0.1,
+    "dropout": 0.0,
+    "seed": 42
+  },
+  "best_checkpoint": "/content/checkpoints/deberta_final/checkpoint-1320",
+  "eval": {
+    "loss": 0.21487897634506226,
+    "rmse_cohesion": 0.5100148916244507,
+    "rmse_syntax": 0.4459209144115448,
+    "rmse_vocabulary": 0.4191613793373108,
+    "rmse_phraseology": 0.4370107054710388,
+    "rmse_grammar": 0.4816958010196686,
+    "rmse_conventions": 0.4567757248878479,
+    "short_rmse_cohesion": 0.5150712132453918,
+    "short_rmse_syntax": 0.4503450393676758,
+    "short_rmse_vocabulary": 0.43080535531044006,
+    "short_rmse_phraseology": 0.44105106592178345,
+    "short_rmse_grammar": 0.4958803951740265,
+    "short_rmse_conventions": 0.4670243263244629,
+    "len_drop_cohesion": -0.07589156180620193,
+    "len_drop_syntax": -0.025683270767331123,
+    "len_drop_vocabulary": -0.06430322676897049,
+    "len_drop_phraseology": -0.0501602366566658,
+    "len_drop_grammar": 0.050661537796258926,
+    "len_drop_conventions": 0.02736930176615715,
+    "mcrmse": 0.4584299325942993,
+    "mcrmse_short": 0.46669623255729675,
+    "mcrmse_avg": 0.46256308257579803,
+    "pred_std_ratio": 0.7911767363548279,
+    "runtime": 42.3885,
+    "samples_per_second": 18.496,
+    "steps_per_second": 4.624
+  },
+  "baseline_mean_predictor": {
+    "cohesion": 0.6636,
+    "syntax": 0.6272,
+    "vocabulary": 0.5859,
+    "phraseology": 0.6631,
+    "grammar": 0.6876,
+    "conventions": 0.6784,
+    "mcrmse": 0.651
+  },
+  "train_check_400": {
+    "mcrmse": 0.39678215980529785
+  },
+  "goal_thresholds_pred": {
+    "cohesion": 3.0,
+    "syntax": 3.0,
+    "vocabulary": 3.0,
+    "phraseology": 3.0,
+    "grammar": 3.0,
+    "conventions": 3.0
+  },
+  "goal_score_human": 3.0,
+  "weak_detection_200w": {
+    "cohesion": {
+      "precision": 0.5297619047619048,
+      "recall": 0.7739130434782608,
+      "f1": 0.6289752650176679
+    },
+    "syntax": {
+      "precision": 0.5445026178010471,
+      "recall": 0.8,
+      "f1": 0.64797507788162
+    },
+    "vocabulary": {
+      "precision": 0.4263565891472868,
+      "recall": 0.7333333333333333,
+      "f1": 0.5392156862745098
+    },
+    "phraseology": {
+      "precision": 0.5813953488372093,
+      "recall": 0.8403361344537815,
+      "f1": 0.6872852233676976
+    },
+    "grammar": {
+      "precision": 0.6551724137931034,
+      "recall": 0.7862068965517242,
+      "f1": 0.7147335423197492
+    },
+    "conventions": {
+      "precision": 0.6481481481481481,
+      "recall": 0.813953488372093,
+      "f1": 0.7216494845360826
+    }
+  },
+  "target_order": [
+    "cohesion",
+    "syntax",
+    "vocabulary",
+    "phraseology",
+    "grammar",
+    "conventions"
+  ]
+}
