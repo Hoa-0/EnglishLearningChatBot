@@ -1,0 +1,74 @@
+"""Ghi chẩn đoán (essay + mastery ban đầu) và lượt làm bài (attempt + mastery) vào SQLite (ngày 5)."""
+import json
+import sqlite3
+
+from src.bank.grade import grade
+from src.bkt.model import bkt_update
+from src.config import load_criteria, load_settings
+from src.scoring.mastery import init_mastery
+
+
+def get_mastery(con: sqlite3.Connection, user_id: str) -> dict[str, float]:
+    return {r["kc"]: r["p"] for r in con.execute("SELECT kc, p FROM mastery WHERE user_id = ?", (user_id,))}
+
+
+def save_diagnosis(con: sqlite3.Connection, user_id: str, text: str, scores: dict[str, float],
+                   prompt: str | None = None, round_: int = 1, init: bool = True,
+                   mastery: dict[str, float] | None = None, diag: dict | None = None) -> tuple[int, dict]:
+    """Lưu bài viết và 6 điểm. init=True (bài chẩn đoán): khởi tạo lại mastery mọi KC từ điểm, hoặc dùng
+    `mastery` truyền vào (khởi tạo đã điều chỉnh theo chẩn đoán KC, MR1). `diag`: chi tiết chẩn đoán KC, lưu ở
+    bảng essay_diag. Bài viết lại (round 2) dùng init=False để giữ mastery đã cập nhật qua lộ trình."""
+    crit = load_criteria()
+    with con:
+        cur = con.execute(
+            f"INSERT INTO essay(user_id, round, prompt, text, word_count, {', '.join(crit)}) "
+            f"VALUES (?,?,?,?,?,{','.join('?' * len(crit))})",
+            (user_id, round_, prompt, text, len(text.split()), *[scores[c] for c in crit]))
+        if diag is not None:
+            con.execute("INSERT OR REPLACE INTO essay_diag(essay_id, data) VALUES (?, ?)",
+                        (cur.lastrowid, json.dumps(diag, ensure_ascii=False)))
+        if init:
+            m = mastery if mastery is not None else init_mastery(scores)
+            con.executemany(
+                "INSERT INTO mastery(user_id, kc, p) VALUES (?,?,?) "
+                "ON CONFLICT(user_id, kc) DO UPDATE SET p = excluded.p, updated_at = datetime('now')",
+                [(user_id, k, p) for k, p in m.items()])
+    return cur.lastrowid, get_mastery(con, user_id)
+
+
+def load_diag(con: sqlite3.Connection, essay_id: int) -> dict | None:
+    row = con.execute("SELECT data FROM essay_diag WHERE essay_id = ?", (essay_id,)).fetchone()
+    return json.loads(row[0]) if row else None
+
+
+def load_exercise(con: sqlite3.Connection, exercise_id: int) -> dict:
+    row = con.execute("SELECT * FROM exercise WHERE id = ?", (exercise_id,)).fetchone()
+    if row is None:
+        raise ValueError(f"Không có bài tập id {exercise_id}")
+    ex = dict(row)
+    ex["options"] = json.loads(ex["options"]) if ex["options"] else None
+    ex["answer"] = json.loads(ex["answer"])
+    return ex
+
+
+def submit_attempt(con: sqlite3.Connection, user_id: str, exercise_id: int, answer,
+                   agent: str | None = None, path_id: str | None = None, step: int | None = None,
+                   params: dict | None = None) -> dict:
+    """Chấm, cập nhật mastery của KC bài tập, ghi attempt và mastery trong CÙNG một giao dịch."""
+    params = params or load_settings()["bkt"]
+    ex = load_exercise(con, exercise_id)
+    row = con.execute("SELECT p FROM mastery WHERE user_id = ? AND kc = ?", (user_id, ex["kc"])).fetchone()
+    if row is None:
+        raise ValueError(f"Người dùng {user_id} chưa được chẩn đoán (chưa có mastery {ex['kc']})")
+    before = row["p"]
+    correct = grade(ex, answer)
+    after = bkt_update(before, correct, ex["type"], params)
+    with con:
+        con.execute(
+            "INSERT INTO attempt(user_id, exercise_id, path_id, step, agent, answer, correct, "
+            "mastery_before, mastery_after) VALUES (?,?,?,?,?,?,?,?,?)",
+            (user_id, exercise_id, path_id, step, agent, json.dumps(answer, ensure_ascii=False),
+             int(correct), before, after))
+        con.execute("UPDATE mastery SET p = ?, updated_at = datetime('now') WHERE user_id = ? AND kc = ?",
+                    (after, user_id, ex["kc"]))
+    return {"exercise_id": exercise_id, "kc": ex["kc"], "correct": correct, "before": before, "after": after}

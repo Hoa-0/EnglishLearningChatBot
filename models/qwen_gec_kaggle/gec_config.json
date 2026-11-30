@@ -1,0 +1,22 @@
+{
+ "INPUT_DIR": "/kaggle/input/datasets/hellokbk/english-tutor-gec",
+ "SAVE_DIR": "/kaggle/working/qwen3-4b-instruct-2507_lora16_gec_v1",
+ "CKPT_DIR": "/kaggle/working/gec_ckpt",
+ "MODEL_NAME": "Qwen/Qwen3-4B-Instruct-2507",
+ "USE_4BIT": false,
+ "SEED": 42,
+ "MAX_TRAIN": 20000,
+ "MAX_LEN": 256,
+ "LORA_R": 16,
+ "LORA_ALPHA": 32,
+ "LORA_DROPOUT": 0.05,
+ "LR": 0.0002,
+ "EPOCHS": 1,
+ "PER_DEVICE_BATCH": 2,
+ "GRAD_ACCUM": 4,
+ "GEN_BATCH": 16,
+ "LOGGING_STEPS": 25,
+ "VAL_SIZE": 500,
+ "EVAL_STEPS": 250,
+ "INSTRUCTION": "Correct the grammatical errors in the following sentence written by an English learner. Make minimal changes and keep the meaning. If the sentence is already correct, repeat it unchanged. Reply with the corrected sentence only."
+}
