@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.bkt.store import save_diagnosis  # noqa: E402
-from src.config import db_path, load_criteria, load_kcs, load_settings  # noqa: E402
+from src.config import db_path, load_criteria, load_env, load_kcs, load_settings  # noqa: E402
 from src.db import connect, create_schema  # noqa: E402
 from src.scoring.model import get_scorer, weak_criteria  # noqa: E402
 
@@ -97,6 +97,7 @@ def main() -> int:
     ap.add_argument("--serve", help="URL máy phục vụ (notebooks/model_serve.ipynb); mặc định serve.url / TLCN_SERVE_URL")
     ap.add_argument("--no-kc", action="store_true", help="không chẩn đoán lỗi theo KC dù có máy phục vụ")
     a = ap.parse_args()
+    load_env()                                    # TLCN_SERVE_URL, TLCN_SERVE_KEY, TLCN_DB trong .env
 
     con = connect(db_path())
     create_schema(con)

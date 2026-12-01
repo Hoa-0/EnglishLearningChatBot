@@ -31,3 +31,27 @@ def test_config_is_cached_but_callers_get_independent_copies():
     k = load_kcs()
     k[0]["code"] = "X"
     assert load_kcs()[0]["code"] == "K1"
+
+
+# --- .env --------------------------------------------------------------------------------
+def test_load_env_parses_and_follows_file_changes(monkeypatch, tmp_path):
+    import os
+    from src import config
+    monkeypatch.setattr(config, "_FROM_ENV_FILE", {})
+    for k in ("TLCN_T_URL", "TLCN_T_KEY", "TLCN_T_SHELL"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("TLCN_T_SHELL", "from-shell")
+    env = tmp_path / ".env"
+    env.write_text('# chú thích\nexport TLCN_T_URL="https://a.trycloudflare.com"\nTLCN_T_KEY=abc  # khóa\n'
+                   "TLCN_T_SHELL=from-file\n", encoding="utf-8")
+    config.load_env(env)
+    assert os.environ["TLCN_T_URL"] == "https://a.trycloudflare.com"
+    assert os.environ["TLCN_T_KEY"] == "abc"
+    assert os.environ["TLCN_T_SHELL"] == "from-shell"          # biến của shell được ưu tiên
+    env.write_text("TLCN_T_URL=https://b.trycloudflare.com\n", encoding="utf-8")
+    config.load_env(env)                                        # sửa file -> nhận URL mới, gỡ khóa đã xóa
+    assert os.environ["TLCN_T_URL"] == "https://b.trycloudflare.com"
+    assert "TLCN_T_KEY" not in os.environ
+    env.unlink()
+    config.load_env(env)
+    assert "TLCN_T_URL" not in os.environ and os.environ["TLCN_T_SHELL"] == "from-shell"
