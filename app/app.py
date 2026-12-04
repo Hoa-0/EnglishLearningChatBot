@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.bkt.store import get_mastery, load_diag, save_diagnosis  # noqa: E402
-from src.config import db_path, load_criteria, load_kcs, load_settings  # noqa: E402
+from src.config import db_path, load_criteria, load_env, load_kcs, load_settings  # noqa: E402
 from src.db import connect, create_schema  # noqa: E402
 from src.diagnosis.service import diagnose_essay, serve_from_config  # noqa: E402
 from src.planner.goals import select_goals  # noqa: E402
@@ -54,6 +54,7 @@ def prompts() -> list[str]:
     return load_prompts(29)
 
 
+load_env()          # .env đọc lại mỗi lượt chạy: sửa TLCN_SERVE_URL trong .env rồi bấm lại trên trang là nhận
 CFG = load_settings()
 CRIT = load_criteria()
 KCS = {k["code"]: k for k in load_kcs()}
