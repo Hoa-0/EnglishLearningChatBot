@@ -1,0 +1,86 @@
+"""Chấm mô hình sửa câu trên W&I dev (MR1): ERRANT F0.5 tổng, precision/recall theo KC.
+
+Chạy từ thư mục project:
+    python scripts/eval_gec.py --pred data/processed/gec/dev_pred.jsonl     # file dự đoán từ notebook Colab
+    python scripts/eval_gec.py --baseline identity    # không sửa gì: F0.5 phải = 0 (kiểm tra quy trình chấm)
+    python scripts/eval_gec.py --baseline gold        # câu đáp án: F0.5 gần 1 (ERRANT tự gióng lại chỉnh sửa)
+File dự đoán: mỗi dòng {"id": "A-0", "pred": "<câu đã sửa>"} theo id của data/processed/gec/dev.jsonl.
+Ghi data/processed/gec/eval_<tên>.json; với --pred ghi thêm kc_precision.json (dùng cho adjust_mastery).
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.bank.m2 import apply_edits, build_connective_rule, build_errant_map, detokenize, read_m2  # noqa: E402
+from src.config import load_kcs, load_settings  # noqa: E402
+from src.diagnosis.evaluate import errant_edits, score_corpus  # noqa: E402
+
+RAW = ROOT / "data" / "raw"
+OUT = ROOT / "data" / "processed" / "gec"
+DEV = {"A": "wi+locness/m2/A.dev.gold.bea19.m2", "B": "wi+locness/m2/B.dev.gold.bea19.m2",
+       "C": "wi+locness/m2/C.dev.gold.bea19.m2"}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--pred")
+    g.add_argument("--baseline", choices=["identity", "gold"])
+    ap.add_argument("--detection", action="store_true",
+                    help="chấm mức phát hiện (chỉ so vị trí chỉnh sửa, errant_compare -ds); mặc định: mức sửa")
+    a = ap.parse_args()
+
+    import errant
+    annotator = errant.load("en")
+    kcs = load_kcs()
+    emap, rule = build_errant_map(kcs), build_connective_rule(kcs)
+    preds = {}
+    if a.pred:
+        with open(a.pred, encoding="utf-8") as f:
+            preds = {d["id"]: d["pred"] for d in map(json.loads, f) if d.get("pred") is not None}
+
+    items, missing = [], 0
+    for level, rel in DEV.items():
+        for s in read_m2(RAW / rel):
+            sid = f"{level}-{s.index}"
+            if a.baseline == "identity":
+                pred = detokenize(s.tokens)
+            elif a.baseline == "gold":
+                pred = detokenize(apply_edits(s.tokens, s.edits))
+            elif sid in preds:
+                pred = preds[sid]
+            else:
+                missing += 1
+                continue
+            items.append((s.tokens, s.edits, errant_edits(annotator, s.tokens, pred)))
+    res = score_corpus(items, emap, rule, mode="detection" if a.detection else "correction")
+    name = (a.baseline or Path(a.pred).stem) + ("_detection" if a.detection else "")
+    res["n_sentences"], res["missing"] = len(items), missing
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / f"eval_{name}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+
+    o = res["overall"]
+    print(f"{name}: {len(items)} câu (thiếu dự đoán {missing}) | TP {o['tp']} FP {o['fp']} FN {o['fn']} | "
+          f"P {o['precision']:.3f} R {o['recall']:.3f} F0.5 {o['f05']:.3f}")
+    min_p = load_settings()["diagnosis"]["min_precision"]
+    print(f"\n{'KC':4} {'TP':>5} {'FP':>5} {'FN':>5} {'P':>6} {'R':>6} {'F0.5':>6}  dùng điều chỉnh mastery (P >= {min_p})")
+    for k in sorted(res["per_kc"], key=lambda k: int(k[1:])):
+        c = res["per_kc"][k]
+        print(f"{k:4} {c['tp']:5} {c['fp']:5} {c['fn']:5} {c['precision']:6.3f} {c['recall']:6.3f} {c['f05']:6.3f}  "
+              f"{'có' if c['precision'] >= min_p and c['tp'] + c['fp'] > 0 else 'không'}")
+    if a.pred:
+        # chỉ KC có đủ chỉnh sửa dự đoán (diagnosis.min_support) mới có precision đáng tin để lọc
+        support = load_settings()["diagnosis"].get("min_support", 1)
+        prec = {k: c["precision"] for k, c in res["per_kc"].items() if c["tp"] + c["fp"] >= max(1, support)}
+        target = OUT / ("kc_precision_detection.json" if a.detection else "kc_precision.json")
+        target.write_text(json.dumps(prec, indent=1), encoding="utf-8")
+        print(f"\nĐã ghi {target}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

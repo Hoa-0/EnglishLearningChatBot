@@ -1,0 +1,1256 @@
+# British Council LearnEnglish Writing C1 (© British Council, personal study use only)
+- kc: K8
+  type: fill
+  prompt: 'The album begins with an energetic, fast-___ song. [box: filling, ten, paced, selling, working, topping, tapping, hard]'
+  options: null
+  answer:
+  - paced
+  source:
+    book: british_council
+    level: C1
+    title: A music review
+    file: LearnEnglish-Writing-C1-A-music-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 1
+    item: 1
+- kc: K8
+  type: fill
+  prompt: 'This chart-___ album went to number one in ten countries. [box: filling, ten, paced, selling, working, topping, tapping, hard]'
+  options: null
+  answer:
+  - topping
+  source:
+    book: british_council
+    level: C1
+    title: A music review
+    file: LearnEnglish-Writing-C1-A-music-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 1
+    item: 2
+- kc: K8
+  type: fill
+  prompt: 'The album was the best-___ album that year. [box: filling, ten, paced, selling, working, topping, tapping, hard]'
+  options: null
+  answer:
+  - selling
+  source:
+    book: british_council
+    level: C1
+    title: A music review
+    file: LearnEnglish-Writing-C1-A-music-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 1
+    item: 3
+- kc: K8
+  type: fill
+  prompt: 'The highlight of the album is the foot-___ final song. [box: filling, ten, paced, selling, working, topping, tapping, hard]'
+  options: null
+  answer:
+  - tapping
+  source:
+    book: british_council
+    level: C1
+    title: A music review
+    file: LearnEnglish-Writing-C1-A-music-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 1
+    item: 4
+- kc: K8
+  type: fill
+  prompt: 'The stadium-___ rock band released this album at the height of their fame. [box: filling, ten, paced, selling, working, topping, tapping, hard]'
+  options: null
+  answer:
+  - filling
+  source:
+    book: british_council
+    level: C1
+    title: A music review
+    file: LearnEnglish-Writing-C1-A-music-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 1
+    item: 5
+- kc: K8
+  type: fill
+  prompt: 'This hard-___ band travelled all over the country, playing concerts almost every day. [box: filling, ten, paced, selling, working, topping, tapping, hard]'
+  options: null
+  answer:
+  - working
+  source:
+    book: british_council
+    level: C1
+    title: A music review
+    file: LearnEnglish-Writing-C1-A-music-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 1
+    item: 6
+- kc: K8
+  type: fill
+  prompt: 'The album was a commercial failure and was loved only by the band’s die-___ fans. [box: filling, ten, paced, selling, working, topping, tapping, hard]'
+  options: null
+  answer:
+  - hard
+  source:
+    book: british_council
+    level: C1
+    title: A music review
+    file: LearnEnglish-Writing-C1-A-music-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 1
+    item: 7
+- kc: K8
+  type: fill
+  prompt: 'Four songs on the album became top-___ hits. [box: filling, ten, paced, selling, working, topping, tapping, hard]'
+  options: null
+  answer:
+  - ten
+  source:
+    book: british_council
+    level: C1
+    title: A music review
+    file: LearnEnglish-Writing-C1-A-music-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 1
+    item: 8
+- kc: K7
+  type: fill
+  prompt: 'The song didn’t have the commercial success of her ___ first single. [box: channelling, weight, chart-topping, Unlike, catchy, bitterness]'
+  options: null
+  answer:
+  - chart-topping
+  source:
+    book: british_council
+    level: C1
+    title: A music review
+    file: LearnEnglish-Writing-C1-A-music-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 1
+- kc: K7
+  type: fill
+  prompt: 'It’s clear the singer is ___ memories of her youth. [box: channelling, weight, chart-topping, Unlike, catchy, bitterness]'
+  options: null
+  answer:
+  - channelling
+  source:
+    book: british_council
+    level: C1
+    title: A music review
+    file: LearnEnglish-Writing-C1-A-music-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 3
+- kc: K7
+  type: fill
+  prompt: 'The public dispute between the two artists has led to lasting ___ on both sides. [box: channelling, weight, chart-topping, Unlike, catchy, bitterness]'
+  options: null
+  answer:
+  - bitterness
+  source:
+    book: british_council
+    level: C1
+    title: A music review
+    file: LearnEnglish-Writing-C1-A-music-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 4
+- kc: K8
+  type: fill
+  prompt: 'The songs carry emotional ___ . [box: channelling, weight, chart-topping, Unlike, catchy, bitterness]'
+  options: null
+  answer:
+  - weight
+  source:
+    book: british_council
+    level: C1
+    title: A music review
+    file: LearnEnglish-Writing-C1-A-music-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 5
+- kc: K7
+  type: fill
+  prompt: 'Advertising companies like using ___ songs in adverts so they stay in your head. [box: channelling, weight, chart-topping, Unlike, catchy, bitterness]'
+  options: null
+  answer:
+  - catchy
+  source:
+    book: british_council
+    level: C1
+    title: A music review
+    file: LearnEnglish-Writing-C1-A-music-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 6
+- kc: K7
+  type: fill
+  prompt: 'The ___ of this proposal is to outline the current challenges facing the university sports centre and suggest ways to address these issues. [box: proposed, issue, aim, significant, overwhelming, draws, valued, outline]'
+  options: null
+  answer:
+  - aim
+  source:
+    book: british_council
+    level: C1
+    title: A proposal for a digital newspaper
+    file: LearnEnglish-Writing-C1-A-proposal-for-a-digital-newspaper.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 1
+- kc: K7
+  type: fill
+  prompt: 'The aim of this proposal is to ___ the current challenges facing the university sports centre and suggest ways to address these issues. [box: proposed, issue, aim, significant, overwhelming, draws, valued, outline]'
+  options: null
+  answer:
+  - outline
+  source:
+    book: british_council
+    level: C1
+    title: A proposal for a digital newspaper
+    file: LearnEnglish-Writing-C1-A-proposal-for-a-digital-newspaper.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 1
+- kc: K8
+  type: fill
+  prompt: 'The report ___ on the views of 1,000 sports club members surveyed in January. [box: proposed, issue, aim, significant, overwhelming, draws, valued, outline]'
+  options: null
+  answer:
+  - draws
+  source:
+    book: british_council
+    level: C1
+    title: A proposal for a digital newspaper
+    file: LearnEnglish-Writing-C1-A-proposal-for-a-digital-newspaper.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 2
+- kc: K7
+  type: fill
+  prompt: 'The service offered by the sports club is highly ___ by all members, and it was rated as either ‘very good’ or ‘excellent’ by an overwhelming majority of those interviewed. [box: proposed, issue, aim, significant, overwhelming, draws, valued, outline]'
+  options: null
+  answer:
+  - valued
+  source:
+    book: british_council
+    level: C1
+    title: A proposal for a digital newspaper
+    file: LearnEnglish-Writing-C1-A-proposal-for-a-digital-newspaper.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 3
+- kc: K8
+  type: fill
+  prompt: 'The service offered by the sports club is highly valued by all members, and it was rated as either ‘very good’ or ‘excellent’ by an ___ majority of those interviewed. [box: proposed, issue, aim, significant, overwhelming, draws, valued, outline]'
+  options: null
+  answer:
+  - overwhelming
+  source:
+    book: british_council
+    level: C1
+    title: A proposal for a digital newspaper
+    file: LearnEnglish-Writing-C1-A-proposal-for-a-digital-newspaper.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 3
+- kc: K7
+  type: fill
+  prompt: 'However, urgent building work is needed to repair the roof. This carries a ___ cost. [box: proposed, issue, aim, significant, overwhelming, draws, valued, outline]'
+  options: null
+  answer:
+  - significant
+  source:
+    book: british_council
+    level: C1
+    title: A proposal for a digital newspaper
+    file: LearnEnglish-Writing-C1-A-proposal-for-a-digital-newspaper.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 4
+- kc: K7
+  type: fill
+  prompt: 'Another ___ is that the centre is likely to be closed for four to six months, meaning loss of subscription fees and no sports facilities for students. [box: proposed, issue, aim, significant, overwhelming, draws, valued, outline]'
+  options: null
+  answer:
+  - issue
+  source:
+    book: british_council
+    level: C1
+    title: A proposal for a digital newspaper
+    file: LearnEnglish-Writing-C1-A-proposal-for-a-digital-newspaper.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 5
+- kc: K7
+  type: fill
+  prompt: 'It is ___ that alternative sports facilities are secured before the building work begins. [box: proposed, issue, aim, significant, overwhelming, draws, valued, outline]'
+  options: null
+  answer:
+  - proposed
+  source:
+    book: british_council
+    level: C1
+    title: A proposal for a digital newspaper
+    file: LearnEnglish-Writing-C1-A-proposal-for-a-digital-newspaper.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 6
+- kc: K12
+  type: order
+  prompt: Put the parts of the email in order.
+  options:
+  - Acknowledge the validity of the complaint and say what you’ll do internally.
+  - Close the issue.
+  - Start by thanking the customer for their custom or for their feedback.
+  - Reiterate the complaint and apologise on behalf of the company.
+  - Offer some compensation or benefit.
+  answer:
+  - Start by thanking the customer for their custom or for their feedback.
+  - Reiterate the complaint and apologise on behalf of the company.
+  - Acknowledge the validity of the complaint and say what you’ll do internally.
+  - Offer some compensation or benefit.
+  - Close the issue.
+  source:
+    book: british_council
+    level: C1
+    title: A response to a complaint
+    file: LearnEnglish-Writing-C1-A-response-to-a-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 1
+    item: 1
+- kc: K8
+  type: fill
+  prompt: 'It has been ___ to our attention that you were dissatisfied with the service. [box: apologise, brought, feedback, wish, dissatisfied, value, quote, board, happy, ensure, matter, policies]'
+  options: null
+  answer:
+  - brought
+  source:
+    book: british_council
+    level: C1
+    title: A response to a complaint
+    file: LearnEnglish-Writing-C1-A-response-to-a-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 1
+- kc: K7
+  type: fill
+  prompt: 'It has been brought to our attention that you were ___ with the service. [box: apologise, brought, feedback, wish, dissatisfied, value, quote, board, happy, ensure, matter, policies]'
+  options: null
+  answer:
+  - dissatisfied
+  source:
+    book: british_council
+    level: C1
+    title: A response to a complaint
+    file: LearnEnglish-Writing-C1-A-response-to-a-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 1
+- kc: K7
+  type: fill
+  prompt: 'We ___ your custom and I assure you that we take all customer feedback seriously. [box: apologise, brought, feedback, wish, dissatisfied, value, quote, board, happy, ensure, matter, policies]'
+  options: null
+  answer:
+  - value
+  source:
+    book: british_council
+    level: C1
+    title: A response to a complaint
+    file: LearnEnglish-Writing-C1-A-response-to-a-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 2
+- kc: K7
+  type: fill
+  prompt: 'We value your custom and I assure you that we take all customer ___ seriously. [box: apologise, brought, feedback, wish, dissatisfied, value, quote, board, happy, ensure, matter, policies]'
+  options: null
+  answer:
+  - feedback
+  source:
+    book: british_council
+    level: C1
+    title: A response to a complaint
+    file: LearnEnglish-Writing-C1-A-response-to-a-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 2
+- kc: K7
+  type: fill
+  prompt: 'I would like to ___ for the length of time it took for you to receive your final quote. [box: apologise, brought, feedback, wish, dissatisfied, value, quote, board, happy, ensure, matter, policies]'
+  options: null
+  answer:
+  - apologise
+  source:
+    book: british_council
+    level: C1
+    title: A response to a complaint
+    file: LearnEnglish-Writing-C1-A-response-to-a-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 3
+- kc: K7
+  type: fill
+  prompt: 'I would like to apologise for the length of time it took for you to receive your final ___ . [box: apologise, brought, feedback, wish, dissatisfied, value, quote, board, happy, ensure, matter, policies]'
+  options: null
+  answer:
+  - quote
+  source:
+    book: british_council
+    level: C1
+    title: A response to a complaint
+    file: LearnEnglish-Writing-C1-A-response-to-a-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 3
+- kc: K8
+  type: fill
+  prompt: 'We have taken your suggestions on ___ and we have taken steps to ensure that this does not happen again. [box: apologise, brought, feedback, wish, dissatisfied, value, quote, board, happy, ensure, matter, policies]'
+  options: null
+  answer:
+  - board
+  source:
+    book: british_council
+    level: C1
+    title: A response to a complaint
+    file: LearnEnglish-Writing-C1-A-response-to-a-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 4
+- kc: K7
+  type: fill
+  prompt: 'We have taken your suggestions on board and we have taken steps to ___ that this does not happen again. [box: apologise, brought, feedback, wish, dissatisfied, value, quote, board, happy, ensure, matter, policies]'
+  options: null
+  answer:
+  - ensure
+  source:
+    book: british_council
+    level: C1
+    title: A response to a complaint
+    file: LearnEnglish-Writing-C1-A-response-to-a-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 4
+- kc: K7
+  type: fill
+  prompt: 'We are ___ to refund you the price difference between the two policies. [box: apologise, brought, feedback, wish, dissatisfied, value, quote, board, happy, ensure, matter, policies]'
+  options: null
+  answer:
+  - happy
+  source:
+    book: british_council
+    level: C1
+    title: A response to a complaint
+    file: LearnEnglish-Writing-C1-A-response-to-a-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 5
+- kc: K7
+  type: fill
+  prompt: 'We are happy to refund you the price difference between the two ___ . [box: apologise, brought, feedback, wish, dissatisfied, value, quote, board, happy, ensure, matter, policies]'
+  options: null
+  answer:
+  - policies
+  source:
+    book: british_council
+    level: C1
+    title: A response to a complaint
+    file: LearnEnglish-Writing-C1-A-response-to-a-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 5
+- kc: K7
+  type: fill
+  prompt: 'However, should you ___ to discuss this matter further, please let us know. [box: apologise, brought, feedback, wish, dissatisfied, value, quote, board, happy, ensure, matter, policies]'
+  options: null
+  answer:
+  - wish
+  source:
+    book: british_council
+    level: C1
+    title: A response to a complaint
+    file: LearnEnglish-Writing-C1-A-response-to-a-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 6
+- kc: K7
+  type: fill
+  prompt: 'However, should you wish to discuss this ___ further, please let us know. [box: apologise, brought, feedback, wish, dissatisfied, value, quote, board, happy, ensure, matter, policies]'
+  options: null
+  answer:
+  - matter
+  source:
+    book: british_council
+    level: C1
+    title: A response to a complaint
+    file: LearnEnglish-Writing-C1-A-response-to-a-complaint.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 6
+- kc: K8
+  type: fill
+  prompt: 'As you know, I was ___ to start in September. [box: planned, longer, due, event, present, caused]'
+  options: null
+  answer:
+  - due
+  source:
+    book: british_council
+    level: C1
+    title: An email request
+    file: LearnEnglish-Writing-C1-An-email-request.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 2
+    item: 1
+- kc: K8
+  type: fill
+  prompt: 'At ___ it is not clear when I can return. [box: planned, longer, due, event, present, caused]'
+  options: null
+  answer:
+  - present
+  source:
+    book: british_council
+    level: C1
+    title: An email request
+    file: LearnEnglish-Writing-C1-An-email-request.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 2
+    item: 2
+- kc: K8
+  type: fill
+  prompt: 'I will not be able to start the course as ___ . [box: planned, longer, due, event, present, caused]'
+  options: null
+  answer:
+  - planned
+  source:
+    book: british_council
+    level: C1
+    title: An email request
+    file: LearnEnglish-Writing-C1-An-email-request.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 2
+    item: 3
+- kc: K8
+  type: fill
+  prompt: 'I will no ___ be able to take my place on the course. [box: planned, longer, due, event, present, caused]'
+  options: null
+  answer:
+  - longer
+  source:
+    book: british_council
+    level: C1
+    title: An email request
+    file: LearnEnglish-Writing-C1-An-email-request.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 2
+    item: 4
+- kc: K11
+  type: fill
+  prompt: 'In the ___ that a refund is not possible, please could you …? [box: planned, longer, due, event, present, caused]'
+  options: null
+  answer:
+  - event
+  source:
+    book: british_council
+    level: C1
+    title: An email request
+    file: LearnEnglish-Writing-C1-An-email-request.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 2
+    item: 5
+- kc: K8
+  type: fill
+  prompt: 'I apologise for any inconvenience ___ . [box: planned, longer, due, event, present, caused]'
+  options: null
+  answer:
+  - caused
+  source:
+    book: british_council
+    level: C1
+    title: An email request
+    file: LearnEnglish-Writing-C1-An-email-request.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 2
+    item: 6
+- kc: K6
+  type: fill
+  prompt: 'Write one word to complete the more formal sentence: My circumstances have changed. → There has been a ___ in my circumstances.'
+  options: null
+  answer:
+  - change
+  source:
+    book: british_council
+    level: C1
+    title: An email request
+    file: LearnEnglish-Writing-C1-An-email-request.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 1
+- kc: K8
+  type: fill
+  prompt: 'Write one word to complete the more formal sentence: I am sorry I didn’t tell you earlier. → I apologise for the short ___ .'
+  options: null
+  answer:
+  - notice
+  source:
+    book: british_council
+    level: C1
+    title: An email request
+    file: LearnEnglish-Writing-C1-An-email-request.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 2
+- kc: K7
+  type: fill
+  prompt: 'Write one word to complete the more formal sentence: Please could you give me back the money? → I would like to request a ___ .'
+  options: null
+  answer:
+  - refund
+  source:
+    book: british_council
+    level: C1
+    title: An email request
+    file: LearnEnglish-Writing-C1-An-email-request.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 3
+- kc: K6
+  type: fill
+  prompt: 'Write one word to complete the more formal sentence: Can I enrol on the course later? → I would be grateful if you could postpone my ___ .'
+  options: null
+  answer:
+  - enrolment
+  source:
+    book: british_council
+    level: C1
+    title: An email request
+    file: LearnEnglish-Writing-C1-An-email-request.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 4
+- kc: K6
+  type: fill
+  prompt: 'Write one word to complete the more formal sentence: I would like to start the course when I come back. → I would like to start the course on my ___ .'
+  options: null
+  answer:
+  - return
+  source:
+    book: british_council
+    level: C1
+    title: An email request
+    file: LearnEnglish-Writing-C1-An-email-request.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 5
+- kc: K6
+  type: fill
+  prompt: 'Write one word to complete the more formal sentence: I am sorry if this is inconvenient. → I apologise for any ___ caused.'
+  options: null
+  answer:
+  - inconvenience
+  source:
+    book: british_council
+    level: C1
+    title: An email request
+    file: LearnEnglish-Writing-C1-An-email-request.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 6
+- kc: K8
+  type: fill
+  prompt: 'Hi Jon! I thought I’d drop you a ___ to see what you’ve been up to. [box: on, out, up, off, line, ages, horizon, under]'
+  options: null
+  answer:
+  - line
+  source:
+    book: british_council
+    level: C1
+    title: An email to a friend
+    file: LearnEnglish-Writing-C1-An-email-to-a-friend.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 1
+- kc: K14
+  type: fill
+  prompt: 'Hi Jon! I thought I’d drop you a line to see what you’ve been ___ to. [box: on, out, up, off, line, ages, horizon, under]'
+  options: null
+  answer:
+  - up
+  source:
+    book: british_council
+    level: C1
+    title: An email to a friend
+    file: LearnEnglish-Writing-C1-An-email-to-a-friend.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 1
+- kc: K14
+  type: fill
+  prompt: 'I’m sorry I couldn’t come last week. I was totally snowed ___ at work and I had the kids. [box: on, out, up, off, line, ages, horizon, under]'
+  options: null
+  answer:
+  - under
+  source:
+    book: british_council
+    level: C1
+    title: An email to a friend
+    file: LearnEnglish-Writing-C1-An-email-to-a-friend.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 2
+- kc: K14
+  type: fill
+  prompt: 'There’s just so much going ___ these days! [box: on, out, up, off, line, ages, horizon, under]'
+  options: null
+  answer:
+  - 'on'
+  source:
+    book: british_council
+    level: C1
+    title: An email to a friend
+    file: LearnEnglish-Writing-C1-An-email-to-a-friend.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 3
+- kc: K14
+  type: fill
+  prompt: 'How’s your new job working ___ ? [box: on, out, up, off, line, ages, horizon, under]'
+  options: null
+  answer:
+  - out
+  source:
+    book: british_council
+    level: C1
+    title: An email to a friend
+    file: LearnEnglish-Writing-C1-An-email-to-a-friend.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 4
+- kc: K8
+  type: fill
+  prompt: 'Really looking forward to Friday!! It’s been ___ since I went to a concert! [box: on, out, up, off, line, ages, horizon, under]'
+  options: null
+  answer:
+  - ages
+  source:
+    book: british_council
+    level: C1
+    title: An email to a friend
+    file: LearnEnglish-Writing-C1-An-email-to-a-friend.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 5
+- kc: K14
+  type: fill
+  prompt: 'I’m ___ to London tomorrow for a meeting with a publisher. There may be a new book on the horizon. [box: on, out, up, off, line, ages, horizon, under]'
+  options: null
+  answer:
+  - 'off'
+  source:
+    book: british_council
+    level: C1
+    title: An email to a friend
+    file: LearnEnglish-Writing-C1-An-email-to-a-friend.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 6
+- kc: K8
+  type: fill
+  prompt: 'I’m off to London tomorrow for a meeting with a publisher. There may be a new book on the ___ . [box: on, out, up, off, line, ages, horizon, under]'
+  options: null
+  answer:
+  - horizon
+  source:
+    book: british_council
+    level: C1
+    title: An email to a friend
+    file: LearnEnglish-Writing-C1-An-email-to-a-friend.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 6
+- kc: K8
+  type: fill
+  prompt: 'Working together on science projects helps children develop social ___ . [box: awareness, path, skills, model, opportunities, education]'
+  options: null
+  answer:
+  - skills
+  source:
+    book: british_council
+    level: C1
+    title: An essay about women in science
+    file: LearnEnglish-Writing-C1-An-essay-about-women-in-science.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Preparation task
+    item: 1
+- kc: K8
+  type: fill
+  prompt: 'Many countries are concerned about equal ___ in science. [box: awareness, path, skills, model, opportunities, education]'
+  options: null
+  answer:
+  - opportunities
+  source:
+    book: british_council
+    level: C1
+    title: An essay about women in science
+    file: LearnEnglish-Writing-C1-An-essay-about-women-in-science.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Preparation task
+    item: 2
+- kc: K8
+  type: fill
+  prompt: 'Many toys for young children help to develop their dexterity and spatial ___ . [box: awareness, path, skills, model, opportunities, education]'
+  options: null
+  answer:
+  - awareness
+  source:
+    book: british_council
+    level: C1
+    title: An essay about women in science
+    file: LearnEnglish-Writing-C1-An-essay-about-women-in-science.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Preparation task
+    item: 3
+- kc: K8
+  type: fill
+  prompt: 'Science offers many different types of career ___ . [box: awareness, path, skills, model, opportunities, education]'
+  options: null
+  answer:
+  - path
+  source:
+    book: british_council
+    level: C1
+    title: An essay about women in science
+    file: LearnEnglish-Writing-C1-An-essay-about-women-in-science.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Preparation task
+    item: 4
+- kc: K8
+  type: fill
+  prompt: 'The number of women studying science in higher ___ needs to be increased. [box: awareness, path, skills, model, opportunities, education]'
+  options: null
+  answer:
+  - education
+  source:
+    book: british_council
+    level: C1
+    title: An essay about women in science
+    file: LearnEnglish-Writing-C1-An-essay-about-women-in-science.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Preparation task
+    item: 5
+- kc: K8
+  type: fill
+  prompt: 'A good teacher is an adviser, mentor and role ___ for their students. [box: awareness, path, skills, model, opportunities, education]'
+  options: null
+  answer:
+  - model
+  source:
+    book: british_council
+    level: C1
+    title: An essay about women in science
+    file: LearnEnglish-Writing-C1-An-essay-about-women-in-science.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Preparation task
+    item: 6
+- kc: K7
+  type: fill
+  prompt: 'This essay will ___ the reasons for the decline in quality of life in cities and suggest ways to address the problem. [box: Given these points, Furthermore, explore, coupled, former, latter, most likely reason, suggest]'
+  options: null
+  answer:
+  - explore
+  source:
+    book: british_council
+    level: C1
+    title: An essay about women in science
+    file: LearnEnglish-Writing-C1-An-essay-about-women-in-science.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 1
+- kc: K7
+  type: fill
+  prompt: 'This essay will explore the reasons for the decline in quality of life in cities and ___ ways to address the problem. [box: Given these points, Furthermore, explore, coupled, former, latter, most likely reason, suggest]'
+  options: null
+  answer:
+  - suggest
+  source:
+    book: british_council
+    level: C1
+    title: An essay about women in science
+    file: LearnEnglish-Writing-C1-An-essay-about-women-in-science.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 1
+- kc: K7
+  type: fill
+  prompt: 'The ___ for the decline in quality of life in a city is paradoxically its attractiveness. The more people choose to live there, the greater pressure on its infrastructures. [box: Given these points, Furthermore, explore, coupled, former, latter, most likely reason, suggest]'
+  options: null
+  answer:
+  - most likely reason
+  source:
+    book: british_council
+    level: C1
+    title: An essay about women in science
+    file: LearnEnglish-Writing-C1-An-essay-about-women-in-science.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 2
+- kc: K11
+  type: fill
+  prompt: 'Air pollution ___ with traffic congestion can make big cities unpleasant environments, especially for allergy sufferers. [box: Given these points, Furthermore, explore, coupled, former, latter, most likely reason, suggest]'
+  options: null
+  answer:
+  - coupled
+  source:
+    book: british_council
+    level: C1
+    title: An essay about women in science
+    file: LearnEnglish-Writing-C1-An-essay-about-women-in-science.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 3
+- kc: K11
+  type: fill
+  prompt: 'High rents hit young people and pensioners hard. The ___ find themselves living with their parents for longer and the latter are forced to move out of the neighbourhoods where they have lived all their lives. [box: Given these points, Furthermore, explore, coupled, former, latter, most likely reason, suggest]'
+  options: null
+  answer:
+  - former
+  source:
+    book: british_council
+    level: C1
+    title: An essay about women in science
+    file: LearnEnglish-Writing-C1-An-essay-about-women-in-science.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 4
+- kc: K11
+  type: fill
+  prompt: 'High rents hit young people and pensioners hard. The former find themselves living with their parents for longer and the ___ are forced to move out of the neighbourhoods where they have lived all their lives. [box: Given these points, Furthermore, explore, coupled, former, latter, most likely reason, suggest]'
+  options: null
+  answer:
+  - latter
+  source:
+    book: british_council
+    level: C1
+    title: An essay about women in science
+    file: LearnEnglish-Writing-C1-An-essay-about-women-in-science.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 4
+- kc: K11
+  type: fill
+  prompt: 'Higher rents also mean people have to travel further to work or to see family. ___ , in bigger cities the cost of public transport is greater. [box: Given these points, Furthermore, explore, coupled, former, latter, most likely reason, suggest]'
+  options: null
+  answer:
+  - Furthermore
+  source:
+    book: british_council
+    level: C1
+    title: An essay about women in science
+    file: LearnEnglish-Writing-C1-An-essay-about-women-in-science.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 5
+- kc: K11
+  type: fill
+  prompt: '___ , greater investment in public transport, including subsidies for ticket prices and the creation of cycle lanes, would contribute to improving the quality of life. [box: Given these points, Furthermore, explore, coupled, former, latter, most likely reason, suggest]'
+  options: null
+  answer:
+  - Given these points
+  source:
+    book: british_council
+    level: C1
+    title: An essay about women in science
+    file: LearnEnglish-Writing-C1-An-essay-about-women-in-science.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 6
+- kc: K11
+  type: fill
+  prompt: '___ is what the purpose of prison is. [box: However, One justification for, Owing to, The first thing to consider, In conclusion, It could be argued that, Personally, A further reason to]'
+  options: null
+  answer:
+  - The first thing to consider
+  source:
+    book: british_council
+    level: C1
+    title: An opinion essay
+    file: LearnEnglish-Writing-C1-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 2
+    item: 1
+- kc: K11
+  type: fill
+  prompt: '___ harsh prison sentences is that they act as a deterrent. However, there is very little evidence to support this claim. [box: However, One justification for, Owing to, The first thing to consider, In conclusion, It could be argued that, Personally, A further reason to]'
+  options: null
+  answer:
+  - One justification for
+  source:
+    book: british_council
+    level: C1
+    title: An opinion essay
+    file: LearnEnglish-Writing-C1-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 2
+    item: 2
+- kc: K11
+  type: fill
+  prompt: 'One justification for harsh prison sentences is that they act as a deterrent. ___ , there is very little evidence to support this claim. [box: However, One justification for, Owing to, The first thing to consider, In conclusion, It could be argued that, Personally, A further reason to]'
+  options: null
+  answer:
+  - However
+  source:
+    book: british_council
+    level: C1
+    title: An opinion essay
+    file: LearnEnglish-Writing-C1-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 2
+    item: 2
+- kc: K11
+  type: fill
+  prompt: '___ justify putting people in prison is to keep them away from society. [box: However, One justification for, Owing to, The first thing to consider, In conclusion, It could be argued that, Personally, A further reason to]'
+  options: null
+  answer:
+  - A further reason to
+  source:
+    book: british_council
+    level: C1
+    title: An opinion essay
+    file: LearnEnglish-Writing-C1-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 2
+    item: 3
+- kc: K11
+  type: fill
+  prompt: '___ , I believe that prison should aim to rehabilitate people and reform violent criminals so they are less likely to reoffend. [box: However, One justification for, Owing to, The first thing to consider, In conclusion, It could be argued that, Personally, A further reason to]'
+  options: null
+  answer:
+  - Personally
+  source:
+    book: british_council
+    level: C1
+    title: An opinion essay
+    file: LearnEnglish-Writing-C1-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 2
+    item: 4
+- kc: K11
+  type: fill
+  prompt: 'It could be argued that prison works mainly as a punishment. ___ overcrowded, cramped and sometimes violent conditions, prison is not a pleasant place to be. [box: However, One justification for, Owing to, The first thing to consider, In conclusion, It could be argued that, Personally, A further reason to]'
+  options: null
+  answer:
+  - Owing to
+  source:
+    book: british_council
+    level: C1
+    title: An opinion essay
+    file: LearnEnglish-Writing-C1-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 2
+    item: 5
+- kc: K11
+  type: fill
+  prompt: '___ , prison may not do everything that we want it to do but it does serve as an unpleasant punishment. [box: However, One justification for, Owing to, The first thing to consider, In conclusion, It could be argued that, Personally, A further reason to]'
+  options: null
+  answer:
+  - In conclusion
+  source:
+    book: british_council
+    level: C1
+    title: An opinion essay
+    file: LearnEnglish-Writing-C1-An-opinion-essay.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 2
+    item: 6
+- kc: K8
+  type: fill
+  prompt: 'Charlie Hanczuk is a ___ authority on the impact of industrial pollution on rivers. [box: prestigious, peer-reviewed, leading, profitable, extensively, best-selling]'
+  options: null
+  answer:
+  - leading
+  source:
+    book: british_council
+    level: C1
+    title: Conference bios
+    file: LearnEnglish-Writing-C1-Conference-bios.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 1
+- kc: K7
+  type: fill
+  prompt: 'He has spoken ___ at international conferences and written over 100 peer-reviewed articles in prestigious scientific journals. [box: prestigious, peer-reviewed, leading, profitable, extensively, best-selling]'
+  options: null
+  answer:
+  - extensively
+  source:
+    book: british_council
+    level: C1
+    title: Conference bios
+    file: LearnEnglish-Writing-C1-Conference-bios.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 2
+- kc: K7
+  type: fill
+  prompt: 'He has spoken extensively at international conferences and written over 100 ___ articles in prestigious scientific journals. [box: prestigious, peer-reviewed, leading, profitable, extensively, best-selling]'
+  options: null
+  answer:
+  - peer-reviewed
+  source:
+    book: british_council
+    level: C1
+    title: Conference bios
+    file: LearnEnglish-Writing-C1-Conference-bios.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 3
+- kc: K7
+  type: fill
+  prompt: 'He has spoken extensively at international conferences and written over 100 peer-reviewed articles in ___ scientific journals. [box: prestigious, peer-reviewed, leading, profitable, extensively, best-selling]'
+  options: null
+  answer:
+  - prestigious
+  source:
+    book: british_council
+    level: C1
+    title: Conference bios
+    file: LearnEnglish-Writing-C1-Conference-bios.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 4
+- kc: K7
+  type: fill
+  prompt: 'He is also the author of the ___ book How to run a profitable business without killing the planet. [box: prestigious, peer-reviewed, leading, profitable, extensively, best-selling]'
+  options: null
+  answer:
+  - best-selling
+  source:
+    book: british_council
+    level: C1
+    title: Conference bios
+    file: LearnEnglish-Writing-C1-Conference-bios.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 5
+- kc: K7
+  type: fill
+  prompt: 'He is also the author of the best-selling book How to run a ___ business without killing the planet. [box: prestigious, peer-reviewed, leading, profitable, extensively, best-selling]'
+  options: null
+  answer:
+  - profitable
+  source:
+    book: british_council
+    level: C1
+    title: Conference bios
+    file: LearnEnglish-Writing-C1-Conference-bios.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 6
+- kc: K7
+  type: fill
+  prompt: 'This table ___ the numbers of learners, native speakers and countries where the language is spoken for some of the most popular languages to study. [box: far, twice, illustrates, striking, As for, correlation, given, terms, compared]'
+  options: null
+  answer:
+  - illustrates
+  source:
+    book: british_council
+    level: C1
+    title: Describing a table
+    file: LearnEnglish-Writing-C1-Describing-a-table.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 1
+- kc: K7
+  type: fill
+  prompt: 'The prominence of English is ___ . [box: far, twice, illustrates, striking, As for, correlation, given, terms, compared]'
+  options: null
+  answer:
+  - striking
+  source:
+    book: british_council
+    level: C1
+    title: Describing a table
+    file: LearnEnglish-Writing-C1-Describing-a-table.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 2
+- kc: K8
+  type: fill
+  prompt: '1.5 billion people are learning English ___ to 82 million studying French. [box: far, twice, illustrates, striking, As for, correlation, given, terms, compared]'
+  options: null
+  answer:
+  - compared
+  source:
+    book: british_council
+    level: C1
+    title: Describing a table
+    file: LearnEnglish-Writing-C1-Describing-a-table.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 3
+- kc: K7
+  type: fill
+  prompt: 'English is spoken in roughly ___ as many countries as French. [box: far, twice, illustrates, striking, As for, correlation, given, terms, compared]'
+  options: null
+  answer:
+  - twice
+  source:
+    book: british_council
+    level: C1
+    title: Describing a table
+    file: LearnEnglish-Writing-C1-Describing-a-table.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 4
+- kc: K8
+  type: fill
+  prompt: 'In ___ of native speakers, Chinese is the most spoken language. [box: far, twice, illustrates, striking, As for, correlation, given, terms, compared]'
+  options: null
+  answer:
+  - terms
+  source:
+    book: british_council
+    level: C1
+    title: Describing a table
+    file: LearnEnglish-Writing-C1-Describing-a-table.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 5
+- kc: K11
+  type: fill
+  prompt: '___ Japanese, it is the least studied language of those given. [box: far, twice, illustrates, striking, As for, correlation, given, terms, compared]'
+  options: null
+  answer:
+  - As for
+  source:
+    book: british_council
+    level: C1
+    title: Describing a table
+    file: LearnEnglish-Writing-C1-Describing-a-table.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 6
+- kc: K8
+  type: fill
+  prompt: 'Chinese has by ___ the greatest number of native speakers. [box: far, twice, illustrates, striking, As for, correlation, given, terms, compared]'
+  options: null
+  answer:
+  - far
+  source:
+    book: british_council
+    level: C1
+    title: Describing a table
+    file: LearnEnglish-Writing-C1-Describing-a-table.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 7
+- kc: K7
+  type: fill
+  prompt: 'There seems to be little ___ between how many native speakers there are of a language and the number of learners. [box: far, twice, illustrates, striking, As for, correlation, given, terms, compared]'
+  options: null
+  answer:
+  - correlation
+  source:
+    book: british_council
+    level: C1
+    title: Describing a table
+    file: LearnEnglish-Writing-C1-Describing-a-table.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/c1
+    exercise: Task 3
+    item: 8

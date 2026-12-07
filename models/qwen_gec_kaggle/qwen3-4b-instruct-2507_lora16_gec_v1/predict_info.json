@@ -1,0 +1,21 @@
+{
+ "n_dev": 3396,
+ "num_gpus": 2,
+ "gen_batch": 16,
+ "use_4bit": false,
+ "minutes": 32.32,
+ "sentences_per_sec": 1.75,
+ "essay_12_sentences_sec": 13.08,
+ "peak_memory": [
+  {
+   "gpu": "Tesla T4",
+   "allocated_gb": 8.66,
+   "reserved_gb": 9.47
+  },
+  {
+   "gpu": "Tesla T4",
+   "allocated_gb": 8.74,
+   "reserved_gb": 9.19
+  }
+ ]
+}

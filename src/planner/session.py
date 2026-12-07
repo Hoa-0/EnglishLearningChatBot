@@ -1,0 +1,160 @@
+"""Lộ trình chạy từng bước, trạng thái lưu trong bảng `path` (ngày 8).
+
+    s = PathSession.start(con, user)        # hoặc PathSession.load(con, user) sau khi tải lại trang
+    cur = s.current()                       # {"step", "kc", "agent", "exercise"} hoặc None khi xong
+    fb = s.submit(answer)                   # chấm, cập nhật mastery, ghi attempt, chọn bài kế tiếp
+Chọn bài dùng seed theo (seed, path_id, bước) nên tải lại trang luôn ra cùng bài đang chờ.
+"""
+import json
+import random
+import sqlite3
+from collections import defaultdict
+
+from src.bkt.store import get_mastery, load_exercise, submit_attempt
+from src.config import load_criteria, load_settings
+from src.kc.graph import SkillGraph
+from src.planner.goals import select_goals
+from src.planner.greedy import next_step_g
+from src.planner.path import ExerciseBank, PathState, next_step
+
+
+def _latest_scores(con: sqlite3.Connection, user_id: str) -> dict[str, float]:
+    row = con.execute("SELECT * FROM essay WHERE user_id = ? AND round = 1 ORDER BY id DESC LIMIT 1",
+                      (user_id,)).fetchone()
+    if row is None:
+        raise ValueError(f"Người dùng {user_id} chưa có bài chẩn đoán")
+    return {c: row[c] for c in load_criteria()}
+
+
+def _seen(con: sqlite3.Connection, user_id: str) -> dict[int, int]:
+    return {r[0]: r[1] for r in con.execute(
+        "SELECT exercise_id, MAX(id) FROM attempt WHERE user_id = ? GROUP BY exercise_id", (user_id,))}
+
+
+def _dump_state(st: PathState, goal_criteria: list[str]) -> str:
+    return json.dumps({"goals": st.goals, "goal_criteria": goal_criteria, "current": st.current,
+                       "gains": dict(st.gains), "detour": st.detour, "s_used": sorted(st.s_used)})
+
+
+def _load_state(raw: str) -> tuple[PathState, list[str]]:
+    d = json.loads(raw)
+    st = PathState(goals=d["goals"], current=d["current"], detour=d["detour"], s_used=set(d["s_used"]))
+    st.gains = defaultdict(list, d["gains"])
+    return st, d["goal_criteria"]
+
+
+class PathSession:
+    def __init__(self, con, row, graph=None, bank=None, settings=None):
+        self.con = con
+        self.cfg = settings or load_settings()
+        self.graph = graph or SkillGraph()
+        self._bank = bank
+        self.path_id, self.user_id = row["id"], row["user_id"]
+        self.status, self.step, self.k, self.seed = row["status"], row["step"], row["k"], row["seed"]
+        self.state, self.goal_criteria = _load_state(row["state"])
+        self.pending = (row["pending_exercise_id"], row["pending_kc"], row["pending_agent"])
+
+    @property
+    def bank(self) -> ExerciseBank:
+        if self._bank is None:
+            self._bank = ExerciseBank.from_db(self.con)
+        return self._bank
+
+    # --- tạo / nạp ----------------------------------------------------------
+    @classmethod
+    def load(cls, con, user_id, **kw) -> "PathSession | None":
+        row = con.execute("SELECT * FROM path WHERE user_id = ? ORDER BY rowid DESC LIMIT 1",
+                          (user_id,)).fetchone()
+        return cls(con, row, **kw) if row else None
+
+    @classmethod
+    def start(cls, con, user_id, k=None, seed=None, graph=None, bank=None, settings=None) -> "PathSession":
+        """Lộ trình mới; nếu người dùng đang có lộ trình chưa xong thì trả lại lộ trình đó."""
+        existing = cls.load(con, user_id, graph=graph, bank=bank, settings=settings)
+        if existing and existing.status == "active":
+            return existing
+        cfg = settings or load_settings()
+        mastery = get_mastery(con, user_id)
+        if not mastery:
+            raise ValueError(f"Người dùng {user_id} chưa có mastery (chưa chẩn đoán)")
+        crit, goals = select_goals(_latest_scores(con, user_id), mastery, settings=cfg)
+        n = con.execute("SELECT COUNT(*) FROM path WHERE user_id = ?", (user_id,)).fetchone()[0]
+        path_id = f"{user_id}-{n + 1}"
+        with con:
+            con.execute("INSERT INTO path(id, user_id, status, step, k, seed, state) VALUES (?,?,?,?,?,?,?)",
+                        (path_id, user_id, "active", 0, k or cfg["planner"]["path_length"],
+                         0 if seed is None else seed, _dump_state(PathState(goals=goals), crit)))
+        row = con.execute("SELECT * FROM path WHERE id = ?", (path_id,)).fetchone()
+        s = cls(con, row, graph=graph, bank=bank, settings=cfg)
+        s._advance()
+        return s
+
+    # --- đọc ----------------------------------------------------------------
+    def current(self) -> dict | None:
+        ex_id, kc, agent = self.pending
+        if self.status != "active" or ex_id is None:
+            return None
+        return {"step": self.step + 1, "kc": kc, "agent": agent, "exercise": load_exercise(self.con, ex_id)}
+
+    def last_feedback(self) -> dict | None:
+        row = self.con.execute(
+            "SELECT a.*, e.answer AS key, e.type, e.difficulty, e.kc FROM attempt a "
+            "JOIN exercise e ON e.id = a.exercise_id WHERE a.path_id = ? ORDER BY a.id DESC LIMIT 1",
+            (self.path_id,)).fetchone()
+        if row is None:
+            return None
+        return {"exercise_id": row["exercise_id"], "kc": row["kc"], "agent": row["agent"], "step": row["step"],
+                "correct": bool(row["correct"]), "key": json.loads(row["key"]), "type": row["type"],
+                "difficulty": row["difficulty"], "before": row["mastery_before"], "after": row["mastery_after"]}
+
+    def history(self) -> list[dict]:
+        rows = self.con.execute(
+            "SELECT a.step, a.agent, a.correct, a.mastery_before, a.mastery_after, e.kc, e.type, e.difficulty, "
+            "e.id AS exercise_id FROM attempt a JOIN exercise e ON e.id = a.exercise_id "
+            "WHERE a.path_id = ? ORDER BY a.id", (self.path_id,)).fetchall()
+        return [{"step": r["step"], "kc": r["kc"], "agent": r["agent"], "exercise_id": r["exercise_id"],
+                 "type": r["type"], "difficulty": r["difficulty"], "correct": bool(r["correct"]),
+                 "before": r["mastery_before"], "after": r["mastery_after"], "path_id": self.path_id}
+                for r in rows]
+
+    # --- ghi ----------------------------------------------------------------
+    def submit(self, answer) -> dict:
+        if self.status != "active" or self.pending[0] is None:
+            raise RuntimeError(f"Lộ trình {self.path_id} đã kết thúc")
+        ex_id, kc, agent = self.pending
+        r = submit_attempt(self.con, self.user_id, ex_id, answer, agent=agent, path_id=self.path_id,
+                           step=self.step + 1, params=self.cfg["bkt"])
+        self.state.record(kc, r["after"] - r["before"])
+        self.step += 1
+        if self.step >= self.k:
+            self.status, self.pending = "done", (None, None, None)
+            self._save()
+        else:
+            self._advance()
+        return self.last_feedback()
+
+    def _advance(self) -> None:
+        """Chọn bài kế tiếp (hoặc kết thúc) rồi lưu trạng thái."""
+        p = self.cfg["planner"]
+        self.state.seen = _seen(self.con, self.user_id)
+        rng = random.Random(f"{self.seed}:{self.path_id}:{self.step + 1}")
+        mastery = get_mastery(self.con, self.user_id)
+        if p.get("policy", "knowlp") == "knowlp_g":    # cải tiến (khối improve): không dừng ở θ, chạy đủ k bài
+            nxt = next_step_g(mastery, self.goal_criteria, self.graph, self.bank, self.state.seen, self.cfg, rng)
+            self.state.current = nxt[0]
+        else:
+            nxt = next_step(self.state, mastery, self.graph, self.bank,
+                            self.cfg["mastery"]["theta"], p["theta_pre"], rng, s_cfg=p)
+        if nxt is None:
+            self.status, self.pending = "done", (None, None, None)
+        else:
+            kc, ex, agent = nxt
+            self.pending = (ex["id"], kc, agent)
+        self._save()
+
+    def _save(self) -> None:
+        with self.con:
+            self.con.execute(
+                "UPDATE path SET status = ?, step = ?, state = ?, pending_exercise_id = ?, pending_kc = ?, "
+                "pending_agent = ?, updated_at = datetime('now') WHERE id = ?",
+                (self.status, self.step, _dump_state(self.state, self.goal_criteria), *self.pending, self.path_id))

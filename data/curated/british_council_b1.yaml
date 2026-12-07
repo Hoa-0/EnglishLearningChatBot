@@ -1,0 +1,1257 @@
+# British Council LearnEnglish Writing B1 (© British Council, personal study use only)
+- kc: K3
+  type: fill
+  prompt: I’m Australian but I’ve ___ living in the UK for two years.
+  options: null
+  answer:
+  - been
+  source:
+    book: british_council
+    level: B1
+    title: A class forum
+    file: LearnEnglish-Writing-B1-A-class-forum.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 1
+- kc: K8
+  type: fill
+  prompt: Bonfire Night is celebrated ___ 5 November.
+  options: null
+  answer:
+  - 'on'
+  source:
+    book: british_council
+    level: B1
+    title: A class forum
+    file: LearnEnglish-Writing-B1-A-class-forum.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 2
+- kc: K8
+  type: fill
+  prompt: The most interesting thing ___ Bonfire Night is the history behind it.
+  options: null
+  answer:
+  - about
+  source:
+    book: british_council
+    level: B1
+    title: A class forum
+    file: LearnEnglish-Writing-B1-A-class-forum.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 3
+- kc: K14
+  type: fill
+  prompt: Guy Fawkes tried to blow ___ the Houses of Parliament.
+  options: null
+  answer:
+  - up
+  source:
+    book: british_council
+    level: B1
+    title: A class forum
+    file: LearnEnglish-Writing-B1-A-class-forum.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 4
+- kc: K10
+  type: fill
+  prompt: He ___ caught guarding the explosives.
+  options: null
+  answer:
+  - was
+  - got
+  source:
+    book: british_council
+    level: B1
+    title: A class forum
+    file: LearnEnglish-Writing-B1-A-class-forum.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 5
+- kc: K10
+  type: fill
+  prompt: Bonfire Night reminds people of ___ happens if you plot against your own country.
+  options: null
+  answer:
+  - what
+  source:
+    book: british_council
+    level: B1
+    title: A class forum
+    file: LearnEnglish-Writing-B1-A-class-forum.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 6
+- kc: K8
+  type: fill
+  prompt: Over the past 18 months, I have ___ different roles across the telecommunications sector. (done / held / worked)
+  options: null
+  answer:
+  - held
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 2
+    item: 1
+- kc: K8
+  type: fill
+  prompt: I have a proven ability to ___ strong relationships with customers and key stakeholders. (meet / support / build)
+  options: null
+  answer:
+  - build
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 2
+    item: 2
+- kc: K7
+  type: fill
+  prompt: I ___ project teams from other departments. (worked / supported / produced)
+  options: null
+  answer:
+  - supported
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 2
+    item: 3
+- kc: K8
+  type: fill
+  prompt: During this role I ___ specialist knowledge and skills in the area. (developed / supported / made)
+  options: null
+  answer:
+  - developed
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 2
+    item: 4
+- kc: K8
+  type: fill
+  prompt: I was responsible for ___ marketing campaigns. (creating / performing / drawing)
+  options: null
+  answer:
+  - creating
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 2
+    item: 5
+- kc: K8
+  type: fill
+  prompt: I worked with the communications team to ___ customer engagement with our brand. (make / drive / force)
+  options: null
+  answer:
+  - drive
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 2
+    item: 6
+- kc: K8
+  type: fill
+  prompt: I designed campaigns to ___ brand loyalty among customers. (make / do / build)
+  options: null
+  answer:
+  - build
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 2
+    item: 7
+- kc: K8
+  type: fill
+  prompt: The first objective was to ___ brand awareness for the new range of healthy snacks. (work / recommend / promote)
+  options: null
+  answer:
+  - promote
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 2
+    item: 8
+- kc: K5
+  type: fill
+  prompt: 'I am currently ___ editor and team leader for Chestnut Books. [box: have, am, an, with, to, of, for, for, In, in, on, on]'
+  options: null
+  answer:
+  - an
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 1
+- kc: K3
+  type: fill
+  prompt: 'Over the past four years I ___ held various roles in the field of publishing. [box: have, am, an, with, to, of, for, for, In, in, on, on]'
+  options: null
+  answer:
+  - have
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 2
+- kc: K8
+  type: fill
+  prompt: 'Over the past four years I have held various roles ___ the field of publishing. [box: have, am, an, with, to, of, for, for, In, in, on, on]'
+  options: null
+  answer:
+  - in
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 2
+- kc: K8
+  type: fill
+  prompt: 'I’m currently responsible ___ managing book projects from initiation to completion. [box: have, am, an, with, to, of, for, for, In, in, on, on]'
+  options: null
+  answer:
+  - for
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 3
+- kc: K8
+  type: fill
+  prompt: 'My role involves strategic focus ___ new books for children and teens, working closely with the editorial team. [box: have, am, an, with, to, of, for, for, In, in, on, on]'
+  options: null
+  answer:
+  - 'on'
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 4
+- kc: K8
+  type: fill
+  prompt: 'My role involves strategic focus on new books for children and teens, working closely ___ the editorial team. [box: have, am, an, with, to, of, for, for, In, in, on, on]'
+  options: null
+  answer:
+  - with
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 4
+- kc: K8
+  type: fill
+  prompt: 'In my previous role, I worked ___ several non-fiction books for adult readers and developed my knowledge of marketing. [box: have, am, an, with, to, of, for, for, In, in, on, on]'
+  options: null
+  answer:
+  - 'on'
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 5
+- kc: K8
+  type: fill
+  prompt: 'In my previous role, I worked on several non-fiction books ___ adult readers and developed my knowledge of marketing. [box: have, am, an, with, to, of, for, for, In, in, on, on]'
+  options: null
+  answer:
+  - for
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 5
+- kc: K8
+  type: fill
+  prompt: 'In my previous role, I worked on several non-fiction books for adult readers and developed my knowledge ___ marketing. [box: have, am, an, with, to, of, for, for, In, in, on, on]'
+  options: null
+  answer:
+  - of
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 5
+- kc: K8
+  type: fill
+  prompt: '___ my current role, I have also organised two book launches with authors to promote their new books. [box: have, am, an, with, to, of, for, for, In, in, on, on]'
+  options: null
+  answer:
+  - In
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 6
+- kc: K10
+  type: fill
+  prompt: 'In my current role, I have also organised two book launches with authors ___ promote their new books. [box: have, am, an, with, to, of, for, for, In, in, on, on]'
+  options: null
+  answer:
+  - to
+  source:
+    book: british_council
+    level: B1
+    title: A professional profile
+    file: LearnEnglish-Writing-B1-A-professional-profile.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 6
+- kc: K10
+  type: fill
+  prompt: 'Use the passive (same tense): Oak Hall needs maintenance work. → Maintenance work ___ at Oak Hall.'
+  options: null
+  answer:
+  - is needed
+  source:
+    book: british_council
+    level: B1
+    title: A report on a student meeting
+    file: LearnEnglish-Writing-B1-A-report-on-a-student-meeting.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 1
+- kc: K10
+  type: fill
+  prompt: 'Use the passive (same tense): People raised concerns about the temperature of the rooms. → Concerns ___ about the temperature of the rooms.'
+  options: null
+  answer:
+  - were raised
+  source:
+    book: british_council
+    level: B1
+    title: A report on a student meeting
+    file: LearnEnglish-Writing-B1-A-report-on-a-student-meeting.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 2
+- kc: K10
+  type: fill
+  prompt: 'Use the passive (same tense): Someone suggested air conditioning. → Air conditioning ___.'
+  options: null
+  answer:
+  - was suggested
+  source:
+    book: british_council
+    level: B1
+    title: A report on a student meeting
+    file: LearnEnglish-Writing-B1-A-report-on-a-student-meeting.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 3
+- kc: K10
+  type: fill
+  prompt: 'Use the passive (same tense): They can only install air conditioning during the holidays. → Air conditioning can only ___ during the holidays.'
+  options: null
+  answer:
+  - be installed
+  source:
+    book: british_council
+    level: B1
+    title: A report on a student meeting
+    file: LearnEnglish-Writing-B1-A-report-on-a-student-meeting.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 4
+- kc: K10
+  type: fill
+  prompt: 'Use the passive (same tense): They can complete the ramp installation during term time. → The ramp installation can ___ during term time.'
+  options: null
+  answer:
+  - be completed
+  source:
+    book: british_council
+    level: B1
+    title: A report on a student meeting
+    file: LearnEnglish-Writing-B1-A-report-on-a-student-meeting.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 5
+- kc: K10
+  type: fill
+  prompt: 'Use the passive (same tense): People have made complaints about the budget. → Complaints ___ about the budget.'
+  options: null
+  answer:
+  - have been made
+  source:
+    book: british_council
+    level: B1
+    title: A report on a student meeting
+    file: LearnEnglish-Writing-B1-A-report-on-a-student-meeting.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 6
+- kc: K7
+  type: fill
+  prompt: 'We asked about the ingredients of the ___ , because my colleague can’t have anything with nuts in, and they were helpful. [box: arrived, service, menu, try, bill, delicious, ordered, dishes]'
+  options: null
+  answer:
+  - dishes
+  source:
+    book: british_council
+    level: B1
+    title: A restaurant review
+    file: LearnEnglish-Writing-B1-A-restaurant-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 1
+- kc: K7
+  type: fill
+  prompt: 'He ___ a vegetable curry and I went for a toasted sandwich. [box: arrived, service, menu, try, bill, delicious, ordered, dishes]'
+  options: null
+  answer:
+  - ordered
+  source:
+    book: british_council
+    level: B1
+    title: A restaurant review
+    file: LearnEnglish-Writing-B1-A-restaurant-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 2
+- kc: K8
+  type: fill
+  prompt: 'Unfortunately, that was off the ___ , so I had a four-cheese pizza instead. [box: arrived, service, menu, try, bill, delicious, ordered, dishes]'
+  options: null
+  answer:
+  - menu
+  source:
+    book: british_council
+    level: B1
+    title: A restaurant review
+    file: LearnEnglish-Writing-B1-A-restaurant-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 3
+- kc: K7
+  type: fill
+  prompt: 'The food ___ fast! [box: arrived, service, menu, try, bill, delicious, ordered, dishes]'
+  options: null
+  answer:
+  - arrived
+  source:
+    book: british_council
+    level: B1
+    title: A restaurant review
+    file: LearnEnglish-Writing-B1-A-restaurant-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 4
+- kc: K7
+  type: fill
+  prompt: 'The pizza was ___ . [box: arrived, service, menu, try, bill, delicious, ordered, dishes]'
+  options: null
+  answer:
+  - delicious
+  source:
+    book: british_council
+    level: B1
+    title: A restaurant review
+    file: LearnEnglish-Writing-B1-A-restaurant-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 5
+- kc: K7
+  type: fill
+  prompt: 'The ___ for both of us came to £20 including the service charge, which we thought was reasonable. [box: arrived, service, menu, try, bill, delicious, ordered, dishes]'
+  options: null
+  answer:
+  - bill
+  source:
+    book: british_council
+    level: B1
+    title: A restaurant review
+    file: LearnEnglish-Writing-B1-A-restaurant-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 6
+- kc: K8
+  type: fill
+  prompt: 'The bill for both of us came to £20 including the ___ charge, which we thought was reasonable. [box: arrived, service, menu, try, bill, delicious, ordered, dishes]'
+  options: null
+  answer:
+  - service
+  source:
+    book: british_council
+    level: B1
+    title: A restaurant review
+    file: LearnEnglish-Writing-B1-A-restaurant-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 7
+- kc: K7
+  type: fill
+  prompt: 'I’ll be back to ___ that toasted sandwich some time. [box: arrived, service, menu, try, bill, delicious, ordered, dishes]'
+  options: null
+  answer:
+  - try
+  source:
+    book: british_council
+    level: B1
+    title: A restaurant review
+    file: LearnEnglish-Writing-B1-A-restaurant-review.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 8
+- kc: K10
+  type: fill
+  prompt: I’m just writing ___ say thanks for your help with the presentation last week.
+  options: null
+  answer:
+  - to
+  source:
+    book: british_council
+    level: B1
+    title: A thank-you message
+    file: LearnEnglish-Writing-B1-A-thank-you-message.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 1
+- kc: K8
+  type: fill
+  prompt: I’m just writing to say thanks ___ your help with the presentation last week.
+  options: null
+  answer:
+  - for
+  source:
+    book: british_council
+    level: B1
+    title: A thank-you message
+    file: LearnEnglish-Writing-B1-A-thank-you-message.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 1
+- kc: K14
+  type: fill
+  prompt: Thank you so much for stepping ___ to help.
+  options: null
+  answer:
+  - in
+  source:
+    book: british_council
+    level: B1
+    title: A thank-you message
+    file: LearnEnglish-Writing-B1-A-thank-you-message.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 2
+- kc: K14
+  type: fill
+  prompt: I know you had to put ___ extra hours to catch up on your own work.
+  options: null
+  answer:
+  - in
+  source:
+    book: british_council
+    level: B1
+    title: A thank-you message
+    file: LearnEnglish-Writing-B1-A-thank-you-message.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 3
+- kc: K14
+  type: fill
+  prompt: I know you had to put in extra hours to catch ___ on your own work.
+  options: null
+  answer:
+  - up
+  source:
+    book: british_council
+    level: B1
+    title: A thank-you message
+    file: LearnEnglish-Writing-B1-A-thank-you-message.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 3
+- kc: K8
+  type: fill
+  prompt: We hope to work ___ you again on future projects.
+  options: null
+  answer:
+  - with
+  source:
+    book: british_council
+    level: B1
+    title: A thank-you message
+    file: LearnEnglish-Writing-B1-A-thank-you-message.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 4
+- kc: K8
+  type: fill
+  prompt: We hope to work with you again ___ future projects.
+  options: null
+  answer:
+  - 'on'
+  - for
+  - during
+  source:
+    book: british_council
+    level: B1
+    title: A thank-you message
+    file: LearnEnglish-Writing-B1-A-thank-you-message.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 4
+- kc: K8
+  type: fill
+  prompt: I’ll be ___ touch again soon.
+  options: null
+  answer:
+  - in
+  source:
+    book: british_council
+    level: B1
+    title: A thank-you message
+    file: LearnEnglish-Writing-B1-A-thank-you-message.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 5
+- kc: K8
+  type: fill
+  prompt: I look forward ___ working with you more closely.
+  options: null
+  answer:
+  - to
+  source:
+    book: british_council
+    level: B1
+    title: A thank-you message
+    file: LearnEnglish-Writing-B1-A-thank-you-message.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 6
+- kc: K7
+  type: fill
+  prompt: 'I’d ___ staying in the city centre. [box: will, doing, must-see, recommend, worth, should]'
+  options: null
+  answer:
+  - recommend
+  source:
+    book: british_council
+    level: B1
+    title: An email giving holiday advice
+    file: LearnEnglish-Writing-B1-An-email-giving-holiday-advice.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 2
+    item: 1
+- kc: K8
+  type: fill
+  prompt: 'The National Museum is ___ going to. [box: will, doing, must-see, recommend, worth, should]'
+  options: null
+  answer:
+  - worth
+  source:
+    book: british_council
+    level: B1
+    title: An email giving holiday advice
+    file: LearnEnglish-Writing-B1-An-email-giving-holiday-advice.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 2
+    item: 3
+- kc: K8
+  type: fill
+  prompt: 'The castle is a ___ attraction. [box: will, doing, must-see, recommend, worth, should]'
+  options: null
+  answer:
+  - must-see
+  source:
+    book: british_council
+    level: B1
+    title: An email giving holiday advice
+    file: LearnEnglish-Writing-B1-An-email-giving-holiday-advice.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 2
+    item: 5
+- kc: K10
+  type: fill
+  prompt: 'Another thing that’s worth ___ is a walking tour of the old town. [box: will, doing, must-see, recommend, worth, should]'
+  options: null
+  answer:
+  - doing
+  source:
+    book: british_council
+    level: B1
+    title: An email giving holiday advice
+    file: LearnEnglish-Writing-B1-An-email-giving-holiday-advice.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 2
+    item: 6
+- kc: K7
+  type: fill
+  prompt: I’d ___ staying in the city centre so you’re close to everything.
+  options: null
+  answer:
+  - recommend
+  - suggest
+  source:
+    book: british_council
+    level: B1
+    title: An email giving holiday advice
+    file: LearnEnglish-Writing-B1-An-email-giving-holiday-advice.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 4
+- kc: K8
+  type: fill
+  prompt: I know you like football so you should definitely go to a match, and the Football Museum is another must-___.
+  options: null
+  answer:
+  - see
+  source:
+    book: british_council
+    level: B1
+    title: An email giving holiday advice
+    file: LearnEnglish-Writing-B1-An-email-giving-holiday-advice.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 6
+- kc: K8
+  type: fill
+  prompt: The Northern Quarter is ___ seeing as well.
+  options: null
+  answer:
+  - worth
+  source:
+    book: british_council
+    level: B1
+    title: An email giving holiday advice
+    file: LearnEnglish-Writing-B1-An-email-giving-holiday-advice.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 7
+- kc: K12
+  type: order
+  prompt: Put the sentences in order to make the email.
+  options:
+  - We’ve been having problems with the central heating since last week.
+  - I’m writing on behalf of myself and my flatmates about Flat 12, 3 Hanley Place.
+  - George
+  - Kind regards,
+  - The radiators in the kitchen and living room aren’t working at all. Also, the radiators in the bedrooms feel cold at the bottom.
+  - Please can you send someone to have a look at them? If it would be easier, we can call a plumber ourselves and send you the bill.
+  - Dear Lisa,
+  answer:
+  - Dear Lisa,
+  - I’m writing on behalf of myself and my flatmates about Flat 12, 3 Hanley Place.
+  - We’ve been having problems with the central heating since last week.
+  - The radiators in the kitchen and living room aren’t working at all. Also, the radiators in the bedrooms feel cold at the bottom.
+  - Please can you send someone to have a look at them? If it would be easier, we can call a plumber ourselves and send you the bill.
+  - Kind regards,
+  - George
+  source:
+    book: british_council
+    level: B1
+    title: An email to explain an accommodation problem
+    file: LearnEnglish-Writing-B1-An-email-to-explain-an-accomodation-problem.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 1
+- kc: K10
+  type: fill
+  prompt: Thank you for ___ for the position of customer service assistant.
+  options: null
+  answer:
+  - applying
+  source:
+    book: british_council
+    level: B1
+    title: An email to invite someone to a job interview
+    file: LearnEnglish-Writing-B1-An-email-to-invite-someone-to-a-job-interview.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 1
+- kc: K8
+  type: fill
+  prompt: Thank you for applying for the position ___ customer service assistant.
+  options: null
+  answer:
+  - of
+  source:
+    book: british_council
+    level: B1
+    title: An email to invite someone to a job interview
+    file: LearnEnglish-Writing-B1-An-email-to-invite-someone-to-a-job-interview.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 2
+- kc: K5
+  type: fill
+  prompt: ___ interview will be with our HR Assistant, Ms Cecil Dubois, and will last approximately 30 minutes.
+  options: null
+  answer:
+  - The
+  - Your
+  source:
+    book: british_council
+    level: B1
+    title: An email to invite someone to a job interview
+    file: LearnEnglish-Writing-B1-An-email-to-invite-someone-to-a-job-interview.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 4
+- kc: K7
+  type: fill
+  prompt: The interview will be with our HR Assistant, Ms Cecil Dubois, and will ___ approximately 30 minutes.
+  options: null
+  answer:
+  - last
+  - be
+  - take
+  source:
+    book: british_council
+    level: B1
+    title: An email to invite someone to a job interview
+    file: LearnEnglish-Writing-B1-An-email-to-invite-someone-to-a-job-interview.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 5
+- kc: K8
+  type: fill
+  prompt: The interview will take ___ in our offices on 20 rue de Rivoli.
+  options: null
+  answer:
+  - place
+  source:
+    book: british_council
+    level: B1
+    title: An email to invite someone to a job interview
+    file: LearnEnglish-Writing-B1-An-email-to-invite-someone-to-a-job-interview.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 6
+- kc: K7
+  type: fill
+  prompt: Please remember to ___ an ID so that you can get a visitor’s pass.
+  options: null
+  answer:
+  - bring
+  source:
+    book: british_council
+    level: B1
+    title: An email to invite someone to a job interview
+    file: LearnEnglish-Writing-B1-An-email-to-invite-someone-to-a-job-interview.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 8
+- kc: K8
+  type: fill
+  prompt: We look forward ___ meeting you soon.
+  options: null
+  answer:
+  - to
+  source:
+    book: british_council
+    level: B1
+    title: An email to invite someone to a job interview
+    file: LearnEnglish-Writing-B1-An-email-to-invite-someone-to-a-job-interview.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 9
+- kc: K6
+  type: fill
+  prompt: 'Write a noun or verb related to the word in the first sentence: There was a 31 per cent rise in spending. → Spending ___ by 31 per cent.'
+  options: null
+  answer:
+  - rose
+  source:
+    book: british_council
+    level: B1
+    title: Describing a bar chart
+    file: LearnEnglish-Writing-B1-Describing-a-bar-chart.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 1
+- kc: K6
+  type: fill
+  prompt: 'Write a noun or verb related to the word in the first sentence: DVD sales dropped 14 per cent. → There was a 14 per cent ___ in DVD sales.'
+  options: null
+  answer:
+  - drop
+  source:
+    book: british_council
+    level: B1
+    title: Describing a bar chart
+    file: LearnEnglish-Writing-B1-Describing-a-bar-chart.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 2
+- kc: K6
+  type: fill
+  prompt: 'Write a noun or verb related to the word in the first sentence: There was a 60 per cent fall in prices. → Prices ___ by 60 per cent.'
+  options: null
+  answer:
+  - fell
+  source:
+    book: british_council
+    level: B1
+    title: Describing a bar chart
+    file: LearnEnglish-Writing-B1-Describing-a-bar-chart.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 3
+- kc: K6
+  type: fill
+  prompt: 'Write a noun or verb related to the word in the first sentence: The temperature increased by 15 degrees. → There was a 15-degree temperature ___.'
+  options: null
+  answer:
+  - increase
+  source:
+    book: british_council
+    level: B1
+    title: Describing a bar chart
+    file: LearnEnglish-Writing-B1-Describing-a-bar-chart.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 4
+- kc: K6
+  type: fill
+  prompt: 'Write a noun or verb related to the word in the first sentence: There was no decline in sales revenue. → The sales revenue did not ___.'
+  options: null
+  answer:
+  - decline
+  source:
+    book: british_council
+    level: B1
+    title: Describing a bar chart
+    file: LearnEnglish-Writing-B1-Describing-a-bar-chart.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 5
+- kc: K6
+  type: fill
+  prompt: 'Write a noun or verb related to the word in the first sentence: The population grew by 20 per cent. → There was population ___ of 20 per cent.'
+  options: null
+  answer:
+  - growth
+  source:
+    book: british_council
+    level: B1
+    title: Describing a bar chart
+    file: LearnEnglish-Writing-B1-Describing-a-bar-chart.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 6
+- kc: K8
+  type: fill
+  prompt: The charts illustrate the percentage of the population who owned their homes ___ 1995 to 2015.
+  options: null
+  answer:
+  - from
+  source:
+    book: british_council
+    level: B1
+    title: Describing charts
+    file: LearnEnglish-Writing-B1-Describing-charts.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 1
+- kc: K8
+  type: fill
+  prompt: Overall, home ownership increased ___ the first eight years of the period.
+  options: null
+  answer:
+  - during
+  - in
+  - over
+  source:
+    book: british_council
+    level: B1
+    title: Describing charts
+    file: LearnEnglish-Writing-B1-Describing-charts.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 2
+- kc: K8
+  type: fill
+  prompt: The most significant increase ___ home ownership came from people aged 75 and over.
+  options: null
+  answer:
+  - in
+  - of
+  source:
+    book: british_council
+    level: B1
+    title: Describing charts
+    file: LearnEnglish-Writing-B1-Describing-charts.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 4
+- kc: K8
+  type: fill
+  prompt: From 2005, home ownership fell most for people aged 18 ___ 29.
+  options: null
+  answer:
+  - to
+  source:
+    book: british_council
+    level: B1
+    title: Describing charts
+    file: LearnEnglish-Writing-B1-Describing-charts.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 5
+- kc: K8
+  type: fill
+  prompt: The percentage of people owning their homes started ___ around 64% in 1995.
+  options: null
+  answer:
+  - at
+  source:
+    book: british_council
+    level: B1
+    title: Describing charts
+    file: LearnEnglish-Writing-B1-Describing-charts.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 6
+- kc: K8
+  type: fill
+  prompt: The total percentage of people who owned their homes rose ___ 69% in 2004.
+  options: null
+  answer:
+  - to
+  - by
+  source:
+    book: british_council
+    level: B1
+    title: Describing charts
+    file: LearnEnglish-Writing-B1-Describing-charts.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 7
+- kc: K8
+  type: fill
+  prompt: Home ownership fell again ___ 69% to 64% by 2015.
+  options: null
+  answer:
+  - from
+  source:
+    book: british_council
+    level: B1
+    title: Describing charts
+    file: LearnEnglish-Writing-B1-Describing-charts.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 8
+- kc: K7
+  type: fill
+  prompt: 'I’m going to cook for my friends ___ (one time) a month. [box: often, by, every day, a, once, twice]'
+  options: null
+  answer:
+  - once
+  source:
+    book: british_council
+    level: B1
+    title: New Year’s resolutions
+    file: LearnEnglish-Writing-B1-New-Years-resolution.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 1
+- kc: K8
+  type: fill
+  prompt: 'I want to be able to run 10 kilometres ___ the end of the year. [box: often, by, every day, a, once, twice]'
+  options: null
+  answer:
+  - by
+  source:
+    book: british_council
+    level: B1
+    title: New Year’s resolutions
+    file: LearnEnglish-Writing-B1-New-Years-resolution.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 2
+- kc: K5
+  type: fill
+  prompt: 'I’m planning to go running three times ___ week. [box: often, by, every day, a, once, twice]'
+  options: null
+  answer:
+  - a
+  source:
+    book: british_council
+    level: B1
+    title: New Year’s resolutions
+    file: LearnEnglish-Writing-B1-New-Years-resolution.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 3
+- kc: K7
+  type: fill
+  prompt: 'I’m going to watch a film in English ___ (two times) a week. [box: often, by, every day, a, once, twice]'
+  options: null
+  answer:
+  - twice
+  source:
+    book: british_council
+    level: B1
+    title: New Year’s resolutions
+    file: LearnEnglish-Writing-B1-New-Years-resolution.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 4
+- kc: K7
+  type: fill
+  prompt: 'I’m aiming to revise my English notes for ten minutes ___ . [box: often, by, every day, a, once, twice]'
+  options: null
+  answer:
+  - every day
+  source:
+    book: british_council
+    level: B1
+    title: New Year’s resolutions
+    file: LearnEnglish-Writing-B1-New-Years-resolution.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 5
+- kc: K7
+  type: fill
+  prompt: 'I want to cook food at home more ___ . [box: often, by, every day, a, once, twice]'
+  options: null
+  answer:
+  - often
+  source:
+    book: british_council
+    level: B1
+    title: New Year’s resolutions
+    file: LearnEnglish-Writing-B1-New-Years-resolution.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 6
+- kc: K8
+  type: fill
+  prompt: I spent two months volunteering ___ a medical assistant.
+  options: null
+  answer:
+  - as
+  source:
+    book: british_council
+    level: B1
+    title: Reflective writing
+    file: LearnEnglish-Writing-B1-Reflective-writing.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 1
+- kc: K8
+  type: fill
+  prompt: I helped with a variety ___ tasks.
+  options: null
+  answer:
+  - of
+  source:
+    book: british_council
+    level: B1
+    title: Reflective writing
+    file: LearnEnglish-Writing-B1-Reflective-writing.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 2
+- kc: K8
+  type: fill
+  prompt: They had a range of patients ___ young children to adults.
+  options: null
+  answer:
+  - from
+  source:
+    book: british_council
+    level: B1
+    title: Reflective writing
+    file: LearnEnglish-Writing-B1-Reflective-writing.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 3
+- kc: K10
+  type: fill
+  prompt: It was a challenge ___ finish all the work in one day.
+  options: null
+  answer:
+  - to
+  source:
+    book: british_council
+    level: B1
+    title: Reflective writing
+    file: LearnEnglish-Writing-B1-Reflective-writing.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 4
+- kc: K8
+  type: fill
+  prompt: There were a lot of things I didn’t know, but ___ least I could help the nurse, who was on her own most of the time.
+  options: null
+  answer:
+  - at
+  source:
+    book: british_council
+    level: B1
+    title: Reflective writing
+    file: LearnEnglish-Writing-B1-Reflective-writing.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 5
+- kc: K11
+  type: fill
+  prompt: I would like more first-aid training ___ I can help in a medical emergency.
+  options: null
+  answer:
+  - so
+  source:
+    book: british_council
+    level: B1
+    title: Reflective writing
+    file: LearnEnglish-Writing-B1-Reflective-writing.pdf
+    url: https://learnenglish.britishcouncil.org/free-resources/writing/b1
+    exercise: Task 3
+    item: 6

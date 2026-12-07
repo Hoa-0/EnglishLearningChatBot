@@ -1,0 +1,63 @@
+# K12: Book 5, Exercise 41 "Unscrambling Exercise" (p. 97). Phương án = câu theo thứ tự in trên trang;
+# đáp án = thứ tự theo answer key 5.11. Câu trong key hơi khác chữ (vd. "drive around for the pleasure"),
+# nên dùng câu của trang bài tập. Đoạn A: key đặt câu "However, ..." cuối đoạn — giữ theo key.
+- kc: K12
+  type: order
+  prompt: "Sắp xếp các câu thành một đoạn văn hợp lý."
+  options:
+    - "Nowadays, people can’t afford to do that anymore."
+    - "It is just too expensive."
+    - "Of course, that was a long time ago, before the price of gasoline went up and up and up."
+    - "However, it used to be a cheap way to have a lot of fun."
+    - "Americans used to love to get in their cars and drive around just for the pleasure of it."
+  answer:
+    - "Americans used to love to get in their cars and drive around just for the pleasure of it."
+    - "Of course, that was a long time ago, before the price of gasoline went up and up and up."
+    - "Nowadays, people can’t afford to do that anymore."
+    - "It is just too expensive."
+    - "However, it used to be a cheap way to have a lot of fun."
+  source: &ex41
+    book: bissonnette
+    volume: 5
+    section: "5.9.1 Choosing a Place to Go on a Vacation"
+    url: "https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.09%3A_Academic_Writing_Overview/5.9.01%3A_Choosing_a_Place_to_Go_on_a_Vacation"
+    exercise: "EX 41"
+    page: 97
+    item: "A"
+    answer_key_url: "https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/05%3A_Book_5/5.11%3A_Answer_Key"
+- kc: K12
+  type: order
+  prompt: "Sắp xếp các câu thành một đoạn văn hợp lý."
+  options:
+    - "Thus, we can say that people who are health conscious stay away from junk food."
+    - "Americans eat a lot of unhealthy junk food."
+    - "All of these make people fat, and too much fat is bad for everything."
+    - "For example, food like cheeseburgers, French fries, milkshakes, and pizza contain too much fatty products and carbohydrates which tend to make people fat."
+    - "Diseases such as obesity, diabetes, heart disease, and bone/joint problems are all attributable to eating too much junk food."
+  answer:
+    - "Americans eat a lot of unhealthy junk food."
+    - "For example, food like cheeseburgers, French fries, milkshakes, and pizza contain too much fatty products and carbohydrates which tend to make people fat."
+    - "All of these make people fat, and too much fat is bad for everything."
+    - "Diseases such as obesity, diabetes, heart disease, and bone/joint problems are all attributable to eating too much junk food."
+    - "Thus, we can say that people who are health conscious stay away from junk food."
+  source:
+    <<: *ex41
+    item: "B"
+- kc: K12
+  type: order
+  prompt: "Sắp xếp các câu thành một đoạn văn hợp lý."
+  options:
+    - "They always smell so fragrant and look so beautiful."
+    - "Sometimes in the early evening I will go out and smell the roses in my front yard."
+    - "Of course, I realize I am standing on the ground, but my mind doesn’t know that."
+    - "Their fragrance takes my mind away and I feel like I am floating on air."
+    - "I love the smell of roses on warm summer nights."
+  answer:
+    - "I love the smell of roses on warm summer nights."
+    - "They always smell so fragrant and look so beautiful."
+    - "Sometimes in the early evening I will go out and smell the roses in my front yard."
+    - "Their fragrance takes my mind away and I feel like I am floating on air."
+    - "Of course, I realize I am standing on the ground, but my mind doesn’t know that."
+  source:
+    <<: *ex41
+    item: "C"

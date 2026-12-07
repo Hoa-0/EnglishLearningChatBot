@@ -1,0 +1,235 @@
+# Tham số dùng chung. Giá trị khởi điểm đề xuất, chỉnh sau khi chạy mô phỏng.
+
+db_path: data/app.db
+
+scoring:
+  model_dir: models/deberta_final   # chép từ Drive Models/deberta_scoring/deberta_final (kèm run_info.json)
+  max_length: 512        # suy luận: bài 150–250 từ chỉ ~200–350 token
+  eval_max_length: 1024  # đánh giá lại trên tập eval: cùng max_len lúc huấn luyện
+  # Thứ tự 6 đầu ra đọc từ config.id2label của mô hình, kiểm khớp với `criteria` trong kc.yaml.
+  # Ngưỡng điểm yếu đọc từ goal_thresholds_pred trong run_info.json.
+  eval:                  # sai số deberta_final trên 392 bài eval (run_info.json, Colab T4)
+    rmse_full:           # bài đầy đủ
+      cohesion: 0.5100
+      syntax: 0.4459
+      vocabulary: 0.4192
+      phraseology: 0.4370
+      grammar: 0.4817
+      conventions: 0.4568
+    rmse_200w:           # 200 từ đầu — gần độ dài bài trong ứng dụng; ngày 9 dùng làm σ của bộ mô phỏng
+      cohesion: 0.5151
+      syntax: 0.4503
+      vocabulary: 0.4308
+      phraseology: 0.4411
+      grammar: 0.4959
+      conventions: 0.4670
+    len_drop_200w:       # điểm bản 200 từ trừ bản đầy đủ, trên bài > 300 từ (|lệch| <= 0.08, dưới mức 0.3)
+      cohesion: -0.076
+      syntax: -0.026
+      vocabulary: -0.064
+      phraseology: -0.050
+      grammar: 0.051
+      conventions: 0.027
+    mcrmse_full: 0.4584
+    mcrmse_200w: 0.4667
+    mcrmse_mean_baseline: 0.651   # luôn đoán điểm trung bình
+    pred_std_ratio: 0.79          # độ lệch chuẩn dự đoán / thật: điểm dồn về giữa thang
+    goal_threshold: 3.0           # goal_thresholds_pred, cả 6 tiêu chí
+    # Tái lập trên máy (scripts/eval_deberta.py, 2026-12-03): 21 chỉ số trên khớp run_info.json đến 4 chữ số.
+  # Thời gian chấm (scripts/bench_deberta.py, CPU 2 nhân/4 luồng, 20 bài 250 từ, max_length 512):
+  # float32 mặc định 2 luồng: trung vị 2.1 s, chậm nhất 2.75 s (đạt <= 3 s). 1 luồng chậm hơn (2.8 s).
+  # Lượng tử hóa động int8: không giữ — chậm hơn (2.7 s) và lệch điểm tới 1.44 (ngưỡng 0.05).
+
+mastery:
+  init_min: 0.05
+  init_max: 0.95
+  theta: 0.75          # ngưỡng thành thạo
+
+goals:
+  score_threshold: 3.0 # tiêu chí < 3.0 thành mục tiêu
+  fallback_lowest: 2   # nếu không có, lấy 2 tiêu chí thấp nhất
+
+bank:                  # kho bài sửa lỗi từ M2 (ngày 3)
+  min_words: 8
+  max_words: 30
+  seed: 42             # xáo phương án `choose`, chọn mẫu kiểm tay
+  difficulty:          # theo cấp bài viết; hiệu chỉnh lại theo tỉ lệ làm đúng sau này
+    wi_A: 0.3
+    wi_B: 0.6
+    wi_C: 0.85
+    fce: 0.65
+  min_per_kc: 8        # tiêu chí ngày 4: mỗi KC >= 8 bài
+  min_levels: 2        # ... và >= 2 mức độ khó để D-Agent có lựa chọn
+  textbook:            # bài từ giáo trình (ngày 4)
+    order_sentences: [4, 8]    # K12: đoạn 4–8 câu dùng cả đoạn
+    order_lead: 5              # đoạn dài hơn 8 câu: chỉ lấy câu chủ đề + 4 câu liền sau
+    difficulty:
+      bissonnette: [0.2, 0.35, 0.5, 0.65, 0.8]   # Book 1–5
+      college_esl_writers: 0.7
+      british_council:         # theo cấp bài học; roadmap chưa định, lấy cùng thang với Bissonnette
+        A1: 0.2
+        A2: 0.35
+        B1: 0.5
+        B2: 0.65
+        C1: 0.8
+
+bkt:
+  learn: 0.15
+  slip: 0.10
+  guess:               # theo dạng bài
+    choose: 0.5
+    mcq4: 0.25
+    fill: 0.1
+    fix: 0.1
+    order: 0.1
+
+planner:
+  path_length: 10
+  # P-Agent của ứng dụng: knowlp (luật, ngày 6) hoặc knowlp_g (lợi ích kỳ vọng, khối improve; không dừng ở θ).
+  # Chỉ đổi sang knowlp_g nếu đạt tiêu chí chính của khối improve.
+  policy: knowlp_g      # đổi 2026-12-04: KnowLP-G đạt tiêu chí chính của khối improve (data/processed/improve)
+  # Ngưỡng "tiên quyết đủ vững" cho lần ngược (khác θ = 0.75 là ngưỡng hoàn thành KC mục tiêu).
+  # 0.625 ≈ điểm DeBERTa 3,5: tiên quyết thuộc tiêu chí điểm 3,0–3,5 vẫn được bổ sung; >= 3,5 thì không.
+  # Chốt 2026-12-03 trước ngày 9 theo lý do sư phạm (θ = 0.75 ≈ điểm 4,0 khiến gần như mọi tiên quyết
+  # đều "chưa vững"; 0.5 khiến lần ngược chỉ còn sắp thứ tự trong các KC mục tiêu). Không chỉnh theo E_p.
+  theta_pre: 0.625
+  # τ: mức tăng mastery coi là "tắc" (stuck_window lần liên tiếp < τ). Chốt 0.02 ngày 7 (2026-12-03):
+  # với BKT chuẩn, câu sai cho mức tăng âm (trừ khi m dưới điểm cân bằng 0.17–0.19), câu đúng tăng >= ~0.07,
+  # nên "tắc" ≈ sai 2 lần liên tiếp trên cùng KC; mọi τ trong khoảng ~0.005–0.05 cho cùng hành vi.
+  # Đo bằng scripts/trace_path.py --stats 200 (ELLIPSE, đúng 60%): trung bình 0.38 nhánh S / lộ trình,
+  # 0 nhánh: 131, 1 nhánh: 63, 2 nhánh: 6 — đạt yêu cầu "không quá 1–2 lần trong 10 bước", không cần chỉnh.
+  tau: 0.02
+  stuck_window: 2      # số lần liên tiếp
+  detour_len: 2        # số bài S-Agent chèn
+  use_s_agent: true
+
+# Bộ mô phỏng (ngày 9). Mọi lựa chọn dưới đây CHỐT NGÀY 2026-12-04 TRƯỚC KHI CHẠY lần nào; không chỉnh theo kết quả.
+sim:
+  n_learners: 500
+  seeds: [0, 1, 2, 3, 4]
+  steps: [5, 10, 15, 20]          # E_p đo tại các mốc này (cùng một lần chạy, lấy tiền tố)
+  policies: [random, fixed, knowlp_no_s, knowlp]
+  init_kc_noise: 0.05             # nhiễu Gauss giữa các KC cùng tiêu chí khi khởi tạo mastery ẩn
+  # Mastery ẩn "vững" = >= mastery.theta (0.75), ĐỘC LẬP với planner.theta_pre (người dùng chọn, để bộ mô phỏng
+  # không dùng ngưỡng riêng của KnowLP). Dùng cho: giảm học khi tiên quyết chưa vững, slip khi KC tương đồng chưa vững.
+  prereq_learn_factor: 0.5        # học giảm một nửa khi có tiên quyết chưa vững
+  confusion_slip: 0.1             # slip cộng thêm khi KC tương đồng chưa vững
+  confusion_decay: 0.05           # mỗi bài của KC tương đồng làm giảm phần slip cộng thêm này (2 bài -> 0)
+  # Độ khó bài tập KHÔNG ảnh hưởng xác suất đúng hay mức học (giữ như roadmap) -> mô phỏng không đánh giá D-Agent.
+  # Học theo BKT chuẩn (bkt.learn, sau mọi lần làm), trả lời theo slip/guess của bkt; ước lượng của planner dùng
+  # cùng tham số (một nguồn thiên vị nữa, ghi trong báo cáo).
+  sigma_optimistic: 0.2           # kịch bản lạc quan; kịch bản chính: σ = scoring.eval.rmse_200w từng tiêu chí
+  # Chính sách mốc "fixed": chỉ các KC mục tiêu, theo thứ tự K1 -> K12, giữ KC đến khi ước lượng >= θ (người dùng chọn).
+  # "random": mỗi bước một KC mục tiêu chưa vững (theo ước lượng) bất kỳ, bài bất kỳ chưa làm.
+  # Mọi chính sách: cùng người học, cùng nhiễu chẩn đoán, cùng kho bài, cùng quy tắc dừng (mọi KC mục tiêu >= θ).
+
+# MR2 · PPO cho P-Agent. Thiết kế CHỐT 2026-12-04 TRƯỚC khi huấn luyện/đánh giá lần nào.
+rl:
+  # Môi trường: SimLearner (src/sim) như ngày 9. Quan sát = 12 mastery ƯỚC LƯỢNG (BKT của planner, không phải
+  # mastery ẩn) + mặt nạ 12 KC mục tiêu + tỉ lệ bước đã dùng. Hành động = 1 trong 12 KC; mặt nạ cho phép KC mục
+  # tiêu chưa vững (< θ) hoặc KC là tiên quyết (trực tiếp/gián tiếp) của một KC mục tiêu chưa vững — và mọi tiên
+  # quyết trực tiếp của KC đó đã >= θ_pre ("đã vững tiên quyết" theo roadmap). Nếu không còn KC nào hợp lệ thì
+  # cho phép mọi KC mục tiêu chưa vững. D-Agent và quy tắc S (tau, detour) giữ nguyên bên trong môi trường.
+  # Tập dừng như ngày 9: đủ planner.path_length bài hoặc mọi KC mục tiêu ước lượng >= θ.
+  reward: e_p_obs              # E_p quan sát (σ = scoring.eval.rmse_200w) ở bước cuối, như roadmap; 0 ở các bước giữa
+  learning_rate: 0.001         # theo bài báo
+  clip_range: 0.2              # theo bài báo
+  n_steps: 2048
+  batch_size: 256
+  gamma: 1.0                   # phần thưởng chỉ ở cuối, tập ngắn
+  total_timesteps: 200000
+  train_seeds: [0, 1, 2, 3, 4] # 5 lần huấn luyện độc lập
+  split_seed: 42               # chia người học ELLIPSE theo bài viết: 80% huấn luyện, 20% kiểm tra (không trùng)
+  test_fraction: 0.2
+  # Đánh giá: 5 chính sách (4 của ngày 9 + ppo) trên CÙNG tập kiểm tra, cùng common random numbers, mốc 5/10;
+  # t-test ghép cặp PPO so với KnowLP đầy đủ; báo cáo cả khi PPO không thắng.
+  # Mặt nạ v2 (người dùng yêu cầu 2026-12-04, SAU khi thấy kết quả MR5 — sửa khiếm khuyết, ghi rõ là post-hoc):
+  # v1 cho phép mọi tiên quyết (trực tiếp/gián tiếp) của KC mục tiêu chưa vững, kể cả tiên quyết ĐÃ vững -> ngoài
+  # 10 bước PPO lặp mãi trên KC đã vững. v2: tiên quyết chỉ hợp lệ khi bản thân còn yếu (< θ_pre), giống tiêu chí
+  # của P-Agent; KC mục tiêu chưa vững và điều kiện "mọi tiên quyết trực tiếp >= θ_pre" giữ nguyên. Mọi thiết lập
+  # khác (phần thưởng, PPO, seed, chia người học, số bước) GIỮ NGUYÊN như v1. Kết quả v1 giữ ở models/ppo và
+  # data/processed/rl (tái lập: mask v1 + hai thư mục đó).
+  mask: v2
+  model_dir: models/ppo_v2
+  out_dir: data/processed/rl_v2
+
+# MR5 · Mô phỏng ngân sách cố định. Thiết kế CHỐT 2026-12-04 TRƯỚC lần chạy đầu (người dùng chọn quy tắc và thêm PPO).
+# Đặt ra SAU khi thấy kết quả ngày 9 (phân tích độ nhạy) — không thay kết luận chính của ngày 9.
+budget:
+  steps: [10, 20, 40, 60, 80]   # N: mọi chính sách làm ĐÚNG N bài (không dừng sớm); 10 = path_length (PPO trong phân phối)
+  # Quy tắc tiếp tục "ôn chung", GIỐNG NHAU cho mọi chính sách: ở bước nào chính sách không còn gì để làm (mọi KC
+  # mục tiêu ước lượng >= θ) thì luyện KC mục tiêu có ước lượng thấp nhất (hòa: mã KC nhỏ hơn), bài chọn bằng
+  # D-Agent (ExerciseBank.pick, ưu tiên bài chưa làm), ghi tác tử "R". Không có nhánh S trong bước ôn. Nếu sau đó
+  # ước lượng một KC mục tiêu tụt dưới θ thì chính sách tự quay lại quy tắc của nó.
+  # Bổ sung 2026-12-04 (sau một lần chạy thử nhỏ chỉ để kiểm lỗi, CHƯA xem kết quả): người học không có KC mục
+  # tiêu nào (mọi KC của tiêu chí mục tiêu đã >= θ từ đầu; ngày 9 họ làm 0 bài) thì ôn KC thấp nhất trong các KC
+  # thuộc tiêu chí mục tiêu — giống hệt nhau cho mọi chính sách.
+  continue_rule: review_lowest_goal
+  # Hai phần, cùng common random numbers như ngày 9:
+  #  A. 4 chính sách ngày 9, người học như ngày 9 (sim.n_learners mẫu ELLIPSE theo mỗi seed sim.seeds).
+  #  B. 5 chính sách (thêm ppo) trên TẬP KIỂM TRA của MR2 (rl.split_seed, rl.test_fraction) — PPO chưa thấy các người
+  #     học này; seed mô phỏng n dùng models/ppo/seed{n}.zip. PPO chỉ được huấn luyện tới path_length = 10 bước
+  #     (quan sát kẹp tỉ lệ bước ở 1): kết quả N > 10 của PPO là NGOÀI phân phối huấn luyện, chỉ để tham khảo.
+  # Hai kịch bản σ như ngày 9 (rmse200 chính, sigma0.2 lạc quan). t-test ghép cặp: KnowLP đầy đủ − từng chính
+  # sách khác (A), PPO − từng chính sách khác (B). Kiểm: mọi dòng n_done = N. Báo cáo cả khi KnowLP/PPO không thắng.
+
+# Cải tiến planner cho triển khai (người dùng yêu cầu 2026-12-04, SAU khi thấy kết quả ngày 9/MR2/MR5 — post-hoc).
+# Thiết kế CHỐT trước khi chạy lần nào; bộ mô phỏng KHÔNG đổi. Planner chỉ dùng những gì nó vốn biết: tham số
+# bkt, đồ thị KC, và quy đổi điểm = 1 + 4·trung bình mastery các KC của tiêu chí (như init_mastery).
+improve:
+  # Cách 1 + 2 · KnowLP-G (src/planner/greedy.py): mỗi bước chọn KC có lợi ích kỳ vọng trên E_p lớn nhất.
+  #  - Ứng viên: mọi KC thuộc tiêu chí mục tiêu (kể cả đã >= θ: KHÔNG dừng ở θ — cách 2) + tiên quyết còn yếu
+  #    (< θ_pre) của chúng. Lộ trình chỉ kết thúc khi đủ số bài.
+  #  - Lợi ích trực tiếp của KC k = w_k·(1 − m_k)·learn·f_k; w_k = 1/(số KC của tiêu chí k) nếu k thuộc tiêu chí mục
+  #    tiêu, ngược lại 0; f_k = prereq_factor nếu k có tiên quyết trực tiếp < θ_pre, ngược lại 1.
+  #  - Tiên quyết yếu p: giá trị mỗi bước = [n_p·lợi ích trực tiếp của p + Σ_k phần học thêm của KC con k (p là
+  #    tiên quyết yếu duy nhất của k) = w_k·(1 − m_k)·learn·(1 − prereq_factor)·(H − n_p)/n_cand] / n_p, với n_p = số
+  #    bài kỳ vọng để p đạt θ_pre (động học kỳ vọng m ← m + (1 − m)·learn), n_cand = số KC thuộc tiêu chí mục tiêu;
+  #    n_p >= H thì không đáng.
+  #  - Chọn giá trị lớn nhất, hòa: mã KC nhỏ hơn. Bài: D-Agent. Không S-Agent (MR5: S gần như không tác dụng).
+  greedy:
+    horizon: 10           # H = planner.path_length; planner KHÔNG biết ngân sách N của lần đo
+    prereq_factor: 0.5    # GIẢ ĐỊNH của planner (trùng giá trị mặc định của bộ mô phỏng) -> kiểm độ bền bên dưới
+  # Cách 3 · PPO v3 (src/rl/env_v3.py), mọi thứ khác như khối rl trừ:
+  #  - môi trường ngân sách: không dừng ở θ; độ dài tập ngẫu nhiên đều trong [10, 40] (không nằm trong quan sát);
+  #  - quan sát (36 số): 12 mastery ước lượng + 12 cờ "thuộc tiêu chí mục tiêu" + 12 số lần đã luyện c/(c + 3);
+  #    không có tỉ lệ bước -> chính sách dừng ở bất kỳ N nào cũng trong phân phối;
+  #  - hành động: mặt nạ = KC thuộc tiêu chí mục tiêu + tiên quyết còn yếu của chúng (PPO tự học khi nào bỏ tiên quyết);
+  #  - phần thưởng: E_p quan sát ở cuối + shaping theo thế năng Φ = Σ_c điểm ước lượng_c / khoảng trống_c (Φ ở trạng
+  #    thái cuối = 0, nên không đổi chính sách tối ưu); không dùng mastery ẩn;
+  #  - total_timesteps 400000 (tập dài ~2,5 lần MR2), 5 seed, cùng chia người học (rl.split_seed).
+  ppo_v3:
+    min_len: 10
+    max_len: 40
+    total_timesteps: 400000
+    model_dir: models/ppo_v3
+  # Đánh giá: giao thức MR5 (ngân sách, budget.steps, ôn chung cho chính sách nào dừng) trên TẬP KIỂM TRA MR2,
+  # seed sim.seeds, 2 kịch bản σ; chính sách: random, fixed, knowlp, knowlp_g, ppo_v3. Độ bền (σ = RMSE): bộ mô phỏng
+  # với prereq_learn_factor 0.3 và 1.0 (1.0 = tiên quyết không ảnh hưởng), planner KHÔNG đổi, PPO không huấn luyện lại.
+  # Tiêu chí chính: E_p thật của knowlp_g cao hơn CẢ random và fixed ở N = 10 và 20 (σ = RMSE, t-test ghép cặp).
+  # Chỉ đổi mặc định của ứng dụng sang knowlp_g nếu đạt tiêu chí chính. Báo cáo cả khi không đạt.
+  out_dir: data/processed/improve
+
+# MR1 · Chẩn đoán theo KC bằng Qwen + ERRANT (giá trị khởi điểm; α chọn tay trên vài bài mẫu như roadmap).
+diagnosis:
+  model: Qwen/Qwen3-4B-Instruct-2507   # mặc định của notebook (Apache 2.0, không "thinking"); Qwen/Qwen2.5-3B-Instruct vẫn dùng được
+  lora: {r: 16, alpha: 32, dropout: 0.05}
+  # m_k = m_c − alpha × (số lỗi KC k trên 100 từ) / 10, kẹp [init_min, init_max]. Chọn 2026-12-06 theo quy tắc
+  # đặt trước khi xem số: 90% mức điều chỉnh <= 0,15 mastery (~0,6 điểm ≈ sai số DeBERTa), đo trên 283 đoạn 12 câu
+  # của W&I dev với dự đoán Qwen (p90 tỉ lệ lỗi = 2,19/100 từ -> α = 0,686 -> 0,7).
+  alpha: 0.7
+  min_precision: 0.5           # chỉ KC có precision >= 0.5 (trên W&I dev) mới được điều chỉnh mastery
+  # Precision dùng để lọc KC: mức PHÁT HIỆN (chỉ so vị trí chỉnh sửa, errant_compare -ds) — chẩn đoán chỉ đếm lỗi
+  # theo KC, không dùng chuỗi sửa. Chọn 2026-12-06 SAU khi thấy kết quả mức sửa (post-hoc): ~50% FP của K7 nằm đúng
+  # chỗ người chấm cũng đánh lỗi nhưng chọn từ khác. min_support: số chỉnh sửa dự đoán tối thiểu của KC trên dev.
+  precision_mode: detection
+  min_support: 30
+  precision_file: data/processed/gec/kc_precision_detection.json
+  max_seconds: 60              # chẩn đoán một bài 250 từ
+
+# Máy phục vụ mô hình (notebooks/model_serve.ipynb): DeBERTa (POST /score) và Qwen (POST /correct).
+# url rỗng = chấm DeBERTa trên máy, không chẩn đoán theo KC. Biến môi trường TLCN_SERVE_URL / TLCN_SERVE_KEY ghi đè.
+serve:
+  url: ""
+  api_key: ""
+  timeout: 180
