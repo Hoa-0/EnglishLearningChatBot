@@ -12,6 +12,8 @@ kcs:
     criterion: conventions
     cefr: A1
     description: Viết đúng chính tả các từ quen thuộc; phân biệt các cặp dễ nhầm như advise/advice.
+    rule: "Viết đúng từng chữ cái của từ; chú ý cặp dễ nhầm (advice là danh từ, advise là động từ) và chữ cái đôi (necessary, accommodation)."
+    hint: "Đọc chậm từng từ và soát chính tả, nhất là từ dài hoặc có chữ cái đôi."
     errant: [SPELL]
 
   - code: K2
@@ -19,6 +21,8 @@ kcs:
     criterion: conventions
     cefr: A1
     description: Dùng dấu chấm, phẩy, viết hoa đầu câu và tên riêng đủ chính xác để người đọc theo được.
+    rule: "Viết hoa đầu câu, tên riêng và đại từ I; dùng dấu phẩy sau mệnh đề phụ đứng đầu câu; dạng rút gọn cần dấu nháy (don't, it's)."
+    hint: "Soát lại dấu câu và chữ hoa: đầu câu, tên riêng, dạng rút gọn, chỗ ngắt giữa các mệnh đề."
     errant: [PUNCT, ORTH, CONTR]   # CONTR: phần lớn là thiếu dấu nháy (dont, cant)
 
   - code: K3
@@ -26,6 +30,8 @@ kcs:
     criterion: grammar
     cefr: A2
     description: Chọn đúng thì để diễn tả hiện tại, quá khứ, hoàn thành trong ngữ cảnh quen thuộc.
+    rule: "Chọn thì theo thời điểm: việc đã xong trong quá khứ dùng quá khứ đơn; việc kéo dài tới hiện tại (since, for) dùng hiện tại hoàn thành; thói quen, sự thật dùng hiện tại đơn."
+    hint: "Tìm từ chỉ thời gian trong câu và tự hỏi: việc xảy ra khi nào, đã xong hay còn tiếp diễn?"
     errant: [VERB:TENSE]
 
   - code: K4
@@ -33,6 +39,8 @@ kcs:
     criterion: grammar
     cefr: A1
     description: Chia động từ hợp với chủ ngữ (he goes, they go, there are).
+    rule: "Động từ chia theo chủ ngữ: chủ ngữ số ít ngôi thứ ba thêm -s/-es (he goes), số nhiều thì không (they go); there is/there are theo danh từ đứng sau."
+    hint: "Xác định chủ ngữ thật của động từ là số ít hay số nhiều."
     errant: [VERB:SVA]             # MR3 (2026-12-06): NOUN:NUM tách sang K13
 
   - code: K5
@@ -40,6 +48,8 @@ kcs:
     criterion: grammar
     cefr: A1
     description: Dùng a/an/the hoặc không mạo từ đúng với danh từ.
+    rule: "Danh từ đếm được số ít cần mạo từ: a/an khi nhắc lần đầu hoặc không xác định, the khi người đọc biết đang nói tới cái nào; danh từ số nhiều hoặc không đếm được nói chung thì không dùng mạo từ."
+    hint: "Xét danh từ: đếm được hay không, số ít hay số nhiều, người đọc đã biết nó là cái nào chưa."
     errant: [DET]
 
   - code: K6
@@ -47,6 +57,8 @@ kcs:
     criterion: vocabulary
     cefr: A2
     description: Dùng đúng dạng từ (danh, động, tính, trạng) và biến tố của từ.
+    rule: "Mỗi vị trí trong câu cần đúng loại từ: sau mạo từ hay tính từ là danh từ, bổ nghĩa cho danh từ là tính từ, bổ nghĩa cho động từ là trạng từ (danger → dangerous → dangerously)."
+    hint: "Xác định chỗ đó trong câu cần danh từ, động từ, tính từ hay trạng từ."
     errant: [MORPH, ADJ:FORM, NOUN:INFL, VERB:INFL, NOUN:POSS]   # NOUN:POSS: thiếu/thừa 's
 
   - code: K7
@@ -54,6 +66,8 @@ kcs:
     criterion: vocabulary
     cefr: A2
     description: Chọn từ đúng nghĩa trong ngữ cảnh; không nhầm các cặp như say/tell, lend/borrow.
+    rule: "Chọn từ đúng nghĩa và đúng cách dùng trong ngữ cảnh; nhiều cặp gần nghĩa không thay được cho nhau (say/tell, lend/borrow, see/watch)."
+    hint: "Đọc cả câu để nắm ý, rồi xét từ nào có nghĩa và cách dùng hợp với ngữ cảnh."
     errant: [NOUN, VERB, ADJ, ADV]
 
   - code: K8
@@ -61,6 +75,8 @@ kcs:
     criterion: phraseology
     cefr: B1
     description: Dùng đúng giới từ đi kèm và các kết hợp từ thông dụng (interested in, on Monday, make a decision).
+    rule: "Giới từ và từ đi kèm thường cố định theo từ đứng cạnh (interested in, on Monday, make a decision); nên học theo cụm thay vì dịch từng từ."
+    hint: "Xét từ đứng ngay trước chỗ cần điền hay sửa: nó thường đi kèm với từ nào?"
     errant: [PREP]                 # MR3 (2026-12-06): PART tách sang K14
 
   - code: K9
@@ -68,6 +84,8 @@ kcs:
     criterion: syntax
     cefr: A2
     description: Viết câu đủ thành phần; tránh câu cụt, câu dính (run-on, comma splice) và sai trật tự từ.
+    rule: "Câu cần đủ chủ ngữ và động từ chính; hai mệnh đề độc lập nối bằng liên từ hoặc dấu chấm, không chỉ bằng dấu phẩy; giữ đúng trật tự từ (câu hỏi đảo trợ động từ, câu hỏi gián tiếp thì không)."
+    hint: "Kiểm tra câu đã đủ chủ ngữ, động từ chính và trật tự từ hợp lý chưa."
     errant: [WO]
 
   - code: K10
@@ -75,6 +93,8 @@ kcs:
     criterion: syntax
     cefr: B1
     description: Viết đúng mệnh đề quan hệ, câu điều kiện, cấu trúc to-V / V-ing.
+    rule: "Câu phức cần đúng cấu trúc: mệnh đề quan hệ dùng who/which/that hợp với danh từ, sau một số động từ là to-V hoặc V-ing cố định, câu điều kiện chia thì theo loại."
+    hint: "Xét phần nối hai vế của câu (đại từ quan hệ, dạng động từ): nó đã hợp cấu trúc chưa?"
     errant: [VERB:FORM, PRON]
 
   - code: K11
@@ -82,6 +102,8 @@ kcs:
     criterion: cohesion
     cefr: B1
     description: Dùng từ nối (because, however, therefore...) để liên kết ý thành chuỗi mạch lạc.
+    rule: "Từ nối cho biết quan hệ giữa hai ý (thêm ý, đối lập, nguyên nhân, kết quả); cần đúng quan hệ và đúng vai trò ngữ pháp: however là trạng từ, although là liên từ, despite là giới từ."
+    hint: "Xét quan hệ giữa hai ý: bổ sung, đối lập, nguyên nhân hay kết quả?"
     errant: [CONJ]
     # ERRANT gán nhãn theo từ loại nên lỗi từ nối rơi vào ADV (however), PREP (despite, because),
     # OTHER (moreover -> in addition). Chỉnh sửa có nhãn trong connective_from mà cả hai phía là từ nối
@@ -130,6 +152,8 @@ kcs:
     criterion: cohesion
     cefr: B1
     description: Tổ chức đoạn văn có câu chủ đề, ý sắp theo trình tự hợp lý.
+    rule: "Đoạn văn mở bằng câu chủ đề, các câu sau phát triển ý theo trình tự (thời gian, lý do, ví dụ) và có thể kết bằng câu tổng kết; từ nối và đại từ cho biết câu nào đứng sau câu nào."
+    hint: "Tìm câu nêu ý chính của cả đoạn, rồi dựa vào từ nối và đại từ để xếp các câu còn lại."
     errant: []
 
   # MR3 (2026-12-06): tách từ K4 và K8 — mỗi KC mới có precision phát hiện >= 0,5 trên W&I dev (Qwen MR1)
@@ -140,6 +164,8 @@ kcs:
     criterion: grammar
     cefr: A1
     description: Dùng đúng danh từ số ít, số nhiều, đếm được, không đếm được (two cats, much information).
+    rule: "Danh từ đếm được dùng số nhiều khi chỉ hơn một (two cats); danh từ không đếm được không thêm -s (information, advice) và đi với much/little."
+    hint: "Xét danh từ trong câu: đếm được hay không, và đang nói về một hay nhiều?"
     errant: [NOUN:NUM]
     split_from: K4
 
@@ -148,5 +174,7 @@ kcs:
     criterion: phraseology
     cefr: B1
     description: Dùng đúng tiểu từ của cụm động từ (look forward to, set up, find out).
+    rule: "Cụm động từ gồm động từ và tiểu từ cố định, nghĩa thường khác động từ gốc (look forward to, set up, find out); đổi tiểu từ là đổi nghĩa."
+    hint: "Xét động từ trong câu cần đi với tiểu từ nào để ra đúng nghĩa."
     errant: [PART]
     split_from: K8

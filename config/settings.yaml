@@ -233,3 +233,11 @@ serve:
   url: ""
   api_key: ""
   timeout: 180
+# Chatbot giải thích lỗi (MR6): khung phụ, chỉ đọc trạng thái — không chấm điểm, không đổi lộ trình.
+# Có máy phục vụ (serve) thì dùng Qwen gốc (tắt adapter GEC) qua POST /chat; không có thì dùng mẫu soạn sẵn
+# theo KC (rule/hint trong kc.yaml).
+chat:
+  hint_weight: 0.5       # lần làm có xin gợi ý: p <- p + w·(p_BKT - p); w = 1 là BKT thường
+  max_new_tokens: 320    # độ dài tối đa một câu trả lời của Qwen
+  history_turns: 6       # số lượt hỏi–đáp gần nhất gửi kèm khi hỏi tự do
+  timeout: 120           # giây chờ máy phục vụ trả lời

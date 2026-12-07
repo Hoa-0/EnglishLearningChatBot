@@ -15,7 +15,7 @@ from functools import lru_cache
 from src.bank.m2 import build_connective_rule, build_errant_map
 from src.config import ROOT, load_kcs, load_settings
 from src.diagnosis.kc import Diagnoser, adjust_mastery, error_rates
-from src.diagnosis.remote import HttpCorrector, HttpScorer
+from src.diagnosis.remote import HttpChat, HttpCorrector, HttpScorer
 from src.scoring.mastery import init_mastery
 
 
@@ -24,6 +24,7 @@ class ServeModels:
     url: str
     corrector: HttpCorrector
     scorer: HttpScorer
+    chat: HttpChat                          # MR6
 
 
 def serve_from_config(cfg: dict | None = None) -> ServeModels | None:
@@ -33,7 +34,9 @@ def serve_from_config(cfg: dict | None = None) -> ServeModels | None:
         return None
     key = os.environ.get("TLCN_SERVE_KEY", s.get("api_key") or "")
     timeout = float(s.get("timeout", 180))
-    return ServeModels(url, HttpCorrector(url, timeout, key), HttpScorer(url, timeout, key))
+    chat_timeout = float(((cfg or load_settings()).get("chat") or {}).get("timeout", timeout))
+    return ServeModels(url, HttpCorrector(url, timeout, key), HttpScorer(url, timeout, key),
+                       HttpChat(url, chat_timeout, key))
 
 
 @lru_cache(maxsize=1)

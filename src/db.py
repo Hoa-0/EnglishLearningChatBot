@@ -1,5 +1,6 @@
-"""Lược đồ SQLite: 6 bảng của roadmap (kc, kc_edge, exercise, essay, attempt, mastery) và bảng `path`
-(thêm ngày 8) lưu trạng thái lộ trình đang chạy để tải lại trang không mất tiến độ."""
+"""Lược đồ SQLite: 6 bảng của roadmap (kc, kc_edge, exercise, essay, attempt, mastery), bảng `path`
+(thêm ngày 8) lưu trạng thái lộ trình đang chạy để tải lại trang không mất tiến độ, `essay_diag` (MR1) và
+`chat` (MR6, lịch sử chatbot)."""
 import json
 import sqlite3
 from pathlib import Path
@@ -61,6 +62,7 @@ CREATE TABLE IF NOT EXISTS attempt (
     correct        INTEGER NOT NULL CHECK (correct IN (0,1)),
     mastery_before REAL,
     mastery_after  REAL,
+    hinted         INTEGER NOT NULL DEFAULT 0 CHECK (hinted IN (0,1)),   -- MR6: có xin gợi ý trước khi trả lời
     created_at     TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_attempt_user ON attempt(user_id, created_at);
@@ -90,6 +92,23 @@ CREATE TABLE IF NOT EXISTS essay_diag (
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- Chatbot giải thích lỗi (MR6): lịch sử hỏi–đáp. Chỉ ghi, không ảnh hưởng mastery hay lộ trình.
+CREATE TABLE IF NOT EXISTS chat (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id     TEXT NOT NULL,
+    page        TEXT NOT NULL CHECK (page IN ('diagnose','path','rewrite')),
+    path_id     TEXT,
+    step        INTEGER,                              -- bước lộ trình của bài tập đang hỏi
+    exercise_id INTEGER REFERENCES exercise(id),
+    essay_id    INTEGER REFERENCES essay(id),
+    role        TEXT NOT NULL CHECK (role IN ('user','assistant')),
+    kind        TEXT NOT NULL CHECK (kind IN ('explain','hint','free')),
+    source      TEXT CHECK (source IN ('llm','template')),   -- câu trả lời: Qwen hay mẫu soạn sẵn
+    text        TEXT NOT NULL,
+    created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_chat_user ON chat(user_id, page, id);
+
 CREATE TABLE IF NOT EXISTS mastery (
     user_id    TEXT NOT NULL,
     kc         TEXT NOT NULL REFERENCES kc(code),
@@ -110,6 +129,15 @@ def connect(path: Path | str, check_same_thread: bool = True) -> sqlite3.Connect
 
 def create_schema(con: sqlite3.Connection) -> None:
     con.executescript(SCHEMA)
+    _migrate(con)
+
+
+def _migrate(con: sqlite3.Connection) -> None:
+    """Thêm cột mới vào DB tạo trước đó (CREATE TABLE IF NOT EXISTS không sửa bảng đã có)."""
+    cols = {r[1] for r in con.execute("PRAGMA table_info(attempt)")}
+    if "hinted" not in cols:                                    # MR6
+        with con:
+            con.execute("ALTER TABLE attempt ADD COLUMN hinted INTEGER NOT NULL DEFAULT 0 CHECK (hinted IN (0,1))")
 
 
 def migrate_split_mastery(con: sqlite3.Connection, kcs: list[dict]) -> int:

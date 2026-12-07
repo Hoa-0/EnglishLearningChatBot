@@ -20,3 +20,6 @@ models/*_quick/
 # Không dùng trong pipeline, giấy phép chặt (W&I 2024: chỉ LLM cục bộ; NUCLE: không phân phối lại)
 data/raw/write-and-improve-corpus-2024-v2/
 data/raw/nucle/
+
+# Ảnh chụp / snapshot tạm của Playwright khi kiểm tra giao diện
+.playwright-mcp/
