@@ -1,0 +1,10 @@
+{
+  "explain_graded": 40,
+  "explain_total": 40,
+  "explain_correct_rate": 0.625,
+  "explain_kc_match_rate": 0.925,
+  "hint_total": 20,
+  "hint_leak_auto": 0,
+  "hint_leak_manual": 0,
+  "hint_manual_checked": 0
+}

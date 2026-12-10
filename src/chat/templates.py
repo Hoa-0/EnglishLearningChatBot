@@ -1,0 +1,145 @@
+"""Câu trả lời mẫu (MR6) khi không có máy phục vụ, và câu hỏi gợi ý cho từng trang.
+
+Mỗi câu hỏi gợi ý là một cặp (nhãn hiển thị, ý định); `answer_intent` trả lời ý định bằng dữ liệu có sẵn
+(quy tắc KC trong kc.yaml, chỗ sửa của bài, lý do planner, chẩn đoán) — không cần LLM.
+"""
+from src.chat.context import CRIT_VI
+
+NO_LLM_FREE = ("Chưa kết nối máy phục vụ nên trợ lý chỉ trả lời được các câu hỏi gợi ý bên dưới. "
+               "Bật notebooks/model_serve.ipynb và đặt TLCN_SERVE_URL để hỏi tự do.")
+
+
+# --- bài tập -----------------------------------------------------------------------------------
+def explain(ctx: dict) -> str:
+    """Giải thích sau khi nộp: đáp án đúng, chỗ sai, quy tắc của KC (1–2 câu)."""
+    lines = []
+    if ctx.get("correct"):
+        lines.append(f"Bạn trả lời đúng. Đáp án: {_q(ctx['key_text'])}")
+    else:
+        if ctx.get("answer_text") is not None:
+            lines.append(f"Bạn trả lời: {_q(ctx['answer_text'])}")
+        lines.append(f"Đáp án đúng: {_q(ctx['key_text'])}")
+    if ctx.get("changes"):
+        lines.append("Chỗ cần sửa trong câu: " + "; ".join(_change(a, b) for a, b in ctx["changes"]))
+    lines.append(f"Quy tắc — {ctx['kc']} {ctx['kc_name']}: {ctx['rule']}")
+    return "\n\n".join(lines)
+
+
+def _change(a: str, b: str) -> str:
+    if not a:
+        return f"thêm {_q(b)}"
+    if not b:
+        return f"bỏ {_q(a)}"
+    return f"{_q(a)} → {_q(b)}"
+
+
+def hint(ctx: dict) -> str:
+    """Gợi ý trước khi trả lời: chỉ nêu KC và hướng suy nghĩ, không có từ cụ thể của đáp án."""
+    return f"Bài này luyện {ctx['kc']} {ctx['kc_name']}. {ctx['hint']}"
+
+
+def safe_hint(ctx: dict) -> str:
+    """Gợi ý dự phòng cuối cùng (khi cả mẫu cũng trùng đáp án)."""
+    return f"Bài này luyện {ctx['kc']} {ctx['kc_name']}. Đọc kỹ đề và xét lại từng chỗ có thể sai."
+
+
+def exercise_suggestions(ctx: dict) -> list[tuple[str, str]]:
+    first = ("Vì sao đáp án này đúng?", "why") if ctx.get("correct") else ("Vì sao câu trả lời của tôi sai?", "why")
+    return [first, (f"Quy tắc về {ctx['kc_name'].lower()} là gì?", "rule"),
+            ("Cho tôi thêm một ví dụ khác", "example"), ("Vì sao tôi được giao bài này?", "why_this")]
+
+
+def answer_exercise(intent: str, ctx: dict) -> str:
+    if intent == "why":
+        return explain(ctx)
+    if intent == "rule":
+        return f"{ctx['kc']} {ctx['kc_name']}: {ctx['rule']}\n\nMô tả kỹ năng: {ctx['description']}"
+    if intent == "example":
+        if ctx.get("example"):
+            wrong, right = ctx["example"]
+            return (f"Một câu lỗi thật khác của người học, cùng KC {ctx['kc_name'].lower()}:\n\n"
+                    f"- Sai: {_q(wrong)}\n- Đúng: {_q(right)}\n\nQuy tắc: {ctx['rule']}")
+        return f"Chưa có câu ví dụ khác cho KC này trong kho. Quy tắc: {ctx['rule']}"
+    if intent == "why_this":
+        return ctx.get("reason") or "Không có thông tin về lý do chọn bài này."
+    raise ValueError(f"Ý định lạ: {intent}")
+
+
+# --- bài viết (trang Chẩn đoán, Viết lại) ----------------------------------------------------------
+def diagnose_suggestions(ctx: dict) -> list[tuple[str, str]]:
+    out = [("Lỗi nào trong bài của tôi nên sửa trước?", "diag_errors"),
+           ("Vì sao các tiêu chí này được chọn làm mục tiêu?", "diag_goals")]
+    if ctx["goal_kcs"]:
+        k = _weakest(ctx)
+        out.append((f"{k} {ctx['kcs'][k]['name']} là gì?", "diag_rule"))
+    out.append(("Lộ trình sẽ luyện gì trước?", "diag_path"))
+    return out
+
+
+def rewrite_suggestions(ctx: dict) -> list[tuple[str, str]]:
+    return [("Bài viết lại của tôi tiến bộ ở tiêu chí nào?", "rw_progress"),
+            ("Vì sao có tiêu chí bị giảm điểm?", "rw_drop"), ("Tôi nên luyện gì tiếp?", "rw_next")]
+
+
+def answer_essay(intent: str, ctx: dict) -> str:
+    kcs = ctx["kcs"]
+    if intent == "diag_errors":
+        if ctx["counts"]:
+            top = sorted(ctx["counts"], key=lambda k: (-ctx["counts"][k], int(k[1:])))[:3]
+            lines = ["Các KC có nhiều lỗi nhất trong bài:"]
+            for k in top:
+                ex = [e for e in ctx["edits"] if e["kc"] == k][:2]
+                eg = "; ".join(f"{_q(e['orig'] or '∅')} → {_q(e['correction'] or '∅')}" for e in ex)
+                lines.append(f"- {k} {kcs[k]['name']}: {ctx['counts'][k]} lỗi" + (f" (ví dụ: {eg})" if eg else ""))
+            lines.append(f"\nNên sửa trước {top[0]} {kcs[top[0]]['name']}: {kcs[top[0]].get('rule', '')}")
+            return "\n".join(lines)
+        if ctx["has_diag"]:
+            return "Mô hình sửa câu không tìm thấy lỗi nào thuộc các KC trong bài này."
+        return ("Chưa có chẩn đoán lỗi theo từng câu (cần máy phục vụ). Theo điểm DeBERTa, tiêu chí thấp nhất là "
+                + _lowest_crit(ctx) + "; hãy bắt đầu từ các KC cần luyện của tiêu chí đó.")
+    if intent == "diag_goals":
+        low = [c for c in ctx["goal_criteria"] if ctx["scores"][c] < ctx["threshold"]]
+        if low:
+            why = f"có điểm dưới ngưỡng {ctx['threshold']}"
+        else:
+            why = f"không tiêu chí nào dưới {ctx['threshold']}, nên chọn các tiêu chí thấp nhất"
+        return ("Tiêu chí mục tiêu: " + ", ".join(f"{CRIT_VI[c]} ({ctx['scores'][c]:.2f})" for c in ctx["goal_criteria"])
+                + f" — vì {why}. Điểm có sai số khoảng ±0,47 nên chỉ là ước lượng.")
+    if intent == "diag_rule":
+        k = _weakest(ctx)
+        return f"{k} {kcs[k]['name']}: {kcs[k].get('rule', '')}\n\nMô tả kỹ năng: {kcs[k].get('description', '')}"
+    if intent == "diag_path":
+        return ctx.get("next_reason") or "Lộ trình chưa bắt đầu. Bấm “Bắt đầu lộ trình” để planner chọn bài đầu tiên."
+    if intent in ("rw_progress", "rw_drop"):
+        if not ctx.get("second_scores"):
+            return "Bạn chưa có bài viết lại."
+        d = {c: ctx["second_scores"][c] - ctx["scores"][c] for c in ctx["scores"]}
+        if intent == "rw_progress":
+            up = sorted((c for c in d if d[c] > 0), key=lambda c: -d[c])
+            return ("Tăng điểm: " + ", ".join(f"{CRIT_VI[c]} {d[c]:+.2f}" for c in up) + "." if up
+                    else "Không tiêu chí nào tăng điểm.") + (
+                " Mỗi tiêu chí có sai số khoảng ±0,47 điểm, nên thay đổi nhỏ hơn mức này có thể chỉ do dao động.")
+        down = sorted((c for c in d if d[c] < 0), key=lambda c: d[c])
+        if not down:
+            return "Không tiêu chí nào giảm điểm."
+        return ("Giảm điểm: " + ", ".join(f"{CRIT_VI[c]} {d[c]:+.2f}" for c in down) + ". Điểm DeBERTa của hai bài "
+                "viết khác nhau dao động khoảng ±0,47 mỗi tiêu chí dù trình độ không đổi; đề, độ dài và nội dung bài "
+                "cũng ảnh hưởng. Một lần đo chưa đủ kết luận bạn kém đi.")
+    if intent == "rw_next":
+        weak = sorted(ctx["mastery"], key=lambda k: (ctx["mastery"][k], int(k[1:])))[:3]
+        return "Các KC có mức thành thạo thấp nhất hiện nay: " + ", ".join(
+            f"{k} {kcs[k]['name']} ({ctx['mastery'][k]:.2f})" for k in weak) + ". Có thể làm vòng mới với các KC này."
+    raise ValueError(f"Ý định lạ: {intent}")
+
+
+def _weakest(ctx: dict) -> str:
+    return min(ctx["goal_kcs"], key=lambda k: (ctx["mastery"][k], int(k[1:])))
+
+
+def _lowest_crit(ctx: dict) -> str:
+    c = min(ctx["scores"], key=ctx["scores"].get)
+    return f"{CRIT_VI[c]} ({ctx['scores'][c]:.2f})"
+
+
+def _q(s: str) -> str:
+    return f"“{s}”" if "\n" not in s else "\n" + s
