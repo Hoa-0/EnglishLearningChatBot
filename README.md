@@ -159,15 +159,22 @@ streamlit run app/app.py
 Không có máy phục vụ, ứng dụng vẫn chạy: DeBERTa chấm trên CPU và mastery chỉ suy ra từ điểm tiêu chí. Muốn chẩn đoán lỗi theo KC bằng Qwen:
 
 1. Chạy `notebooks/model_serve.ipynb` trên máy có GPU (Kaggle, Colab hoặc máy riêng), trỏ `DEBERTA_DIR` và `QWEN_DIR` tới hai mô hình. Đặt `API_KEY`. Bật `PUBLIC_TUNNEL` nếu muốn có URL công khai qua Cloudflare.
-2. Khai báo URL và khóa cho ứng dụng theo một trong hai cách:
-   - sửa `serve.url` và `serve.api_key` trong `config/settings.yaml` (đừng commit khóa thật);
-   - hoặc đặt biến môi trường (cách này an toàn hơn):
+2. Khai báo URL và khóa cho ứng dụng. Cách nhanh nhất là dùng file `.env` (không commit file này):
 
 ```powershell
-$env:TLCN_SERVE_URL = "https://<địa-chỉ>.trycloudflare.com"
-$env:TLCN_SERVE_KEY = "<khóa>"
-streamlit run app/app.py
+Copy-Item .env.example .env      # lần đầu
 ```
+
+```ini
+TLCN_SERVE_URL=https://<địa-chỉ>.trycloudflare.com
+TLCN_SERVE_KEY=<khóa>
+```
+
+   Ứng dụng đọc lại `.env` mỗi lượt chạy. Khi URL tunnel đổi, sửa file rồi bấm lại trên trang là được, không cần khởi động lại Streamlit.
+
+   Có hai cách khác. Biến đặt trong shell được ưu tiên hơn `.env`:
+   - đặt biến môi trường: `$env:TLCN_SERVE_URL = "..."`, `$env:TLCN_SERVE_KEY = "..."`;
+   - sửa `serve.url` và `serve.api_key` trong `config/settings.yaml` (đừng commit khóa thật).
 
 Nếu máy phục vụ lỗi, ứng dụng tự quay về chấm trên máy.
 
