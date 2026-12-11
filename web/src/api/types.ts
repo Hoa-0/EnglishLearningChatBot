@@ -31,6 +31,17 @@ export interface Prompts { prompts: string[]; suggested: string; instruction: st
 export type Scores = Record<string, number>;
 export interface Edit { orig: string; correction: string; kc: string; label: string; criterion: string; type: string }
 
+export type Decision = "accept" | "ignore" | null;
+export interface Correction {
+  index: number; char_start: number; char_end: number; js_start: number; js_end: number; orig: string; correction: string; kc: string | null;
+  type: string; label: string; criterion: string | null; group: string; severity: "error" | "suggestion";
+  precision: number | null; decision: Decision;
+}
+export interface Corrections {
+  edits: Correction[]; groups: { key: string; label: string }[];
+  summary: { errors: number; suggestions: number; decided: number };
+}
+
 export interface EssayResult {
   id: number; kind: "diagnostic" | "checkpoint" | "rewrite_legacy"; round: number; prompt: string | null;
   text: string; word_count: number; created_at: string;
@@ -38,6 +49,7 @@ export interface EssayResult {
   summary: string; goal_criteria: string[];
   goal_kcs: (SkillCard & { errors: number })[];
   sentences: { text: string; edits: Edit[] }[] | null;
+  corrections: Corrections | null;
   compare: { previous_essay_id: number | null; before: Scores; after: Scores; e_p: number | null;
              goal_criteria: string[]; stage_index: number } | null;
   serve_error: string | null;
@@ -45,7 +57,7 @@ export interface EssayResult {
     scores_raw: Scores; threshold: number; error_margin: number;
     diag: null | { adjusted: string[]; counts: Record<string, number>; mastery_deberta: Scores; mastery: Scores;
                    precision: Record<string, number>; n_words: number; seconds: number; alpha: number;
-                   min_precision: number };
+                   min_precision: number; edits_rebuilt: boolean };
   };
 }
 

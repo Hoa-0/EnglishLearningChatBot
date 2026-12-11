@@ -9,6 +9,7 @@ import { CompareScores } from "../components/CompareScores";
 import { Pill } from "../components/Pill";
 import { ScoreBar } from "../components/ScoreBar";
 import { SentenceMarks } from "../components/SentenceMarks";
+import { EssayHighlighter } from "../components/EssayHighlighter";
 import { SkillCard } from "../components/SkillCard";
 import { ErrorState, Loading } from "../components/States";
 import { TechPanel, f2, f3 } from "../components/TechPanel";
@@ -46,6 +47,7 @@ export function EssayResult() {
   const { meta } = useAppData();
   const { data: e, error } = useApi<Result>(`/essays/${id}`);
   const [chat, setChat] = useState(false);
+  const [ask, setAsk] = useState<{ label: string; intent: string | null } | null>(null);
   const serveError = (loc.state as { serveError?: string } | null)?.serveError;
   if (error) return <ErrorState message={error.message} />;
   if (!e || !meta) return <Loading text="Đang tải kết quả…" />;
@@ -99,14 +101,15 @@ export function EssayResult() {
         </Card>
       </div>
 
-      <Card title="Bài viết của bạn">
-        <SentenceMarks essay={e} />
+      <Card title={e.corrections ? "Sửa lỗi trong bài" : "Bài viết của bạn"}>
+        {e.corrections ? <EssayHighlighter essay={e} onAsk={(q) => { setAsk(q); setChat(true); }} /> : <SentenceMarks essay={e} />}
       </Card>
 
       <TechPanel title="Điểm DeBERTa và chẩn đoán">
         <div className="grid-2">
           <div>
             <dl className="kv">
+              {e.tech.diag?.edits_rebuilt && <><dt>chỉnh sửa</dt><dd>đã dựng lại vị trí tô</dd></>}
               {crits.flatMap((c) => [<dt key={`t${c}`}>{c}</dt>, <dd key={`d${c}`}>{f2(e.tech.scores_raw[c])}</dd>])}
               <dt>ngưỡng mục tiêu</dt><dd>{e.tech.threshold}</dd>
               <dt>sai số (MCRMSE)</dt><dd>±{margin}</dd>
@@ -120,16 +123,16 @@ export function EssayResult() {
                 <p>Qwen + LoRA sửa từng câu, ERRANT gán KC; {e.tech.diag.n_words} từ, {e.tech.diag.seconds}s. m_k = m_c − α·(lỗi/100 từ)/10, α = {e.tech.diag.alpha}; chỉ KC có precision ≥ {e.tech.diag.min_precision}.</p>
                 <table style={{ marginTop: 8 }}>
                   <thead><tr><th>KC</th><th>lỗi</th><th>prec.</th><th>DeBERTa</th><th>sau trộn</th></tr></thead>
-                  <tbody>{Object.keys(e.tech.diag.mastery).map((k) => (
-                    <tr key={k}><td>{k}</td><td>{e.tech.diag!.counts[k] ?? 0}</td><td>{f2(e.tech.diag!.precision[k])}</td>
-                      <td>{f2(e.tech.diag!.mastery_deberta[k])}</td><td>{f2(e.tech.diag!.mastery[k])}</td></tr>))}</tbody>
+                  <tbody>{Object.keys(e.tech.diag.mastery ?? e.tech.diag.counts ?? {}).map((k) => (
+                    <tr key={k}><td>{k}</td><td>{e.tech.diag!.counts?.[k] ?? 0}</td><td>{f2(e.tech.diag!.precision?.[k])}</td>
+                      <td>{f2(e.tech.diag!.mastery_deberta?.[k])}</td><td>{f2(e.tech.diag!.mastery?.[k])}</td></tr>))}</tbody>
                 </table>
               </>
             ) : <p>Không có chẩn đoán Qwen (máy phục vụ chưa bật): mastery ban đầu = (điểm − 1)/4 cho mọi KC cùng tiêu chí.</p>}
           </div>
         </div>
       </TechPanel>
-      <ChatDrawer open={chat} onClose={() => setChat(false)} context={{ kind: "essay", essayId: e.id }} />
+      <ChatDrawer open={chat} onClose={() => setChat(false)} context={{ kind: "essay", essayId: e.id }} ask={ask} onAsked={() => setAsk(null)} />
     </div>
   );
 }

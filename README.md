@@ -20,7 +20,7 @@ Mỗi vòng học gồm năm bước:
 | Planner | KnowLP theo luật (P/S/D-Agent) và KnowLP-G theo lợi ích kỳ vọng (mặc định: `planner.policy: knowlp_g`). |
 | Mô phỏng | Người học giả lập với BKT; so sánh chính sách ngẫu nhiên, thứ tự cố định, KnowLP, KnowLP-G và PPO. |
 | Chẩn đoán lỗi | Qwen3-4B-Instruct + LoRA sửa câu. Trên W&I dev: F0.5 0,540 ở mức sửa, 0,656 ở mức phát hiện. |
-| Giao diện | Ứng dụng web React (TypeScript, Vite) gọi API FastAPI: viết bài → kết quả chẩn đoán → hành trình luyện theo chặng (10 bài + bài viết kiểm tra) → trợ lý giải thích; chế độ chi tiết kỹ thuật cho lúc bảo vệ; khung cho các kỹ năng Giai đoạn 2. |
+| Giao diện | Ứng dụng web React (TypeScript, Vite) gọi API FastAPI: viết bài → kết quả chẩn đoán → hành trình luyện theo chặng (10 bài + bài viết kiểm tra) → trợ lý giải thích; chế độ chi tiết kỹ thuật cho lúc bảo vệ; khung cho các kỹ năng sắp có (ngữ pháp, từ vựng, đọc hiểu, giao tiếp). |
 
 ## Cấu trúc thư mục
 
@@ -163,6 +163,18 @@ python scripts/serve_web.py --db data/demo.db   # hồ sơ mẫu cho buổi demo
 ```powershell
 Copy-Item data/app.db data/tmp.db
 python scripts/serve_web.py --db data/tmp.db
+```
+
+### Sửa lỗi bài viết
+
+Khi nộp bài có máy phục vụ, trang kết quả tô lỗi ngay trên từng chữ của bài (màu theo 5 nhóm: chính tả và dấu câu, ngữ pháp, từ vựng, câu, liên kết). Bấm một lỗi để xem đề xuất, chấp nhận hoặc bỏ qua; "Áp dụng tất cả lỗi" chấp nhận mọi lỗi (không gồm gợi ý); bản đã sửa chép được hoặc tải về `.txt`. Kỹ năng có độ chính xác phát hiện dưới `diagnosis.min_precision` (K11, K12, chỉnh sửa không thuộc kỹ năng nào) hiện dạng gợi ý, gạch chân chấm. Quyết định lưu ở bảng `edit_decision` (cột `source`: từng lỗi hay hàng loạt). Không có máy phục vụ thì trang chỉ có điểm; bài đã chẩn đoán bằng phiên bản trước được dựng lại vị trí tô từ các câu Qwen đã lưu (không cần máy phục vụ).
+
+Việc chạy một lần khi bật máy phục vụ (Colab/Kaggle):
+
+```powershell
+python scripts/check_error_highlights.py --serve   # 20 bài W&I dev: soát .local/error_highlight_check/index.html (không --serve: dùng chỉnh sửa vàng W&I)
+python scripts/bench_correct.py                 # thời gian sửa bài 250 từ -> data/processed/correction_speed.json
+Copy-Item data/app.db data/demo.db -Force; python scripts/seed_demo.py --db data/demo.db --stages 3 --serve   # hồ sơ mẫu có tô lỗi, chạy offline hôm demo
 ```
 
 ### Hồ sơ mẫu cho demo
