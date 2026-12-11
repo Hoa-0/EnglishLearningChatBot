@@ -23,3 +23,14 @@ data/raw/nucle/
 
 # Ảnh chụp / snapshot tạm của Playwright khi kiểm tra giao diện
 .playwright-mcp/
+
+# Bản phác giao diện tạm khi thảo luận thiết kế
+.superpowers/
+
+# Bản sao lưu DB
+data/*.db.bak*
+
+# Giao diện web
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo

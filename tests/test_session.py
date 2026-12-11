@@ -162,3 +162,12 @@ def test_knowlp_g_session_runs_full_k_and_interleaves(con):
     assert len({h["kc"] for h in hist}) >= 2                               # xen kẽ, không dồn một KC
     reloaded = PathSession.load(con, "u", settings=cfg)
     assert reloaded.status == "done" and reloaded.step == 8
+
+
+# --- web UI: mục tiêu chặng sau lấy từ bài viết mới nhất (cả bài kiểm tra round > 1) ----------
+def test_latest_scores_uses_newest_essay_any_round(con):
+    name = user(con)                                                    # round 1: grammar 2.5
+    second = dict(zip(CRIT, [2.4, 3.5, 3.5, 3.5, 3.6, 3.5]))            # cohesion 2.4, grammar 3.6
+    save_diagnosis(con, name, "essay " * 160, second, round_=2, init=False)
+    s = PathSession.start(con, name, seed=0)
+    assert "cohesion" in s.goal_criteria and "grammar" not in s.goal_criteria

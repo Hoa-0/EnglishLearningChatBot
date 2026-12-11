@@ -1,0 +1,137 @@
+"""Tạo hồ sơ mẫu cho demo bằng cách chạy HỆ THỐNG THẬT với một người học giả lập (không ghi tay dữ liệu).
+
+    copy data\\app.db data\\demo.db
+    python scripts/seed_demo.py --db data/demo.db [--stages 3] [--seed 0] [--serve]
+
+- Bài viết: bài ELLIPSE thật (chỉ đọc), 150–250 từ, chọn trước theo seed, KHÔNG lọc theo điểm. Bài kiểm tra mỗi
+  chặng: bài khác cùng mức điểm tổng (Overall) với bài đầu — ELLIPSE không có mã người viết —, mỗi bài một đề.
+- Chấm bằng DeBERTa thật (hoặc máy phục vụ với --serve, kèm chẩn đoán Qwen theo KC).
+- Câu trả lời: SimLearner (bộ mô phỏng ngày 9) khởi tạo từ điểm bài đầu; đúng/sai theo xác suất của nó, câu trả lời
+  cụ thể từ src/bank/answers.py. Lộ trình, BKT, bài kiểm tra đi qua journey/PathSession như người dùng thật.
+- Hồ sơ được đánh dấu demo = 1 (giao diện gắn nhãn "Hồ sơ mẫu — người học giả lập").
+Từ chối chạy vào data/app.db (trừ khi có --allow-main-db).
+"""
+import argparse
+import csv
+import random
+import sqlite3
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src import journey  # noqa: E402
+from src.bank.answers import right_answer, wrong_answer  # noqa: E402
+from src.bkt.store import save_diagnosis  # noqa: E402
+from src.config import load_env, load_settings  # noqa: E402
+from src.db import connect, create_schema  # noqa: E402
+from src.kc.graph import SkillGraph  # noqa: E402
+from src.planner.path import ExerciseBank  # noqa: E402
+from src.prompts import ELLIPSE  # noqa: E402
+from src.sim.learner import SimLearner  # noqa: E402
+
+MAIN_DB = ROOT / "data" / "app.db"
+
+
+def pick_essays(path: Path, n_checkpoints: int, rng: random.Random, min_words: int, max_words: int) -> list[dict]:
+    """Bài đầu + n bài kiểm tra (cùng Overall với bài đầu nếu đủ, mỗi bài một đề khác)."""
+    with open(path, encoding="utf-8", newline="") as f:
+        rows = [r for r in csv.DictReader(f) if min_words <= len(r["full_text"].split()) <= max_words]
+    first = rng.choice(rows)
+    same = [r for r in rows if r["Overall"] == first["Overall"] and r is not first]
+    out, used = [first], {first["prompt"]}
+    for pool in (same, rows):
+        cand = [r for r in pool if r["prompt"] not in used]
+        rng.shuffle(cand)
+        for r in cand:
+            if len(out) > n_checkpoints:
+                break
+            if r["prompt"] not in used:
+                out.append(r)
+                used.add(r["prompt"])
+    if len(out) <= n_checkpoints:
+        raise SystemExit(f"Không đủ bài ELLIPSE khác đề cho {n_checkpoints} bài kiểm tra")
+    return out
+
+
+def seed(con: sqlite3.Connection, user: str, stages: int, seed: int, scorer, graph: SkillGraph, cfg: dict,
+         corrector=None, essays_csv: Path = ELLIPSE) -> dict:
+    if con.execute("SELECT 1 FROM essay WHERE user_id = ? LIMIT 1", (user,)).fetchone():
+        raise SystemExit(f"Hồ sơ “{user}” đã có dữ liệu; xóa bằng scripts/purge_users.py trước.")
+    rng = random.Random(seed)
+    ui = cfg["ui"]
+    essays = pick_essays(Path(essays_csv), stages, rng, ui["essay_min_words"], ui["essay_max_words"])
+
+    def grade(text):
+        scores = scorer.score(text)
+        diag = None
+        if corrector is not None:
+            from src.diagnosis.service import diagnose_essay
+            diag = diagnose_essay(text, scores, corrector, cfg)
+        return scores, diag
+
+    scores0, diag0 = grade(essays[0]["full_text"])
+    with con:
+        con.execute("INSERT OR REPLACE INTO profile(user_id, demo) VALUES (?, 1)", (user,))
+    save_diagnosis(con, user, essays[0]["full_text"], scores0, prompt=essays[0]["prompt"],
+                   mastery=diag0["mastery"] if diag0 else None, diag=diag0)
+    learner = SimLearner(scores0, rng, graph, cfg)
+    bank = ExerciseBank.from_db(con)
+    correct_seq, all_scores = [], [scores0]
+    for i in range(stages):
+        s = journey.start_stage(con, user, bank=bank, settings=cfg)
+        while (cur := s.current()) is not None:
+            ex = cur["exercise"]
+            ok = learner.answer(cur["kc"], ex["type"], rng)
+            s.submit(right_answer(ex) if ok else wrong_answer(ex))
+            learner.practice(cur["kc"])
+            s.next()
+            correct_seq.append(ok)
+        e = essays[i + 1]
+        sc, dg = grade(e["full_text"])
+        journey.save_checkpoint(con, user, e["full_text"], sc, e["prompt"], diag=dg)
+        all_scores.append(sc)
+    return {"user": user, "stages": stages, "correct": correct_seq, "scores": all_scores,
+            "essays": [e["text_id_kaggle"] for e in essays]}
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--db", required=True)
+    ap.add_argument("--user", default="Hồ sơ mẫu")
+    ap.add_argument("--stages", type=int, default=3)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--serve", action="store_true", help="chấm và chẩn đoán qua máy phục vụ (TLCN_SERVE_URL)")
+    ap.add_argument("--allow-main-db", action="store_true")
+    a = ap.parse_args(argv)
+    db = Path(a.db) if Path(a.db).is_absolute() else ROOT / a.db
+    if db.resolve() == MAIN_DB.resolve() and not a.allow_main_db:
+        raise SystemExit("Không chạy vào data/app.db: chép sang bản sao (ví dụ data/demo.db) rồi chạy lại.")
+    if not db.exists():
+        raise SystemExit(f"Không tìm thấy {db}; chép data/app.db sang đó trước.")
+    cfg = load_settings()
+    corrector = None
+    if a.serve:
+        load_env()
+        from src.diagnosis.service import serve_from_config
+        serve = serve_from_config(cfg)
+        if serve is None:
+            raise SystemExit("--serve cần TLCN_SERVE_URL (hoặc serve.url trong settings.yaml)")
+        scorer, corrector = serve.scorer, serve.corrector
+    else:
+        from src.scoring.model import get_scorer
+        scorer = get_scorer()
+    con = connect(db)
+    create_schema(con)
+    out = seed(con, a.user, a.stages, a.seed, scorer, SkillGraph(), cfg, corrector=corrector)
+    acc = sum(out["correct"]) / len(out["correct"]) if out["correct"] else 0
+    print(f"Hồ sơ “{out['user']}”: {out['stages']} chặng, {len(out['correct'])} bài luyện, đúng {acc:.0%}")
+    for i, sc in enumerate(out["scores"]):
+        label = "bài đầu" if i == 0 else f"kiểm tra chặng {i}"
+        print(f"  {label:<18} " + " ".join(f"{c[:4]} {v:.2f}" for c, v in sc.items()))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

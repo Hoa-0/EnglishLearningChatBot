@@ -116,6 +116,13 @@ CREATE TABLE IF NOT EXISTS mastery (
     updated_at TEXT NOT NULL DEFAULT (datetime('now')),
     PRIMARY KEY (user_id, kc)
 );
+
+-- Giao diện web: hồ sơ người dùng; demo = 1 với hồ sơ mẫu (người học giả lập, scripts/seed_demo.py).
+CREATE TABLE IF NOT EXISTS profile (
+    user_id    TEXT PRIMARY KEY,
+    demo       INTEGER NOT NULL DEFAULT 0 CHECK (demo IN (0,1)),
+    created_at TEXT DEFAULT (datetime('now'))
+);
 """
 
 
@@ -138,6 +145,12 @@ def _migrate(con: sqlite3.Connection) -> None:
     if "hinted" not in cols:                                    # MR6
         with con:
             con.execute("ALTER TABLE attempt ADD COLUMN hinted INTEGER NOT NULL DEFAULT 0 CHECK (hinted IN (0,1))")
+    cols = {r[1] for r in con.execute("PRAGMA table_info(essay)")}
+    if "path_id" not in cols:                                   # giao diện web: bài kiểm tra cuối chặng
+        with con:
+            con.execute("ALTER TABLE essay ADD COLUMN path_id TEXT REFERENCES path(id)")
+    with con:                                                   # mỗi chặng tối đa một bài kiểm tra
+        con.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_essay_checkpoint ON essay(path_id) WHERE path_id IS NOT NULL")
 
 
 def migrate_split_mastery(con: sqlite3.Connection, kcs: list[dict]) -> int:

@@ -23,7 +23,8 @@ from src.planner.path import ExerciseBank, PathState, next_step
 
 
 def _latest_scores(con: sqlite3.Connection, user_id: str) -> dict[str, float]:
-    row = con.execute("SELECT * FROM essay WHERE user_id = ? AND round = 1 ORDER BY id DESC LIMIT 1",
+    """Điểm của bài viết MỚI NHẤT (chẩn đoán hoặc bài kiểm tra cuối chặng): mục tiêu chặng sau theo bài mới."""
+    row = con.execute("SELECT * FROM essay WHERE user_id = ? ORDER BY id DESC LIMIT 1",
                       (user_id,)).fetchone()
     if row is None:
         raise ValueError(f"Người dùng {user_id} chưa có bài chẩn đoán")
@@ -165,8 +166,11 @@ class PathSession:
         rng = random.Random(f"{self.seed}:{self.path_id}:{self.step + 1}")
         mastery = get_mastery(self.con, self.user_id)
         if p.get("policy", "knowlp") == "knowlp_g":    # cải tiến (khối improve): không dừng ở θ, chạy đủ k bài
-            nxt = next_step_g(mastery, self.goal_criteria, self.graph, self.bank, self.state.seen, self.cfg, rng)
-            self.state.current = nxt[0]
+            try:
+                nxt = next_step_g(mastery, self.goal_criteria, self.graph, self.bank, self.state.seen, self.cfg, rng)
+                self.state.current = nxt[0]
+            except RuntimeError:                       # KC được chọn không có bài nào: kết thúc chặng sớm
+                nxt = None
         else:
             nxt = next_step(self.state, mastery, self.graph, self.bank,
                             self.cfg["mastery"]["theta"], p["theta_pre"], rng, s_cfg=p)

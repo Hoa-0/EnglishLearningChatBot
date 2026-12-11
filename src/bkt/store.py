@@ -14,16 +14,18 @@ def get_mastery(con: sqlite3.Connection, user_id: str) -> dict[str, float]:
 
 def save_diagnosis(con: sqlite3.Connection, user_id: str, text: str, scores: dict[str, float],
                    prompt: str | None = None, round_: int = 1, init: bool = True,
-                   mastery: dict[str, float] | None = None, diag: dict | None = None) -> tuple[int, dict]:
+                   mastery: dict[str, float] | None = None, diag: dict | None = None,
+                   path_id: str | None = None) -> tuple[int, dict]:
     """Lưu bài viết và 6 điểm. init=True (bài chẩn đoán): khởi tạo lại mastery mọi KC từ điểm, hoặc dùng
     `mastery` truyền vào (khởi tạo đã điều chỉnh theo chẩn đoán KC, MR1). `diag`: chi tiết chẩn đoán KC, lưu ở
-    bảng essay_diag. Bài viết lại (round 2) dùng init=False để giữ mastery đã cập nhật qua lộ trình."""
+    bảng essay_diag. Bài viết lại (round 2) dùng init=False để giữ mastery đã cập nhật qua lộ trình.
+    `path_id`: bài viết kiểm tra cuối chặng thì ghi chặng (lộ trình) vừa xong."""
     crit = load_criteria()
     with con:
         cur = con.execute(
-            f"INSERT INTO essay(user_id, round, prompt, text, word_count, {', '.join(crit)}) "
-            f"VALUES (?,?,?,?,?,{','.join('?' * len(crit))})",
-            (user_id, round_, prompt, text, len(text.split()), *[scores[c] for c in crit]))
+            f"INSERT INTO essay(user_id, round, prompt, text, word_count, path_id, {', '.join(crit)}) "
+            f"VALUES (?,?,?,?,?,?,{','.join('?' * len(crit))})",
+            (user_id, round_, prompt, text, len(text.split()), path_id, *[scores[c] for c in crit]))
         if diag is not None:
             con.execute("INSERT OR REPLACE INTO essay_diag(essay_id, data) VALUES (?, ?)",
                         (cur.lastrowid, json.dumps(diag, ensure_ascii=False)))
