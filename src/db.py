@@ -117,6 +117,17 @@ CREATE TABLE IF NOT EXISTS mastery (
     PRIMARY KEY (user_id, kc)
 );
 
+-- Sửa lỗi bài viết: quyết định chấp nhận / bỏ qua từng chỉnh sửa (edit_index = vị trí trong essay_diag.data["edits"]).
+-- source: 'single' (bấm từng lỗi) hay 'bulk' ("Áp dụng tất cả lỗi") — để phân tích sau này tách hành vi có chủ ý với thao tác hàng loạt.
+CREATE TABLE IF NOT EXISTS edit_decision (
+    essay_id   INTEGER NOT NULL REFERENCES essay(id),
+    edit_index INTEGER NOT NULL,
+    decision   TEXT NOT NULL CHECK (decision IN ('accept','ignore')),
+    source     TEXT NOT NULL DEFAULT 'single' CHECK (source IN ('single','bulk')),
+    decided_at TEXT NOT NULL DEFAULT (datetime('now')),
+    PRIMARY KEY (essay_id, edit_index)
+);
+
 -- Giao diện web: hồ sơ người dùng; demo = 1 với hồ sơ mẫu (người học giả lập, scripts/seed_demo.py).
 CREATE TABLE IF NOT EXISTS profile (
     user_id    TEXT PRIMARY KEY,

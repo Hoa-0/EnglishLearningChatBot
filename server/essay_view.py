@@ -2,6 +2,7 @@
 với bài đầu chặng (bài kiểm tra), và khối `tech` cho chế độ chi tiết kỹ thuật."""
 import sqlite3
 
+from server.corrections import corrections_view
 from server.labels import CRIT_VI, card, kcs_by_code
 from src import journey
 from src.bank.textbook import split_sentences
@@ -52,7 +53,9 @@ def essay_result(con: sqlite3.Connection, row, settings: dict, serve_error: str 
     mastery = get_mastery(con, row["user_id"])
     goal_crit, goal_kcs = select_goals(scores, mastery, settings=settings) if mastery else ([], [])
     diag = load_diag(con, row["id"])
-    counts = (diag or {}).get("counts", {})
+    corrections = corrections_view(con, row, diag, settings)
+    diag = load_diag(con, row["id"])                     # có thể vừa được dựng lại chỉnh sửa (bài cũ)
+    counts = (diag or {}).get("counts_display") or (diag or {}).get("counts", {})
     compare = None
     kind = essay_kind(row)
     if kind == "checkpoint":
@@ -66,13 +69,14 @@ def essay_result(con: sqlite3.Connection, row, settings: dict, serve_error: str 
                                               "n_words", "seconds")}
         tech_diag["alpha"] = settings["diagnosis"]["alpha"]
         tech_diag["min_precision"] = settings["diagnosis"]["min_precision"]
+        tech_diag["edits_rebuilt"] = bool(diag.get("edits_rebuilt"))
     return {"id": row["id"], "kind": kind, "round": row["round"], "prompt": row["prompt"], "text": row["text"],
             "word_count": row["word_count"], "created_at": row["created_at"],
             "scores": {c: {"value": v, **score_label(v, ui)} for c, v in scores.items()},
             "summary": summary_text(scores, goal_crit, threshold) if goal_crit else "",
             "goal_criteria": goal_crit,
             "goal_kcs": [{**card(k, mastery.get(k), ui), "errors": int(counts.get(k, 0))} for k in goal_kcs],
-            "sentences": sentences_view(row["text"], diag, ui),
+            "sentences": sentences_view(row["text"], diag, ui), "corrections": corrections,
             "compare": compare, "serve_error": serve_error,
             "tech": {"scores_raw": scores, "threshold": threshold, "error_margin": ui["error_margin"],
                      "diag": tech_diag}}

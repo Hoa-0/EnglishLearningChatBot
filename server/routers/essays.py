@@ -5,10 +5,11 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from server.deps import get_con, get_scorer, get_serve, get_settings, get_user
 from server.essay_view import essay_kind, essay_result, scores_of
+from server.corrections import MODES, corrected_text, corrections_view, load_decisions, reset_decisions, save_decisions
 from server.locks import user_lock
-from server.schemas import EssayIn
+from server.schemas import DecisionsIn, EssayIn
 from src import journey
-from src.bkt.store import save_diagnosis
+from src.bkt.store import load_diag, save_diagnosis
 from src.diagnosis.service import diagnose_essay
 
 router = APIRouter(prefix="/api/essays")
@@ -84,3 +85,44 @@ def list_essays(user: str = Depends(get_user), con: sqlite3.Connection = Depends
 def get_essay(essay_id: int, user: str = Depends(get_user), con: sqlite3.Connection = Depends(get_con),
               settings: dict = Depends(get_settings)):
     return essay_result(con, _row(con, essay_id, user), settings)
+
+
+def _view_or_409(con, row, settings) -> dict:
+    view = corrections_view(con, row, load_diag(con, row["id"]), settings)
+    if view is None:
+        raise HTTPException(409, "Bài này chưa có chẩn đoán lỗi theo từng câu (cần máy phục vụ khi nộp bài).")
+    return view
+
+
+@router.put("/{essay_id}/decisions")
+def put_decisions(essay_id: int, body: DecisionsIn, user: str = Depends(get_user),
+                  con: sqlite3.Connection = Depends(get_con), settings: dict = Depends(get_settings)):
+    """Lưu quyết định chấp nhận / bỏ qua (null = xóa) cho các chỉnh sửa của bài; trả bản đã sửa theo quyết định."""
+    with user_lock(user):
+        row = _row(con, essay_id, user)
+        view = _view_or_409(con, row, settings)
+        shown = {e["index"] for e in view["edits"]}
+        idx = [d.index for d in body.decisions]
+        if len(set(idx)) != len(idx) or any(i not in shown for i in idx):
+            raise HTTPException(422, "Chỉ số chỉnh sửa không hợp lệ hoặc bị lặp.")
+        save_decisions(con, essay_id, [(d.index, d.decision) for d in body.decisions], body.source)
+        decisions = load_decisions(con, essay_id)
+        return {"decisions": decisions, "corrected_text": corrected_text(row["text"], view, decisions)}
+
+
+@router.post("/{essay_id}/decisions/reset")
+def post_reset(essay_id: int, user: str = Depends(get_user), con: sqlite3.Connection = Depends(get_con)):
+    with user_lock(user):
+        _row(con, essay_id, user)
+        reset_decisions(con, essay_id)
+        return {"decisions": {}}
+
+
+@router.get("/{essay_id}/corrected")
+def get_corrected(essay_id: int, mode: str = "accepted", user: str = Depends(get_user),
+                  con: sqlite3.Connection = Depends(get_con), settings: dict = Depends(get_settings)):
+    if mode not in MODES:
+        raise HTTPException(422, "mode phải là accepted, errors hoặc all.")
+    row = _row(con, essay_id, user)
+    view = _view_or_409(con, row, settings)
+    return {"text": corrected_text(row["text"], view, load_decisions(con, essay_id), mode)}

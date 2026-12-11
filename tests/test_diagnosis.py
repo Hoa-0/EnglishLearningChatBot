@@ -95,3 +95,46 @@ def test_adjust_mastery_clamped():
     m0 = {k["code"]: 0.3 for k in KCS}
     m = adjust_mastery(m0, {"K3": 50.0}, {"K3": 0.9}, CFG)
     assert m["K3"] == CFG["mastery"]["init_min"]
+
+
+# --- tách token câu gốc bằng spaCy, vị trí ký tự ---------------------------------------
+P1_TEXT = "She go to school, and she don't like it. My sister's friend is well-known."
+P1_FIXES = {"She go to school, and she don't like it.": "She goes to school, and she doesn't like it."}
+
+
+def test_diagnose_tokenises_source(annotator):
+    d = Diagnoser(FakeCorrector(P1_FIXES), annotator, EMAP, RULE).diagnose(P1_TEXT)
+    pairs = {(e["orig"], e["correction"], e["kc"]) for e in d["edits"]}
+    assert ("go", "goes", "K4") in pairs and ("do", "does", "K4") in pairs   # spaCy tách don't = do + n't
+    assert all(e["orig"] != e["correction"] for e in d["edits"])
+    assert d["counts"]["K4"] == 2
+    for e in d["edits"]:
+        assert P1_TEXT[e["char_start"]:e["char_end"]] == e["orig"]
+        assert {"o_start", "o_end", "sentence", "type"} <= set(e)
+
+
+def test_rebuild_edits_from_stored_corrected(annotator):
+    from src.diagnosis.kc import rebuild_edits
+    fresh = Diagnoser(FakeCorrector(P1_FIXES), annotator, EMAP, RULE).diagnose(P1_TEXT)
+    old = {"corrected": fresh["corrected"], "edits": [{"sentence": 0, "orig": "school,", "correction": "school,"}]}
+    assert rebuild_edits(P1_TEXT, old, annotator, EMAP, RULE) == fresh["edits"]
+
+
+def test_rebuild_edits_sentence_mismatch_returns_none(annotator):
+    from src.diagnosis.kc import rebuild_edits
+    assert rebuild_edits(P1_TEXT, {"corrected": ["only one"]}, annotator, EMAP, RULE) is None
+    assert rebuild_edits(P1_TEXT, {}, annotator, EMAP, RULE) is None
+
+
+def test_adjacent_subword_edits_merged(annotator):
+    text = "So everybody is gonna try."
+    d = Diagnoser(FakeCorrector({text: "So everybody is going to try."}), annotator, EMAP, RULE).diagnose(text)
+    from src.diagnosis.spans import apply_edits
+    assert [(e["orig"], e["correction"]) for e in d["edits"]] == [("gonna", "going to")]
+    assert apply_edits(text, d["edits"], {0}) == "So everybody is going to try."
+
+
+def test_merge_only_inside_a_word(annotator):
+    text = "The students, that came."
+    d = Diagnoser(FakeCorrector({text: "The student that came."}), annotator, EMAP, RULE).diagnose(text)
+    assert sorted(e["kc"] for e in d["edits"]) == ["K13", "K2"]          # danh từ số nhiều + bỏ dấu phẩy
