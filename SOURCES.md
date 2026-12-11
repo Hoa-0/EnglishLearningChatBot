@@ -15,3 +15,4 @@ Mọi dữ liệu chỉ dùng phi thương mại cho học tập, lưu trên má
 | [CEFR Companion Volume](https://rm.coe.int/16809ea0d4) | Mô tả KC | Council of Europe | 2020 | |
 | [CEFR-J Grammar Profile](https://github.com/openlanguageprofiles/olp-en-cefrj) | Cấp CEFR của KC | Miễn phí, trích dẫn | 20180315 | |
 | [English Grammar Profile](https://en.wikipedia.org/wiki/English_Profile) | Đối chiếu cấp CEFR | Miễn phí, phi thương mại | | |
+| [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) | Phông chữ giao diện web, đóng gói cục bộ `web/src/theme/fonts/` (400–800, subset latin, latin-ext, vietnamese) | SIL Open Font License 1.1 | Google Fonts woff2 | 2026-12-17 |

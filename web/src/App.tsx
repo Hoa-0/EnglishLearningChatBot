@@ -1,0 +1,47 @@
+import type { ReactNode } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import { AppShell } from "./components/AppShell";
+import { useProfile } from "./state/profile";
+import { Grammar, Mistakes, Placement, Progress, Reading, Talk, Vocab } from "./pages/coming";
+import { Landing } from "./pages/Landing";
+import { WriteEssay } from "./pages/WriteEssay";
+import { EssayResult } from "./pages/EssayResult";
+import { Home } from "./pages/Home";
+import { Journey } from "./pages/Journey";
+import { Skills } from "./pages/Skills";
+import { History } from "./pages/History";
+import { Practice } from "./pages/Practice";
+import { About } from "./pages/About";
+
+// Trang cần hồ sơ: chưa chọn hồ sơ thì về trang đầu.
+function Private({ children }: { children: ReactNode }) {
+  const { name } = useProfile();
+  return name ? <AppShell>{children}</AppShell> : <Navigate to="/" replace />;
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/onboarding/write" element={<Private><WriteEssay kind="first" /></Private>} />
+        <Route path="/checkpoint" element={<Private><WriteEssay kind="checkpoint" /></Private>} />
+        <Route path="/essays/:id" element={<Private><EssayResult /></Private>} />
+        <Route path="/home" element={<Private><Home /></Private>} />
+        <Route path="/journey" element={<Private><Journey /></Private>} />
+        <Route path="/practice" element={<Private><Practice /></Private>} />
+        <Route path="/skills" element={<Private><Skills /></Private>} />
+        <Route path="/history" element={<Private><History /></Private>} />
+        <Route path="/grammar" element={<Private><Grammar /></Private>} />
+        <Route path="/vocab" element={<Private><Vocab /></Private>} />
+        <Route path="/reading" element={<Private><Reading /></Private>} />
+        <Route path="/talk" element={<Private><Talk /></Private>} />
+        <Route path="/mistakes" element={<Private><Mistakes /></Private>} />
+        <Route path="/progress" element={<Private><Progress /></Private>} />
+        <Route path="/placement" element={<Private><Placement /></Private>} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
