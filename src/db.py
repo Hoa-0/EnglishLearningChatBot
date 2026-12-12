@@ -96,7 +96,7 @@ CREATE TABLE IF NOT EXISTS essay_diag (
 CREATE TABLE IF NOT EXISTS chat (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id     TEXT NOT NULL,
-    page        TEXT NOT NULL CHECK (page IN ('diagnose','path','rewrite')),
+    page        TEXT NOT NULL CHECK (page IN ('diagnose','path','rewrite','tutor')),
     path_id     TEXT,
     step        INTEGER,                              -- bước lộ trình của bài tập đang hỏi
     exercise_id INTEGER REFERENCES exercise(id),
@@ -105,7 +105,10 @@ CREATE TABLE IF NOT EXISTS chat (
     kind        TEXT NOT NULL CHECK (kind IN ('explain','hint','free')),
     source      TEXT CHECK (source IN ('llm','template')),   -- câu trả lời: Qwen hay mẫu soạn sẵn
     text        TEXT NOT NULL,
-    created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+    created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+    edit_index  INTEGER,                              -- lời giải thích một lỗi của bài viết (không thuộc mạch hội thoại)
+    session_id  TEXT,                                 -- trang /tutor: phiên trò chuyện (chat_session.id)
+    meta        TEXT                                  -- JSON: ý định, tham chiếu, nguồn, lượt luyện đính kèm
 );
 CREATE INDEX IF NOT EXISTS idx_chat_user ON chat(user_id, page, id);
 
@@ -141,6 +144,7 @@ CREATE TABLE IF NOT EXISTS drill (
     pending_exercise_id INTEGER REFERENCES exercise(id),
     reviewing           INTEGER NOT NULL DEFAULT 0,
     hinted              INTEGER NOT NULL DEFAULT 0,
+    exclude_ambiguous   INTEGER NOT NULL DEFAULT 0,      -- lượt mở từ chat: bỏ trắc nghiệm có != 1 phương án đúng
     created_at          TEXT DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_drill_user ON drill(user_id);
@@ -150,6 +154,25 @@ CREATE TABLE IF NOT EXISTS profile (
     user_id    TEXT PRIMARY KEY,
     demo       INTEGER NOT NULL DEFAULT 0 CHECK (demo IN (0,1)),
     created_at TEXT DEFAULT (datetime('now'))
+);
+
+-- Trợ lý đa lượt: phiên trò chuyện chung (trang /tutor) và trí nhớ của từng mạch hội thoại. thread là khóa chuỗi
+-- path:<path_id>:<step> | essay:<essay_id> | tutor:<session_id>; focus là đối tượng đang bàn (JSON, do code giữ).
+CREATE TABLE IF NOT EXISTS chat_session (
+    id         TEXT PRIMARY KEY,
+    user_id    TEXT NOT NULL,
+    title      TEXT,
+    created_at TEXT DEFAULT (datetime('now')),
+    updated_at TEXT DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_chat_session_user ON chat_session(user_id);
+CREATE TABLE IF NOT EXISTS chat_memory (
+    thread       TEXT PRIMARY KEY,
+    user_id      TEXT NOT NULL,
+    summary      TEXT,
+    summary_upto INTEGER,
+    focus        TEXT,
+    updated_at   TEXT DEFAULT (datetime('now'))
 );
 
 -- Kho tri thức (scripts/build_kb.py ghi đè toàn bộ hai bảng này). kb_item: thẻ ngữ pháp (id grammar:K5) và bài đọc
@@ -219,12 +242,38 @@ def _migrate(con: sqlite3.Connection) -> None:
     if "path_id" not in cols:                                   # giao diện web: bài kiểm tra cuối chặng
         with con:
             con.execute("ALTER TABLE essay ADD COLUMN path_id TEXT REFERENCES path(id)")
-    cols = {r[1] for r in con.execute("PRAGMA table_info(chat)")}
-    if "edit_index" not in cols:                                # trang phân tích: giải thích một lỗi của bài viết
+    _rebuild_chat(con)
+    cols = {r[1] for r in con.execute("PRAGMA table_info(drill)")}
+    if "exclude_ambiguous" not in cols:                         # trợ lý đa lượt: luyện trong khung chat
         with con:
-            con.execute("ALTER TABLE chat ADD COLUMN edit_index INTEGER")
+            con.execute("ALTER TABLE drill ADD COLUMN exclude_ambiguous INTEGER NOT NULL DEFAULT 0")
     with con:                                                   # mỗi chặng tối đa một bài kiểm tra
         con.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_essay_checkpoint ON essay(path_id) WHERE path_id IS NOT NULL")
+
+
+def _rebuild_chat(con: sqlite3.Connection) -> None:
+    """Bảng chat tạo trước trợ lý đa lượt có CHECK page không nhận 'tutor' (SQLite không sửa được CHECK bằng ALTER)
+    và có thể thiếu cột edit_index/session_id/meta: dựng lại bảng theo lược đồ mới, chép dữ liệu, giữ id."""
+    row = con.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'chat'").fetchone()
+    if row is None or "'tutor'" in row[0]:
+        return
+    old = [r[1] for r in con.execute("PRAGMA table_info(chat)")]
+    ddl = SCHEMA[SCHEMA.index("CREATE TABLE IF NOT EXISTS chat ("):]
+    ddl = ddl[:ddl.index(");") + 2].replace("CREATE TABLE IF NOT EXISTS chat (", "CREATE TABLE chat_new (")
+    con.execute("PRAGMA foreign_keys = OFF")
+    try:
+        with con:
+            con.execute("DROP TABLE IF EXISTS chat_new")          # lần dựng trước bị ngắt giữa chừng
+            con.execute(ddl)
+            cols = ", ".join(c for c in old if c in {"id", "user_id", "page", "path_id", "step", "exercise_id",
+                                                     "essay_id", "role", "kind", "source", "text", "created_at",
+                                                     "edit_index", "session_id", "meta"})
+            con.execute(f"INSERT INTO chat_new({cols}) SELECT {cols} FROM chat")
+            con.execute("DROP TABLE chat")
+            con.execute("ALTER TABLE chat_new RENAME TO chat")
+            con.execute("CREATE INDEX IF NOT EXISTS idx_chat_user ON chat(user_id, page, id)")
+    finally:
+        con.execute("PRAGMA foreign_keys = ON")
 
 
 def migrate_split_mastery(con: sqlite3.Connection, kcs: list[dict]) -> int:

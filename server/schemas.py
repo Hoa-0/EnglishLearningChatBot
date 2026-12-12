@@ -36,9 +36,15 @@ class DecisionsIn(BaseModel):
     source: Literal["single", "bulk"] = "single"
 
 
+class TutorIn(BaseModel):
+    question: str
+    focus_index: int | None = None
+
+
 class ChatIn(BaseModel):
     context: str                      # "exercise" | "essay"
     step: int | None = None
     essay_id: int | None = None
     question: str
     intent: str | None = None
+    focus_index: int | None = None    # số lỗi người học vừa bấm "Hỏi thêm trợ lý" (1-based, như trên màn hình)

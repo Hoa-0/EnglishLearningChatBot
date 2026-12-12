@@ -49,3 +49,12 @@ def grade(exercise: dict, answer) -> bool:
         accepted = key if isinstance(key, list) else [key]
         return any(_same(picked, k, case=False) for k in accepted)
     return _same(picked, key, case=(kind == "fix"))
+
+
+def single_correct_option(exercise: dict) -> bool:
+    """Bài chọn phương án (choose, mcq4) có đúng MỘT phương án được chấm đúng không. Dạng khác: luôn True.
+    Bài có 0 hoặc ≥ 2 phương án đúng (phương án trùng nhau, khác hoa thường…) không nên đưa ra trong chat."""
+    if exercise["type"] not in ("choose", "mcq4"):
+        return True
+    options = exercise.get("options") or []
+    return sum(grade(exercise, i) for i in range(len(options))) == 1

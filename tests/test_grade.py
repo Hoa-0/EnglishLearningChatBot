@@ -90,3 +90,12 @@ def test_unknown_type_raises():
 def test_empty_answer_is_wrong():
     assert not grade(ex("fill", "have"), "   ")
     assert not grade(ex("fix", "A b c."), None)
+
+
+def test_single_correct_option():
+    from src.bank.grade import single_correct_option
+    base = {"type": "mcq4", "options": ["a", "b", "c", "d"]}
+    assert single_correct_option({**base, "answer": "b"}) is True
+    assert single_correct_option({**base, "answer": "z"}) is False                         # 0 phương án đúng
+    assert single_correct_option({**base, "options": ["a", "b", "A", "c"], "answer": "a"}) is False   # 2 đúng
+    assert single_correct_option({"type": "fix", "options": None, "answer": "Right."}) is True

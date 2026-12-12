@@ -16,6 +16,8 @@ from src.db import connect, create_schema  # noqa: E402
 # thứ tự xóa theo khóa ngoại: chat -> essay/exercise; attempt -> path, drill; essay.path_id -> path
 _SQL = {
     "chat": "FROM chat WHERE user_id IN ({q})",
+    "chat_session": "FROM chat_session WHERE user_id IN ({q})",
+    "chat_memory": "FROM chat_memory WHERE user_id IN ({q})",
     "attempt": "FROM attempt WHERE user_id IN ({q})",
     "drill": "FROM drill WHERE user_id IN ({q})",
     "edit_decision": "FROM edit_decision WHERE essay_id IN (SELECT id FROM essay WHERE user_id IN ({q}))",

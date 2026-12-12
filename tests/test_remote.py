@@ -97,7 +97,7 @@ def test_http_scorer_returns_all_criteria_and_thresholds(server):
 
 def test_api_key_header_and_health(server):
     assert HttpScorer(server + "/secure", api_key=KEY).health() == {"deberta": True, "qwen": True}
-    with pytest.raises(RuntimeError, match="Không gọi được"):
+    with pytest.raises(RuntimeError, match="HTTP 401"):
         HttpCorrector(server + "/secure", api_key="sai")(["He go home."])
 
 
@@ -123,3 +123,71 @@ def test_serve_from_config_reads_env(monkeypatch):
     monkeypatch.setenv("TLCN_SERVE_KEY", "k")
     s = serve_from_config({"serve": {"url": "", "timeout": 5}})
     assert s.url == "http://x.example" and s.corrector.headers["X-API-Key"] == "k"
+
+
+# --- lỗi phản hồi của máy phục vụ (HttpChat) ------------------------------------------------
+class _Resp:
+    def __init__(self, data: bytes):
+        self.data = data
+
+    def read(self):
+        return self.data
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def _fake_urlopen(monkeypatch, result):
+    import urllib.request
+
+    def fake(req, timeout=None):
+        if isinstance(result, BaseException):
+            raise result
+        return _Resp(result)
+    monkeypatch.setattr(urllib.request, "urlopen", fake)
+
+
+def _chat():
+    from src.diagnosis.remote import HttpChat
+    return HttpChat("http://serve.test", timeout=1)
+
+
+MSGS = [{"role": "user", "content": "hi"}]
+
+
+def test_http_error_detail_in_message(monkeypatch):
+    import io
+    import urllib.error
+    err = urllib.error.HTTPError("http://serve.test/chat", 503, "Service Unavailable", {},
+                                 io.BytesIO(json.dumps({"detail": "Qwen không được nạp"}).encode()))
+    _fake_urlopen(monkeypatch, err)
+    with pytest.raises(RuntimeError) as e:
+        _chat()(MSGS)
+    assert "503" in str(e.value) and "Qwen không được nạp" in str(e.value)
+
+
+def test_invalid_json_raises_runtime(monkeypatch):
+    _fake_urlopen(monkeypatch, b"<html>not json")
+    with pytest.raises(RuntimeError):
+        _chat()(MSGS)
+
+
+def test_non_utf8_raises_runtime(monkeypatch):
+    _fake_urlopen(monkeypatch, b"\xff\xfe\x00bad")
+    with pytest.raises(RuntimeError):
+        _chat()(MSGS)
+
+
+def test_timeout_raises_runtime(monkeypatch):
+    import socket
+    _fake_urlopen(monkeypatch, socket.timeout("timed out"))
+    with pytest.raises(RuntimeError):
+        _chat()(MSGS)
+
+
+def test_chat_strips_think(monkeypatch):
+    _fake_urlopen(monkeypatch, json.dumps({"reply": "<think>x\ny</think>\nĐáp"}).encode())
+    assert _chat()(MSGS) == "Đáp"

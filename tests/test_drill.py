@@ -141,3 +141,27 @@ def test_start_reports_resumed_drill(con):
     d1 = DrillSession.start(con, "Lan", "K5", bank(con), CFG)
     assert not d1.resumed
     assert DrillSession.start(con, "Lan", "K3", bank(con), CFG).resumed
+
+
+def _mcq_k12(con):
+    """K12 chỉ có 2 bài trắc nghiệm: bài mơ hồ (2 phương án đúng) ở đúng độ khó = mastery, bài thường ở xa."""
+    m = get_mastery(con, "Lan")["K12"]
+    con.executemany("INSERT INTO exercise(kc,type,prompt,options,answer,difficulty,source) VALUES (?,?,?,?,?,?,?)",
+                    [("K12", "mcq4", "ambiguous", json.dumps(["x", "y", "X", "z"]), json.dumps("x"), m, "{}"),
+                     ("K12", "mcq4", "clear", json.dumps(["x", "y", "w", "z"]), json.dumps("y"),
+                      0.0 if m > 0.5 else 1.0, "{}")])
+    con.commit()
+
+
+def test_drill_excludes_ambiguous_when_flag(con):
+    _mcq_k12(con)
+    d = DrillSession.start(con, "Lan", "K12", exclude_ambiguous=True)
+    assert d.current()["exercise"]["prompt"] == "clear"
+    assert con.execute("SELECT exclude_ambiguous FROM drill WHERE id = ?", (d.id,)).fetchone()[0] == 1
+
+
+def test_drill_default_unchanged(con):
+    _mcq_k12(con)
+    d = DrillSession.start(con, "Lan", "K12")
+    assert con.execute("SELECT exclude_ambiguous FROM drill WHERE id = ?", (d.id,)).fetchone()[0] == 0
+    assert d.current()["exercise"]["prompt"] == "ambiguous"

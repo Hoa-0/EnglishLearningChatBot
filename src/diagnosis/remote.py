@@ -11,10 +11,14 @@ adapter GEC).
 Khóa API (tùy chọn) gửi trong header X-API-Key. Dùng urllib của thư viện chuẩn, không thêm thư viện.
 """
 import json
+import re
 import urllib.error
 import urllib.request
 
 from src.config import load_criteria
+
+
+THINK = re.compile(r"^\s*<think>.*?</think>\s*", re.S)
 
 
 class _Client:
@@ -29,11 +33,25 @@ class _Client:
         data = None if payload is None else json.dumps(payload).encode("utf-8")
         req = urllib.request.Request(self.base + path, data=data, headers=self.headers,
                                      method="GET" if payload is None else "POST")
+        url = self.base + path
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as r:
-                return json.loads(r.read().decode("utf-8"))
+                raw = r.read()
+        except urllib.error.HTTPError as e:
+            try:
+                body = e.read().decode("utf-8", errors="replace")
+                detail = json.loads(body).get("detail", body)
+            except (ValueError, AttributeError, OSError):
+                detail = ""
+            raise RuntimeError(f"Máy phục vụ báo lỗi HTTP {e.code} tại {url}: {str(detail)[:500]}") from e
         except (urllib.error.URLError, OSError, TimeoutError) as e:
-            raise RuntimeError(f"Không gọi được máy phục vụ tại {self.base + path}: {e}") from e
+            raise RuntimeError(f"Không gọi được máy phục vụ tại {url}: {e}") from e
+        try:
+            return json.loads(raw.decode("utf-8"))
+        except UnicodeDecodeError as e:
+            raise RuntimeError(f"Máy phục vụ trả dữ liệu không phải UTF-8 tại {url}") from e
+        except json.JSONDecodeError as e:
+            raise RuntimeError(f"Máy phục vụ trả dữ liệu không phải JSON tại {url}: {raw[:200]!r}") from e
 
     def health(self) -> dict:
         return self._call("/health")
@@ -87,6 +105,8 @@ class HttpChat(_Client):
         if not messages:
             raise ValueError("Cần ít nhất một tin nhắn")
         reply = self._call("/chat", {"messages": messages, "max_new_tokens": int(max_new_tokens)}).get("reply")
+        if isinstance(reply, str):
+            reply = THINK.sub("", reply)          # phòng mô hình có chế độ suy nghĩ
         if not isinstance(reply, str) or not reply.strip():
             raise RuntimeError("Máy phục vụ trả lời rỗng")
         return reply.strip()

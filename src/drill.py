@@ -10,6 +10,7 @@ import json
 import random
 import sqlite3
 
+from src.bank.grade import single_correct_option
 from src.bkt.store import get_mastery, load_exercise, submit_attempt
 from src.config import load_settings
 from src.planner.path import ExerciseBank
@@ -27,6 +28,18 @@ def _feedback(con: sqlite3.Connection, row) -> dict:
             "hinted": bool(row["hinted"]), "exercise": load_exercise(con, row["exercise_id"])}
 
 
+def ambiguous_ids(con: sqlite3.Connection, kc: str) -> set[int]:
+    """Bài trắc nghiệm của KC có 0 hoặc ≥ 2 phương án được chấm đúng."""
+    out = set()
+    for r in con.execute("SELECT id, type, options, answer FROM exercise WHERE kc = ? AND type IN ('choose','mcq4')",
+                         (kc,)):
+        ex = {"type": r["type"], "options": json.loads(r["options"]) if r["options"] else None,
+              "answer": json.loads(r["answer"])}
+        if not single_correct_option(ex):
+            out.add(r["id"])
+    return out
+
+
 class DrillSession:
     def __init__(self, con, row, bank: ExerciseBank | None = None, settings: dict | None = None):
         self.con, self.cfg = con, settings or load_settings()
@@ -35,6 +48,7 @@ class DrillSession:
         self.status, self.step, self.k, self.seed = row["status"], row["step"], row["k"], row["seed"]
         self.pending = row["pending_exercise_id"]
         self.reviewing, self.hinted = bool(row["reviewing"]), bool(row["hinted"])
+        self.exclude_ambiguous = bool(row["exclude_ambiguous"])
         self.resumed = False                     # start() trả lượt cũ đang mở (có thể khác KC được yêu cầu)
 
     @property
@@ -50,7 +64,7 @@ class DrillSession:
         return cls(con, row, bank, settings) if row else None
 
     @classmethod
-    def start(cls, con, user_id, kc, bank=None, settings=None) -> "DrillSession":
+    def start(cls, con, user_id, kc, bank=None, settings=None, exclude_ambiguous: bool = False) -> "DrillSession":
         existing = cls.load(con, user_id, bank, settings)
         if existing and existing.status == "active":
             existing.resumed = True
@@ -64,8 +78,10 @@ class DrillSession:
         n = con.execute("SELECT COUNT(*) FROM drill WHERE user_id = ?", (user_id,)).fetchone()[0]
         drill_id = f"{user_id}-d{n + 1}"
         with con:
-            con.execute("INSERT INTO drill(id, user_id, kc, status, step, k, seed) VALUES (?,?,?,?,?,?,?)",
-                        (drill_id, user_id, kc, "active", 0, int(cfg["analysis"]["drill_length"]), 0))
+            con.execute("INSERT INTO drill(id, user_id, kc, status, step, k, seed, exclude_ambiguous) "
+                        "VALUES (?,?,?,?,?,?,?,?)",
+                        (drill_id, user_id, kc, "active", 0, int(cfg["analysis"]["drill_length"]), 0,
+                         int(exclude_ambiguous)))
         s = cls(con, con.execute("SELECT * FROM drill WHERE id = ?", (drill_id,)).fetchone(), bank, cfg)
         s._advance()
         return s
@@ -120,6 +136,8 @@ class DrillSession:
         mastery = get_mastery(self.con, self.user_id)
         rng = random.Random(f"{self.seed}:{self.id}:{self.step + 1}")
         seen = {**_seen(self.con, self.user_id), **_reserved(self.con, self.user_id)}
+        if self.exclude_ambiguous:                       # coi như đã làm rất lâu: chỉ chọn khi không còn bài nào khác
+            seen.update({i: 10**12 for i in ambiguous_ids(self.con, self.kc)})
         ex = self.bank.pick(self.kc, mastery.get(self.kc, 0.5), seen, rng)
         if ex is None:
             self.status, self.pending = "done", None

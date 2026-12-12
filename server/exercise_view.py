@@ -80,7 +80,8 @@ def review_view(con: sqlite3.Connection, session, fb: dict, ui: dict, settings: 
 
 
 def chat_msg(m: dict) -> dict:
-    return {"id": m["id"], "role": m["role"], "kind": m["kind"], "text": m["text"], "source": m["source"]}
+    return {"id": m["id"], "role": m["role"], "kind": m["kind"], "text": m["text"], "source": m["source"],
+            "meta": m.get("meta")}
 
 
 def feedback_for_step(con: sqlite3.Connection, session, step: int) -> dict | None:
