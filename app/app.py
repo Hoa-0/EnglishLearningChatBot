@@ -400,9 +400,13 @@ def page_tutor():
         st.rerun()
 
     if active_id not in known_ids:
-        active_id = create_chat_session(con, user)
+        # Mở lại phiên gần nhất khi quay lại trang; chỉ tạo phiên mới nếu người học chưa có lịch sử.
+        if sessions:
+            active_id = sessions[0]["id"]
+        else:
+            active_id = create_chat_session(con, user)
+            sessions = list_chat_sessions(con, user)
         st.session_state[state_key] = active_id
-        sessions = list_chat_sessions(con, user)
 
     if sessions:
         selected_id = st.selectbox(
