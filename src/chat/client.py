@@ -26,7 +26,12 @@ class HttpTutor:
         )
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as response:
-                result = json.loads(response.read().decode("utf-8"))
+                raw = response.read().decode("utf-8")
+                result = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise RuntimeError("Máy phục vụ trả về JSON không hợp lệ cho /chat") from exc
+        except UnicodeDecodeError as exc:
+            raise RuntimeError("Máy phục vụ trả về nội dung không phải UTF-8 cho /chat") from exc
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")[:500]
             raise RuntimeError(f"Máy phục vụ từ chối yêu cầu /chat ({exc.code}): {detail}") from exc
