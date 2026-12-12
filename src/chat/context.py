@@ -6,8 +6,6 @@ ngữ cảnh của chế độ giải thích một lượt làm bài đã hoàn 
 import json
 import sqlite3
 
-from src.config import load_kcs
-
 
 def build_learning_context(
     con: sqlite3.Connection, user_id: str, intent: str = "question"
@@ -24,25 +22,29 @@ def build_learning_context(
         row = dict(essay)
         score_keys = ("cohesion", "syntax", "vocabulary", "phraseology", "grammar", "conventions")
         context["latest_essay"] = {
+            "round": row.get("round"),
             "prompt": row.get("prompt"),
             "word_count": row.get("word_count"),
             "scores": {key: row.get(key) for key in score_keys},
             "text_excerpt": (row.get("text") or "")[:2500],
         }
-        diag_row = con.execute(
-            "SELECT data FROM essay_diag WHERE essay_id = ?", (row["id"],)
-        ).fetchone()
-        if diag_row:
-            diag = json.loads(diag_row["data"])
-            edits = []
-            for edit in (diag.get("edits") or [])[:12]:
-                edits.append({key: edit.get(key) for key in
-                              ("sentence", "kc", "type", "orig", "correction")})
-            context["diagnosis"] = {
-                "error_counts_by_kc": diag.get("counts", {}),
-                "errors": edits,
-                "word_count": diag.get("n_words"),
-            }
+
+    # Giữ chẩn đoán của bài có chẩn đoán gần nhất kể cả khi người học đã nộp bài viết lại.
+    diag_row = con.execute(
+        "SELECT d.data FROM essay_diag d JOIN essay e ON e.id = d.essay_id "
+        "WHERE e.user_id = ? ORDER BY e.id DESC LIMIT 1", (user_id,)
+    ).fetchone()
+    if diag_row:
+        diag = json.loads(diag_row["data"])
+        edits = []
+        for edit in (diag.get("edits") or [])[:12]:
+            edits.append({key: edit.get(key) for key in
+                          ("sentence", "kc", "type", "orig", "correction")})
+        context["diagnosis"] = {
+            "error_counts_by_kc": diag.get("counts", {}),
+            "errors": edits,
+            "word_count": diag.get("n_words"),
+        }
 
     mastery_rows = con.execute(
         "SELECT m.kc, m.p, k.name, k.cefr, k.description "
