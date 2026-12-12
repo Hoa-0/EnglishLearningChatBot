@@ -18,6 +18,17 @@ export interface Meta {
   kcs: SkillCard[];
   ui: UiConfig;
   serve: { configured: boolean; url: string | null };
+  analysis: { stats_help: Record<string, string>; cefr_test: CefrTest | null; drill_length: number };
+}
+
+export interface CefrTest { within_interval: number; n: number; exact?: number; within_one?: number; mean_width?: number;
+                            baseline_exact?: number; baseline_within_one?: number }
+export interface Cefr { label: string; low: string; high: string }
+export interface EssayStats { words: number; sentences: number; avg_sentence_len: number; mattr: number | null }
+export interface Analysis {
+  stats: EssayStats; levels: Record<string, string>; strengths: string[]; weaknesses: string[];
+  errors: null | { per_100_words: number; by_group: { key: string; n: number }[]; top_kcs: { kc: string; n: number }[] };
+  cefr: Cefr | null; cefr_test: { within_interval: number; n: number } | null;
 }
 
 export interface Me {
@@ -35,7 +46,7 @@ export type Decision = "accept" | "ignore" | null;
 export interface Correction {
   index: number; char_start: number; char_end: number; js_start: number; js_end: number; orig: string; correction: string; kc: string | null;
   type: string; label: string; criterion: string | null; group: string; severity: "error" | "suggestion";
-  precision: number | null; decision: Decision;
+  precision: number | null; decision: Decision; cause: string | null; practice_available: boolean;
 }
 export interface Corrections {
   edits: Correction[]; groups: { key: string; label: string }[];
@@ -53,7 +64,9 @@ export interface EssayResult {
   compare: { previous_essay_id: number | null; before: Scores; after: Scores; e_p: number | null;
              goal_criteria: string[]; stage_index: number } | null;
   serve_error: string | null;
+  analysis: Analysis;
   tech: {
+    cefr: null | { probs: Record<string, number>; model: string; test: CefrTest | null };
     scores_raw: Scores; threshold: number; error_margin: number;
     diag: null | { adjusted: string[]; counts: Record<string, number>; mastery_deberta: Scores; mastery: Scores;
                    precision: Record<string, number>; n_words: number; seconds: number; alpha: number;
@@ -97,6 +110,23 @@ export interface Review {
   suggestions: Suggestion[]; is_last: boolean;
   tech: PlannerTech & { before: number; after: number; hint_weight: number;
                         bkt: { learn: number; slip: number; guess: Record<string, number> } };
+}
+
+export interface ReviewCore {
+  exercise_id: number; step: number; correct: boolean; type: ExerciseType; type_label: string; prompt: string;
+  options: string[] | null; your_answer: string | null; key: string; skill: SkillCard;
+  mastery: Review["mastery"]; hinted: boolean; hint_weight: number; bkt_note: string | null; is_last: boolean;
+  suggestions?: Suggestion[];
+  tech: { kc: string; before: number; after: number; hint_weight: number; bkt: Review["tech"]["bkt"] };
+}
+
+export interface DrillQuestion extends Omit<Question, "tech"> { tech: { kc: string; difficulty: number; mastery: number | null } }
+export interface DrillReview extends ReviewCore { explain: string; tech: ReviewCore["tech"] & { difficulty: number } }
+export interface DrillCurrent {
+  mode: "question" | "review" | "done" | "none"; kc: string | null; skill: SkillCard | null;
+  question: DrillQuestion | null; review: DrillReview | null; progress: { step: number; k: number };
+  summary: null | { kc: string; n: number; correct: number; before: number | null; after: number | null; skill: SkillCard;
+                    level_before: Level | null; level_after: Level | null };
 }
 
 export interface ChatMsg { id: number; role: "user" | "assistant"; kind: "explain" | "hint" | "free"; text: string; source: "llm" | "template" | null }

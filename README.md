@@ -20,6 +20,7 @@ Mỗi vòng học gồm năm bước:
 | Planner | KnowLP theo luật (P/S/D-Agent) và KnowLP-G theo lợi ích kỳ vọng (mặc định: `planner.policy: knowlp_g`). |
 | Mô phỏng | Người học giả lập với BKT; so sánh chính sách ngẫu nhiên, thứ tự cố định, KnowLP, KnowLP-G và PPO. |
 | Chẩn đoán lỗi | Qwen3-4B-Instruct + LoRA sửa câu. Trên W&I dev: F0.5 0,540 ở mức sửa, 0,656 ở mức phát hiện. |
+| Phân tích bài viết | Ước lượng CEFR dạng khoảng (hồi quy thứ bậc trên điểm DeBERTa, huấn luyện bằng nhãn người chấm W&I 2024), mô tả chất lượng từng mặt, thống kê, tóm tắt lỗi, giải thích từng lỗi, luyện thêm theo kỹ năng. |
 | Giao diện | Ứng dụng web React (TypeScript, Vite) gọi API FastAPI: viết bài → kết quả chẩn đoán → hành trình luyện theo chặng (10 bài + bài viết kiểm tra) → trợ lý giải thích; chế độ chi tiết kỹ thuật cho lúc bảo vệ; khung cho các kỹ năng sắp có (ngữ pháp, từ vựng, đọc hiểu, giao tiếp). |
 
 ## Cấu trúc thư mục
@@ -29,7 +30,8 @@ server/                    API FastAPI bọc phần lõi (main.py, deps.py, rout
 web/                       giao diện React + TypeScript (Vite); bản build ở web/dist do FastAPI phục vụ
 config/
   settings.yaml            mọi tham số: θ, τ, BKT, planner, mô phỏng, RL, chẩn đoán, máy phục vụ
-  kc.yaml                  14 KC (mã, tên, tiêu chí, cấp CEFR, nhãn ERRANT)
+  kc.yaml                  14 KC (mã, tên, tiêu chí, cấp CEFR, nhãn ERRANT, nguyên nhân lỗi, ví dụ giải thích)
+  analysis.yaml            câu mô tả mức điểm từng tiêu chí, chú giải số thống kê
   edges.yaml               cạnh tiên quyết và cặp tương đồng
 src/
   config.py, db.py         đọc cấu hình; lược đồ SQLite
@@ -39,6 +41,8 @@ src/
   bkt/                     cập nhật BKT, lưu kết quả làm bài
   planner/                 chọn mục tiêu, P/S/D-Agent, KnowLP-G, phiên học, chỉ số E_p
   diagnosis/               gán lỗi theo KC bằng ERRANT, đánh giá GEC, client gọi máy phục vụ
+  analysis/                thống kê bài viết, điểm mạnh/yếu, tóm tắt lỗi; mô hình ước lượng CEFR
+  drill.py                 luyện thêm theo kỹ năng (ngoài chặng)
   sim/                     người học giả lập và bộ chạy mô phỏng
   rl/                      môi trường Gymnasium cho PPO
 scripts/                   các bước xử lý dữ liệu, chạy thí nghiệm, công cụ dòng lệnh
@@ -97,7 +101,7 @@ Chỉ cần khi muốn sinh lại kho bài hoặc huấn luyện lại mô hình
 
 > `data/curated/` đã được soát và sửa tay, kể cả nhãn KC. Đừng chạy lại `extract_model_paragraphs.py`: script này ghi đè `data/curated/model_paragraphs.yaml`. `fetch_bissonnette.py` thì bỏ qua các trang đã có, nên không cần chạy lại.
 
-**1. Dữ liệu gốc** đã có trong `data/raw/`. W&I 2024 và NUCLE không nằm trong repo; pipeline không dùng hai bộ này. Kiểm tra:
+**1. Dữ liệu gốc** đã có trong `data/raw/`. W&I 2024 và NUCLE không nằm trong repo; NUCLE không dùng, W&I 2024 chỉ dùng để huấn luyện mô hình ước lượng CEFR (bước 6). Kiểm tra:
 
 ```powershell
 python scripts/check_data.py
@@ -139,6 +143,15 @@ python scripts/build_gec_pairs.py            # data/processed/gec/train.jsonl, d
 python scripts/eval_gec.py --pred data/processed/gec/dev_pred.jsonl --detection
 ```
 
+**6. Mô hình ước lượng CEFR (tùy chọn).** Cần W&I 2024 trong `data/raw/write-and-improve-corpus-2024-v2/`. Chấm DeBERTa trên máy các bài có nhãn người chấm (khoảng 3.400 bài, vài giờ trên CPU; chạy lại thì tiếp tục chỗ dở), rồi huấn luyện:
+
+```powershell
+python scripts/score_wi2024.py       # đệm data/processed/cefr/scores.csv
+python scripts/train_cefr.py         # models/cefr/cefr_v1.json, báo cáo data/processed/cefr/report.json
+```
+
+Mô hình và đặc trưng dẫn xuất từ dữ liệu Cambridge nên không đưa lên git. Thiếu mô hình thì trang kết quả không hiện mục CEFR.
+
 ## Chạy ứng dụng
 
 Cần Node.js (đã thử Node 26, npm 11) để build giao diện **một lần**:
@@ -175,6 +188,24 @@ Việc chạy một lần khi bật máy phục vụ (Colab/Kaggle):
 python scripts/check_error_highlights.py --serve   # 20 bài W&I dev: soát .local/error_highlight_check/index.html (không --serve: dùng chỉnh sửa vàng W&I)
 python scripts/bench_correct.py                 # thời gian sửa bài 250 từ -> data/processed/correction_speed.json
 Copy-Item data/app.db data/demo.db -Force; python scripts/seed_demo.py --db data/demo.db --stages 3 --serve   # hồ sơ mẫu có tô lỗi, chạy offline hôm demo
+```
+
+### Phân tích bài viết và luyện thêm
+
+Trang kết quả mở đầu bằng ước lượng trình độ viết theo CEFR, luôn dạng khoảng (ví dụ "khoảng B1 (A2+ – B1+)": đoạn nấc ngắn nhất có tổng xác suất ≥ `analysis.cefr_interval_mass`), kèm tỉ lệ bài thử nghiệm có cấp thật nằm trong khoảng. Tiếp theo:
+- câu mô tả mức của từng mặt (`config/analysis.yaml`), điểm mạnh và chỗ cần luyện;
+- số liệu: số từ, số câu, từ mỗi câu, độ đa dạng từ vựng (MATTR, cửa sổ `analysis.mattr_window`);
+- khi có chẩn đoán: số lỗi trên 100 từ và ba kỹ năng nhiều lỗi nhất.
+
+Thẻ lỗi có nguyên nhân thường gặp của kỹ năng và nút **Giải thích**: câu mẫu (chỗ sửa, quy tắc, nguyên nhân) trước, lời Qwen sau có nhãn riêng; lời giải thích lưu lại nên bấm lần sau không gọi mô hình nữa.
+
+Nút **Luyện thêm** (thẻ lỗi, tóm tắt lỗi, thẻ kỹ năng) mở một lượt `analysis.drill_length` bài của kỹ năng đó ở trang `/drill`. Lượt luyện thêm cập nhật mức nắm vững như bài trong chặng nhưng không thuộc chặng (bảng `drill`, `attempt.drill_id`), không có trợ lý hội thoại; sau khi nộp hiện đáp án và lời giải thích mẫu.
+
+Đánh giá lời giải thích từng lỗi (cần máy phục vụ, chấm tay 40 mẫu):
+
+```powershell
+python scripts/eval_essay_explain.py --serve       # .local/essay_explain_eval/explain.csv: chấm cột correct = 1/0
+python scripts/eval_essay_explain.py --summarize
 ```
 
 ### Hồ sơ mẫu cho demo

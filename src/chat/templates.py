@@ -25,6 +25,17 @@ def explain(ctx: dict) -> str:
     return "\n\n".join(lines)
 
 
+def explain_essay(ctx: dict) -> str:
+    """Giải thích một lỗi trên bài viết bằng dữ kiện có sẵn: chỗ sửa, quy tắc và nguyên nhân thường gặp của KC."""
+    lines = [f"Chỗ sửa: {_change(ctx['orig'], ctx['correction'])}", f"Câu sau khi sửa: {_q(ctx['corrected_sentence'])}"]
+    if ctx.get("kc"):
+        lines.append(f"Quy tắc — {ctx['label']}: {ctx['rule']}")
+        lines.append(f"Nguyên nhân thường gặp: {ctx['cause']}")
+    else:
+        lines.append("Chỉnh sửa này không thuộc kỹ năng nào trong lộ trình; mô hình đề xuất để câu tự nhiên hơn.")
+    return "\n\n".join(lines)
+
+
 def _change(a: str, b: str) -> str:
     if not a:
         return f"thêm {_q(b)}"

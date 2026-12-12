@@ -240,3 +240,44 @@ def test_old_db_gets_hinted_column(tmp_path):
     create_schema(c)
     create_schema(c)                                                        # chạy lại không lỗi
     assert c.execute("SELECT hinted FROM attempt").fetchone()[0] == 0
+
+
+# --- Giải thích từng lỗi trên bài viết ----------------------------------------------------
+def _essay_edit_ctx(kc="K4"):
+    from src.chat.context import essay_edit_context
+    return essay_edit_context(sentence="She go to school by bus.", orig="go", correction="goes",
+                              corrected_sentence="She goes to school by bus.", kc=kc)
+
+
+def test_essay_edit_template_has_change_rule_and_cause():
+    ctx = _essay_edit_ctx()
+    k4 = {k["code"]: k for k in load_kcs()}["K4"]
+    text = templates.explain_essay(ctx)
+    assert "“go” → “goes”" in text and k4["rule"] in text and k4["cause_vi"] in text
+
+
+def test_essay_edit_template_without_kc():
+    text = templates.explain_essay(_essay_edit_ctx(kc=None))
+    assert "“go” → “goes”" in text and "Quy tắc" not in text
+
+
+def test_explain_essay_llm_after_label_and_gets_example():
+    seen = []
+
+    def llm(msgs, **kw):
+        seen.append(msgs)
+        return "Vì chủ ngữ She là số ít."
+    text, src = ChatBot(llm=llm, cfg=CFG).explain_essay(_essay_edit_ctx())
+    assert src == "llm" and text.index(LLM_LABEL) < text.index("Vì chủ ngữ")
+    assert text.startswith(templates.explain_essay(_essay_edit_ctx()))
+    joined = "\n".join(m["content"] for m in seen[0])
+    k4 = {k["code"]: k for k in load_kcs()}["K4"]
+    assert k4["explain_example"]["explanation"] in joined and "She goes to school by bus." in joined
+
+
+def test_explain_essay_falls_back_to_template_on_error():
+    def boom(msgs, **kw):
+        raise RuntimeError("down")
+    bot = ChatBot(llm=boom, cfg=CFG)
+    text, src = bot.explain_essay(_essay_edit_ctx())
+    assert src == "template" and text == templates.explain_essay(_essay_edit_ctx()) and bot.last_error

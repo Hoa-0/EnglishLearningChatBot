@@ -207,3 +207,25 @@ def essay_text(ctx: dict, max_edits: int = 15) -> str:
 def normalize(s: str) -> str:
     s = s.lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     return re.sub(r"\s+", " ", re.sub(r"[\"'.,!?;:()«»*`]", " ", s)).strip()
+
+
+# --- một lỗi trong bài viết ----------------------------------------------------------------
+def essay_edit_context(sentence: str, orig: str, correction: str, corrected_sentence: str, kc: str | None,
+                       kcs: dict | None = None) -> dict:
+    """Ngữ cảnh giải thích một chỉnh sửa trên bài viết: câu gốc, chỗ sửa, câu đã sửa, quy tắc và nguyên nhân của KC
+    (kc None: chỉnh sửa không thuộc kỹ năng nào — chỉ có chỗ sửa)."""
+    k = (kcs or kc_info()).get(kc) if kc else None
+    return {"sentence": sentence, "orig": orig, "correction": correction, "corrected_sentence": corrected_sentence,
+            "kc": kc if k else None, "kc_name": k["name"] if k else None, "label": (k.get("label_vi") or k["name"]) if k else None,
+            "rule": k.get("rule", "") if k else "", "cause": k.get("cause_vi", "") if k else "",
+            "example": k.get("explain_example") if k else None}
+
+
+def essay_edit_text(ctx: dict) -> str:
+    lines = [f"Câu của người học: {ctx['sentence']}",
+             f"Chỗ sửa: '{ctx['orig'] or '∅'}' → '{ctx['correction'] or '∅'}'",
+             f"Câu sau khi sửa: {ctx['corrected_sentence']}"]
+    if ctx["kc"]:
+        lines += [f"Kỹ năng (KC): {ctx['kc']} {ctx['kc_name']}", f"Quy tắc: {ctx['rule']}",
+                  f"Nguyên nhân thường gặp: {ctx['cause']}"]
+    return "\n".join(lines)

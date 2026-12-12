@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import type { ChatMsg, Review } from "../api/types";
+import type { ChatMsg, ReviewCore } from "../api/types";
 import { AssistantText } from "./ChatDrawer";
 import { Button } from "./Button";
 import { SkillMeter } from "./SkillMeter";
@@ -11,7 +11,7 @@ function trimRepeat(text: string) {
   return text.split(/\n\s*\n/).filter((p) => !/^(Bạn trả lời|Đáp án đúng)\s*:/.test(p.trim())).join("\n\n");
 }
 
-function KeyText({ review }: { review: Review }) {
+function KeyText({ review }: { review: ReviewCore }) {
   // Bài sửa câu: tô các từ của đáp án khác câu sai (chỗ sửa).
   if (review.type === "fix" && !review.key.includes("\n")) {
     return <span lang="en">{diffWords(review.prompt, review.key).map((w, i) => <span key={i}>{i > 0 && " "}{w.changed ? <ins className="good">{w.text}</ins> : w.text}</span>)}</span>;
@@ -20,9 +20,10 @@ function KeyText({ review }: { review: Review }) {
 }
 
 // Khung phản hồi trượt lên sau khi nộp: đúng/sai, đáp án, giải thích (câu mẫu trước, lời Qwen sau có nhãn),
-// thay đổi nấc kỹ năng, câu hỏi gợi ý cho trợ lý, nút sang bài sau.
-export function FeedbackSheet({ review, explain, onNext, onAsk, busy }:
-  { review: Review; explain: ChatMsg | null; onNext: () => void; onAsk: (s: { label: string; intent: string }) => void; busy: boolean }) {
+// thay đổi nấc kỹ năng, câu hỏi gợi ý cho trợ lý (nếu có), nút sang bài sau.
+export function FeedbackSheet({ review, explain, onNext, onAsk, busy, lastLabel = "Xem tổng kết chặng" }:
+  { review: ReviewCore; explain: ChatMsg | null; onNext: () => void; onAsk?: (s: { label: string; intent: string }) => void;
+    busy: boolean; lastLabel?: string }) {
   const reduce = useReducedMotion();
   const ok = review.correct;
   const m = review.mastery;
@@ -51,7 +52,7 @@ export function FeedbackSheet({ review, explain, onNext, onAsk, busy }:
               <span className={`small change ${m.change}`}>{change}</span>
               {review.bkt_note && <span className="muted xs">{review.bkt_note}</span>}
             </div>
-            {review.suggestions.length > 0 && (
+            {onAsk && review.suggestions && review.suggestions.length > 0 && (
               <div className="stack" style={{ gap: 8 }}>
                 <span className="muted small">Hỏi trợ lý</span>
                 <div className="chips">{review.suggestions.map((s) => <button key={s.intent} className="chip" onClick={() => onAsk(s)}>{s.label}</button>)}</div>
@@ -68,7 +69,7 @@ export function FeedbackSheet({ review, explain, onNext, onAsk, busy }:
           </dl>
         </TechPanel>
         <div className="sheet-foot">
-          <Button variant="primary" size="lg" onClick={onNext} disabled={busy}>{review.is_last ? "Xem tổng kết chặng" : "Câu tiếp theo →"}</Button>
+          <Button variant="primary" size="lg" onClick={onNext} disabled={busy}>{review.is_last ? lastLabel : "Câu tiếp theo →"}</Button>
         </div>
       </div>
     </motion.section>

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useApi } from "../api/useApi";
+import type { Meta } from "../api/types";
 import { AppShell, Logo, TechSwitch } from "../components/AppShell";
 import { Card } from "../components/Card";
 import { Markdown } from "../components/Markdown";
@@ -19,6 +20,8 @@ const LOOP = [
 
 function Body() {
   const { data } = useApi<{ sources_md: string; instruction: string }>("/about");
+  const meta = useApi<Meta>("/meta");
+  const cefr = meta.data?.analysis.cefr_test ?? null;
   return (
     <div className="stack-lg about">
       <div className="page-head">
@@ -42,7 +45,7 @@ function Body() {
           <li><b>Lời giải thích của mô hình có thể sai.</b> Khi chấm tay 40 lời giải thích, 62,5% đúng hoàn toàn — vì vậy câu mẫu soạn từ dữ liệu luôn hiện trước, lời mô hình hiện sau và có nhãn riêng.</li>
           <li><b>Không có máy phục vụ thì không tìm lỗi theo câu.</b> Khi đó điểm vẫn được chấm trên máy này và trợ lý dùng câu trả lời mẫu.</li>
           <li><b>Thuật toán chọn bài được đánh giá bằng mô phỏng</b> dùng chính đồ thị kỹ năng của nó, nên kết quả thiên vị thuật toán; chưa có thử nghiệm với người học thật.</li>
-          <li><b>Chưa hiện cấp CEFR</b> cho tới khi có mô hình ước lượng cấp đã được đánh giá.</li>
+          <li><b>Cấp CEFR là ước lượng dạng khoảng</b>, suy ra từ điểm sáu mặt bằng một mô hình huấn luyện trên bài có người chấm (Write &amp; Improve 2024).{cefr && <> Khi thử trên {cefr.n} bài từ 150 từ, cấp thật nằm trong khoảng ước lượng ở {Math.round(cefr.within_interval * 100)}% số bài{cefr.exact !== undefined && <>; đoán trúng đúng nấc ở {Math.round(cefr.exact * 100)}%</>}.</>} Không thay cho bài thi.</li>
         </ul>
       </Card>
       <TechPanel title="Cấu hình đang chạy">

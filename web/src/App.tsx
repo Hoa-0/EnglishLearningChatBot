@@ -11,6 +11,7 @@ import { Journey } from "./pages/Journey";
 import { Skills } from "./pages/Skills";
 import { History } from "./pages/History";
 import { Practice } from "./pages/Practice";
+import { Drill } from "./pages/Drill";
 import { About } from "./pages/About";
 
 // Trang cần hồ sơ: chưa chọn hồ sơ thì về trang đầu.
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="/home" element={<Private><Home /></Private>} />
         <Route path="/journey" element={<Private><Journey /></Private>} />
         <Route path="/practice" element={<Private><Practice /></Private>} />
+        <Route path="/drill" element={<Private><Drill /></Private>} />
         <Route path="/skills" element={<Private><Skills /></Private>} />
         <Route path="/history" element={<Private><History /></Private>} />
         <Route path="/grammar" element={<Private><Grammar /></Private>} />

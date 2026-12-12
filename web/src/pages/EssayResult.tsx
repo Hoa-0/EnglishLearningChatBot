@@ -7,14 +7,17 @@ import { Button } from "../components/Button";
 import { Card } from "../components/Card";
 import { CompareScores } from "../components/CompareScores";
 import { Pill } from "../components/Pill";
-import { ScoreBar } from "../components/ScoreBar";
+import { CefrBadge, CefrProbs } from "../components/CefrBadge";
+import { ErrorOverview } from "../components/ErrorOverview";
+import { QualityPanel, StrengthsWeaknesses } from "../components/QualityPanel";
+import { StatsRow } from "../components/StatsRow";
 import { SentenceMarks } from "../components/SentenceMarks";
 import { EssayHighlighter } from "../components/EssayHighlighter";
 import { SkillCard } from "../components/SkillCard";
 import { ErrorState, Loading } from "../components/States";
 import { TechPanel, f2, f3 } from "../components/TechPanel";
 import { ChatDrawer } from "../components/ChatDrawer";
-import { critLabel, useAppData } from "../state/app";
+import { useAppData } from "../state/app";
 
 const KIND = { diagnostic: "Bài chẩn đoán", checkpoint: "Bài kiểm tra", rewrite_legacy: "Bài viết lại" } as const;
 
@@ -64,6 +67,7 @@ export function EssayResult() {
           </div>
           <h1>{e.summary || "Kết quả bài viết"}</h1>
           <p className="meta">Đề: {e.prompt ?? "—"}, {e.word_count} từ, ngày {date}</p>
+          {e.analysis.cefr && <CefrBadge cefr={e.analysis.cefr} test={e.analysis.cefr_test} />}
         </div>
         <div className="row">
           <Button variant="ghost" onClick={() => setChat(true)}>Hỏi trợ lý về bài này</Button>
@@ -82,24 +86,30 @@ export function EssayResult() {
       )}
 
       <div className="grid-2" style={{ alignItems: "start" }}>
-        <Card className="sticky-card" title="Điểm sáu mặt của bài viết" aside={<span className="muted xs">thang 1–5, ước lượng</span>}>
-          <div className="stack">
-            {crits.map((c) => (
-              <ScoreBar key={c} name={critLabel(meta, c)} value={e.scores[c].value} label={e.scores[c].label} level={e.scores[c].level}
-                threshold={e.tech.threshold} goal={e.goal_criteria.includes(c)} />
-            ))}
-            <p className="muted xs">Vạch đậm là ngưỡng {e.tech.threshold.toString().replace(".", ",")}: thấp hơn ngưỡng thì nên luyện.</p>
-          </div>
+        <Card title="Chất lượng bài viết theo sáu mặt" aside={<span className="muted xs">thang 1–5, ước lượng</span>}>
+          <QualityPanel essay={e} meta={meta} />
         </Card>
-        <Card title="Kỹ năng nên luyện" aside={<span className="muted xs">{e.goal_kcs.length} kỹ năng</span>}>
-          {e.goal_kcs.length === 0 ? <p className="muted">Các kỹ năng của phần mục tiêu đều đã vững.</p> : (
-            <div className="stack">
-              {e.goal_kcs.slice(0, 4).map((k) => <SkillCard key={k.code} skill={k} errors={e.sentences ? k.errors : undefined} />)}
-              {e.goal_kcs.length > 4 && <p className="muted small">và {e.goal_kcs.length - 4} kỹ năng khác trong cùng phần.</p>}
-            </div>
+        <div className="stack">
+          <Card title="Điểm mạnh và chỗ cần luyện"><StrengthsWeaknesses essay={e} meta={meta} /></Card>
+          {e.analysis.errors && (
+            <Card title="Lỗi trong bài" aside={<span className="muted xs">chỉ tính lỗi mô hình khá chắc</span>}>
+              <ErrorOverview errors={e.analysis.errors} meta={meta} />
+            </Card>
           )}
-        </Card>
+          <Card title="Số liệu bài viết"><StatsRow stats={e.analysis.stats} help={meta.analysis.stats_help} /></Card>
+        </div>
       </div>
+
+      <Card title="Kỹ năng nên luyện" aside={<span className="muted xs">{e.goal_kcs.length} kỹ năng</span>}>
+        {e.goal_kcs.length === 0 ? <p className="muted">Các kỹ năng của phần mục tiêu đều đã vững.</p> : (
+          <div className="stack">
+            <div className="grid-2">
+              {e.goal_kcs.slice(0, 4).map((k) => <SkillCard key={k.code} skill={k} errors={e.sentences ? k.errors : undefined} practice />)}
+            </div>
+            {e.goal_kcs.length > 4 && <p className="muted small">và {e.goal_kcs.length - 4} kỹ năng khác trong cùng phần.</p>}
+          </div>
+        )}
+      </Card>
 
       <Card title={e.corrections ? "Sửa lỗi trong bài" : "Bài viết của bạn"}>
         {e.corrections ? <EssayHighlighter essay={e} onAsk={(q) => { setAsk(q); setChat(true); }} /> : <SentenceMarks essay={e} />}
@@ -115,6 +125,13 @@ export function EssayResult() {
               <dt>sai số (MCRMSE)</dt><dd>±{margin}</dd>
               {e.compare && <><dt>E_p chặng</dt><dd>{f3(e.compare.e_p)}</dd></>}
             </dl>
+            {e.tech.cefr && e.analysis.cefr && (
+              <div style={{ marginTop: 12 }}>
+                <p>CEFR ({e.tech.cefr.model}): hồi quy thứ bậc trên 6 điểm + độ dài câu + MATTR; khoảng = đoạn nấc ngắn nhất có tổng xác suất ≥ 0,8.
+                  {e.tech.cefr.test && <> Thử nghiệm (bài ≥ 150 từ, n = {e.tech.cefr.test.n}): đúng nấc {f2(e.tech.cefr.test.exact)}, ±1 nấc {f2(e.tech.cefr.test.within_one)}, trong khoảng {f2(e.tech.cefr.test.within_interval)}, rộng TB {f2(e.tech.cefr.test.mean_width)} nấc; mốc đoán nấc phổ biến {f2(e.tech.cefr.test.baseline_exact)}.</>}</p>
+                <CefrProbs probs={e.tech.cefr.probs} low={e.analysis.cefr.low} high={e.analysis.cefr.high} />
+              </div>
+            )}
             <p style={{ marginTop: 10 }}>Mục tiêu: tiêu chí &lt; ngưỡng (không có thì 2 tiêu chí thấp nhất); kỹ năng mục tiêu: KC thuộc tiêu chí đó có mastery &lt; θ = 0,75.</p>
           </div>
           <div>
