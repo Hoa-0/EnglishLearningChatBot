@@ -9,7 +9,7 @@ def test_init_db(tmp_path):
     assert con.execute("SELECT COUNT(*) FROM kc").fetchone()[0] == 14
     assert con.execute("SELECT COUNT(*) FROM kc_edge").fetchone()[0] == 15
     tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-    assert {"kc", "kc_edge", "exercise", "essay", "attempt", "mastery"} <= tables
+    assert {"kc", "kc_edge", "exercise", "essay", "attempt", "mastery", "chat_session", "chat_message"} <= tables
     # chạy lại không nhân đôi dữ liệu
     load_graph(con, load_kcs(), load_edges())
     assert con.execute("SELECT COUNT(*) FROM kc_edge").fetchone()[0] == 15
