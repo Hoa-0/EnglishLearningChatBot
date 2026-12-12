@@ -72,3 +72,20 @@ def test_kc_display_fields_present():
     for b, lab in (("score_bands", "score_labels"), ("mastery_bands", "mastery_labels")):
         assert ui[b] == sorted(ui[b]) and len(ui[lab]) == len(ui[b]) + 1
     assert ui["essay_min_words"] < ui["essay_max_words"] < ui["essay_hard_max_words"]
+
+
+# --- Nội dung trang phân tích ------------------------------------------------------------
+def test_analysis_content_present():
+    from src.config import load_analysis, load_criteria, load_kcs, load_settings
+    kcs = load_kcs()
+    assert len(kcs) == 14
+    for k in kcs:
+        assert k["cause_vi"].strip(), k["code"]
+        ex = k["explain_example"]
+        assert set(ex) == {"wrong", "right", "explanation"}, k["code"]
+        assert all(str(v).strip() for v in ex.values()), k["code"]
+    levels = load_analysis()["levels"]
+    assert set(levels) == set(load_criteria())
+    assert all(len(v) == 3 and all(s.strip() for s in v) for v in levels.values())
+    assert set(load_settings()["analysis"]) == {"cefr_interval_mass", "cefr_min_words_train",
+                                                "drill_length", "mattr_window"}

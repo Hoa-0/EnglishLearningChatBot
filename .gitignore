@@ -37,3 +37,7 @@ web/*.tsbuildinfo
 
 # Tài liệu thiết kế, kế hoạch (chỉ giữ trên máy)
 docs/superpowers/
+
+# Mô hình và đặc trưng CEFR (dẫn xuất từ dữ liệu Cambridge, không công bố)
+models/cefr/
+data/processed/cefr/

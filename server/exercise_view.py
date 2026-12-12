@@ -51,12 +51,11 @@ def feedback_context(con: sqlite3.Connection, session, fb: dict) -> dict:
                             example=example_for_kc(con, ex["kc"], ex["id"], seed=f"{session.path_id}:{fb['step']}"))
 
 
-def review_view(con: sqlite3.Connection, session, fb: dict, ui: dict, settings: dict) -> dict:
+def review_base(fb: dict, ui: dict, settings: dict, is_last: bool) -> dict:
+    """Phần chung của màn kết quả sau khi nộp (bài trong chặng và bài luyện thêm)."""
     ex = fb["exercise"]
     before, after = fb["before"], fb["after"]
     delta = after - before
-    hint_weight = settings["chat"]["hint_weight"]
-    ctx = feedback_context(con, session, fb)
     return {"exercise_id": fb["exercise_id"], "step": fb["step"], "correct": fb["correct"], "type": ex["type"],
             "type_label": TYPE_VI[ex["type"]], "prompt": ex["prompt"], "options": ex["options"],
             "your_answer": format_answer(ex, fb["answer"]), "key": format_key(ex),
@@ -64,11 +63,18 @@ def review_view(con: sqlite3.Connection, session, fb: dict, ui: dict, settings: 
             "mastery": {"before": before, "after": after, "delta": delta,
                         "change": mastery_change(before, after, ui),
                         "level_before": mastery_level(before, ui), "level_after": mastery_level(after, ui)},
-            "hinted": fb["hinted"], "hint_weight": hint_weight,
+            "hinted": fb["hinted"], "hint_weight": settings["chat"]["hint_weight"],
             "bkt_note": ("Mức nắm vững vẫn tăng nhẹ dù trả lời sai: mỗi lần luyện cũng là một cơ hội học."
                          if not fb["correct"] and delta > 0 else None),
+            "is_last": is_last}
+
+
+def review_view(con: sqlite3.Connection, session, fb: dict, ui: dict, settings: dict) -> dict:
+    before, after = fb["before"], fb["after"]
+    hint_weight = settings["chat"]["hint_weight"]
+    ctx = feedback_context(con, session, fb)
+    return {**review_base(fb, ui, settings, session.status == "done"),
             "suggestions": [{"label": lab, "intent": it} for lab, it in exercise_suggestions(ctx)],
-            "is_last": session.status == "done",
             "tech": {**_tech(session, fb["kc"], fb["agent"], fb["difficulty"], before), "before": before,
                      "after": after, "bkt": settings["bkt"], "hint_weight": hint_weight}}
 

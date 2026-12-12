@@ -90,3 +90,8 @@ def db_path() -> Path:
         return ROOT / load_settings()["db_path"]
     p = Path(override)
     return p if p.is_absolute() else ROOT / p
+
+
+def load_analysis() -> dict:
+    """Câu chữ trang phân tích: mô tả nấc điểm từng tiêu chí, chú giải số thống kê."""
+    return _load("analysis.yaml")

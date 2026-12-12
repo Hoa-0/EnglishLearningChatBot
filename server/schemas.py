@@ -23,6 +23,14 @@ class DecisionItem(BaseModel):
     decision: Literal["accept", "ignore"] | None
 
 
+class DrillIn(BaseModel):
+    kc: str
+
+
+class ExplainIn(BaseModel):
+    index: int
+
+
 class DecisionsIn(BaseModel):
     decisions: list[DecisionItem]
     source: Literal["single", "bulk"] = "single"

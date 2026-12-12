@@ -2,6 +2,7 @@
 với bài đầu chặng (bài kiểm tra), và khối `tech` cho chế độ chi tiết kỹ thuật."""
 import sqlite3
 
+from server.analysis import analysis_block, practice_kcs
 from server.corrections import corrections_view
 from server.labels import CRIT_VI, card, kcs_by_code
 from src import journey
@@ -54,6 +55,12 @@ def essay_result(con: sqlite3.Connection, row, settings: dict, serve_error: str 
     goal_crit, goal_kcs = select_goals(scores, mastery, settings=settings) if mastery else ([], [])
     diag = load_diag(con, row["id"])
     corrections = corrections_view(con, row, diag, settings)
+    if corrections:
+        kcs, practice = kcs_by_code(), practice_kcs(con)
+        for e in corrections["edits"]:
+            e["cause"] = kcs[e["kc"]].get("cause_vi") if e["kc"] else None
+            e["practice_available"] = bool(e["kc"]) and e["kc"] in practice
+    analysis, tech_cefr = analysis_block(row["text"], scores, goal_crit, corrections, settings)
     diag = load_diag(con, row["id"])                     # có thể vừa được dựng lại chỉnh sửa (bài cũ)
     counts = (diag or {}).get("counts_display") or (diag or {}).get("counts", {})
     compare = None
@@ -77,6 +84,6 @@ def essay_result(con: sqlite3.Connection, row, settings: dict, serve_error: str 
             "goal_criteria": goal_crit,
             "goal_kcs": [{**card(k, mastery.get(k), ui), "errors": int(counts.get(k, 0))} for k in goal_kcs],
             "sentences": sentences_view(row["text"], diag, ui), "corrections": corrections,
-            "compare": compare, "serve_error": serve_error,
+            "compare": compare, "serve_error": serve_error, "analysis": analysis,
             "tech": {"scores_raw": scores, "threshold": threshold, "error_margin": ui["error_margin"],
-                     "diag": tech_diag}}
+                     "diag": tech_diag, "cefr": tech_cefr}}

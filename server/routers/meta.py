@@ -3,11 +3,12 @@ import sqlite3
 
 from fastapi import APIRouter, Depends
 
+from server.analysis import cefr_model
 from server.deps import get_con, get_serve, get_settings, get_user, prompts
 from server.labels import CRIT_VI, card
 from src import journey
 from src.bkt.store import get_mastery
-from src.config import ROOT, load_criteria, load_kcs
+from src.config import ROOT, load_analysis, load_criteria, load_kcs
 from src.prompts import INSTRUCTION
 from src.ui_labels import mastery_level
 
@@ -23,7 +24,15 @@ def meta(settings: dict = Depends(get_settings), serve=Depends(get_serve)):
             "criteria": [{"code": c, "label": CRIT_VI[c]} for c in load_criteria()],
             "kcs": [card(k["code"], None, ui) for k in load_kcs()],
             "ui": ui,
-            "serve": {"configured": serve is not None, "url": serve.url if serve else None}}
+            "serve": {"configured": serve is not None, "url": serve.url if serve else None},
+            "analysis": {"stats_help": load_analysis()["stats_help"], "cefr_test": cefr_test(),
+                         "drill_length": settings["analysis"]["drill_length"]}}
+
+
+def cefr_test() -> dict | None:
+    """Số liệu thử nghiệm của mô hình CEFR trên bài >= 150 từ (trang Giới thiệu, chú thích ước lượng)."""
+    m = cefr_model()
+    return m.test if m else None
 
 
 def _is_demo(con: sqlite3.Connection, user: str) -> bool:

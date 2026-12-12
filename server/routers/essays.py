@@ -3,13 +3,17 @@ import sqlite3
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from server.deps import get_con, get_scorer, get_serve, get_settings, get_user
+from server.analysis import edit_context
+from server.deps import get_bot, get_con, get_scorer, get_serve, get_settings, get_user
 from server.essay_view import essay_kind, essay_result, scores_of
 from server.corrections import MODES, corrected_text, corrections_view, load_decisions, reset_decisions, save_decisions
 from server.locks import user_lock
-from server.schemas import DecisionsIn, EssayIn
+from server.labels import kcs_by_code
+from server.schemas import DecisionsIn, EssayIn, ExplainIn
 from src import journey
 from src.bkt.store import load_diag, save_diagnosis
+from src.chat import store as chat_store
+from src.chat import templates
 from src.diagnosis.service import diagnose_essay
 
 router = APIRouter(prefix="/api/essays")
@@ -126,3 +130,37 @@ def get_corrected(essay_id: int, mode: str = "accepted", user: str = Depends(get
     row = _row(con, essay_id, user)
     view = _view_or_409(con, row, settings)
     return {"text": corrected_text(row["text"], view, load_decisions(con, essay_id), mode)}
+
+
+@router.post("/{essay_id}/explain")
+def post_explain(essay_id: int, body: ExplainIn, user: str = Depends(get_user),
+                 con: sqlite3.Connection = Depends(get_con), settings: dict = Depends(get_settings),
+                 bot=Depends(get_bot)):
+    """Giải thích một lỗi đang hiển thị. Lời giải thích lưu lại (bảng chat, edit_index): bấm lại không gọi Qwen nữa."""
+    with user_lock(user):
+        row = _row(con, essay_id, user)
+        view = _view_or_409(con, row, settings)
+        edit = next((e for e in view["edits"] if e["index"] == body.index), None)
+        if edit is None:
+            raise HTTPException(422, "Chỉ số chỉnh sửa không hợp lệ.")
+        saved = chat_store.edit_explanation(con, user, essay_id, body.index)
+    if saved and (saved["source"] == "llm" or bot.llm is None):   # câu mẫu đã lưu: thử lại Qwen khi đã có máy
+        return saved
+    ctx = edit_context(row["text"], edit, kcs_by_code())
+    try:                                                      # gọi Qwen ngoài khóa: không chặn thao tác khác
+        text, source = bot.explain_essay(ctx)
+    except Exception:                                         # trợ lý lỗi bất ngờ: câu mẫu
+        text, source = templates.explain_essay(ctx), "template"
+    with user_lock(user):
+        saved = chat_store.edit_explanation(con, user, essay_id, body.index)
+        if saved and source == "llm" and saved["source"] == "template":   # thay câu mẫu cũ bằng lời Qwen
+            con.execute("DELETE FROM chat WHERE user_id = ? AND essay_id = ? AND edit_index = ?",
+                        (user, essay_id, body.index))
+            con.commit()
+            saved = None
+        if saved:                                             # hai lần bấm cùng lúc: giữ bản lưu trước
+            return saved
+        page = "rewrite" if essay_kind(row) == "checkpoint" else "diagnose"
+        chat_store.add_message(con, user, page, "assistant", "explain", text, source=source, essay_id=essay_id,
+                               edit_index=body.index)
+    return {"text": text, "source": source}

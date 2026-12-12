@@ -82,3 +82,15 @@ def test_about_returns_sources(client):
     assert r.status_code == 200
     d = r.json()
     assert "ELLIPSE" in d["sources_md"] and d["instruction"]
+
+
+def test_meta_analysis_help_and_cefr_test(client, monkeypatch, tmp_path):
+    import server.analysis as an
+    monkeypatch.setattr(an, "CEFR_PATH", tmp_path / "missing.json")
+    d = client.get("/api/meta").json()["analysis"]
+    assert d["cefr_test"] is None and d["stats_help"]["mattr"] and d["drill_length"] == 5
+    p = tmp_path / "m.json"
+    p.write_text('{"mean": [0], "std": [1], "w": [0], "cuts": [0], "test": {"within_interval": 0.8, "n": 10, '
+                 '"exact": 0.4}}', encoding="utf-8")
+    monkeypatch.setattr(an, "CEFR_PATH", p)
+    assert client.get("/api/meta").json()["analysis"]["cefr_test"]["exact"] == 0.4

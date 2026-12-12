@@ -128,6 +128,23 @@ CREATE TABLE IF NOT EXISTS edit_decision (
     PRIMARY KEY (essay_id, edit_index)
 );
 
+-- Luyện thêm theo kỹ năng: một lượt vài bài của MỘT KC, ngoài chặng (không đổi journey.phase). Bài đã làm nằm ở
+-- attempt (drill_id); cập nhật mastery như bài luyện trong chặng.
+CREATE TABLE IF NOT EXISTS drill (
+    id                  TEXT PRIMARY KEY,
+    user_id             TEXT NOT NULL,
+    kc                  TEXT NOT NULL REFERENCES kc(code),
+    status              TEXT NOT NULL CHECK (status IN ('active','done')),
+    step                INTEGER NOT NULL DEFAULT 0,
+    k                   INTEGER NOT NULL,
+    seed                INTEGER NOT NULL DEFAULT 0,
+    pending_exercise_id INTEGER REFERENCES exercise(id),
+    reviewing           INTEGER NOT NULL DEFAULT 0,
+    hinted              INTEGER NOT NULL DEFAULT 0,
+    created_at          TEXT DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_drill_user ON drill(user_id);
+
 -- Giao diện web: hồ sơ người dùng; demo = 1 với hồ sơ mẫu (người học giả lập, scripts/seed_demo.py).
 CREATE TABLE IF NOT EXISTS profile (
     user_id    TEXT PRIMARY KEY,
@@ -156,10 +173,17 @@ def _migrate(con: sqlite3.Connection) -> None:
     if "hinted" not in cols:                                    # MR6
         with con:
             con.execute("ALTER TABLE attempt ADD COLUMN hinted INTEGER NOT NULL DEFAULT 0 CHECK (hinted IN (0,1))")
+    if "drill_id" not in cols:                                  # luyện thêm theo kỹ năng
+        with con:
+            con.execute("ALTER TABLE attempt ADD COLUMN drill_id TEXT REFERENCES drill(id)")
     cols = {r[1] for r in con.execute("PRAGMA table_info(essay)")}
     if "path_id" not in cols:                                   # giao diện web: bài kiểm tra cuối chặng
         with con:
             con.execute("ALTER TABLE essay ADD COLUMN path_id TEXT REFERENCES path(id)")
+    cols = {r[1] for r in con.execute("PRAGMA table_info(chat)")}
+    if "edit_index" not in cols:                                # trang phân tích: giải thích một lỗi của bài viết
+        with con:
+            con.execute("ALTER TABLE chat ADD COLUMN edit_index INTEGER")
     with con:                                                   # mỗi chặng tối đa một bài kiểm tra
         con.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_essay_checkpoint ON essay(path_id) WHERE path_id IS NOT NULL")
 
