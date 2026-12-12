@@ -77,3 +77,32 @@ def test_answer_leak_guard_matches_short_and_full_answers():
     assert answer_leaks("The correct word is goes.", "goes")
     assert answer_leaks("The corrected sentence is she goes to school.", "She goes to school.")
     assert not answer_leaks("Please go ahead and check the sentence.", "goes")
+
+
+def test_latest_diagnosis_remains_available_after_rewrite(tutor_db):
+    con, _ = tutor_db
+    score_columns = "cohesion,syntax,vocabulary,phraseology,grammar,conventions"
+    values = (3.0, 3.1, 3.2, 3.3, 2.8, 3.4)
+    with con:
+        first = con.execute(
+            f"INSERT INTO essay(user_id,round,prompt,text,word_count,{score_columns}) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            ("u", 1, "First essay", "I has a book.", 4, *values),
+        ).lastrowid
+        con.execute(
+            f"INSERT INTO essay(user_id,round,prompt,text,word_count,{score_columns}) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            ("u", 2, "Rewrite", "I have a book.", 4, *values),
+        )
+        con.execute(
+            "INSERT INTO essay_diag(essay_id,data) VALUES (?,?)",
+            (first, json.dumps({
+                "counts": {"K4": 1}, "n_words": 4,
+                "edits": [{"sentence": 0, "kc": "K4", "type": "VERB:SVA",
+                           "orig": "has", "correction": "have"}],
+            })),
+        )
+    context = build_learning_context(con, "u", intent="explain")
+    assert context["latest_essay"]["round"] == 2
+    assert context["diagnosis"]["error_counts_by_kc"] == {"K4": 1}
+    assert context["diagnosis"]["errors"][0]["correction"] == "have"
