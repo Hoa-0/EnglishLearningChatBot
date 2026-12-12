@@ -36,6 +36,9 @@ def answer_leaks(reply: str, expected) -> bool:
         candidate = _normalise(value)
         if not candidate:
             continue
+        # Bỏ qua đáp án một/two ký tự (ví dụ "a", "to") vì dễ trùng từ chức năng trong lời giải thích.
+        if len(candidate.replace("'", "")) < 3:
+            continue
         if len(candidate.split()) <= 2:
             pattern = r"(?<![\w])" + re.escape(candidate) + r"(?![\w])"
             if re.search(pattern, output):
