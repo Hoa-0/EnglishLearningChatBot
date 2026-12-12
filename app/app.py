@@ -21,6 +21,7 @@ from src.chat.context import build_learning_context  # noqa: E402
 from src.chat.fallback import fallback_reply  # noqa: E402
 from src.chat.store import (create_chat_session, get_chat_messages, list_chat_sessions,
                             save_chat_message)  # noqa: E402
+from src.chat.safety import answer_leaks, pending_answer  # noqa: E402
 from src.config import db_path, load_criteria, load_kcs, load_settings  # noqa: E402
 from src.db import connect, create_schema  # noqa: E402
 from src.diagnosis.service import diagnose_essay, serve_from_config  # noqa: E402
@@ -472,6 +473,10 @@ def page_tutor():
                 st.warning(f"Không gọi được Qwen ({exc}). Hệ thống dùng phản hồi dự phòng.")
         if not answer:
             answer = fallback_reply(question, intent, context)
+        if intent == "hint" and answer_leaks(answer, pending_answer(con, user)):
+            st.warning("Đã thay phản hồi vì phát hiện nội dung có thể tiết lộ đáp án bài tập.")
+            answer = fallback_reply(question, intent, context)
+            source = "fallback"
         save_chat_message(
             con, user, active_id, "assistant", answer, intent=intent, source=source,
             context_json=json.dumps(context, ensure_ascii=False),
