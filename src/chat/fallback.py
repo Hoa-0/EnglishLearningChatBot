@@ -38,8 +38,13 @@ def fallback_reply(message: str, intent: str, context: dict) -> str:
         if weak:
             lines = [f"- {x['kc']} {x['name']} (mastery {x['mastery']:.2f}, CEFR {x['cefr']}): {x['description']}"
                      for x in weak[:3]]
-            return "Theo dữ liệu mastery hiện tại, bạn nên ưu tiên ôn:\n" + "\n".join(lines) + \
-                "\nHãy bắt đầu từ KC có mastery thấp nhất, sau đó làm lại bài tập và theo dõi mức thay đổi."
+            reply = "Theo dữ liệu mastery hiện tại, bạn nên ưu tiên ôn:\n" + "\n".join(lines)
+            if exercise:
+                reply += (
+                    f"\n\nLộ trình đang đề xuất bài ở {exercise.get('kc')}: "
+                    f"{exercise.get('prompt')}"
+                )
+            return reply + "\nHãy làm bài được đề xuất rồi theo dõi mức mastery sau khi hoàn thành."
 
     return (
         "Mình đã nhận được câu hỏi. Tuy nhiên, máy phục vụ Qwen chưa được cấu hình nên hiện chỉ có thể "
