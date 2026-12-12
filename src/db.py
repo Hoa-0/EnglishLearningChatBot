@@ -97,6 +97,28 @@ CREATE TABLE IF NOT EXISTS mastery (
     updated_at TEXT NOT NULL DEFAULT (datetime('now')),
     PRIMARY KEY (user_id, kc)
 );
+-- Hội thoại gia sư AI: nhiều phiên cho mỗi người học, lưu được sau khi tải lại ứng dụng.
+CREATE TABLE IF NOT EXISTS chat_session (
+    id         TEXT PRIMARY KEY,
+    user_id    TEXT NOT NULL,
+    title      TEXT NOT NULL DEFAULT 'Cuộc trò chuyện mới',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_chat_session_user ON chat_session(user_id, updated_at);
+
+CREATE TABLE IF NOT EXISTS chat_message (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id   TEXT NOT NULL REFERENCES chat_session(id) ON DELETE CASCADE,
+    role         TEXT NOT NULL CHECK (role IN ('user','assistant')),
+    content      TEXT NOT NULL,
+    intent       TEXT,
+    source       TEXT,
+    context_json TEXT,
+    created_at   TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_chat_message_session ON chat_message(session_id, id);
+
 """
 
 
