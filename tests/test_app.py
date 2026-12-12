@@ -83,7 +83,7 @@ def test_sidebar_shows_db_path(db):
 
 def test_no_errors_on_any_page_for_new_user(db):
     at = app()
-    for page in ["1. Viết bài", "2. Chẩn đoán", "3. Lộ trình", "4. Viết lại", "Nguồn"]:
+    for page in ["1. Viết bài", "2. Chẩn đoán", "3. Lộ trình", "4. Viết lại", "5. Gia sư AI", "Nguồn"]:
         at.sidebar.radio[0].set_value(page).run()
         assert not at.exception, page
 
