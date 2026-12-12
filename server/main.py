@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from server.routers import chat, drills, essays, journey, meta, skills, tech
+from server.routers import chat, drills, essays, journey, kb, meta, skills, tech
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "web" / "dist"
@@ -23,7 +23,7 @@ def create_app(db_path: str | None = None) -> FastAPI:
     if os.environ.get("TLCN_DEV") == "1":
         app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                            allow_methods=["*"], allow_headers=["*"])
-    for r in (meta, essays, journey, drills, chat, skills, tech):
+    for r in (meta, essays, journey, drills, chat, skills, tech, kb):
         app.include_router(r.router)
     if (DIST / "index.html").exists():
         _mount_spa(app)

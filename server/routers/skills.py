@@ -7,6 +7,7 @@ from server.deps import get_con, get_settings, get_user
 from server.labels import CRIT_VI, card
 from src.bkt.store import get_mastery, load_diag
 from src.config import load_criteria, load_kcs
+from src.kb.store import reviewed_kcs
 
 router = APIRouter(prefix="/api/skills")
 RECENT = 10          # số lần làm gần nhất để tính tỉ lệ đúng
@@ -29,6 +30,7 @@ def skills(user: str = Depends(get_user), con: sqlite3.Connection = Depends(get_
     for e in (load_diag(con, row[0]) or {}).get("edits", []) if row else []:
         if e.get("kc") and len(errors.setdefault(e["kc"], [])) < MAX_ERRORS:
             errors[e["kc"]].append({"orig": e["orig"], "correction": e["correction"]})
+    cards = reviewed_kcs(con)
     groups = []
     for c in load_criteria():
         items = []
@@ -37,6 +39,6 @@ def skills(user: str = Depends(get_user), con: sqlite3.Connection = Depends(get_
             recent = a[:RECENT]
             items.append({**card(k["code"], mastery.get(k["code"]), ui), "p": mastery.get(k["code"]),
                           "attempts": len(a), "recent_accuracy": sum(recent) / len(recent) if recent else None,
-                          "recent_errors": errors.get(k["code"], [])})
+                          "recent_errors": errors.get(k["code"], []), "grammar_card": k["code"] in cards})
         groups.append({"criterion": c, "label": CRIT_VI[c], "skills": items})
     return {"groups": groups}

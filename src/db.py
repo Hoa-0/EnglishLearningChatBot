@@ -151,6 +151,45 @@ CREATE TABLE IF NOT EXISTS profile (
     demo       INTEGER NOT NULL DEFAULT 0 CHECK (demo IN (0,1)),
     created_at TEXT DEFAULT (datetime('now'))
 );
+
+-- Kho tri thức (scripts/build_kb.py ghi đè toàn bộ hai bảng này). kb_item: thẻ ngữ pháp (id grammar:K5) và bài đọc
+-- (id reading:ose:...), body là JSON theo loại; reviewed = người dùng đã kiểm tay (thẻ chưa kiểm bị ẩn).
+CREATE TABLE IF NOT EXISTS kb_item (
+    id                TEXT PRIMARY KEY,
+    kind              TEXT NOT NULL CHECK (kind IN ('grammar','reading')),
+    title             TEXT NOT NULL,
+    body              TEXT NOT NULL,
+    cefr              TEXT,
+    kc                TEXT REFERENCES kc(code),
+    source            TEXT NOT NULL,
+    license           TEXT NOT NULL,
+    machine_generated INTEGER NOT NULL DEFAULT 0 CHECK (machine_generated IN (0,1)),
+    reviewed          INTEGER NOT NULL DEFAULT 0 CHECK (reviewed IN (0,1))
+);
+
+-- Từ vựng NGSL: cấp theo CEFR-J/Octanove; nghĩa tiếng Việt do Qwen dịch (meaning_vi_source = 'qwen') hoặc người
+-- dùng sửa ('manual'); meaning_vi_reviewed = đã kiểm tay. pos, cefr_by_pos, forms là JSON.
+CREATE TABLE IF NOT EXISTS vocab (
+    word                TEXT PRIMARY KEY,
+    rank                INTEGER,
+    pos                 TEXT NOT NULL DEFAULT '[]',
+    cefr                TEXT,
+    cefr_by_pos         TEXT NOT NULL DEFAULT '[]',
+    definition_en       TEXT,
+    example_en          TEXT,
+    meaning_vi          TEXT,
+    meaning_vi_source   TEXT CHECK (meaning_vi_source IN ('qwen','manual')),
+    meaning_vi_reviewed INTEGER NOT NULL DEFAULT 0 CHECK (meaning_vi_reviewed IN (0,1)),
+    forms               TEXT NOT NULL DEFAULT '[]',
+    source              TEXT NOT NULL,
+    license             TEXT NOT NULL
+);
+
+-- Dấu phiên bản của kho tri thức (key 'built_at', ghi mỗi lần build_kb): server dựng lại chỉ mục tìm kiếm khi đổi.
+CREATE TABLE IF NOT EXISTS kb_meta (
+    key   TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
 """
 
 
