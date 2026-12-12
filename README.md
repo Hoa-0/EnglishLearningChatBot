@@ -21,7 +21,8 @@ Mỗi vòng học gồm năm bước:
 | Mô phỏng | Người học giả lập với BKT; so sánh chính sách ngẫu nhiên, thứ tự cố định, KnowLP, KnowLP-G và PPO. |
 | Chẩn đoán lỗi | Qwen3-4B-Instruct + LoRA sửa câu. Trên W&I dev: F0.5 0,540 ở mức sửa, 0,656 ở mức phát hiện. |
 | Phân tích bài viết | Ước lượng CEFR dạng khoảng (hồi quy thứ bậc trên điểm DeBERTa, huấn luyện bằng nhãn người chấm W&I 2024), mô tả chất lượng từng mặt, thống kê, tóm tắt lỗi, giải thích từng lỗi, luyện thêm theo kỹ năng. |
-| Giao diện | Ứng dụng web React (TypeScript, Vite) gọi API FastAPI: viết bài → kết quả chẩn đoán → hành trình luyện theo chặng (10 bài + bài viết kiểm tra) → trợ lý giải thích; chế độ chi tiết kỹ thuật cho lúc bảo vệ; khung cho các kỹ năng sắp có (ngữ pháp, từ vựng, đọc hiểu, giao tiếp). |
+| Kho tri thức | Thẻ ngữ pháp cho 14 KC (người dùng kiểm tay), 2.809 từ NGSL có cấp CEFR-J và nghĩa tiếng Việt (Qwen dịch, gắn nhãn), 567 bài đọc OneStopEnglish A2–B2; tìm kiếm BM25 tự viết (gõ tiếng Việt có/không dấu hoặc tiếng Anh). |
+| Giao diện | Ứng dụng web React (TypeScript, Vite) gọi API FastAPI: viết bài → kết quả chẩn đoán → hành trình luyện theo chặng (10 bài + bài viết kiểm tra) → trợ lý giải thích; trang Ngữ pháp và Từ vựng có tìm kiếm; chế độ chi tiết kỹ thuật cho lúc bảo vệ; khung cho các kỹ năng sắp có (đọc hiểu, giao tiếp). |
 
 ## Cấu trúc thư mục
 
@@ -43,6 +44,7 @@ src/
   diagnosis/               gán lỗi theo KC bằng ERRANT, đánh giá GEC, client gọi máy phục vụ
   analysis/                thống kê bài viết, điểm mạnh/yếu, tóm tắt lỗi; mô hình ước lượng CEFR
   drill.py                 luyện thêm theo kỹ năng (ngoài chặng)
+  kb/                      kho tri thức: đọc nguồn (xlsx bằng thư viện chuẩn), thẻ ngữ pháp, bảng kb_item/vocab, BM25
   sim/                     người học giả lập và bộ chạy mô phỏng
   rl/                      môi trường Gymnasium cho PPO
 scripts/                   các bước xử lý dữ liệu, chạy thí nghiệm, công cụ dòng lệnh
@@ -53,7 +55,7 @@ notebooks/
 tests/                     pytest
 data/
   raw/                     dữ liệu gốc: W&I+LOCNESS, FCE, ELLIPSE, giáo trình (HTML, PDF)
-  curated/                 bài chọn tay từ giáo trình (YAML)
+  curated/                 bài chọn tay từ giáo trình (YAML); grammar_cards.yaml (thẻ ngữ pháp), kb_eval_questions.yaml (50 câu đánh giá tìm kiếm)
   processed/               kho bài tập, dữ liệu GEC, kết quả các thí nghiệm
   app.db                   KHÔNG có trên git, dựng lại bằng init_db.py + load_bank.py
 models/                    deberta_final/, qwen_gec_kaggle/ (adapter LoRA), ppo*/ (file lớn lưu bằng Git LFS)
@@ -152,6 +154,13 @@ python scripts/train_cefr.py         # models/cefr/cefr_v1.json, báo cáo data/
 
 Mô hình và đặc trưng dẫn xuất từ dữ liệu Cambridge nên không đưa lên git. Thiếu mô hình thì trang kết quả không hiện mục CEFR.
 
+**7. Kho tri thức** (trang Ngữ pháp, Từ vựng). Tải nguồn mở (NGSL 1.2, CEFR-J, OneStopEnglish; giấy phép trong `SOURCES.md`) rồi nạp vào DB:
+
+```powershell
+python scripts/fetch_kb_sources.py   # data/raw/kb/ (bỏ qua file đã có)
+python scripts/build_kb.py           # ghi đè bảng kb_item, vocab; --db để nạp vào bản sao
+```
+
 ## Chạy ứng dụng
 
 Cần Node.js (đã thử Node 26, npm 11) để build giao diện **một lần**:
@@ -206,6 +215,36 @@ Nút **Luyện thêm** (thẻ lỗi, tóm tắt lỗi, thẻ kỹ năng) mở m�
 ```powershell
 python scripts/eval_essay_explain.py --serve       # .local/essay_explain_eval/explain.csv: chấm cột correct = 1/0
 python scripts/eval_essay_explain.py --summarize
+```
+
+### Ngữ pháp, từ vựng và tra cứu
+
+Trang **Ngữ pháp** có thẻ cho từng kỹ năng: quy tắc, các ý chính, 3–4 cặp ví dụ sai/đúng, nguyên nhân người Việt hay sai, nút Luyện thêm, kỹ năng liên quan, nguồn. Trang **Từ vựng** liệt kê 2.809 từ NGSL theo tần suất, lọc theo cấp; mỗi từ có từ loại, cấp, định nghĩa tiếng Anh dễ và nghĩa tiếng Việt. Ô tìm kiếm trên cả hai trang tìm chung (BM25: gõ có dấu, không dấu, tiếng Anh hay dạng chia như *went* đều được). Thẻ lỗi trên bài viết có link tới thẻ ngữ pháp của kỹ năng; lỗi chọn từ có thêm link tới mục từ đúng.
+
+**Kiểm tay thẻ ngữ pháp.** Thẻ chưa kiểm bị ẩn hoàn toàn (không hiện, không tìm thấy, không có link):
+
+```powershell
+python scripts/build_kb.py --preview   # .local/grammar_cards_preview.md: thẻ ghép đủ, đúng như sẽ hiện
+# sửa data/curated/grammar_cards.yaml (hoặc config/kc.yaml), đặt reviewed: true cho thẻ đã kiểm
+python scripts/build_kb.py
+```
+
+**Nghĩa tiếng Việt** do Qwen dịch (cần máy phục vụ), hiện kèm nhãn "do mô hình sinh, chưa kiểm" tới khi được kiểm:
+
+```powershell
+python scripts/translate_vocab.py --serve      # data/processed/kb/vocab_vi.csv (chạy lại thì dịch tiếp chỗ dở)
+python scripts/build_kb.py
+python scripts/review_vocab_sample.py          # 100 nghĩa ngẫu nhiên -> .local/vocab_review/vocab_vi_review.csv
+# chấm cột correct (1/0), ghi nghĩa đúng vào fixed nếu sai, rồi:
+python scripts/review_vocab_sample.py --summarize
+Copy-Item .local/vocab_review/vocab_vi_review.csv data/processed/kb/; python scripts/build_kb.py
+```
+
+**Đánh giá tìm kiếm** trên 50 câu hỏi tiếng Việt soạn trước (`data/curated/kb_eval_questions.yaml`, không sửa sau khi đã đo), recall@3, không lọc:
+
+```powershell
+python scripts/eval_kb_search.py --confirmed --skip-group vocab_vi_en   # trước khi có nghĩa tiếng Việt: 40 câu
+python scripts/eval_kb_search.py --confirmed                            # đủ 50 câu -> data/processed/kb/search_eval.json
 ```
 
 ### Hồ sơ mẫu cho demo

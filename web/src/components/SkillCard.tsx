@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router";
 import type { SkillCard as Skill } from "../api/types";
 import { SkillMeter } from "./SkillMeter";
 import { Pill } from "./Pill";
 import { PracticeButton } from "./PracticeButton";
 
 // Thẻ kỹ năng: tên dễ hiểu, mô tả, ví dụ sai → đúng, nấc nắm vững; practice: nút luyện thêm 5 bài.
-export function SkillCard({ skill, errors, children, practice }: { skill: Skill; errors?: number; children?: ReactNode; practice?: boolean }) {
+export function SkillCard({ skill, errors, children, practice, grammarCard }:
+  { skill: Skill; errors?: number; children?: ReactNode; practice?: boolean; grammarCard?: boolean }) {
   return (
     <div className="skill-card">
       <div className="spread">
@@ -19,7 +21,12 @@ export function SkillCard({ skill, errors, children, practice }: { skill: Skill;
       </div>
       <SkillMeter level={skill.level} label={skill.level_label} />
       {children}
-      {practice && <div><PracticeButton kc={skill.code} /></div>}
+      {(practice || grammarCard) && (
+        <div className="row">
+          {practice && <PracticeButton kc={skill.code} />}
+          {grammarCard && <Link className="btn quiet sm" to={`/grammar/${skill.code}`}>Thẻ ngữ pháp</Link>}
+        </div>
+      )}
     </div>
   );
 }

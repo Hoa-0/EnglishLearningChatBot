@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Link } from "react-router";
 import type { Correction, Decision } from "../api/types";
 import { useTechMode } from "../state/techMode";
 import { AssistantText } from "./ChatDrawer";
@@ -35,6 +36,12 @@ export function CorrectionCard({ edit, onDecide, onAsk, onClose, busy, explanati
       </div>
       <div className="corr-skill"><span className={`dot-g g-${edit.group}`} aria-hidden />{edit.label}</div>
       {edit.cause && <p className="corr-cause"><b>Nguyên nhân thường gặp:</b> {edit.cause}</p>}
+      {(edit.grammar_card || edit.vocab_word) && (
+        <div className="row corr-links small">
+          {edit.grammar_card && edit.kc && <Link to={`/grammar/${edit.kc}`}>Xem thẻ ngữ pháp</Link>}
+          {edit.vocab_word && <Link to={`/vocab/${encodeURIComponent(edit.vocab_word)}`}>Xem từ <span lang="en">{edit.vocab_word}</span></Link>}
+        </div>
+      )}
       <p className="muted xs">{edit.severity === "suggestion"
         ? "Đề xuất của mô hình, mô hình không chắc lắm ở loại lỗi này — hãy tự cân nhắc."
         : "Đề xuất của mô hình sửa lỗi, có thể chưa chính xác."}</p>

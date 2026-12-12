@@ -47,6 +47,7 @@ export interface Correction {
   index: number; char_start: number; char_end: number; js_start: number; js_end: number; orig: string; correction: string; kc: string | null;
   type: string; label: string; criterion: string | null; group: string; severity: "error" | "suggestion";
   precision: number | null; decision: Decision; cause: string | null; practice_available: boolean;
+  grammar_card: boolean; vocab_word: string | null;
 }
 export interface Corrections {
   edits: Correction[]; groups: { key: string; label: string }[];
@@ -141,6 +142,7 @@ export interface ChatThread { messages: ChatMsg[]; suggestions: Suggestion[]; fr
 
 export interface SkillDetail extends SkillCard {
   p: number | null; attempts: number; recent_accuracy: number | null; recent_errors: { orig: string; correction: string }[];
+  grammar_card: boolean;
 }
 export interface SkillsResponse { groups: { criterion: string; label: string; skills: SkillDetail[] }[] }
 
@@ -150,3 +152,18 @@ export interface TechGraph {
 }
 
 export interface UserItem { name: string; demo: boolean }
+
+// Kho tri thức (/api/kb)
+export interface KbHit { id: string; kind: "grammar" | "vocab"; title: string; snippet: string; label: string | null; kc: string | null; cefr: string | null; url: string }
+export interface GrammarSummary { kc: string; title: string; name: string; cefr: string; criterion: string; rule: string }
+export interface GrammarPair { wrong: string; right: string; explanation: string | null }
+export interface GrammarCard extends GrammarSummary {
+  id: string; points: string[]; pairs: GrammarPair[]; cause_vi: string; sources: string[]; source: string; license: string;
+  see_also: { kc: string; title: string; available: boolean }[]; practice_available: boolean;
+}
+export interface VocabEntry {
+  word: string; rank: number | null; pos: string[]; cefr: string | null; cefr_by_pos: [string, string][];
+  definition_en: string | null; example_en: string | null; meaning_vi: string | null; meaning_vi_label: string | null;
+  forms: string[]; source: string; license: string;
+}
+export interface VocabPage { words: VocabEntry[]; total: number; page: number; size: number }

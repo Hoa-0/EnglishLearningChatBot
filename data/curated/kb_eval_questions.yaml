@@ -1,0 +1,61 @@
+# 50 câu hỏi tiếng Việt để đo truy xuất của kho tri thức (recall@3), soạn ngày 2026-12-18.
+# Chốt trước khi viết bộ truy xuất (src/kb/search.py); KHÔNG sửa sau khi đã đo. Muốn đổi bộ câu hỏi thì giữ kết quả
+# cũ và ghi rõ lý do.
+#
+# group: grammar (30 câu, mỗi KC ≥ 2) | vocab_en_vi (10 câu: hỏi nghĩa một từ tiếng Anh)
+#        | vocab_vi_en (10 câu: hỏi từ tiếng Anh theo nghĩa tiếng Việt — chỉ đo được sau khi dịch nghĩa NGSL)
+# relevant: id đúng; câu trúng nếu BẤT KỲ id nào nằm trong 3 kết quả đầu.
+# Có câu gõ không dấu và câu hỏi kiểu đời thường, không dùng thuật ngữ ngữ pháp.
+
+- {q: "từ necessary viết mấy chữ s", group: grammar, relevant: ["grammar:K1"]}
+- {q: "hay viết sai chính tả từ dài thì làm sao", group: grammar, relevant: ["grammar:K1"]}
+- {q: "khi nao thi viet hoa chu cai", group: grammar, relevant: ["grammar:K2"]}
+- {q: "its với it's khác nhau thế nào", group: grammar, relevant: ["grammar:K2"]}
+- {q: "many advice hay much advice", group: grammar, relevant: ["grammar:K13"]}
+- {q: "khi nào dùng hiện tại hoàn thành thay vì quá khứ đơn", group: grammar, relevant: ["grammar:K3"]}
+- {q: "since va for di voi thi gi", group: grammar, relevant: ["grammar:K3"]}
+- {q: "turn off it hay turn it off", group: grammar, relevant: ["grammar:K14"]}
+- {q: "sao mình hay quên thêm s vào động từ", group: grammar, relevant: ["grammar:K4"]}
+- {q: "there is hay there are", group: grammar, relevant: ["grammar:K4"]}
+- {q: "he she it thì động từ thêm gì", group: grammar, relevant: ["grammar:K4"]}
+- {q: "khi nào dùng the", group: grammar, relevant: ["grammar:K5"]}
+- {q: "dung a hay an truoc tu hour", group: grammar, relevant: ["grammar:K5"]}
+- {q: "tại sao phải có a trước danh từ", group: grammar, relevant: ["grammar:K5"]}
+- {q: "interested hay interesting", group: grammar, relevant: ["grammar:K6"]}
+- {q: "làm sao biết từ nào là danh từ, tính từ hay trạng từ", group: grammar, relevant: ["grammar:K6"]}
+- {q: "say với tell khác nhau chỗ nào", group: grammar, relevant: ["grammar:K7"]}
+- {q: "tu dong nghia dung thay nhau duoc khong", group: grammar, relevant: ["grammar:K7"]}
+- {q: "on monday hay in monday", group: grammar, relevant: ["grammar:K8"]}
+- {q: "make a decision hay do a decision", group: grammar, relevant: ["grammar:K8"]}
+- {q: "câu bị thiếu chủ ngữ", group: grammar, relevant: ["grammar:K9"]}
+- {q: "hai câu nối bằng dấu phẩy có sai không", group: grammar, relevant: ["grammar:K9", "grammar:K2"]}
+- {q: "who và which dùng khi nào", group: grammar, relevant: ["grammar:K10"]}
+- {q: "sau enjoy là to V hay V-ing", group: grammar, relevant: ["grammar:K10"]}
+- {q: "although và but dùng chung được không", group: grammar, relevant: ["grammar:K11"]}
+- {q: "tu noi giua hai cau", group: grammar, relevant: ["grammar:K11"]}
+- {q: "câu đầu tiên của đoạn văn nên viết gì", group: grammar, relevant: ["grammar:K12"]}
+- {q: "đoạn văn của mình lộn xộn, sắp xếp ý thế nào", group: grammar, relevant: ["grammar:K12"]}
+- {q: "information có thêm s không", group: grammar, relevant: ["grammar:K13"]}
+- {q: "look for với look after khác nhau sao", group: grammar, relevant: ["grammar:K14"]}
+
+- {q: "avoid nghĩa là gì", group: vocab_en_vi, relevant: ["vocab:avoid"]}
+- {q: "achieve la gi", group: vocab_en_vi, relevant: ["vocab:achieve"]}
+- {q: "nghĩa của từ opportunity", group: vocab_en_vi, relevant: ["vocab:opportunity"]}
+- {q: "từ afford dùng thế nào", group: vocab_en_vi, relevant: ["vocab:afford"]}
+- {q: "encourage có nghĩa gì", group: vocab_en_vi, relevant: ["vocab:encourage"]}
+- {q: "pollution là gì", group: vocab_en_vi, relevant: ["vocab:pollution"]}
+- {q: "suggested nghĩa là gì", group: vocab_en_vi, relevant: ["vocab:suggest"]}
+- {q: "schedule dịch ra tiếng việt", group: vocab_en_vi, relevant: ["vocab:schedule"]}
+- {q: "career nghia la gi", group: vocab_en_vi, relevant: ["vocab:career"]}
+- {q: "từ predict", group: vocab_en_vi, relevant: ["vocab:predict"]}
+
+- {q: "tránh tiếng anh là gì", group: vocab_vi_en, relevant: ["vocab:avoid"]}
+- {q: "cải thiện tiếng anh nói sao", group: vocab_vi_en, relevant: ["vocab:improve"]}
+- {q: "môi trường tiếng anh", group: vocab_vi_en, relevant: ["vocab:environment"]}
+- {q: "từ nào nghĩa là giảm bớt", group: vocab_vi_en, relevant: ["vocab:reduce"]}
+- {q: "đắt tiền tiếng anh", group: vocab_vi_en, relevant: ["vocab:expensive"]}
+- {q: "khach hang tieng anh la gi", group: vocab_vi_en, relevant: ["vocab:customer"]}
+- {q: "quyết định tiếng anh là gì", group: vocab_vi_en, relevant: ["vocab:decide"]}
+- {q: "thời tiết tiếng anh", group: vocab_vi_en, relevant: ["vocab:weather"]}
+- {q: "khỏe mạnh tiếng anh nói thế nào", group: vocab_vi_en, relevant: ["vocab:healthy"]}
+- {q: "thich hon tieng anh", group: vocab_vi_en, relevant: ["vocab:prefer"]}

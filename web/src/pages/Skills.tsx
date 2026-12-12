@@ -36,7 +36,7 @@ export function Skills() {
         <Card key={g.criterion} title={g.label} aside={<span className="muted small">{g.skills.length} kỹ năng</span>}>
           <div className="grid-2">
             {g.skills.map((s) => (
-              <SkillCard key={s.code} skill={s} practice>
+              <SkillCard key={s.code} skill={s} practice grammarCard={s.grammar_card}>
                 <div className="row small">
                   <Pill tone="gray">{s.attempts ? `${s.attempts} bài đã làm` : "chưa luyện"}</Pill>
                   {s.recent_accuracy !== null && <Pill tone={s.recent_accuracy >= 0.6 ? "teal" : "orange"}>đúng {Math.round(s.recent_accuracy * 100)}% gần đây</Pill>}

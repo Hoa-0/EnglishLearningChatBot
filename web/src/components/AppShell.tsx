@@ -11,10 +11,10 @@ const NAV = [
   { to: "/journey", ico: "🧭", label: "Hành trình viết" },
   { to: "/skills", ico: "🎯", label: "Kỹ năng" },
   { to: "/history", ico: "🗂️", label: "Bài đã viết", extra: true },
+  { to: "/grammar", ico: "📘", label: "Ngữ pháp", extra: true },
+  { to: "/vocab", ico: "🔤", label: "Từ vựng", extra: true },
 ];
 const SOON = [
-  { to: "/grammar", ico: "📘", label: "Ngữ pháp" },
-  { to: "/vocab", ico: "🔤", label: "Từ vựng" },
   { to: "/reading", ico: "📖", label: "Đọc hiểu" },
   { to: "/talk", ico: "💬", label: "Giao tiếp" },
   { to: "/mistakes", ico: "📝", label: "Sổ lỗi" },
