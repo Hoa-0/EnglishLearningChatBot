@@ -16,6 +16,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.bkt.store import get_mastery, load_diag, save_diagnosis  # noqa: E402
+from src.chat.client import tutor_from_config  # noqa: E402
+from src.chat.context import build_learning_context  # noqa: E402
+from src.chat.fallback import fallback_reply  # noqa: E402
+from src.chat.store import (create_chat_session, get_chat_messages, list_chat_sessions,
+                            save_chat_message)  # noqa: E402
 from src.config import db_path, load_criteria, load_kcs, load_settings  # noqa: E402
 from src.db import connect, create_schema  # noqa: E402
 from src.diagnosis.service import diagnose_essay, serve_from_config  # noqa: E402
@@ -31,7 +36,7 @@ CRIT_VI = {"cohesion": "Liên kết", "syntax": "Cấu trúc câu", "vocabulary"
            "phraseology": "Cụm từ", "grammar": "Ngữ pháp", "conventions": "Chính tả, dấu câu"}
 TYPE_VI = {"choose": "Chọn câu viết đúng", "mcq4": "Chọn đáp án đúng", "fill": "Điền vào chỗ trống (___)",
            "fix": "Sửa lại câu cho đúng", "order": "Sắp xếp các câu thành đoạn văn"}
-PAGES = ["1. Viết bài", "2. Chẩn đoán", "3. Lộ trình", "4. Viết lại", "Nguồn"]
+PAGES = ["1. Viết bài", "2. Chẩn đoán", "3. Lộ trình", "4. Viết lại", "5. Gia sư AI", "Nguồn"]
 
 st.set_page_config(page_title="Luyện viết", page_icon="✍️", layout="centered")
 
@@ -59,7 +64,9 @@ CRIT = load_criteria()
 KCS = {k["code"]: k for k in load_kcs()}
 DB = str(db_path())
 SERVE = serve_from_config(CFG)
+TUTOR = tutor_from_config(CFG)
 st.sidebar.caption(f"DB: `{DB}`")
+st.sidebar.caption("Gia sư AI: đã cấu hình Qwen" if TUTOR else "Gia sư AI: chưa cấu hình máy phục vụ Qwen")
 st.sidebar.caption(f"Máy phục vụ: `{SERVE.url}`" if SERVE else
                    "Máy phục vụ: chưa cấu hình (chấm DeBERTa trên máy, không chẩn đoán theo KC)")
 
@@ -372,6 +379,106 @@ def page_rewrite():
     st.caption("Muốn làm vòng mới: bấm “Đổi người dùng” ở thanh bên và nhập tên khác.")
 
 
+
+# --- 5. Gia sư AI --------------------------------------------------------------------
+def page_tutor():
+    st.header("5. Gia sư AI đa lượt")
+    st.caption(
+        "Hỏi về lỗi trong bài viết, yêu cầu giải thích lại, xin gợi ý cho bài tập hoặc "
+        "luyện tập theo những KC bạn còn yếu. Hội thoại được lưu để tiếp tục sau khi tải lại trang."
+    )
+
+    state_key = f"tutor_session_id_{user}"
+    sessions = list_chat_sessions(con, user)
+    active_id = st.session_state.get(state_key)
+    known_ids = {item["id"] for item in sessions}
+
+    if st.button("＋ Cuộc trò chuyện mới", key="new_tutor_session"):
+        st.session_state[state_key] = create_chat_session(con, user)
+        st.rerun()
+
+    if active_id not in known_ids:
+        active_id = create_chat_session(con, user)
+        st.session_state[state_key] = active_id
+        sessions = list_chat_sessions(con, user)
+
+    if sessions:
+        selected_id = st.selectbox(
+            "Lịch sử trò chuyện",
+            options=[item["id"] for item in sessions],
+            index=next((i for i, item in enumerate(sessions) if item["id"] == active_id), 0),
+            format_func=lambda sid: next(
+                (item["title"] for item in sessions if item["id"] == sid), "Cuộc trò chuyện"
+            ),
+            key=f"tutor_history_{user}",
+        )
+        if selected_id != active_id:
+            st.session_state[state_key] = selected_id
+            st.rerun()
+
+    if TUTOR is None:
+        st.info(
+            "Máy phục vụ Qwen chưa được cấu hình. Trang vẫn lưu hội thoại và có phản hồi dự phòng "
+            "dựa trên dữ liệu học tập; muốn dùng AI đa lượt, hãy chạy notebooks/model_serve.ipynb "
+            "với endpoint /chat."
+        )
+
+    context_preview = build_learning_context(con, user, intent="question")
+    weak = context_preview.get("weakest_kcs") or []
+    if weak:
+        st.caption(
+            "Các KC mastery thấp nhất: " +
+            ", ".join(f'{item["kc"]} {item["name"]} ({item["mastery"]:.2f})' for item in weak[:3])
+        )
+
+    messages = get_chat_messages(con, user, active_id)
+    for item in messages:
+        with st.chat_message(item["role"]):
+            st.markdown(item["content"])
+            if item["role"] == "assistant":
+                if item.get("source") == "qwen-base":
+                    st.caption("Trợ lý AI · Qwen3 base (đã tắt LoRA sửa lỗi)")
+                elif item.get("source") == "fallback":
+                    st.caption("Phản hồi dự phòng theo dữ liệu hệ thống")
+
+    intent_labels = {
+        "Hỏi đáp tự do": "question",
+        "Gợi ý bài tập, không tiết lộ đáp án": "hint",
+        "Giải thích lỗi sai gần nhất": "explain",
+        "Gợi ý nội dung nên ôn": "recommend",
+    }
+    with st.form("tutor_send_form", clear_on_submit=True):
+        intent_label = st.selectbox("Chế độ hỗ trợ", list(intent_labels))
+        question = st.text_area(
+            "Tin nhắn của bạn",
+            placeholder="Ví dụ: Vì sao trong câu này phải dùng goes thay vì go?",
+            height=90,
+            max_chars=2000,
+        )
+        send = st.form_submit_button("Gửi câu hỏi", type="primary", disabled=not question.strip())
+
+    if send and question.strip():
+        intent = intent_labels[intent_label]
+        history = [{"role": m["role"], "content": m["content"]} for m in messages[-8:]]
+        context = build_learning_context(con, user, intent=intent)
+        save_chat_message(con, user, active_id, "user", question, intent=intent)
+        answer, source = "", "fallback"
+        if TUTOR is not None:
+            try:
+                result = TUTOR.chat(question.strip(), history, context, intent)
+                answer = result["answer"].strip()
+                source = "qwen-base"
+            except RuntimeError as exc:
+                st.warning(f"Không gọi được Qwen ({exc}). Hệ thống dùng phản hồi dự phòng.")
+        if not answer:
+            answer = fallback_reply(question, intent, context)
+        save_chat_message(
+            con, user, active_id, "assistant", answer, intent=intent, source=source,
+            context_json=json.dumps(context, ensure_ascii=False),
+        )
+        st.rerun()
+
+
 # --- Nguồn --------------------------------------------------------------------------
 def page_sources():
     st.header("Nguồn dữ liệu và tài liệu")
@@ -380,4 +487,4 @@ def page_sources():
 
 
 {PAGES[0]: page_write, PAGES[1]: page_diagnose, PAGES[2]: page_path,
- PAGES[3]: page_rewrite, PAGES[4]: page_sources}[page]()
+ PAGES[3]: page_rewrite, PAGES[4]: page_tutor, PAGES[5]: page_sources}[page]()
