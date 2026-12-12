@@ -62,7 +62,7 @@ def save_chat_message(
             (session_id, role, content.strip(), intent, source, context_json),
         )
         if role == "user":
-            title = content.strip().replace("\\n", " ")[:72]
+            title = content.strip().splitlines()[0][:72]
             con.execute(
                 "UPDATE chat_session SET title = CASE WHEN title = 'Cuộc trò chuyện mới' "
                 "THEN ? ELSE title END, updated_at = datetime('now') WHERE id = ?",
