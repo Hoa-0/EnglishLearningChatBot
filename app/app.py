@@ -396,6 +396,7 @@ def page_tutor():
 
     if st.button("＋ Cuộc trò chuyện mới", key="new_tutor_session"):
         st.session_state[state_key] = create_chat_session(con, user)
+        st.session_state.pop(f"tutor_history_{user}", None)
         st.rerun()
 
     if active_id not in known_ids:
