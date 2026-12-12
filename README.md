@@ -20,7 +20,7 @@ Mỗi vòng học gồm năm bước:
 | Planner | KnowLP theo luật (P/S/D-Agent) và KnowLP-G theo lợi ích kỳ vọng (mặc định: `planner.policy: knowlp_g`). |
 | Mô phỏng | Người học giả lập với BKT; so sánh chính sách ngẫu nhiên, thứ tự cố định, KnowLP, KnowLP-G và PPO. |
 | Chẩn đoán lỗi | Qwen3-4B-Instruct + LoRA sửa câu. Trên W&I dev: F0.5 0,540 ở mức sửa, 0,656 ở mức phát hiện. |
-| Giao diện | Streamlit một trang: Viết → Chẩn đoán → Lộ trình → Viết lại, kèm trang Nguồn. |
+| Giao diện | Streamlit: Viết → Chẩn đoán → Lộ trình → Viết lại, trang Gia sư AI đa lượt và Nguồn. |
 
 ## Cấu trúc thư mục
 
@@ -38,13 +38,14 @@ src/
   bkt/                     cập nhật BKT, lưu kết quả làm bài
   planner/                 chọn mục tiêu, P/S/D-Agent, KnowLP-G, phiên học, chỉ số E_p
   diagnosis/               gán lỗi theo KC bằng ERRANT, đánh giá GEC, client gọi máy phục vụ
+  chat/                    lưu hội thoại, dựng ngữ cảnh cá nhân hóa, gọi Qwen và kiểm tra lộ đáp án
   sim/                     người học giả lập và bộ chạy mô phỏng
   rl/                      môi trường Gymnasium cho PPO
 scripts/                   các bước xử lý dữ liệu, chạy thí nghiệm, công cụ dòng lệnh
 notebooks/
   model_deberta_final.ipynb   huấn luyện DeBERTa (Colab)
   qwen-gec-lora.ipynb         huấn luyện Qwen sửa câu bằng LoRA (Kaggle/Colab, 1–2 GPU)
-  model_serve.ipynb           API FastAPI phục vụ cả DeBERTa và Qwen (/score, /correct)
+  model_serve.ipynb           API FastAPI phục vụ DeBERTa, Qwen sửa câu và chatbot (/score, /correct, /chat)
 tests/                     pytest
 data/
   raw/                     dữ liệu gốc: W&I+LOCNESS, FCE, ELLIPSE, giáo trình (HTML, PDF)
@@ -144,6 +145,17 @@ python scripts/eval_gec.py --pred data/processed/gec/dev_pred.jsonl --detection
 streamlit run app/app.py
 ```
 
+- Người dùng được xác định bằng tham số URL `?user=...`, ví dụ `http://localhost:8501/?user=u1`.
+- Mọi trạng thái nằm trong `data/app.db`, nên tải lại trang vẫn tiếp tục đúng chỗ.
+- Muốn thử mà không ghi vào DB thật, hãy chạy trên một bản sao:
+
+```powershell
+Copy-Item data/app.db data/tmp.db
+$env:TLCN_DB = "data/tmp.db"
+streamlit run app/app.py
+```
+
+
 ## Gia sư AI đa lượt
 
 Ứng dụng có trang **5. Gia sư AI** với bốn chế độ: hỏi đáp tự do, gợi ý bài tập không tiết lộ đáp án, giải thích lỗi sai gần nhất và gợi ý nội dung nên ôn. Hội thoại được lưu theo người học trong hai bảng SQLite `chat_session` và `chat_message`; ngữ cảnh lấy từ bài viết gần nhất, chẩn đoán ERRANT/KC, mastery và bài đang làm.
@@ -158,21 +170,11 @@ streamlit run app/app.py
 Chế độ gợi ý không đưa đáp án bài tập đang chờ vào ngữ cảnh gửi cho mô hình. Phản hồi được kiểm tra với đáp án lưu trong DB; nếu phát hiện trùng đáp án, hệ thống thay bằng gợi ý dự phòng.
 
 
-- Người dùng được xác định bằng tham số URL `?user=...`, ví dụ `http://localhost:8501/?user=u1`.
-- Mọi trạng thái nằm trong `data/app.db`, nên tải lại trang vẫn tiếp tục đúng chỗ.
-- Muốn thử mà không ghi vào DB thật, hãy chạy trên một bản sao:
-
-```powershell
-Copy-Item data/app.db data/tmp.db
-$env:TLCN_DB = "data/tmp.db"
-streamlit run app/app.py
-```
-
 ### Máy phục vụ mô hình (tùy chọn)
 
 Không có máy phục vụ, ứng dụng vẫn chạy: DeBERTa chấm trên CPU và mastery chỉ suy ra từ điểm tiêu chí. Muốn chẩn đoán lỗi theo KC bằng Qwen:
 
-1. Chạy `notebooks/model_serve.ipynb` trên máy có GPU (Kaggle, Colab hoặc máy riêng), trỏ `DEBERTA_DIR` và `QWEN_DIR` tới hai mô hình. Đặt `API_KEY`. Bật `PUBLIC_TUNNEL` nếu muốn có URL công khai qua Cloudflare.
+1. Chạy `notebooks/model_serve.ipynb` trên máy có GPU (Kaggle, Colab hoặc máy riêng), trỏ `DEBERTA_DIR` và `QWEN_DIR` tới hai mô hình. Đặt `API_KEY` thành một giá trị bí mật khác rỗng. Bật `PUBLIC_TUNNEL` nếu muốn có URL công khai qua Cloudflare.
 2. Khai báo URL và khóa cho ứng dụng theo một trong hai cách:
    - sửa `serve.url` và `serve.api_key` trong `config/settings.yaml` (đừng commit khóa thật);
    - hoặc đặt biến môi trường (cách này an toàn hơn):
