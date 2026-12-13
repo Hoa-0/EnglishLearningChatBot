@@ -15,7 +15,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.bkt.store import get_mastery, load_diag, load_exercise, save_diagnosis, submit_attempt  # noqa: E402
+from src.bkt.store import get_mastery, load_diag, save_diagnosis, submit_attempt  # noqa: E402
 from src.chat.client import tutor_from_config  # noqa: E402
 from src.chat.context import build_learning_context  # noqa: E402
 from src.chat.fallback import fallback_reply  # noqa: E402
@@ -501,10 +501,12 @@ def page_tutor():
             answer, source = "", "fallback"
             if TUTOR is not None:
                 try:
-                    result = TUTOR.chat(explain_prompt, practice_history, practice_context, "explain")
+                    with st.spinner("Gia sư AI đang giải thích kết quả bài làm…"):
+                        result = TUTOR.chat(explain_prompt, practice_history, practice_context, "explain")
                     answer = result["answer"].strip()
                     source = "qwen-base"
-                except RuntimeError:
+                except RuntimeError as exc:
+                    st.warning(f"Không gọi được Qwen ({exc}). Hiển thị phản hồi dự phòng.")
                     answer = ""
             if not answer:
                 answer = (
