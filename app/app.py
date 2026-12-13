@@ -22,6 +22,7 @@ from src.chat.fallback import fallback_reply  # noqa: E402
 from src.chat.store import (create_chat_session, get_chat_messages, list_chat_sessions,
                             save_chat_message)  # noqa: E402
 from src.chat.safety import answer_leaks, pending_answer  # noqa: E402
+from src.chat.session_state import activate_chat_session  # noqa: E402
 from src.chat.practice import (answer_key_text, answer_text, clear_active_practice, get_active_practice,
                                pick_practice_exercise, set_active_practice)  # noqa: E402
 from src.config import db_path, load_criteria, load_kcs, load_settings  # noqa: E402
@@ -392,13 +393,16 @@ def page_tutor():
     )
 
     state_key = f"tutor_session_id_{user}"
+    history_widget_key = f"tutor_history_{user}"
     sessions = list_chat_sessions(con, user)
     active_id = st.session_state.get(state_key)
     known_ids = {item["id"] for item in sessions}
 
     if st.button("＋ Cuộc trò chuyện mới", key="new_tutor_session"):
-        st.session_state[state_key] = create_chat_session(con, user)
-        st.session_state.pop(f"tutor_history_{user}", None)
+        new_id = create_chat_session(con, user)
+        # Cập nhật cả phiên logic và selectbox trước khi widget được dựng.
+        # Xóa widget key đôi khi khiến Streamlit khôi phục lựa chọn cũ từ frontend.
+        activate_chat_session(st.session_state, user, new_id)
         st.rerun()
 
     if active_id not in known_ids:
@@ -408,7 +412,7 @@ def page_tutor():
         else:
             active_id = create_chat_session(con, user)
             sessions = list_chat_sessions(con, user)
-        st.session_state[state_key] = active_id
+        activate_chat_session(st.session_state, user, active_id)
 
     if sessions:
         selected_id = st.selectbox(
@@ -418,7 +422,7 @@ def page_tutor():
             format_func=lambda sid: next(
                 (item["title"] for item in sessions if item["id"] == sid), "Cuộc trò chuyện"
             ),
-            key=f"tutor_history_{user}",
+            key=history_widget_key,
         )
         if selected_id != active_id:
             st.session_state[state_key] = selected_id
