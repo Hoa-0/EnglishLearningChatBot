@@ -15,13 +15,15 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.bkt.store import get_mastery, load_diag, save_diagnosis  # noqa: E402
+from src.bkt.store import get_mastery, load_diag, load_exercise, save_diagnosis, submit_attempt  # noqa: E402
 from src.chat.client import tutor_from_config  # noqa: E402
 from src.chat.context import build_learning_context  # noqa: E402
 from src.chat.fallback import fallback_reply  # noqa: E402
 from src.chat.store import (create_chat_session, get_chat_messages, list_chat_sessions,
                             save_chat_message)  # noqa: E402
 from src.chat.safety import answer_leaks, pending_answer  # noqa: E402
+from src.chat.practice import (answer_key_text, answer_text, clear_active_practice, get_active_practice,
+                               pick_practice_exercise, set_active_practice)  # noqa: E402
 from src.config import db_path, load_criteria, load_kcs, load_settings  # noqa: E402
 from src.db import connect, create_schema  # noqa: E402
 from src.diagnosis.service import diagnose_essay, serve_from_config  # noqa: E402
@@ -446,6 +448,88 @@ def page_tutor():
                     st.caption("Trợ lý AI · Qwen3 base (đã tắt LoRA sửa lỗi)")
                 elif item.get("source") == "fallback":
                     st.caption("Phản hồi dự phòng theo dữ liệu hệ thống")
+
+    st.divider()
+    st.subheader("Luyện tập từng câu theo KC còn yếu")
+    st.caption(
+        "Bài tập được lấy từ ngân hàng của hệ thống, chấm bằng đáp án chuẩn trong cơ sở dữ liệu. "
+        "Với câu trắc nghiệm, ứng dụng chỉ đưa ra câu có đúng một lựa chọn được chấm là đúng. "
+        "Đáp án được giữ kín cho đến khi bạn nộp bài."
+    )
+    practice_ex = get_active_practice(con, user, active_id)
+    if practice_ex:
+        p_kc = practice_ex["kc"]
+        p_mastery = next((x["mastery"] for x in weak if x["kc"] == p_kc), None)
+        st.markdown(f"**KC:** {kc_label(p_kc)}" +
+                    (f" · **Mastery hiện tại:** {p_mastery:.2f}" if p_mastery is not None else ""))
+        st.markdown(f"**{TYPE_VI[practice_ex['type']]}**")
+        p_source = json.loads(practice_ex["source"]) if practice_ex.get("source") else {}
+        st.caption("Nguồn: " + source_label(p_source))
+        practice_answer = answer_widget(
+            practice_ex, key=f"tutor_practice_answer_{active_id}_{practice_ex['id']}"
+        )
+        if st.button(
+            "Nộp câu trả lời",
+            type="primary",
+            disabled=practice_answer is None,
+            key=f"tutor_practice_submit_{active_id}_{practice_ex['id']}",
+        ):
+            feedback = submit_attempt(
+                con, user, practice_ex["id"], practice_answer, agent="rule", params=CFG["bkt"]
+            )
+            learner_text = answer_text(practice_ex, practice_answer)
+            key_text = answer_key_text(practice_ex)
+            visible_user_message = f"Em vừa trả lời bài luyện tập {p_kc}: {learner_text}"
+            save_chat_message(con, user, active_id, "user", visible_user_message, intent="explain")
+
+            explain_prompt = (
+                "Người học vừa hoàn thành một câu luyện tập lấy từ ngân hàng của hệ thống. "
+                f"KC: {p_kc} – {KCS[p_kc]['name']}.\n"
+                f"Câu hỏi: {practice_ex['prompt']}\n"
+                f"Phản hồi của người học: {learner_text}\n"
+                f"Kết quả chấm theo đáp án chuẩn: {'ĐÚNG' if feedback['correct'] else 'CHƯA ĐÚNG'}.\n"
+                f"Đáp án chuẩn: {key_text}\n"
+                f"Mastery KC: {feedback['before']:.2f} → {feedback['after']:.2f}.\n\n"
+                "Hãy giải thích bằng tiếng Việt vì sao câu trả lời đúng hoặc chưa đúng, nêu quy tắc "
+                "ngữ pháp/từ vựng liên quan và một ví dụ ngắn. Đáp án chỉ được tiết lộ lúc này vì "
+                "người học đã nộp bài. Không tự tạo câu hỏi mới trong phản hồi này."
+            )
+            practice_context = build_learning_context(con, user, intent="explain")
+            practice_history = [
+                {"role": m["role"], "content": m["content"]} for m in messages[-8:]
+            ]
+            answer, source = "", "fallback"
+            if TUTOR is not None:
+                try:
+                    result = TUTOR.chat(explain_prompt, practice_history, practice_context, "explain")
+                    answer = result["answer"].strip()
+                    source = "qwen-base"
+                except RuntimeError:
+                    answer = ""
+            if not answer:
+                answer = (
+                    f"{'Chính xác!' if feedback['correct'] else 'Chưa chính xác.'} "
+                    f"Đáp án tham chiếu: {key_text}. "
+                    f"Mastery {kc_label(p_kc)}: {feedback['before']:.2f} → {feedback['after']:.2f}. "
+                    "Hãy xem lại quy tắc của KC này trước khi làm câu tiếp theo."
+                )
+            save_chat_message(
+                con, user, active_id, "assistant", answer, intent="explain", source=source,
+                context_json=json.dumps(practice_context, ensure_ascii=False),
+            )
+            clear_active_practice(con, user, active_id)
+            st.rerun()
+    else:
+        if st.button("Bắt đầu một câu luyện tập", type="primary", key=f"tutor_practice_start_{active_id}"):
+            latest_context = build_learning_context(con, user, intent="question")
+            next_exercise = pick_practice_exercise(
+                con, user, latest_context.get("weakest_kcs") or []
+            )
+            if next_exercise is None:
+                st.info("Không còn câu chưa làm phù hợp trong các KC yếu hiện tại.")
+            else:
+                set_active_practice(con, user, active_id, next_exercise["id"])
+                st.rerun()
 
     intent_labels = {
         "Hỏi đáp tự do": "question",
