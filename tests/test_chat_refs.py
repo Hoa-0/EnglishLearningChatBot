@@ -76,3 +76,11 @@ def test_cho_number_is_not_a_reference(q):
 
 def test_cho_accented_still_reference():
     assert resolve("chỗ 2 sai gì", OBJS, None).target.n == 2
+
+
+@pytest.mark.parametrize("q,n", [("lỗi thứ mười hai", 12), ("lỗi mười một sai gì", 11), ("lỗi thứ mười lăm", 15),
+                                 ("lỗi số mười bốn", 14), ("lỗi thứ mười tư", 14), ("lỗi mười chín", 19),
+                                 ("lỗi thứ mười", 10), ("lỗi thứ hai mươi", 20), ("lỗi thứ hai mươi mốt", 21),
+                                 ("lỗi thứ hai mươi lăm là gì", 25), ("lỗi hai sai gì", 2)])
+def test_compound_vietnamese_numbers(q, n):
+    assert resolve(q, OBJS, None).requested == n

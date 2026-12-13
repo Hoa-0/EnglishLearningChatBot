@@ -87,6 +87,12 @@ def test_skills_grouped_by_criterion(client, con):
     assert done["attempts"] == 1 and done["recent_accuracy"] == 0.0 and done["level_label"]
     untouched = next(s for g in groups for s in g["skills"] if s["code"] == "K12")
     assert untouched["attempts"] == 0 and untouched["recent_accuracy"] is None and untouched["recent_errors"] == []
+    assert untouched["practice_available"] is True
+    con.execute("DELETE FROM exercise WHERE kc = 'K12'")
+    con.commit()
+    k12 = next(s for g in client.get("/api/skills", headers=h()).json()["groups"] for s in g["skills"]
+               if s["code"] == "K12")
+    assert k12["practice_available"] is False
 
 
 def test_skills_recent_errors_from_latest_diag(client, con):

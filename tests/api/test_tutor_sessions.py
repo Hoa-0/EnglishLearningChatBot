@@ -17,7 +17,9 @@ def send(client, sid, q, user="Lan"):
 
 
 def test_create_list_sessions(client):
-    a, b = new(client), new(client)
+    b = new(client)
+    send(client, b, "chào")
+    a = new(client)
     send(client, a, "chào")
     ids = [s["id"] for s in client.get("/api/tutor/sessions", headers=h()).json()["sessions"]]
     assert ids[0] == a and set(ids) == {a, b}
@@ -78,3 +80,30 @@ def test_tutor_context_has_no_pending_answer(client, app, con):
         app.dependency_overrides.pop(get_bot, None)
     sent = json.dumps(rec.calls, ensure_ascii=False)
     assert rec.calls and answer not in sent and "Nguyễn Văn Bảo" not in sent and "Bảo" not in sent
+
+
+def test_new_session_reuses_latest_empty_one(client):
+    a = new(client)
+    assert new(client) == a and new(client) == a          # bấm "mới" nhiều lần / StrictMode chạy hai lần
+    assert new(client, user="Minh") != a                  # phiên trống của người khác không dùng lại
+    send(client, a, "chào")
+    b = new(client)
+    assert b != a and new(client) == b
+    assert len(client.get("/api/tutor/sessions", headers=h()).json()["sessions"]) == 2
+
+
+def test_get_session_builds_learner_context_once(client, monkeypatch):
+    import server.routers.tutor as tutor
+    from src.chat.context import learner_context
+    calls = []
+    monkeypatch.setattr(tutor, "_latest_diagnosed", lambda con, user: {"id": 1})   # có bài đã chẩn đoán
+    monkeypatch.setattr(tutor, "load_diag", lambda con, eid: None)
+    monkeypatch.setattr(tutor, "corrections_view", lambda con, row, diag, settings: {"edits": []})
+
+    def counting(*a, **k):
+        calls.append(1)
+        return learner_context(*a, **k)
+    monkeypatch.setattr(tutor, "learner_context", counting)
+    sid = new(client)
+    assert client.get(f"/api/tutor/sessions/{sid}", headers=h()).status_code == 200
+    assert len(calls) == 1

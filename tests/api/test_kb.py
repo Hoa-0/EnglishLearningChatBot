@@ -98,6 +98,13 @@ def test_vocab_list_and_filter(client, db):
     assert client.get("/api/kb/vocab", params={"cefr": "none"}, headers=h()).json()["total"] == 0
 
 
+def test_vocab_huge_page_is_empty_not_500(client, db):
+    load(db)
+    for page in (10**12, 10**30):
+        r = client.get("/api/kb/vocab", params={"page": page}, headers=h())
+        assert r.status_code == 200 and r.json()["words"] == [] and r.json()["total"] == 3
+
+
 def test_vocab_entry_label_and_lemma(client, db):
     load(db)
     w = client.get("/api/kb/vocab/went", headers=h()).json()

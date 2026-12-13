@@ -115,8 +115,11 @@ def list_words(con: sqlite3.Connection, cefr: str | None, page: int, size: int) 
     elif cefr:
         where, args = " WHERE cefr=?", [cefr]
     total = con.execute("SELECT COUNT(*) FROM vocab" + where, args).fetchone()[0]
+    offset = max(page - 1, 0) * size
+    if offset >= total:                    # trang quá cuối: trả rỗng, không đưa số khổng lồ vào OFFSET (tràn int64)
+        return [], total
     rows = con.execute("SELECT * FROM vocab" + where + " ORDER BY rank IS NULL, rank, word LIMIT ? OFFSET ?",
-                       [*args, size, max(page - 1, 0) * size]).fetchall()
+                       [*args, size, offset]).fetchall()
     return [_word(r) for r in rows], total
 
 
