@@ -4,7 +4,8 @@ import sqlite3
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from server.deps import get_bank, get_bot, get_con, get_settings, get_user
+from server.chat_flow import essay_objects, exercise_objects, run_turn
+from server.deps import get_bank, get_bot, get_con, get_kb_index_all, get_settings, get_user
 from server.essay_view import essay_kind, scores_of
 from server.exercise_view import chat_msg, feedback_context, feedback_for_step
 from server.labels import kcs_by_code
@@ -13,7 +14,7 @@ from src import journey
 from src.bkt.store import get_mastery, load_diag
 from src.chat import store as chat_store
 from src.chat import templates
-from src.chat.context import essay_context
+from src.chat.context import context_text, essay_context, essay_text
 from src.planner.goals import select_goals
 from src.planner.session import PathSession
 
@@ -24,9 +25,10 @@ MAX_QUESTION = 500
 class Thread:
     """Một mạch hội thoại: nơi lưu tin (page + khóa), ngữ cảnh cho trợ lý, câu hỏi gợi ý, có cho hỏi tự do không."""
 
-    def __init__(self, page, where, ctx, suggestions, free_allowed, essay):
+    def __init__(self, page, where, ctx, suggestions, free_allowed, essay, row=None):
         self.page, self.where, self.ctx = page, where, ctx
         self.suggestions, self.free_allowed, self.essay = suggestions, free_allowed, essay
+        self.row = row                                         # bài viết (mạch bài viết): để dựng đối tượng đánh số
 
 
 def _exercise_thread(con, user, step, bank, settings) -> Thread:
@@ -66,7 +68,7 @@ def _essay_thread(con, user, essay_id, settings) -> Thread:
         ctx = essay_context(dict(row), scores, mastery, crit, goals, diag=load_diag(con, row["id"]),
                             threshold=threshold, kcs=kcs)
         page, sugg = "diagnose", templates.diagnose_suggestions(ctx)
-    return Thread(page, {"essay_id": essay_id}, ctx, sugg, True, True)
+    return Thread(page, {"essay_id": essay_id}, ctx, sugg, True, True, row)
 
 
 def _thread(con, user, context, step, essay_id, bank, settings) -> Thread:
@@ -94,13 +96,24 @@ def get_chat(context: str = Query(...), step: int | None = None, essay_id: int |
 
 @router.post("")
 def post_chat(body: ChatIn, user: str = Depends(get_user), con: sqlite3.Connection = Depends(get_con),
-              bank=Depends(get_bank), settings: dict = Depends(get_settings), bot=Depends(get_bot)):
+              bank=Depends(get_bank), settings: dict = Depends(get_settings), bot=Depends(get_bot),
+              index_all=Depends(get_kb_index_all)):
     question = body.question.strip()
-    if not question or len(question) > MAX_QUESTION:
-        raise HTTPException(422, f"Câu hỏi cần từ 1 đến {MAX_QUESTION} ký tự.")
+    limit = int(settings["chat"].get("max_question_chars", MAX_QUESTION))
+    if not question or len(question) > limit:
+        raise HTTPException(422, f"Câu hỏi cần từ 1 đến {limit} ký tự.")
     t = _thread(con, user, body.context, body.step, body.essay_id, bank, settings)
     if not t.free_allowed:
         raise HTTPException(409, "Hãy nộp đáp án trước, rồi hỏi trợ lý về bài này.")
+    if not body.intent:                                       # hỏi tự do: luồng trả lời chung
+        if t.essay:
+            objects, text = essay_objects(con, t.row, settings), essay_text(t.ctx)
+        else:
+            objects, text = exercise_objects(t.ctx), context_text(t.ctx)
+        msgs = run_turn(con, user, t.page, t.where, question, mode="essay" if t.essay else "exercise",
+                        context_text=text, objects=objects, answer_keys=[], focus_index=body.focus_index,
+                        bank=bank, bot=bot, settings=settings, index_all=index_all)
+        return {"messages": msgs}
     history = [{"role": m["role"], "text": m["text"]} for m in _messages(con, user, t)]
     try:
         if body.intent:
@@ -112,5 +125,5 @@ def post_chat(body: ChatIn, user: str = Depends(get_user), con: sqlite3.Connecti
         text, src = (fn(body.intent, t.ctx) if body.intent else templates.NO_LLM_FREE), "template"
     u = chat_store.add_message(con, user, t.page, "user", "free", question, **t.where)
     a = chat_store.add_message(con, user, t.page, "assistant", "free", text, source=src, **t.where)
-    return {"messages": [{"id": u, "role": "user", "kind": "free", "text": question, "source": None},
-                         {"id": a, "role": "assistant", "kind": "free", "text": text, "source": src}]}
+    return {"messages": [{"id": u, "role": "user", "kind": "free", "text": question, "source": None, "meta": None},
+                         {"id": a, "role": "assistant", "kind": "free", "text": text, "source": src, "meta": None}]}

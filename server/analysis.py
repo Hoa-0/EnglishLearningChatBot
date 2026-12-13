@@ -5,9 +5,8 @@ from pathlib import Path
 
 from src.analysis.cefr import MODEL_PATH, CefrModel
 from src.analysis.report import error_summary, essay_stats, strengths_weaknesses
-from src.chat.context import essay_edit_context
+from src.chat.context import edit_context  # noqa: F401 — giữ đường import cũ (routers/essays, scripts)
 from src.config import load_analysis
-from src.diagnosis.spans import apply_edits, split_sentences_with_offsets
 from src.ui_labels import score_label
 
 CEFR_PATH: Path = MODEL_PATH
@@ -51,18 +50,3 @@ def analysis_block(text: str, scores: dict, goal_criteria: list[str], correction
         tech = {"probs": est["probs"], "model": model.version, "test": model.test}
     return ({"stats": stats, "levels": levels, **sw, "errors": errors, "cefr": cefr, "cefr_test": cefr_test},
             tech)
-
-
-def edit_context(text: str, edit: dict, kcs: dict) -> dict:
-    """Ngữ cảnh giải thích một chỉnh sửa đang hiển thị (vị trí ký tự trong bài gốc)."""
-    sent, start = text, 0
-    for s, s0, cmap in split_sentences_with_offsets(text):
-        end = cmap[-1] + 1 if cmap else s0
-        if s0 <= edit["char_start"] <= end:
-            sent, start = text[s0:end], s0
-            break
-    local = {**edit, "char_start": edit["char_start"] - start, "char_end": edit["char_end"] - start}
-    if not (0 <= local["char_start"] <= local["char_end"] <= len(sent)):
-        sent, local = text, edit
-    corrected = apply_edits(sent, [local], {0})
-    return essay_edit_context(sent, edit["orig"], edit["correction"], corrected, edit.get("kc"), kcs)

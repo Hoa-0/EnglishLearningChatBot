@@ -22,7 +22,7 @@ Mỗi vòng học gồm năm bước:
 | Chẩn đoán lỗi | Qwen3-4B-Instruct + LoRA sửa câu. Trên W&I dev: F0.5 0,540 ở mức sửa, 0,656 ở mức phát hiện. |
 | Phân tích bài viết | Ước lượng CEFR dạng khoảng (hồi quy thứ bậc trên điểm DeBERTa, huấn luyện bằng nhãn người chấm W&I 2024), mô tả chất lượng từng mặt, thống kê, tóm tắt lỗi, giải thích từng lỗi, luyện thêm theo kỹ năng. |
 | Kho tri thức | Thẻ ngữ pháp cho 14 KC (người dùng kiểm tay), 2.809 từ NGSL có cấp CEFR-J và nghĩa tiếng Việt (Qwen dịch, gắn nhãn), 567 bài đọc OneStopEnglish A2–B2; tìm kiếm BM25 tự viết (gõ tiếng Việt có/không dấu hoặc tiếng Anh). |
-| Giao diện | Ứng dụng web React (TypeScript, Vite) gọi API FastAPI: viết bài → kết quả chẩn đoán → hành trình luyện theo chặng (10 bài + bài viết kiểm tra) → trợ lý giải thích; trang Ngữ pháp và Từ vựng có tìm kiếm; chế độ chi tiết kỹ thuật cho lúc bảo vệ; khung cho các kỹ năng sắp có (đọc hiểu, giao tiếp). |
+| Giao diện | Ứng dụng web React (TypeScript, Vite) gọi API FastAPI: viết bài → kết quả chẩn đoán → hành trình luyện theo chặng (10 bài + bài viết kiểm tra) → trợ lý giải thích đa lượt (khung bên cạnh bài viết, bài luyện và trang Trợ lý nhiều phiên); trang Ngữ pháp và Từ vựng có tìm kiếm; chế độ chi tiết kỹ thuật cho lúc bảo vệ; khung cho các kỹ năng sắp có (đọc hiểu, giao tiếp). |
 
 ## Cấu trúc thư mục
 
@@ -43,6 +43,8 @@ src/
   planner/                 chọn mục tiêu, P/S/D-Agent, KnowLP-G, phiên học, chỉ số E_p
   diagnosis/               gán lỗi theo KC bằng ERRANT, đánh giá GEC, client gọi máy phục vụ
   analysis/                thống kê bài viết, điểm mạnh/yếu, tóm tắt lỗi; mô hình ước lượng CEFR
+  chat/                    trợ lý: ngữ cảnh, câu mẫu, Qwen (bot.py), giải tham chiếu (refs.py), ý định (intent.py),
+                           căn cứ từ kho tri thức (grounding.py), luồng trả lời chung (tutor.py), lưu tin/phiên/trí nhớ
   drill.py                 luyện thêm theo kỹ năng (ngoài chặng)
   kb/                      kho tri thức: đọc nguồn (xlsx bằng thư viện chuẩn), thẻ ngữ pháp, bảng kb_item/vocab, BM25
   sim/                     người học giả lập và bộ chạy mô phỏng
@@ -247,6 +249,26 @@ python scripts/eval_kb_search.py --confirmed --skip-group vocab_vi_en   # trư�
 python scripts/eval_kb_search.py --confirmed                            # đủ 50 câu -> data/processed/kb/search_eval.json
 ```
 
+### Trợ lý giải thích đa lượt
+
+Khung trợ lý ở trang bài viết, trang luyện tập và trang **Trợ lý** (`/tutor`, nhiều cuộc trò chuyện; cuộc đang mở nằm trong địa chỉ trang) dùng chung một luồng trả lời (`src/chat/tutor.py`):
+
+- **Tham chiếu bằng luật:** lỗi trên bài viết có số thứ tự hiện trên chỗ tô và trên thẻ lỗi; hỏi "lỗi thứ hai", "lỗi số 3", "lỗi cuối", "lỗi tiếp theo", "câu đó" được giải bằng code (có dấu hay không dấu đều được). Nút **Hỏi thêm trợ lý** trên thẻ lỗi đặt lỗi đó làm tiêu điểm. Số ngoài khoảng trả lời mẫu, không gọi mô hình.
+- **Ý định:** luật từ khóa trong `config/chat_intents.yaml` trước (hỏi về lỗi, giải thích thêm, xin ví dụ, xin bài tương tự, hỏi kiến thức, muốn luyện trò chuyện, ngoài phạm vi), Qwen phân loại khi luật không khớp.
+- **Có căn cứ:** câu hỏi kiến thức tra kho tri thức (thẻ ngữ pháp, từ vựng); nguồn hiện dưới câu trả lời. Thẻ chưa kiểm chỉ dùng phần trong `kc.yaml`, nghĩa tiếng Việt chưa kiểm không dùng. Không tìm thấy căn cứ thì ghi rõ câu trả lời do mô hình sinh.
+- **Xin bài tương tự:** mở một lượt luyện thêm ngay trong khung chat (cùng lượt với trang `/drill`, có cập nhật mức nắm vững); bỏ bài trắc nghiệm có nhiều hơn hoặc không có phương án đúng.
+- **Trí nhớ:** các lượt gần nhất (`chat.history_turns`), bản tóm tắt các lượt cũ do Qwen viết khi vượt `chat.summarize_after` lượt (bảng `chat_memory`), tiêu điểm do code giữ.
+- Không có máy phục vụ: mọi câu hỏi vẫn có câu trả lời mẫu dựng từ dữ liệu.
+
+Đánh giá trên 20 kịch bản soạn trước (`data/curated/tutor_eval_scenarios.yaml`: 10 hỏi lại về lỗi có tham chiếu, 10 hỏi kiến thức; không sửa sau khi đã đo):
+
+```powershell
+python scripts/eval_tutor.py --confirmed --db <bản sao đã build_kb>      # câu mẫu: kiểm tham chiếu, ý định, nguồn
+python scripts/eval_tutor.py --confirmed --db <bản sao> --serve          # với Qwen; chấm cột correct trong .local/tutor_eval/tutor.csv
+python scripts/eval_tutor.py --summarize
+python scripts/count_ambiguous_mcq.py --db <bản sao>                     # số bài trắc nghiệm có != 1 phương án đúng
+```
+
 ### Hồ sơ mẫu cho demo
 
 Hồ sơ mẫu chạy qua hệ thống thật: bài viết ELLIPSE thật, DeBERTa chấm thật, lộ trình và BKT thật; chỉ câu trả lời do người học giả lập (bộ mô phỏng ngày 9) đưa ra. Giao diện gắn nhãn "Hồ sơ mẫu — người học giả lập".
@@ -271,7 +293,7 @@ cd web; npm run dev
 
 Không có máy phục vụ, ứng dụng vẫn chạy: DeBERTa chấm trên CPU và mastery chỉ suy ra từ điểm tiêu chí. Muốn chẩn đoán lỗi theo KC bằng Qwen:
 
-1. Chạy `notebooks/model_serve.ipynb` trên máy có GPU (Kaggle, Colab hoặc máy riêng), trỏ `DEBERTA_DIR` và `QWEN_DIR` tới hai mô hình. Đặt `API_KEY`. Bật `PUBLIC_TUNNEL` nếu muốn có URL công khai qua Cloudflare.
+1. Chạy `notebooks/model_serve.ipynb` trên máy có GPU (Kaggle, Colab hoặc máy riêng), trỏ `DEBERTA_DIR` và `QWEN_DIR` tới hai mô hình. Đặt `API_KEY` (trùng `TLCN_SERVE_KEY` ở bước 2). Bật `PUBLIC_TUNNEL` nếu muốn có URL công khai qua Cloudflare; khi đó `API_KEY` là bắt buộc, để rỗng thì notebook dừng ngay ở ô cấu hình.
 2. Khai báo URL và khóa cho ứng dụng. Cách nhanh nhất là dùng file `.env` (không commit file này):
 
 ```powershell

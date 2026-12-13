@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { ApiError, api, post } from "../api/client";
 import type { ChatMsg, ChatThread } from "../api/types";
+import { ChatDrillCard } from "./ChatDrillCard";
 import { Markdown } from "./Markdown";
 import { useTechMode } from "../state/techMode";
 
@@ -29,10 +31,21 @@ export function AssistantText({ text: raw }: { text: string }) {
   );
 }
 
-export function ChatBubble({ m }: { m: ChatMsg }) {
+// Id tin trợ lý mang thẻ luyện mới nhất của mạch (chỉ thẻ này là khung sống).
+export const liveDrillId = (msgs: ChatMsg[]) => [...msgs].reverse().find((m) => m.meta?.drill)?.id ?? null;
+
+export function ChatBubble({ m, liveDrill }: { m: ChatMsg; liveDrill?: number | null }) {
+  const sources = m.meta?.sources ?? [];
+  const drill = m.meta?.drill;
   return (
     <div className={`bubble ${m.role}`}>
       {m.role === "assistant" ? <AssistantText text={m.text} /> : m.text}
+      {sources.length > 0 && (
+        <div className="bubble-sources">Nguồn: {sources.map((s, i) => (
+          <span key={i}>{i > 0 && "; "}{s.url ? <Link to={s.url}>{s.label}</Link> : s.label}</span>))}
+        </div>
+      )}
+      {drill && <ChatDrillCard drillId={drill.drill_id} label={drill.kc} live={m.id === liveDrill} />}
       {m.role === "assistant" && m.source && <div className="bubble-src">{m.source === "llm" ? "Qwen" : "câu mẫu"}</div>}
     </div>
   );
@@ -40,7 +53,7 @@ export function ChatBubble({ m }: { m: ChatMsg }) {
 
 // Ngăn trợ lý trượt từ phải. ask: câu hỏi gửi ngay khi mở (bấm chip gợi ý ở nơi khác).
 export function ChatDrawer({ open, onClose, context, ask, onAsked }:
-  { open: boolean; onClose: () => void; context: ChatContext; ask?: { label: string; intent: string | null } | null; onAsked?: () => void }) {
+  { open: boolean; onClose: () => void; context: ChatContext; ask?: { label: string; intent: string | null; focus?: number } | null; onAsked?: () => void }) {
   const [thread, setThread] = useState<ChatThread | null>(null);
   const [tech] = useTechMode();
   const [busy, setBusy] = useState(false);
@@ -62,11 +75,11 @@ export function ChatDrawer({ open, onClose, context, ask, onAsked }:
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  const send = useCallback(async (question: string, intent: string | null) => {
+  const send = useCallback(async (question: string, intent: string | null, focus?: number) => {
     setBusy(true); setErr(null);
     setThread((t) => t && { ...t, messages: [...t.messages, { id: -1, role: "user", kind: "free", text: question, source: null }] });
     try {
-      await post<{ messages: ChatMsg[] }>("/chat", { ...body, question, intent });
+      await post<{ messages: ChatMsg[] }>("/chat", { ...body, question, intent, ...(focus ? { focus_index: focus } : {}) });
       await load();
     } catch (e) {
       setErr(e instanceof ApiError ? e.message : String(e));
@@ -76,7 +89,7 @@ export function ChatDrawer({ open, onClose, context, ask, onAsked }:
   }, [qs, load]);
 
   useEffect(() => {
-    if (open && ask && thread) { const a = ask; onAsked?.(); void send(a.label, a.intent); }
+    if (open && ask && thread) { const a = ask; onAsked?.(); void send(a.label, a.intent, a.focus); }
   }, [open, ask, thread, send, onAsked]);
 
   return (
@@ -92,7 +105,7 @@ export function ChatDrawer({ open, onClose, context, ask, onAsked }:
             </header>
             <div className="drawer-body">
               {thread && thread.messages.length === 0 && <p className="muted small">Chọn một câu hỏi bên dưới để bắt đầu.</p>}
-              {thread?.messages.map((m, i) => <ChatBubble key={`${m.id}-${i}`} m={m} />)}
+              {thread?.messages.map((m, i) => <ChatBubble key={`${m.id}-${i}`} m={m} liveDrill={liveDrillId(thread.messages)} />)}
               {busy && <div className="bubble assistant typing" aria-label="Trợ lý đang soạn"><span /><span /><span /></div>}
               {err && <div className="error-box">{err}</div>}
               <div ref={endRef} />

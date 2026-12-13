@@ -281,3 +281,16 @@ def test_explain_essay_falls_back_to_template_on_error():
     bot = ChatBot(llm=boom, cfg=CFG)
     text, src = bot.explain_essay(_essay_edit_ctx())
     assert src == "template" and text == templates.explain_essay(_essay_edit_ctx()) and bot.last_error
+
+
+def test_leaks_ignores_short_answers():
+    from src.chat.bot import leaks
+    assert not leaks("Use a here", ["a"])
+    assert not leaks("I want to go", ["to"])
+
+
+def test_leaks_curly_quote_and_boundary():
+    from src.chat.bot import leaks
+    assert leaks("Write don’t here", ["don't"])
+    assert not leaks("cats are cute", ["cat"])
+    assert leaks("the big red car is here", ["big red car"])

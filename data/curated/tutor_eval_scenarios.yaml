@@ -1,0 +1,61 @@
+# 20 kịch bản đánh giá trợ lý đa lượt, soạn ngày 2026-12-19, TRƯỚC khi viết luồng xử lý (src/chat/refs.py,
+# intent.py, tutor.py). Không sửa sau khi đã đo; muốn đổi thì giữ kết quả cũ và ghi rõ lý do.
+#
+# Bài viết và các lỗi dưới đây là tự soạn (không lấy từ W&I/FCE). edits theo thứ tự xuất hiện trong bài; số thứ tự
+# lỗi trên màn hình = vị trí trong danh sách (1-based). occurrence: lần xuất hiện thứ mấy của `orig` trong bài, đếm
+# theo nguyên từ ("eat" không khớp trong "weather").
+#
+# scenarios:
+#   group: error_ref (hỏi lại về lỗi có tham chiếu) | knowledge (hỏi kiến thức)
+#   turns: các lượt người học gửi lần lượt; chỉ lượt cuối được chấm
+#   focus_index: giả lập bấm "Hỏi thêm trợ lý" trên thẻ lỗi số này trước lượt đầu (null = không)
+#   expect_ref: số lỗi lượt cuối phải trỏ tới; expect_out_of_range: true khi số hỏi vượt số lỗi
+#   expect_intent: ý định kỳ vọng (tùy chọn)
+#   expect_sources: knowledge — đạt khi nguồn chứa ít nhất một mục (mã KC hoặc vocab:<từ>)
+
+essay:
+  text: >-
+    Last summer I go to Da Lat with my family. It was a beautiful city and the weather was very cool. We stayed in
+    small hotel near the lake. Every morning my father drink coffee at a cafe and my sister and I walk around the
+    market. There was many interesting things to buy, but the prices was a bit high. One day we visited a flower
+    garden, it was full of colourful roses. I am very interesting in photography, so I take a lot of photos. In the
+    evening we eat grilled corn and listened to music on the street. I think Da Lat is good place for a holiday
+    because the air is fresh and the people are friendly. However I want to go back there next year with my friends.
+    We can rent motorbikes and explore the waterfalls. The local food is delicious and not expensive. I will never
+    forget this trip.
+  edits:
+    - {orig: "go", correction: "went", kc: K3, type: "R:VERB:TENSE", occurrence: 1}
+    - {orig: "small hotel", correction: "a small hotel", kc: K5, type: "M:DET", occurrence: 1}
+    - {orig: "drink", correction: "drinks", kc: K4, type: "R:VERB:SVA", occurrence: 1}
+    - {orig: "walk", correction: "walked", kc: K3, type: "R:VERB:TENSE", occurrence: 1}
+    - {orig: "was", correction: "were", kc: K4, type: "R:VERB:SVA", occurrence: 3}
+    - {orig: "was", correction: "were", kc: K4, type: "R:VERB:SVA", occurrence: 4}
+    - {orig: ", it", correction: ". It", kc: K9, type: "R:PUNCT", occurrence: 1}
+    - {orig: "interesting", correction: "interested", kc: K6, type: "R:ADJ:FORM", occurrence: 2}
+    - {orig: "take", correction: "took", kc: K3, type: "R:VERB:TENSE", occurrence: 1}
+    - {orig: "eat", correction: "ate", kc: K3, type: "R:VERB:TENSE", occurrence: 1}
+    - {orig: "good place", correction: "a good place", kc: K5, type: "M:DET", occurrence: 1}
+    - {orig: "However", correction: "However,", kc: K2, type: "M:PUNCT", occurrence: 1}
+
+scenarios:
+  - {id: ref01, group: error_ref, turns: ["Lỗi thứ hai sai ở đâu?"], focus_index: null, expect_ref: 2, expect_intent: about_error}
+  - {id: ref02, group: error_ref, turns: ["loi so 5 sai gi vay"], focus_index: null, expect_ref: 5, expect_intent: about_error}
+  - {id: ref03, group: error_ref, turns: ["Vì sao lỗi đầu tiên phải sửa?"], focus_index: null, expect_ref: 1, expect_intent: about_error}
+  - {id: ref04, group: error_ref, turns: ["Lỗi cuối cùng sai gì?"], focus_index: null, expect_ref: 12, expect_intent: about_error}
+  - {id: ref05, group: error_ref, turns: ["Lỗi thứ ba sai gì?", "Còn lỗi tiếp theo thì sao?"], focus_index: null, expect_ref: 4}
+  - {id: ref06, group: error_ref, turns: ["Câu đó sai ở đâu?"], focus_index: 8, expect_ref: 8, expect_intent: about_error}
+  - {id: ref07, group: error_ref, turns: ["Giải thích lỗi thứ 7", "Mình chưa hiểu lỗi đó, giải thích thêm được không?"], focus_index: null, expect_ref: 7, expect_intent: explain_more}
+  - {id: ref08, group: error_ref, turns: ["Cho mình ví dụ khác về lỗi số 11"], focus_index: null, expect_ref: 11, expect_intent: example}
+  - {id: ref09, group: error_ref, turns: ["Tại sao lỗi này lại dùng were?"], focus_index: 6, expect_ref: 6, expect_intent: about_error}
+  - {id: ref10, group: error_ref, turns: ["Lỗi thứ 15 là gì?"], focus_index: null, expect_ref: null, expect_out_of_range: true}
+
+  - {id: kb01, group: knowledge, turns: ["Thì quá khứ đơn dùng khi nào?"], focus_index: null, expect_sources: [K3], expect_intent: knowledge}
+  - {id: kb02, group: knowledge, turns: ["Đã dùng although thì có cần but nữa không?"], focus_index: null, expect_sources: [K11]}
+  - {id: kb03, group: knowledge, turns: ["Khi nào động từ phải thêm es?"], focus_index: null, expect_sources: [K4]}
+  - {id: kb04, group: knowledge, turns: ["Cụm động từ là gì, nghĩa có khác động từ gốc không?"], focus_index: null, expect_sources: [K14]}
+  - {id: kb05, group: knowledge, turns: ["furniture có dạng số nhiều không?"], focus_index: null, expect_sources: [K13]}
+  - {id: kb06, group: knowledge, turns: ["Giới từ chỉ thời gian in, on, at dùng sao cho đúng?"], focus_index: null, expect_sources: [K8]}
+  - {id: kb07, group: knowledge, turns: ["borrow nghĩa là gì?"], focus_index: null, expect_sources: ["vocab:borrow"]}
+  - {id: kb08, group: knowledge, turns: ["apply nghĩa là gì?"], focus_index: null, expect_sources: ["vocab:apply"]}
+  - {id: kb09, group: knowledge, turns: ["injury là gì vậy?"], focus_index: null, expect_sources: ["vocab:injury"]}
+  - {id: kb10, group: knowledge, turns: ["từ cheap dùng thế nào?"], focus_index: null, expect_sources: ["vocab:cheap"]}

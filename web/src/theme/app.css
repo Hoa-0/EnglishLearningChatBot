@@ -505,3 +505,24 @@ del.faded { color: var(--ink-3); text-decoration: line-through; }
   .kb-words li .kb-meaning { flex-basis: 100%; }
   .kb-kv { grid-template-columns: 1fr; gap: 2px; } .kb-kv dd { margin-bottom: 8px; }
 }
+
+/* Trợ lý đa lượt: số thứ tự lỗi, nguồn, thẻ luyện trong chat, trang trò chuyện */
+.mk-num { font-size: 10px; font-weight: 800; color: var(--ink-2); margin-left: 1px; vertical-align: super; line-height: 0; }
+.bubble-sources { margin-top: 8px; font-size: 12.5px; color: var(--ink-2); }
+.bubble-sources a { color: var(--teal-d); }
+.chat-drill { margin-top: 10px; display: grid; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--bg); font-size: 14px; }
+.chat-drill.old { font-size: 13px; color: var(--ink-2); }
+.chat-drill .ex-prompt.sm { font-size: 15px; margin: 0; }
+.chat-drill .good { color: var(--fix); } .chat-drill .bad { color: var(--red); }
+.tutor { display: grid; grid-template-columns: 260px 1fr; gap: var(--s5); min-height: 70vh; }
+.tutor-list { display: grid; align-content: start; gap: 6px; }
+.tutor-list a { display: grid; gap: 2px; padding: 8px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; border: 1px solid transparent; }
+.tutor-list a.active { background: #fff; border-color: var(--teal); }
+.tutor-list a:hover { background: #fff; }
+.tutor-chat { display: grid; grid-template-rows: 1fr auto; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md); min-height: 70vh; }
+.tutor-msgs { overflow-y: auto; padding: var(--s5); display: flex; flex-direction: column; gap: var(--s3); max-height: 70vh; }
+.tutor-foot { padding: var(--s4); border-top: 1px solid var(--line); display: grid; gap: var(--s3); }
+@media (max-width: 800px) {
+  .tutor { grid-template-columns: 1fr; }
+  .tutor-list { grid-auto-flow: column; grid-auto-columns: minmax(160px, 1fr); overflow-x: auto; }
+}

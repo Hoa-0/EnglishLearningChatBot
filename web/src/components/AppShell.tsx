@@ -10,6 +10,7 @@ const NAV = [
   { to: "/home", ico: "🏠", label: "Hôm nay" },
   { to: "/journey", ico: "🧭", label: "Hành trình viết" },
   { to: "/skills", ico: "🎯", label: "Kỹ năng" },
+  { to: "/tutor", ico: "💡", label: "Trợ lý", extra: true },
   { to: "/history", ico: "🗂️", label: "Bài đã viết", extra: true },
   { to: "/grammar", ico: "📘", label: "Ngữ pháp", extra: true },
   { to: "/vocab", ico: "🔤", label: "Từ vựng", extra: true },

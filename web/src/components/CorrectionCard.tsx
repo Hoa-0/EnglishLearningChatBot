@@ -15,8 +15,8 @@ export type Explanation = { text: string; source: "llm" | "template" | null };
 
 // Thẻ của một chỉnh sửa: gốc → đề xuất, kỹ năng, nguyên nhân thường gặp, lỗi hay gợi ý, chấp nhận / bỏ qua,
 // giải thích (hiện ngay trong thẻ), luyện thêm kỹ năng này, hỏi thêm trợ lý.
-export function CorrectionCard({ edit, onDecide, onAsk, onClose, busy, explanation, explaining, explainError, onExplain }:
-  { edit: Correction; onDecide: (d: Decision) => void; onAsk: () => void; onClose: () => void; busy: boolean;
+export function CorrectionCard({ edit, num, onDecide, onAsk, onClose, busy, explanation, explaining, explainError, onExplain }:
+  { edit: Correction; num?: number; onDecide: (d: Decision) => void; onAsk: () => void; onClose: () => void; busy: boolean;
     explanation: Explanation | null; explaining: boolean; explainError: string | null; onExplain: () => void }) {
   const [tech] = useTechMode();
   const ref = useRef<HTMLDivElement>(null);
@@ -26,7 +26,7 @@ export function CorrectionCard({ edit, onDecide, onAsk, onClose, busy, explanati
   return (
     <div ref={ref} className={`corr-card g-${edit.group}`} role="dialog" aria-label={`Chỉnh sửa: ${edit.label}`}>
       <div className="spread">
-        <span className={`pill ${edit.severity === "error" ? "red" : "gray"}`}>{edit.severity === "error" ? "Lỗi" : "Gợi ý"}</span>
+        <span className={`pill ${edit.severity === "error" ? "red" : "gray"}`}>{edit.severity === "error" ? "Lỗi" : "Gợi ý"}{num ? ` ${num}` : ""}</span>
         <button className="btn quiet sm" onClick={onClose} aria-label="Đóng">✕</button>
       </div>
       <div className="corr-change" lang="en">
