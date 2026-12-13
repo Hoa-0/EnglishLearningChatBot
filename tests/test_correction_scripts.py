@@ -53,3 +53,9 @@ def test_check_highlights_serve_checks_health_first(monkeypatch, health, word):
     with pytest.raises(SystemExit) as ex:
         p1.main(["--serve", "--n", "1"])
     assert "máy phục vụ" in str(ex.value).lower() and word in str(ex.value).lower() and called == []
+
+
+def test_bench_summary_has_no_server_address():
+    bench = _load("bench_correct")
+    out = bench.summary(["a b c", "d e"], [1.0, 3.0])
+    assert out == {"n": 2, "words_mean": 2.5, "seconds_mean": 2.0, "seconds_max": 3.0}   # không ghi địa chỉ tunnel

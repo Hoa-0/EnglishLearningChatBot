@@ -11,10 +11,15 @@ import random
 import sys
 import time
 from pathlib import Path
-from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+
+
+def summary(texts: list[str], secs: list[float]) -> dict:
+    """Kết quả đo; không ghi địa chỉ máy phục vụ (tên miền tunnel) vào file sẽ commit."""
+    return {"n": len(secs), "words_mean": round(sum(len(t.split()) for t in texts) / len(texts), 1),
+            "seconds_mean": round(sum(secs) / len(secs), 2), "seconds_max": round(max(secs), 2)}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -41,9 +46,7 @@ def main(argv: list[str] | None = None) -> int:
         diagnose_essay(t, {c: 3.0 for c in config.load_criteria()}, serve.corrector, cfg)   # chỉ đo thời gian
         secs.append(time.time() - t0)
         print(f"  {len(t.split())} từ: {secs[-1]:.1f} s")
-    out = {"n": len(secs), "words_mean": round(sum(len(t.split()) for t in texts) / len(texts), 1),
-           "seconds_mean": round(sum(secs) / len(secs), 2), "seconds_max": round(max(secs), 2),
-           "url_host": urlparse(serve.url).hostname}
+    out = summary(texts, secs)
     path = ROOT / "data" / "processed" / "correction_speed.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Trung bình {out['seconds_mean']} s, lớn nhất {out['seconds_max']} s → {path}")
