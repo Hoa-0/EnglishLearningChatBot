@@ -238,6 +238,8 @@ def _migrate(con: sqlite3.Connection) -> None:
     if "drill_id" not in cols:                                  # luyện thêm theo kỹ năng
         with con:
             con.execute("ALTER TABLE attempt ADD COLUMN drill_id TEXT REFERENCES drill(id)")
+    with con:                                                   # đếm/tra attempt theo lượt luyện
+        con.execute("CREATE INDEX IF NOT EXISTS idx_attempt_drill ON attempt(drill_id)")
     cols = {r[1] for r in con.execute("PRAGMA table_info(essay)")}
     if "path_id" not in cols:                                   # giao diện web: bài kiểm tra cuối chặng
         with con:

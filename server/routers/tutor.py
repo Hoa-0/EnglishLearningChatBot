@@ -46,6 +46,10 @@ def sessions(user: str = Depends(get_user), con: sqlite3.Connection = Depends(ge
 
 @router.post("/sessions", status_code=201)
 def create(user: str = Depends(get_user), con: sqlite3.Connection = Depends(get_con)):
+    """Phiên mới nhất còn trống (chưa có tin nhắn) thì dùng lại: bấm "mới" nhiều lần không sinh phiên rỗng."""
+    latest = con.execute("SELECT id FROM chat_session WHERE user_id = ? ORDER BY rowid DESC LIMIT 1", (user,)).fetchone()
+    if latest and con.execute("SELECT 1 FROM chat WHERE session_id = ? LIMIT 1", (latest[0],)).fetchone() is None:
+        return {"session": store.get_session(con, user, latest[0])}
     return {"session": store.get_session(con, user, store.create_session(con, user))}
 
 
@@ -53,11 +57,12 @@ def create(user: str = Depends(get_user), con: sqlite3.Connection = Depends(get_
 def get_one(sid: str, user: str = Depends(get_user), con: sqlite3.Connection = Depends(get_con),
             settings: dict = Depends(get_settings), bot=Depends(get_bot)):
     s = _session(con, user, sid)
-    ctx = learner_context(con, user, settings)
     row = _latest_diagnosed(con, user)
+    edits = []
     if row is not None:
         corr = corrections_view(con, row, load_diag(con, row["id"]), settings)
-        ctx = learner_context(con, user, settings, edits=corr["edits"] if corr else [])
+        edits = corr["edits"] if corr else []
+    ctx = learner_context(con, user, settings, edits=edits)
     return {"session": s, "messages": [chat_msg(m) for m in store.thread(con, user, "tutor", session_id=sid)],
             "suggestions": _suggestions(ctx), "mode": "llm" if bot.llm else "template"}
 

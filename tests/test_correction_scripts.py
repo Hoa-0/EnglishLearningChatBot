@@ -33,3 +33,23 @@ def test_bench_requires_serve(monkeypatch):
     with pytest.raises(SystemExit) as ex:
         bench.main([])
     assert ex.value.code == 1 or "máy phục vụ" in str(ex.value).lower()
+
+
+@pytest.mark.parametrize("health,word", [(lambda: (_ for _ in ()).throw(ValueError("unknown url type: 'abc'")),
+                                          "không trả lời"),
+                                         (lambda: {"deberta": True, "qwen": False}, "qwen")])
+def test_check_highlights_serve_checks_health_first(monkeypatch, health, word):
+    from types import SimpleNamespace
+
+    import src.config as config
+    import src.diagnosis.service as svc
+    p1 = _load("check_error_highlights")
+    monkeypatch.setattr(config, "load_env", lambda *a, **k: {})
+    called = []
+    fake = SimpleNamespace(url="abc", scorer=SimpleNamespace(health=health),
+                           corrector=lambda sents: called.append(1) or list(sents), chat=None)
+    monkeypatch.setattr(svc, "serve_from_config", lambda cfg=None: fake)
+    monkeypatch.setattr(p1, "load_dev", lambda n, seed: [{"id": "x", "text": "She go to school.", "gold": []}])
+    with pytest.raises(SystemExit) as ex:
+        p1.main(["--serve", "--n", "1"])
+    assert "máy phục vụ" in str(ex.value).lower() and word in str(ex.value).lower() and called == []

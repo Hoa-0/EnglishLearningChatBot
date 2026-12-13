@@ -3,6 +3,7 @@ import sqlite3
 
 from fastapi import APIRouter, Depends
 
+from server.analysis import practice_kcs
 from server.deps import get_con, get_settings, get_user
 from server.labels import CRIT_VI, card
 from src.bkt.store import get_mastery, load_diag
@@ -30,7 +31,7 @@ def skills(user: str = Depends(get_user), con: sqlite3.Connection = Depends(get_
     for e in (load_diag(con, row[0]) or {}).get("edits", []) if row else []:
         if e.get("kc") and len(errors.setdefault(e["kc"], [])) < MAX_ERRORS:
             errors[e["kc"]].append({"orig": e["orig"], "correction": e["correction"]})
-    cards = reviewed_kcs(con)
+    cards, practice = reviewed_kcs(con), practice_kcs(con)
     groups = []
     for c in load_criteria():
         items = []
@@ -39,6 +40,7 @@ def skills(user: str = Depends(get_user), con: sqlite3.Connection = Depends(get_
             recent = a[:RECENT]
             items.append({**card(k["code"], mastery.get(k["code"]), ui), "p": mastery.get(k["code"]),
                           "attempts": len(a), "recent_accuracy": sum(recent) / len(recent) if recent else None,
-                          "recent_errors": errors.get(k["code"], []), "grammar_card": k["code"] in cards})
+                          "recent_errors": errors.get(k["code"], []), "grammar_card": k["code"] in cards,
+                          "practice_available": k["code"] in practice})
         groups.append({"criterion": c, "label": CRIT_VI[c], "skills": items})
     return {"groups": groups}

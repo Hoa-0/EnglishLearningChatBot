@@ -54,3 +54,19 @@ def test_save_diagnosis_stores_path_id(tmp_path):
     con.commit()
     eid, _ = save_diagnosis(con, "u", "x " * 160, {c: 3.0 for c in load_criteria()}, init=False, path_id="u-1")
     assert con.execute("SELECT path_id FROM essay WHERE id = ?", (eid,)).fetchone()[0] == "u-1"
+
+
+def test_attempt_drill_id_index(tmp_path):
+    def indexed_cols(con):
+        return {tuple(r[2] for r in con.execute(f"PRAGMA index_info({i[1]})"))
+                for i in con.execute("PRAGMA index_list(attempt)")}
+    con = connect(tmp_path / "new.db")
+    create_schema(con)
+    assert ("drill_id",) in indexed_cols(con)
+    old = connect(tmp_path / "old.db")                 # DB cũ: attempt chưa có cột drill_id
+    old.execute("CREATE TABLE attempt (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL, "
+                "exercise_id INTEGER NOT NULL, correct INTEGER NOT NULL, "
+                "created_at TEXT NOT NULL DEFAULT (datetime('now')))")
+    old.commit()
+    create_schema(old)
+    assert ("drill_id",) in indexed_cols(old)
