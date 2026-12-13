@@ -1,7 +1,8 @@
 """Chấm một câu trả lời: grade(exercise, answer) -> bool.
 
 Dạng bài (cột `type` của bảng exercise):
-    choose, mcq4  chọn một phương án; trả lời bằng chữ hoặc chỉ số phương án; không phân biệt hoa thường
+    choose, mcq4  chọn một phương án; trả lời bằng chữ hoặc chỉ số phương án; PHÂN BIỆT hoa thường (người học bấm
+                  chọn chứ không gõ; 1.849 bài K2 có hai phương án chỉ khác chữ hoa — không phân biệt thì chọn gì cũng đúng)
     fill          điền; `answer` là một chuỗi hoặc danh sách đáp án chấp nhận; không phân biệt hoa thường
     fix           gõ lại câu đã sửa; PHÂN BIỆT hoa thường (lỗi viết hoa là một phần của K2)
     order         sắp xếp; `answer` là danh sách câu đúng thứ tự; trả lời bằng danh sách câu hoặc chỉ số phương án
@@ -48,7 +49,7 @@ def grade(exercise: dict, answer) -> bool:
     if kind == "fill":
         accepted = key if isinstance(key, list) else [key]
         return any(_same(picked, k, case=False) for k in accepted)
-    return _same(picked, key, case=(kind == "fix"))
+    return _same(picked, key, case=True)                       # choose, mcq4, fix
 
 
 def single_correct_option(exercise: dict) -> bool:
