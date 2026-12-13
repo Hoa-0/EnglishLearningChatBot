@@ -461,7 +461,7 @@ def page_tutor():
             height=90,
             max_chars=2000,
         )
-        send = st.form_submit_button("Gửi câu hỏi", type="primary", disabled=not question.strip())
+        send = st.form_submit_button("Gửi câu hỏi", type="primary")
 
     if send and question.strip():
         intent = intent_labels[intent_label]
