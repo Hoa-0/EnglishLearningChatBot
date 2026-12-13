@@ -119,6 +119,14 @@ CREATE TABLE IF NOT EXISTS chat_message (
 );
 CREATE INDEX IF NOT EXISTS idx_chat_message_session ON chat_message(session_id, id);
 
+-- Câu luyện tập đang chờ theo từng phiên gia sư; đáp án vẫn chỉ nằm trong bảng exercise.
+CREATE TABLE IF NOT EXISTS chat_practice_state (
+    session_id  TEXT PRIMARY KEY REFERENCES chat_session(id) ON DELETE CASCADE,
+    user_id     TEXT NOT NULL,
+    exercise_id INTEGER NOT NULL REFERENCES exercise(id),
+    updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 """
 
 
