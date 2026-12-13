@@ -8,6 +8,7 @@ from server.deps import get_con, get_serve, get_settings, get_user, prompts
 from server.labels import CRIT_VI, card
 from src import journey
 from src.bkt.store import get_mastery
+from src.personal import profile, review
 from src.config import ROOT, load_analysis, load_criteria, load_kcs
 from src.prompts import INSTRUCTION
 from src.ui_labels import mastery_level
@@ -51,8 +52,10 @@ def me(user: str = Depends(get_user), con: sqlite3.Connection = Depends(get_con)
         last = st[-1]
         stage = {"index": last["index"], "done_steps": len(last["steps"]), "k": last["k"], "status": last["status"]}
     n = con.execute("SELECT COUNT(*) FROM essay WHERE user_id = ?", (user,)).fetchone()[0]
+    due = review.due_kcs(con, user, int(settings["personal"]["review"]["max_kcs"]))
     return {"user": user, "phase": journey.phase(con, user), "mastery": mastery, "stage": stage,
-            "essay_count": n, "demo": _is_demo(con, user)}
+            "essay_count": n, "demo": _is_demo(con, user), "placement": profile.placement_state(con, user),
+            "review_due": len(due)}
 
 
 @router.get("/users")

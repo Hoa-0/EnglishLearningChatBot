@@ -16,17 +16,20 @@ import csv
 import random
 import sqlite3
 import sys
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import journey  # noqa: E402
+from src import clock, journey  # noqa: E402
 from src.bank.answers import right_answer, wrong_answer  # noqa: E402
 from src.bkt.store import save_diagnosis  # noqa: E402
 from src.config import load_env, load_settings  # noqa: E402
 from src.db import connect, create_schema  # noqa: E402
 from src.kc.graph import SkillGraph  # noqa: E402
+from src.personal import review  # noqa: E402
+from src.personal.quiz import QuizSession  # noqa: E402
 from src.planner.path import ExerciseBank  # noqa: E402
 from src.prompts import ELLIPSE  # noqa: E402
 from src.sim.learner import SimLearner  # noqa: E402
@@ -56,7 +59,19 @@ def pick_essays(path: Path, n_checkpoints: int, rng: random.Random, min_words: i
 
 
 def seed(con: sqlite3.Connection, user: str, stages: int, seed: int, scorer, graph: SkillGraph, cfg: dict,
-         corrector=None, essays_csv: Path = ELLIPSE) -> dict:
+         corrector=None, essays_csv: Path = ELLIPSE, days_per_stage: int = 2, start: datetime | None = None) -> dict:
+    """Người học giả lập học nhiều ngày (đồng hồ giả): bài viết đầu + bài kiểm tra đầu vào, mỗi chặng một ngày rồi
+    bài kiểm tra cuối chặng vào hôm sau, chặng kế tiếp cách `days_per_stage` ngày; đầu mỗi ngày học làm lượt ôn nếu có
+    kỹ năng đến hạn. `start` mặc định: lùi đủ số ngày để ngày cuối là hôm nay."""
+    if start is None:
+        start = datetime.combine(date.today() - timedelta(days=stages * days_per_stage), time(9, 0))
+    try:
+        return _seed(con, user, stages, seed, scorer, graph, cfg, corrector, essays_csv, days_per_stage, start)
+    finally:
+        clock.set_now(None)
+
+
+def _seed(con, user, stages, seed, scorer, graph, cfg, corrector, essays_csv, days_per_stage, start) -> dict:
     if con.execute("SELECT 1 FROM essay WHERE user_id = ? LIMIT 1", (user,)).fetchone():
         raise SystemExit(f"Hồ sơ “{user}” đã có dữ liệu; xóa bằng scripts/purge_users.py trước.")
     rng = random.Random(seed)
@@ -77,6 +92,33 @@ def seed(con: sqlite3.Connection, user: str, stages: int, seed: int, scorer, gra
                              "DB demo rồi chạy lại khi máy phục vụ ổn định.")
         return scores, diag
 
+    now = [start]
+
+    def at(dt: datetime) -> None:
+        now[0] = dt
+        clock.set_now(dt)
+
+    def tick() -> None:
+        at(now[0] + timedelta(minutes=2))
+
+    def run_quiz(kind: str) -> dict:
+        q = QuizSession.start(con, user, kind, settings=cfg, bank=bank)
+        while (cur := q.current()) is not None:
+            ex = cur["exercise"]
+            ok = learner.answer(cur["kc"], ex["type"], rng)
+            q.submit(right_answer(ex) if ok else wrong_answer(ex))
+            learner.practice(cur["kc"])
+            q.next()
+            tick()
+        return q.summary()
+
+    def reviews_due() -> int:
+        if not review.due_kcs(con, user, int(cfg["personal"]["review"]["max_kcs"])):
+            return 0
+        run_quiz("review")
+        return 1
+
+    at(start)
     scores0, diag0 = grade(essays[0]["full_text"])
     with con:
         con.execute("INSERT OR REPLACE INTO profile(user_id, demo) VALUES (?, 1)", (user,))
@@ -84,8 +126,13 @@ def seed(con: sqlite3.Connection, user: str, stages: int, seed: int, scorer, gra
                    mastery=diag0["mastery"] if diag0 else None, diag=diag0)
     learner = SimLearner(scores0, rng, graph, cfg)
     bank = ExerciseBank.from_db(con)
-    correct_seq, all_scores = [], [scores0]
+    tick()
+    placement = run_quiz("placement")
+    correct_seq, all_scores, n_reviews = [], [scores0], 0
     for i in range(stages):
+        if i > 0:
+            at(datetime.combine((start + timedelta(days=i * days_per_stage)).date(), time(9, 0)))
+            n_reviews += reviews_due()
         s = journey.start_stage(con, user, bank=bank, settings=cfg)
         while (cur := s.current()) is not None:
             ex = cur["exercise"]
@@ -93,13 +140,16 @@ def seed(con: sqlite3.Connection, user: str, stages: int, seed: int, scorer, gra
             s.submit(right_answer(ex) if ok else wrong_answer(ex))
             learner.practice(cur["kc"])
             s.next()
+            tick()
             correct_seq.append(ok)
+        at(datetime.combine((now[0] + timedelta(days=1)).date(), time(19, 0)))   # bài kiểm tra cuối chặng: hôm sau
+        n_reviews += reviews_due()
         e = essays[i + 1]
         sc, dg = grade(e["full_text"])
         journey.save_checkpoint(con, user, e["full_text"], sc, e["prompt"], diag=dg)
         all_scores.append(sc)
     return {"user": user, "stages": stages, "correct": correct_seq, "scores": all_scores,
-            "essays": [e["text_id_kaggle"] for e in essays]}
+            "essays": [e["text_id_kaggle"] for e in essays], "placement": placement, "reviews": n_reviews}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -108,6 +158,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--user", default="Hồ sơ mẫu")
     ap.add_argument("--stages", type=int, default=3)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--days-per-stage", type=int, default=2, help="số ngày giữa hai chặng (đồng hồ giả)")
     ap.add_argument("--serve", action="store_true", help="chấm và chẩn đoán qua máy phục vụ (TLCN_SERVE_URL)")
     ap.add_argument("--allow-main-db", action="store_true")
     a = ap.parse_args(argv)
@@ -133,9 +184,11 @@ def main(argv: list[str] | None = None) -> int:
         scorer = get_scorer()
     con = connect(db)
     create_schema(con)
-    out = seed(con, a.user, a.stages, a.seed, scorer, SkillGraph(), cfg, corrector=corrector)
+    out = seed(con, a.user, a.stages, a.seed, scorer, SkillGraph(), cfg, corrector=corrector,
+               days_per_stage=a.days_per_stage)
     acc = sum(out["correct"]) / len(out["correct"]) if out["correct"] else 0
-    print(f"Hồ sơ “{out['user']}”: {out['stages']} chặng, {len(out['correct'])} bài luyện, đúng {acc:.0%}")
+    print(f"Hồ sơ “{out['user']}”: {out['stages']} chặng, {len(out['correct'])} bài luyện, đúng {acc:.0%}; "
+          f"kiểm tra đầu vào {out['placement']['correct']}/{out['placement']['n']}, {out['reviews']} lượt ôn")
     for i, sc in enumerate(out["scores"]):
         label = "bài đầu" if i == 0 else f"kiểm tra chặng {i}"
         print(f"  {label:<18} " + " ".join(f"{c[:4]} {v:.2f}" for c, v in sc.items()))

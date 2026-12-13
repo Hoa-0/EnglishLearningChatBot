@@ -41,6 +41,10 @@ def load_exercises(con: sqlite3.Connection, items: list[dict]) -> int:
         raise RuntimeError("Bảng attempt đã có dữ liệu: nạp lại kho sẽ làm hỏng liên kết attempt -> exercise")
     if con.execute("SELECT COUNT(*) FROM path").fetchone()[0]:
         raise RuntimeError("Bảng path đã có dữ liệu: nạp lại kho sẽ làm hỏng bài đang chờ của lộ trình")
+    cols = {r[1] for r in con.execute("PRAGMA table_info(exercise)")}
+    if "owner_user_id" in cols and con.execute(
+            "SELECT 1 FROM exercise WHERE owner_user_id IS NOT NULL LIMIT 1").fetchone():
+        raise RuntimeError("Đã có bài tập cá nhân (sinh từ lỗi trong bài viết): nạp lại kho sẽ làm hỏng id của chúng")
     rows = [(e["kc"], e["type"], e["prompt"],
              None if e.get("options") is None else json.dumps(e["options"], ensure_ascii=False),
              json.dumps(e["answer"], ensure_ascii=False), float(e["difficulty"]), e.get("cefr"),

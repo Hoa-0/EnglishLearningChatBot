@@ -213,6 +213,71 @@ CREATE TABLE IF NOT EXISTS kb_meta (
     key   TEXT PRIMARY KEY,
     value TEXT NOT NULL
 );
+
+-- Cá nhân hóa: cấp theo kỹ năng (bài kiểm tra đầu vào; writing từ CEFR bài viết đầu). status skipped = bỏ qua bài kiểm tra.
+CREATE TABLE IF NOT EXISTS learner_profile (
+    user_id    TEXT NOT NULL,
+    skill      TEXT NOT NULL CHECK (skill IN ('writing','grammar','vocabulary','reading')),
+    level_low  TEXT,
+    level_high TEXT,
+    detail     TEXT,                                   -- JSON
+    status     TEXT NOT NULL DEFAULT 'done' CHECK (status IN ('done','skipped')),
+    updated_at TEXT,
+    PRIMARY KEY (user_id, skill)
+);
+
+-- Sổ lỗi: lỗi từ bài viết, bài làm sai, hội thoại thực hành. ref: "<essay_id>:<edit_index>" | "<attempt_id>" | ...
+CREATE TABLE IF NOT EXISTS error_log (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id    TEXT NOT NULL,
+    kc         TEXT NOT NULL,
+    error_type TEXT,
+    original   TEXT NOT NULL,
+    correction TEXT NOT NULL,
+    source     TEXT NOT NULL CHECK (source IN ('essay','exercise','conversation')),
+    ref        TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    UNIQUE (user_id, source, ref)
+);
+CREATE INDEX IF NOT EXISTS idx_error_log_user ON error_log(user_id, created_at);
+
+-- Lịch ôn Leitner theo KC; due_on là ngày lịch 'YYYY-MM-DD'.
+CREATE TABLE IF NOT EXISTS review_box (
+    user_id    TEXT NOT NULL,
+    kc         TEXT NOT NULL,
+    box        INTEGER NOT NULL,
+    due_on     TEXT NOT NULL,
+    updated_at TEXT,
+    PRIMARY KEY (user_id, kc)
+);
+
+-- Lịch sử mastery: mỗi lần mastery đổi (khởi tạo từ bài viết, chặng, luyện thêm, kiểm tra đầu vào, ôn).
+CREATE TABLE IF NOT EXISTS mastery_history (
+    id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL,
+    kc      TEXT NOT NULL,
+    p       REAL NOT NULL,
+    source  TEXT NOT NULL CHECK (source IN ('essay','path','drill','placement','review')),
+    ref     TEXT,
+    at      TEXT NOT NULL,
+    UNIQUE (user_id, kc, source, ref)
+);
+CREATE INDEX IF NOT EXISTS idx_mastery_history ON mastery_history(user_id, kc, at);
+
+-- Bài kiểm tra đầu vào và lượt ôn: trạng thái (JSON) và bài đang chờ; bài đã làm nằm ở attempt (kind).
+CREATE TABLE IF NOT EXISTS quiz (
+    id                  TEXT PRIMARY KEY,
+    user_id             TEXT NOT NULL,
+    kind                TEXT NOT NULL CHECK (kind IN ('placement','review')),
+    status              TEXT NOT NULL CHECK (status IN ('active','done')),
+    step                INTEGER NOT NULL DEFAULT 0,
+    k                   INTEGER NOT NULL,
+    state               TEXT NOT NULL,
+    pending_exercise_id INTEGER REFERENCES exercise(id),
+    reviewing           INTEGER NOT NULL DEFAULT 0,
+    created_at          TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_quiz_user ON quiz(user_id, kind, status);
 """
 
 
@@ -249,8 +314,37 @@ def _migrate(con: sqlite3.Connection) -> None:
     if "exclude_ambiguous" not in cols:                         # trợ lý đa lượt: luyện trong khung chat
         with con:
             con.execute("ALTER TABLE drill ADD COLUMN exclude_ambiguous INTEGER NOT NULL DEFAULT 0")
+    if "owner_user_id" not in {r[1] for r in con.execute("PRAGMA table_info(exercise)")}:   # bài từ lỗi cá nhân
+        with con:
+            con.execute("ALTER TABLE exercise ADD COLUMN owner_user_id TEXT")
+    if "kind" not in {r[1] for r in con.execute("PRAGMA table_info(attempt)")}:   # path|drill|placement|review
+        with con:
+            con.execute("ALTER TABLE attempt ADD COLUMN kind TEXT")
+    with con:
+        con.execute("CREATE INDEX IF NOT EXISTS idx_exercise_owner ON exercise(owner_user_id, kc)")
+    _backfill_personal(con)
     with con:                                                   # mỗi chặng tối đa một bài kiểm tra
         con.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_essay_checkpoint ON essay(path_id) WHERE path_id IS NOT NULL")
+
+
+def _backfill_personal(con: sqlite3.Connection) -> None:
+    """Cá nhân hóa: điền lịch sử mastery, sổ lỗi và lịch ôn cho dữ liệu có từ trước (chạy lại không nhân đôi)."""
+    if not {"mastery", "attempt", "exercise", "essay"} <= {r[0] for r in con.execute(
+            "SELECT name FROM sqlite_master WHERE type = 'table'")}:
+        return
+    if not {"answer", "mastery_before", "mastery_after", "path_id"} <= {r[1] for r in con.execute(
+            "PRAGMA table_info(attempt)")}:                     # bảng attempt rút gọn (chỉ gặp trong test)
+        return
+    from src.personal.errors import backfill_errors
+    from src.personal.history import backfill_history
+    backfill_history(con)
+    if not con.execute("SELECT 1 FROM error_log LIMIT 1").fetchone():   # chỉ lần đầu: sau đó hook tự ghi
+        backfill_errors(con)
+    if not con.execute("SELECT 1 FROM review_box LIMIT 1").fetchone():  # chỉ lần đầu: sau đó submit_attempt tự ghi
+        from src.config import load_settings
+        from src.personal.review import backfill_review
+        cfg = load_settings()
+        backfill_review(con, cfg["mastery"]["theta"], cfg["personal"]["review"]["intervals_days"])
 
 
 def _rebuild_chat(con: sqlite3.Connection) -> None:

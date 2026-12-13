@@ -146,3 +146,18 @@ def test_seed_serve_requires_qwen_loaded(tmp_path, monkeypatch):
     with pytest.raises(SystemExit) as ex:
         seed_demo.main(["--db", str(db), "--serve"])
     assert "qwen" in str(ex.value).lower()
+
+
+def test_seed_multi_day_progress(tmp_path):
+    con, out = run_seed(tmp_path, "m")
+    u = "Hồ sơ mẫu"
+    g = con.execute("SELECT status, level_low FROM learner_profile WHERE user_id = ? AND skill = 'grammar'",
+                    (u,)).fetchone()
+    assert g["status"] == "done" and g["level_low"]
+    days = {r[0] for r in con.execute("SELECT DISTINCT substr(at, 1, 10) FROM mastery_history WHERE user_id = ?", (u,))}
+    assert len(days) >= 3
+    kinds = {r[0] for r in con.execute("SELECT DISTINCT kind FROM attempt WHERE user_id = ?", (u,))}
+    assert {"placement", "path", "review"} <= kinds
+    assert out["placement"]["n"] == 16 and out["reviews"] >= 1
+    from src import clock
+    assert clock._FAKE is None                                     # đồng hồ thật được trả lại sau khi seed

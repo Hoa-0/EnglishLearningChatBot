@@ -285,3 +285,17 @@ kb:
   review_sample: 100          # số nghĩa tiếng Việt lấy ngẫu nhiên để kiểm tay
   review_seed: 42
   max_query_chars: 200        # cắt truy vấn dài hơn
+# Cá nhân hóa quá trình học (bài kiểm tra đầu vào, bài từ lỗi cá nhân, ôn tập ngắt quãng)
+personal:
+  placement:
+    items: 16                 # số câu bài kiểm tra đầu vào (mỗi KC ít nhất một câu)
+    step: 0.15                # thang độ khó: đúng +step, sai -step, kẹp [0, 1]
+    start_difficulty: null    # null = mastery trung bình sau bài viết đầu
+    # [cận trên của thang, level_low, level_high] trên thang 9 nấc của P2, theo cách kho gán độ khó (W&I A/B/C)
+    cefr_bands: [[0.45, A2, A2], [0.725, B1, B2], [1.01, C1, C2]]
+  own_errors:
+    min_precision: 0.5        # chỉ sinh bài từ KC có độ chính xác phát hiện >= ngưỡng
+  review:
+    intervals_days: [1, 3, 7, 14, 30]   # khoảng cách ôn theo hộp Leitner (KC vào lịch khi một lượt làm đưa mastery qua θ)
+    max_kcs: 4                # tối đa số KC mỗi lượt ôn
+    items_per_kc: 2

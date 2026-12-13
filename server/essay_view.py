@@ -10,6 +10,7 @@ from src.bank.textbook import split_sentences
 from src.bkt.store import get_mastery, load_diag
 from src.config import load_criteria
 from src.kb.store import lemma_of, reviewed_kcs
+from src.personal import profile
 from src.planner.goals import select_goals
 from src.ui_labels import score_label
 
@@ -93,5 +94,6 @@ def essay_result(con: sqlite3.Connection, row, settings: dict, serve_error: str 
                           "practice_available": k in practice} for k in goal_kcs],
             "sentences": sentences_view(row["text"], diag, ui), "corrections": corrections,
             "compare": compare, "serve_error": serve_error, "analysis": analysis,
+            "placement_invite": kind == "diagnostic" and profile.placement_state(con, row["user_id"]) == "none",
             "tech": {"scores_raw": scores, "threshold": threshold, "error_margin": ui["error_margin"],
                      "diag": tech_diag, "cefr": tech_cefr}}

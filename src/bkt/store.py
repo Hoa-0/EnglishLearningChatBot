@@ -2,9 +2,11 @@
 import json
 import sqlite3
 
+from src import clock
 from src.bank.grade import grade
 from src.bkt.model import bkt_update
 from src.config import load_criteria, load_settings
+from src.personal import errors, history, review
 from src.scoring.mastery import init_mastery
 
 
@@ -23,18 +25,23 @@ def save_diagnosis(con: sqlite3.Connection, user_id: str, text: str, scores: dic
     crit = load_criteria()
     with con:
         cur = con.execute(
-            f"INSERT INTO essay(user_id, round, prompt, text, word_count, path_id, {', '.join(crit)}) "
-            f"VALUES (?,?,?,?,?,?,{','.join('?' * len(crit))})",
-            (user_id, round_, prompt, text, len(text.split()), path_id, *[scores[c] for c in crit]))
+            f"INSERT INTO essay(user_id, round, prompt, text, word_count, path_id, created_at, {', '.join(crit)}) "
+            f"VALUES (?,?,?,?,?,?,?,{','.join('?' * len(crit))})",
+            (user_id, round_, prompt, text, len(text.split()), path_id, clock.now(), *[scores[c] for c in crit]))
         if diag is not None:
             con.execute("INSERT OR REPLACE INTO essay_diag(essay_id, data) VALUES (?, ?)",
                         (cur.lastrowid, json.dumps(diag, ensure_ascii=False)))
+            errors.log_essay(con, user_id, cur.lastrowid, text, diag)
         if init:
             m = mastery if mastery is not None else init_mastery(scores)
             con.executemany(
                 "INSERT INTO mastery(user_id, kc, p) VALUES (?,?,?) "
                 "ON CONFLICT(user_id, kc) DO UPDATE SET p = excluded.p, updated_at = datetime('now')",
                 [(user_id, k, p) for k, p in m.items()])
+            history.record(con, user_id, m, "essay", f"essay:{cur.lastrowid}")
+        if diag is not None:                                    # bài tập từ lỗi của chính người học
+            from src.personal.own_exercises import generate_for_essay
+            generate_for_essay(con, user_id, cur.lastrowid, text, diag, get_mastery(con, user_id), load_settings())
     return cur.lastrowid, get_mastery(con, user_id)
 
 
@@ -56,10 +63,11 @@ def load_exercise(con: sqlite3.Connection, exercise_id: int) -> dict:
 def submit_attempt(con: sqlite3.Connection, user_id: str, exercise_id: int, answer,
                    agent: str | None = None, path_id: str | None = None, step: int | None = None,
                    params: dict | None = None, hinted: bool = False, hint_weight: float | None = None,
-                   drill_id: str | None = None) -> dict:
+                   drill_id: str | None = None, kind: str | None = None) -> dict:
     """Chấm, cập nhật mastery của KC bài tập, ghi attempt và mastery trong CÙNG một giao dịch.
     hinted (MR6): người học đã xin gợi ý trước khi trả lời -> cập nhật giảm trọng số
-    p <- p + w·(p_BKT − p), w = hint_weight (mặc định chat.hint_weight trong settings.yaml)."""
+    p <- p + w·(p_BKT − p), w = hint_weight (mặc định chat.hint_weight trong settings.yaml).
+    kind: path | drill | placement | review (mặc định suy từ path_id / drill_id); ghi kèm lịch sử mastery."""
     params = params or load_settings()["bkt"]
     ex = load_exercise(con, exercise_id)
     row = con.execute("SELECT p FROM mastery WHERE user_id = ? AND kc = ?", (user_id, ex["kc"])).fetchone()
@@ -73,13 +81,22 @@ def submit_attempt(con: sqlite3.Connection, user_id: str, exercise_id: int, answ
         if not 0 <= w <= 1:
             raise ValueError(f"hint_weight phải trong [0, 1]: {w}")
         after = before + w * (after - before)
+    kind = kind or ("path" if path_id else "drill" if drill_id else None)
+    at = clock.now()
     with con:
-        con.execute(
+        cur = con.execute(
             "INSERT INTO attempt(user_id, exercise_id, path_id, step, agent, answer, correct, "
-            "mastery_before, mastery_after, hinted, drill_id) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            "mastery_before, mastery_after, hinted, drill_id, kind, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (user_id, exercise_id, path_id, step, agent, json.dumps(answer, ensure_ascii=False),
-             int(correct), before, after, int(hinted), drill_id))
+             int(correct), before, after, int(hinted), drill_id, kind, at))
         con.execute("UPDATE mastery SET p = ?, updated_at = datetime('now') WHERE user_id = ? AND kc = ?",
                     (after, user_id, ex["kc"]))
+        if kind:
+            history.record(con, user_id, {ex["kc"]: after}, kind, f"attempt:{cur.lastrowid}", at)
+        if not correct:
+            errors.log_attempt(con, user_id, cur.lastrowid, ex, answer, at)
+        cfg = load_settings()
+        review.maybe_enter(con, user_id, ex["kc"], before, after, cfg["mastery"]["theta"],
+                           cfg["personal"]["review"]["intervals_days"])
     return {"exercise_id": exercise_id, "kc": ex["kc"], "correct": correct, "before": before, "after": after,
-            "hinted": hinted}
+            "hinted": hinted, "attempt_id": cur.lastrowid}
