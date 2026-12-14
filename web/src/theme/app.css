@@ -526,3 +526,20 @@ del.faded { color: var(--ink-3); text-decoration: line-through; }
   .tutor { grid-template-columns: 1fr; }
   .tutor-list { grid-auto-flow: column; grid-auto-columns: minmax(160px, 1fr); overflow-x: auto; }
 }
+
+/* Cá nhân hóa: bài kiểm tra đầu vào, ôn tập, sổ lỗi, tiến bộ */
+.own-badge { margin-left: auto; color: var(--teal-d); background: var(--teal-50); border-radius: 99px; padding: 2px 10px; font-weight: 600; }
+.hero-num { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 6px; font-variant-numeric: tabular-nums; }
+.plain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.plain-list li { padding: 6px 0; border-bottom: 1px solid var(--line-2); }
+.plain-list li:last-child { border-bottom: 0; }
+.invite-box { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); align-items: center; justify-content: space-between; background: var(--teal-50); border-radius: var(--r-md); padding: var(--s4) var(--s5); }
+.invite-box p { margin: 4px 0 0; color: var(--ink-2); }
+.mistake { display: grid; gap: 6px; }
+.mistake-line { margin: 0; line-height: 1.6; }
+.mistake-line > .muted { display: inline-block; min-width: 64px; }
+.mistake del.bad { color: var(--red, #c0392b); text-decoration: line-through; }
+.prog-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); }
+.prog-stats > div { display: grid; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s4); }
+.prog-stats b { font-size: 28px; font-weight: 800; color: var(--ink); }
+@media (max-width: 600px) { .prog-stats { grid-template-columns: repeat(2, 1fr); } }

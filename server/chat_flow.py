@@ -27,14 +27,17 @@ def exercise_objects(ctx: dict) -> list[ChatObject]:
 
 
 def pending_answer_keys(con: sqlite3.Connection, user: str) -> list[str]:
-    """Đáp án của mọi bài đang chờ chưa nộp (bài của chặng và lượt luyện thêm, kể cả lượt mở trong chat): lời Qwen
+    """Đáp án của mọi bài đang chờ chưa nộp (chặng, luyện thêm — kể cả lượt mở trong chat —, bài kiểm tra đầu vào,
+    lượt ôn): lời Qwen
     chứa các chuỗi này bị thay bằng câu mẫu, ở mọi mạch hội thoại."""
     keys = []
     for (ex_id,) in con.execute(
             "SELECT pending_exercise_id FROM path WHERE user_id = ? AND status = 'active' "
             "AND pending_exercise_id IS NOT NULL UNION "
             "SELECT pending_exercise_id FROM drill WHERE user_id = ? AND status = 'active' AND reviewing = 0 "
-            "AND pending_exercise_id IS NOT NULL", (user, user)):
+            "AND pending_exercise_id IS NOT NULL UNION "
+            "SELECT pending_exercise_id FROM quiz WHERE user_id = ? AND status = 'active' AND reviewing = 0 "
+            "AND pending_exercise_id IS NOT NULL", (user, user, user)):
         keys += _key_values(load_exercise(con, ex_id))
     return keys
 

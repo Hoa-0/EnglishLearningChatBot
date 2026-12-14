@@ -32,7 +32,7 @@ export interface Analysis {
 }
 
 export interface Me {
-  user: string; phase: Phase; essay_count: number; demo: boolean;
+  user: string; phase: Phase; essay_count: number; demo: boolean; placement: PlacementState; review_due: number;
   mastery: Record<string, { p: number; level: number; label: string }>;
   stage: { index: number; done_steps: number; k: number; status: "active" | "done" } | null;
 }
@@ -56,7 +56,7 @@ export interface Corrections {
 
 export interface EssayResult {
   id: number; kind: "diagnostic" | "checkpoint" | "rewrite_legacy"; round: number; prompt: string | null;
-  text: string; word_count: number; created_at: string;
+  text: string; word_count: number; created_at: string; placement_invite?: boolean;
   scores: Record<string, { value: number; label: string; level: number }>;
   summary: string; goal_criteria: string[];
   goal_kcs: (SkillCard & { errors: number; practice_available: boolean })[];
@@ -176,3 +176,36 @@ export interface VocabPage { words: VocabEntry[]; total: number; page: number; s
 // Trò chuyện chung với trợ lý (/api/tutor)
 export interface TutorSession { id: string; title: string | null; created_at: string; updated_at: string }
 export interface TutorThread { session: TutorSession; messages: ChatMsg[]; suggestions: { label: string; intent: null }[]; mode: "llm" | "template" }
+
+// Cá nhân hóa: bài kiểm tra đầu vào và lượt ôn (cùng dạng với luyện thêm), sổ lỗi, tiến bộ.
+export type PlacementState = "none" | "skipped" | "done";
+export interface QuizQuestion extends Omit<DrillQuestion, "hinted" | "tech"> {
+  own: boolean; tech: { kc: string; difficulty: number; mastery: number | null; ladder: number | null };
+}
+export interface QuizSummary {
+  kind: "placement" | "review"; n: number; correct: number;
+  changed?: { kc: string; label: string; before: number; after: number }[];
+  level?: { low: string; high: string } | null;
+  results?: { kc: string; label: string; correct: number; n: number }[];
+}
+export interface QuizCurrent {
+  mode: "question" | "review" | "done" | "none"; quiz_id: string | null;
+  question: QuizQuestion | null; review: DrillReview | null; summary: QuizSummary | null;
+  progress: { step: number; k: number };
+}
+export interface ReviewStatus { due: { kc: string; label: string }[]; next_on: string | null }
+export interface MistakeItem {
+  id: number; kc: string; label: string; error_type: string | null; original: string; correction: string;
+  source: "essay" | "exercise" | "conversation"; created_at: string; link: string | null;
+}
+export interface MistakesResponse { items: MistakeItem[]; counts_7d: Record<string, number>; total: number; practice_kcs: string[] }
+export interface ProgressEssay {
+  id: number; created_at: string; kind: "first" | "checkpoint"; word_count: number; scores: Scores;
+  cefr: Cefr | null; errors_per_100: number | null;
+}
+export interface ProfileRow { skill: string; level_low: string | null; level_high: string | null; status: "done" | "skipped"; detail: Record<string, unknown> }
+export interface ProgressResponse {
+  essays: ProgressEssay[]; mastery: Record<string, { p: number; at: string; source: string }[]>;
+  profile: Record<string, ProfileRow>; labels: Record<string, string>;
+  summary: { attempts: number; days_active: number; mastered: string[]; reviewing: string[] };
+}

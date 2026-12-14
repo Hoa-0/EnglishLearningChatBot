@@ -46,6 +46,9 @@ src/
   chat/                    trợ lý: ngữ cảnh, câu mẫu, Qwen (bot.py), giải tham chiếu (refs.py), ý định (intent.py),
                            căn cứ từ kho tri thức (grounding.py), luồng trả lời chung (tutor.py), lưu tin/phiên/trí nhớ
   drill.py                 luyện thêm theo kỹ năng (ngoài chặng)
+  personal/                cá nhân hóa: lịch sử mastery, sổ lỗi, bài từ lỗi cá nhân, lịch ôn Leitner, bài kiểm tra
+                           đầu vào và lượt ôn (quiz.py), cấp theo kỹ năng
+  clock.py                 đồng hồ dùng chung (đặt được giờ giả cho test và hồ sơ mẫu nhiều ngày)
   kb/                      kho tri thức: đọc nguồn (xlsx bằng thư viện chuẩn), thẻ ngữ pháp, bảng kb_item/vocab, BM25
   sim/                     người học giả lập và bộ chạy mô phỏng
   rl/                      môi trường Gymnasium cho PPO
@@ -269,6 +272,22 @@ python scripts/eval_tutor.py --summarize
 python scripts/count_ambiguous_mcq.py --db <bản sao>                     # số bài trắc nghiệm có != 1 phương án đúng
 ```
 
+### Cá nhân hóa quá trình học
+
+- **Bài kiểm tra đầu vào** (`/placement`): mời làm sau bài viết đầu, bỏ qua được (vẫn vào lại từ trang chủ). 16 câu từ kho, mỗi kỹ năng ít nhất một câu, độ khó theo một thang chung (đúng thì khó hơn, sai thì dễ hơn); mỗi câu cập nhật mức nắm vững bằng BKT. Kết quả: cấp ngữ pháp dạng khoảng trên cùng thang với cấp viết (bảng `learner_profile`; từ vựng và đọc hiểu để sau). Tham số ở khối `personal.placement`.
+- **Sổ lỗi** (`/mistakes`): bảng `error_log` gộp lỗi trong bài viết (chỉnh sửa có kỹ năng) và bài làm sai; chỉnh sửa đã bấm "bỏ qua" bị ẩn. Lọc theo kỹ năng và nguồn, kèm số lỗi 7 ngày qua.
+- **Bài từ lỗi của bạn**: sau khi chẩn đoán bài viết (cần máy phục vụ), mỗi chỉnh sửa thuộc kỹ năng có độ chính xác phát hiện ≥ `personal.own_errors.min_precision` thành một bài chọn câu đúng và một bài tự sửa, như kho ERRANT (câu chỉ khác hoa thường thì chỉ có bài tự sửa). Planner vẫn chọn kỹ năng; khi chọn bài trong chặng và luyện thêm, bài từ lỗi của chính người học được ưu tiên.
+- **Ôn tập** (`/review`, thẻ "Ôn tập hôm nay" trên trang chủ): kỹ năng vào lịch khi một lượt làm bài đưa mức nắm vững qua θ = 0,75 (mức khởi tạo từ bài viết không tính); hộp Leitner 1, 3, 7, 14, 30 ngày, đúng hết thì lên hộp, sai thì về hộp đầu. Lượt ôn tách khỏi chặng.
+- **Tiến bộ** (`/progress`): điểm 6 tiêu chí kèm dải sai số, lỗi trên 100 từ, mức nắm vững từng kỹ năng theo thời gian (bảng `mastery_history`), cấp CEFR qua các bài viết.
+
+DB tạo trước được điền lịch sử mastery, sổ lỗi và lịch ôn từ dữ liệu cũ khi khởi động lần đầu. Kiểm tay bài sinh từ lỗi (50 bài từ 20 bài W&I dev, mục tiêu ≥ 90% hợp lệ; kết quả trong `.local/`):
+
+```powershell
+python scripts/check_own_exercises.py            # chỉnh sửa vàng W&I; --serve: chỉnh sửa của Qwen
+# chấm cột valid (1/0) trong .local/own_exercise_check/sample.csv, rồi:
+python scripts/check_own_exercises.py --summarize
+```
+
 ### Hồ sơ mẫu cho demo
 
 Hồ sơ mẫu chạy qua hệ thống thật: bài viết ELLIPSE thật, DeBERTa chấm thật, lộ trình và BKT thật; chỉ câu trả lời do người học giả lập (bộ mô phỏng ngày 9) đưa ra. Giao diện gắn nhãn "Hồ sơ mẫu — người học giả lập".
@@ -277,6 +296,8 @@ Hồ sơ mẫu chạy qua hệ thống thật: bài viết ELLIPSE thật, DeBER
 Copy-Item data/app.db data/demo.db
 python scripts/seed_demo.py --db data/demo.db --stages 3     # --serve: chấm và chẩn đoán qua máy phục vụ
 ```
+
+Hồ sơ mẫu học qua nhiều ngày (đồng hồ giả, `--days-per-stage`, mặc định 2): bài viết đầu và bài kiểm tra đầu vào, mỗi chặng một ngày, bài kiểm tra cuối chặng hôm sau, lượt ôn khi có kỹ năng đến hạn.
 
 Script từ chối chạy vào `data/app.db`. Xóa một hồ sơ: `python scripts/purge_users.py --db <file> --users <tên>` (thêm `--yes` để xóa thật).
 

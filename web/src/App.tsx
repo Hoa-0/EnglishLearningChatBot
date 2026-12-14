@@ -2,7 +2,10 @@ import type { ReactNode } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { AppShell } from "./components/AppShell";
 import { useProfile } from "./state/profile";
-import { Mistakes, Placement, Progress, Reading, Talk } from "./pages/coming";
+import { Reading, Talk } from "./pages/coming";
+import { Progress } from "./pages/Progress";
+import { Mistakes } from "./pages/Mistakes";
+import { Placement, Review } from "./pages/Quiz";
 import { Grammar, GrammarCardPage } from "./pages/Grammar";
 import { Vocab, VocabEntryPage } from "./pages/Vocab";
 import { Tutor } from "./pages/Tutor";
@@ -49,6 +52,7 @@ export default function App() {
         <Route path="/mistakes" element={<Private><Mistakes /></Private>} />
         <Route path="/progress" element={<Private><Progress /></Private>} />
         <Route path="/placement" element={<Private><Placement /></Private>} />
+        <Route path="/review" element={<Private><Review /></Private>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
