@@ -1,0 +1,290 @@
+# Điểm ngữ pháp (P6 phần 2): chia 9 KC ngữ pháp thành điểm nhỏ để luyện theo điểm. Mức nắm vững vẫn theo KC.
+# Quy tắc và ví dụ do trợ lý soạn (câu tự viết, không lấy từ dữ liệu Cambridge); người dùng kiểm tay rồi đặt
+# reviewed: true. Điểm chưa kiểm: giao diện chỉ hiện tên, thống kê và nút luyện, không hiện quy tắc/ví dụ.
+# textbook_sections: chuỗi khớp (không phân biệt hoa thường) với tên mục bài giáo trình để gán bài vào điểm.
+points:
+  # --- K3 thì của động từ ---------------------------------------------------------------------------------------
+  - id: tense_present_simple
+    kc: K3
+    name_vi: Hiện tại đơn
+    rule_vi: Dùng cho thói quen, sự thật chung và lịch cố định. Chủ ngữ ngôi thứ ba số ít thêm -s/-es (he works).
+    examples:
+      - {wrong: "Water boiled at 100 degrees Celsius.", right: "Water boils at 100 degrees Celsius."}
+      - {wrong: "Every morning she is drinking a cup of tea.", right: "Every morning she drinks a cup of tea."}
+    textbook_sections: ["Simple Present Tense"]
+    reviewed: false
+  - id: tense_past_simple
+    kc: K3
+    name_vi: Quá khứ đơn
+    rule_vi: Dùng cho việc đã xong tại một thời điểm xác định trong quá khứ (yesterday, last year, in 2019, ago).
+    examples:
+      - {wrong: "Last summer we go to Da Nang with our parents.", right: "Last summer we went to Da Nang with our parents."}
+      - {wrong: "I have seen him at the station yesterday.", right: "I saw him at the station yesterday."}
+    textbook_sections: ["Simple Past"]
+    reviewed: false
+  - id: tense_present_perfect
+    kc: K3
+    name_vi: Hiện tại hoàn thành
+    rule_vi: have/has + V3. Dùng cho việc bắt đầu trong quá khứ còn kéo dài đến nay (for, since) hoặc kết quả còn liên quan hiện tại.
+    examples:
+      - {wrong: "I live in this city since 2018.", right: "I have lived in this city since 2018."}
+      - {wrong: "She already finished her homework, so she can go out.", right: "She has already finished her homework, so she can go out."}
+    textbook_sections: ["Present Perfect"]
+    reviewed: false
+  - id: tense_past_perfect
+    kc: K3
+    name_vi: Quá khứ hoàn thành
+    rule_vi: had + V3. Dùng cho việc xảy ra trước một việc khác trong quá khứ.
+    examples:
+      - {wrong: "When we arrived, the film already started.", right: "When we arrived, the film had already started."}
+      - {wrong: "He told me he has lost his keys the day before.", right: "He told me he had lost his keys the day before."}
+    textbook_sections: ["Past Perfect"]
+    reviewed: false
+  - id: tense_continuous
+    kc: K3
+    name_vi: Thì tiếp diễn
+    rule_vi: be + V-ing. Dùng cho việc đang diễn ra tại một thời điểm (now, at the moment, while).
+    examples:
+      - {wrong: "Look! The children play in the rain now.", right: "Look! The children are playing in the rain now."}
+      - {wrong: "I read a book when the phone rang.", right: "I was reading a book when the phone rang."}
+    textbook_sections: ["Continuous", "Progressive"]
+    reviewed: false
+  - id: tense_future_modal
+    kc: K3
+    name_vi: will/would, can/could
+    rule_vi: will, can dùng khi nói về hiện tại/tương lai; would, could dùng khi câu ở quá khứ (lùi thì) hoặc nói giả định, lịch sự.
+    examples:
+      - {wrong: "She said that she will call me the next day.", right: "She said that she would call me the next day."}
+      - {wrong: "Tomorrow I would visit my grandmother.", right: "Tomorrow I will visit my grandmother."}
+    textbook_sections: ["Future"]
+    reviewed: false
+  - id: tense_passive
+    kc: K3
+    name_vi: Câu bị động
+    rule_vi: be + V3. Dùng khi chủ ngữ chịu tác động của hành động; thì nằm ở động từ be.
+    examples:
+      - {wrong: "This bridge built in 1990.", right: "This bridge was built in 1990."}
+      - {wrong: "English is speaking in many countries.", right: "English is spoken in many countries."}
+    textbook_sections: ["Passive"]
+    reviewed: false
+  # --- K4 hòa hợp chủ ngữ – động từ ----------------------------------------------------------------------------------
+  - id: sva_be
+    kc: K4
+    name_vi: is/are, was/were
+    rule_vi: Chủ ngữ số ít đi với is/was, số nhiều đi với are/were. Với "there is/are", động từ theo danh từ đứng sau.
+    examples:
+      - {wrong: "There is many students in the library.", right: "There are many students in the library."}
+      - {wrong: "The quality of these products are very good.", right: "The quality of these products is very good."}
+    textbook_sections: []
+    reviewed: false
+  - id: sva_verb_s
+    kc: K4
+    name_vi: Động từ thêm -s/-es
+    rule_vi: Ở hiện tại đơn, chủ ngữ ngôi thứ ba số ít (he, she, it, một danh từ số ít) thì động từ thêm -s/-es; have → has, do → does.
+    examples:
+      - {wrong: "My brother work in a big hospital.", right: "My brother works in a big hospital."}
+      - {wrong: "She don't like spicy food.", right: "She doesn't like spicy food."}
+    textbook_sections: ["Special Present Tense Grammar Rules"]
+    reviewed: false
+  # --- K5 mạo từ -----------------------------------------------------------------------------------------------------
+  - id: art_the
+    kc: K5
+    name_vi: Dùng hay bỏ "the"
+    rule_vi: Dùng the khi người nghe biết đang nói về cái nào (đã nhắc, duy nhất). Bỏ the khi nói chung chung với danh từ số nhiều hoặc không đếm được.
+    examples:
+      - {wrong: "The money is not the most important thing in life.", right: "Money is not the most important thing in life."}
+      - {wrong: "I bought a shirt and a hat. Shirt was cheap.", right: "I bought a shirt and a hat. The shirt was cheap."}
+    textbook_sections: []
+    reviewed: false
+  - id: art_a_an
+    kc: K5
+    name_vi: Dùng hay bỏ "a/an", a hay an
+    rule_vi: Danh từ đếm được số ít cần a/an khi nhắc lần đầu hoặc nói về một cái bất kỳ. an đứng trước âm nguyên âm (an hour, a university).
+    examples:
+      - {wrong: "My father is engineer.", right: "My father is an engineer."}
+      - {wrong: "It takes a hour to get there.", right: "It takes an hour to get there."}
+    textbook_sections: ["Articles"]
+    reviewed: false
+  - id: art_a_vs_the
+    kc: K5
+    name_vi: Chọn a/an hay the
+    rule_vi: a/an cho cái chưa xác định, nhắc lần đầu; the cho cái đã xác định hoặc duy nhất.
+    examples:
+      - {wrong: "A sun rises in the east.", right: "The sun rises in the east."}
+      - {wrong: "I saw the strange man outside, but I didn't know him.", right: "I saw a strange man outside, but I didn't know him."}
+    textbook_sections: []
+    reviewed: false
+  - id: art_other_det
+    kc: K5
+    name_vi: Từ hạn định khác (my, this, some…)
+    rule_vi: Từ sở hữu (my, your, their…), chỉ định (this, these…) và số lượng (some, any, much, many…) phải hợp với danh từ và ngữ cảnh.
+    examples:
+      - {wrong: "Please give me those book on the table.", right: "Please give me that book on the table."}
+      - {wrong: "There aren't some apples left.", right: "There aren't any apples left."}
+    textbook_sections: []
+    reviewed: false
+  # --- K6 dạng của từ ------------------------------------------------------------------------------------------------
+  - id: form_adj_adv
+    kc: K6
+    name_vi: Tính từ hay trạng từ
+    rule_vi: Tính từ bổ nghĩa cho danh từ hoặc đứng sau be, look, feel…; trạng từ (thường -ly) bổ nghĩa cho động từ.
+    examples:
+      - {wrong: "She speaks English very good.", right: "She speaks English very well."}
+      - {wrong: "He drives very careful.", right: "He drives very carefully."}
+    textbook_sections: []
+    reviewed: false
+  - id: form_word_class
+    kc: K6
+    name_vi: Danh từ, động từ, tính từ cùng gốc
+    rule_vi: Chọn đúng loại từ theo vị trí trong câu, ví dụ sau a/the cần danh từ (success), sau be có thể cần tính từ (successful).
+    examples:
+      - {wrong: "Her succeed made her parents proud.", right: "Her success made her parents proud."}
+      - {wrong: "This information is very use for students.", right: "This information is very useful for students."}
+    textbook_sections: []
+    reviewed: false
+  - id: form_possessive
+    kc: K6
+    name_vi: Sở hữu 's
+    rule_vi: Chỉ sở hữu bằng 's (my sister's car); danh từ số nhiều tận cùng -s chỉ thêm dấu ' (my parents' house).
+    examples:
+      - {wrong: "I borrowed my friend book yesterday.", right: "I borrowed my friend's book yesterday."}
+      - {wrong: "The students's bags are in the classroom.", right: "The students' bags are in the classroom."}
+    textbook_sections: []
+    reviewed: false
+  - id: form_comparison
+    kc: K6
+    name_vi: So sánh hơn, so sánh nhất
+    rule_vi: Tính từ ngắn thêm -er/-est (bigger, biggest); tính từ dài dùng more/most (more expensive); không dùng cả hai cùng lúc.
+    examples:
+      - {wrong: "This test is more easy than the last one.", right: "This test is easier than the last one."}
+      - {wrong: "It is the most cheapest hotel in town.", right: "It is the cheapest hotel in town."}
+    textbook_sections: []
+    reviewed: false
+  # --- K8 giới từ ----------------------------------------------------------------------------------------------------
+  - id: prep_in_on_at
+    kc: K8
+    name_vi: in / on / at
+    rule_vi: Thời gian — at + giờ, on + ngày, in + tháng/năm/buổi. Nơi chốn — at + một điểm, on + bề mặt/đường phố, in + không gian bao quanh.
+    examples:
+      - {wrong: "The meeting starts on 9 o'clock.", right: "The meeting starts at 9 o'clock."}
+      - {wrong: "I was born at 2005.", right: "I was born in 2005."}
+    textbook_sections: []
+    reviewed: false
+  - id: prep_after_verb
+    kc: K8
+    name_vi: Giới từ sau động từ
+    rule_vi: Nhiều động từ đi với giới từ cố định (depend on, listen to, wait for); có động từ không cần giới từ (discuss, enter).
+    examples:
+      - {wrong: "It depends of the weather.", right: "It depends on the weather."}
+      - {wrong: "We discussed about the problem for an hour.", right: "We discussed the problem for an hour."}
+    textbook_sections: []
+    reviewed: false
+  - id: prep_after_adj
+    kc: K8
+    name_vi: Giới từ sau tính từ
+    rule_vi: Tính từ đi với giới từ cố định (interested in, good at, afraid of, different from).
+    examples:
+      - {wrong: "She is very interested on music.", right: "She is very interested in music."}
+      - {wrong: "My brother is good in maths.", right: "My brother is good at maths."}
+    textbook_sections: []
+    reviewed: false
+  - id: prep_after_noun
+    kc: K8
+    name_vi: Giới từ sau danh từ
+    rule_vi: Danh từ đi với giới từ cố định (reason for, increase in, solution to, effect on).
+    examples:
+      - {wrong: "There was a big increase of prices last year.", right: "There was a big increase in prices last year."}
+      - {wrong: "This is the main reason of the problem.", right: "This is the main reason for the problem."}
+    textbook_sections: []
+    reviewed: false
+  # --- K9 câu trọn vẹn, trật tự từ -----------------------------------------------------------------------------------
+  - id: wo_indirect_question
+    kc: K9
+    name_vi: Câu hỏi gián tiếp
+    rule_vi: Trong câu hỏi gián tiếp (I don't know…, Can you tell me…), sau từ để hỏi dùng trật tự câu kể, không đảo trợ động từ.
+    examples:
+      - {wrong: "Can you tell me where is the post office?", right: "Can you tell me where the post office is?"}
+      - {wrong: "I don't know what time does the train leave.", right: "I don't know what time the train leaves."}
+    textbook_sections: ["WH Question"]
+    reviewed: false
+  - id: wo_position
+    kc: K9
+    name_vi: Vị trí trạng từ, tính từ trong câu
+    rule_vi: Trạng từ tần suất (always, often) đứng trước động từ thường, sau be; tính từ đứng trước danh từ; tân ngữ không tách khỏi động từ.
+    examples:
+      - {wrong: "She goes always to school by bike.", right: "She always goes to school by bike."}
+      - {wrong: "I like very much football.", right: "I like football very much."}
+    textbook_sections: []
+    reviewed: false
+  # --- K10 câu phức --------------------------------------------------------------------------------------------------
+  - id: vform_to_ing
+    kc: K10
+    name_vi: to V, V-ing hay V nguyên mẫu
+    rule_vi: Có động từ theo sau là to V (want, decide, hope), có động từ là V-ing (enjoy, avoid, finish); sau giới từ dùng V-ing; sau động từ khuyết thiếu dùng V nguyên mẫu.
+    examples:
+      - {wrong: "I enjoy to play badminton after school.", right: "I enjoy playing badminton after school."}
+      - {wrong: "She decided studying abroad.", right: "She decided to study abroad."}
+    textbook_sections: []
+    reviewed: false
+  - id: pron_personal
+    kc: K10
+    name_vi: Đại từ nhân xưng, tân ngữ, phản thân
+    rule_vi: Chủ ngữ dùng I/he/they, tân ngữ dùng me/him/them; đại từ phải khớp số với danh từ nó thay thế; đại từ phản thân khi chủ ngữ và tân ngữ là một.
+    examples:
+      - {wrong: "My parents bought a new car and I like it colour. They let I drive it.", right: "My parents bought a new car and I like its colour. They let me drive it."}
+      - {wrong: "These shoes are nice, but it is too expensive.", right: "These shoes are nice, but they are too expensive."}
+    textbook_sections: []
+    reviewed: false
+  - id: pron_relative
+    kc: K10
+    name_vi: who / which / that
+    rule_vi: who cho người, which cho vật, that cho cả hai (trong mệnh đề xác định); whose chỉ sở hữu.
+    examples:
+      - {wrong: "The woman which lives next door is a doctor.", right: "The woman who lives next door is a doctor."}
+      - {wrong: "This is the book who I told you about.", right: "This is the book that I told you about."}
+    textbook_sections: ["Relative", "Adjective Clause"]
+    reviewed: false
+  - id: clause_conditional
+    kc: K10
+    name_vi: Câu điều kiện
+    rule_vi: Loại 1 — If + hiện tại, will + V. Loại 2 (giả định hiện tại) — If + quá khứ, would + V. Không dùng will trong mệnh đề if.
+    examples:
+      - {wrong: "If it will rain tomorrow, we will stay at home.", right: "If it rains tomorrow, we will stay at home."}
+      - {wrong: "If I have a lot of money, I would travel around the world.", right: "If I had a lot of money, I would travel around the world."}
+    textbook_sections: ["Conditional"]
+    reviewed: false
+  # --- K13 số ít, số nhiều -------------------------------------------------------------------------------------------
+  - id: num_countable
+    kc: K13
+    name_vi: Danh từ đếm được số ít, số nhiều
+    rule_vi: Sau many, a few, several, số từ lớn hơn một dùng danh từ số nhiều; sau a/an, one, each, every dùng số ít.
+    examples:
+      - {wrong: "I have three brother and one sister.", right: "I have three brothers and one sister."}
+      - {wrong: "Every students must wear a uniform.", right: "Every student must wear a uniform."}
+    textbook_sections: ["Nouns"]
+    reviewed: false
+  - id: num_uncountable
+    kc: K13
+    name_vi: Danh từ không đếm được
+    rule_vi: Danh từ không đếm được (information, advice, equipment…) không có dạng số nhiều và không đi với a/an; dùng some, much, a piece of.
+    examples:
+      - {wrong: "She gave me some useful advices.", right: "She gave me some useful advice."}
+      - {wrong: "We need more informations about the course.", right: "We need more information about the course."}
+    textbook_sections: []
+    reviewed: false
+  # --- K14 cụm động từ -----------------------------------------------------------------------------------------------
+  - id: phrasal_particle
+    kc: K14
+    name_vi: Tiểu từ của cụm động từ
+    rule_vi: Cụm động từ = động từ + tiểu từ (up, out, off, on…); đổi tiểu từ là đổi nghĩa (look up ≠ look after).
+    examples:
+      - {wrong: "Please turn of the lights when you leave.", right: "Please turn off the lights when you leave."}
+      - {wrong: "I grew in a small village near the sea.", right: "I grew up in a small village near the sea."}
+    textbook_sections: []
+    reviewed: false
+
+# Danh từ không đếm được thường gặp (dùng cho điểm num_uncountable).
+uncountable: [information, advice, equipment, furniture, knowledge, homework, news, luggage, baggage, research, evidence,
+  traffic, money, music, weather, work, progress, accommodation, behaviour, behavior, feedback, software, staff,
+  transport, transportation, scenery, vocabulary, pollution, rubbish, garbage, health, entertainment, fun, happiness,
+  housework, machinery, clothing, jewellery, jewelry, knowledge, homework, permission, damage, litter, stuff]

@@ -323,6 +323,15 @@ CREATE TABLE IF NOT EXISTS vocab_attempt (
 );
 CREATE INDEX IF NOT EXISTS idx_vocab_attempt_user ON vocab_attempt(user_id, group_id);
 
+-- Điểm ngữ pháp (P6 phần 2): nhãn điểm cho bài trong kho chung thuộc 9 KC ngữ pháp (scripts/classify_grammar_points.py,
+-- dựng lại khi nạp lại kho). point = id trong data/curated/grammar_points.yaml hoặc '<kc>_other'.
+CREATE TABLE IF NOT EXISTS exercise_point (
+    exercise_id INTEGER PRIMARY KEY REFERENCES exercise(id),
+    kc          TEXT NOT NULL,
+    point       TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_exercise_point ON exercise_point(point);
+
 -- Bài kiểm tra đầu vào và lượt ôn: trạng thái (JSON) và bài đang chờ; bài đã làm nằm ở attempt (kind).
 CREATE TABLE IF NOT EXISTS quiz (
     id                  TEXT PRIMARY KEY,
@@ -373,6 +382,9 @@ def _migrate(con: sqlite3.Connection) -> None:
     if "exclude_ambiguous" not in cols:                         # trợ lý đa lượt: luyện trong khung chat
         with con:
             con.execute("ALTER TABLE drill ADD COLUMN exclude_ambiguous INTEGER NOT NULL DEFAULT 0")
+    if "point" not in cols:                                     # luyện theo điểm ngữ pháp (P6 phần 2)
+        with con:
+            con.execute("ALTER TABLE drill ADD COLUMN point TEXT")
     if "owner_user_id" not in {r[1] for r in con.execute("PRAGMA table_info(exercise)")}:   # bài từ lỗi cá nhân
         with con:
             con.execute("ALTER TABLE exercise ADD COLUMN owner_user_id TEXT")
