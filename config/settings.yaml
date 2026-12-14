@@ -307,6 +307,7 @@ vocab:
   levels: [A1, A2, B1, B2]
   default_level: A2           # khi chưa có cấp viết
   init_mastery: 0.1
+  mastered_min_words: 15      # nhóm vững khi mastery >= θ VÀ đã làm đúng ít nhất chừng này từ khác nhau (nhóm nhỏ hơn: đúng hết)
   items_per_session: 10
   max_due_cards: 30
   examples_per_word: 3
