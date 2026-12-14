@@ -215,10 +215,11 @@ export interface WordMeaning { vi: string | null; vi_label: string | null; en: s
 export interface WordLevel { level: string; groups: number; mastered: number; words: number }
 export interface WordGroupRow {
   id: string; label: string; level: string; size: number; mastery: number | null; mastered: boolean;
-  level_label: Level | null; new_words: number; cards: number;
+  level_label: Level | null; new_words: number; cards: number; correct_words: number; need_words: number;
 }
 export interface WordGroupDetail {
   id: string; label: string; level: string; mastery: number | null; mastered: boolean; level_label: Level | null;
+  correct_words: number; need_words: number;
   words: { word: string; pos: string[]; meaning: WordMeaning; box: number | null; has_example: boolean }[];
 }
 export interface WordCardData { word: string; pos: string[]; meaning: WordMeaning; box: number | null; example: { sentence: string; reading_title: string | null } | null }
@@ -236,6 +237,7 @@ export interface WordSessionState {
   mode: "question" | "review" | "done" | "none"; session_id: string | null; group: { id: string; label: string } | null;
   question: WordQuestionData | null; review: WordReview | null; progress: { step: number; k: number } | null;
   summary: null | { group_id: string; n: number; correct: number; before: number | null; after: number | null; mastered: boolean;
+                    correct_words: number | null; need_words: number | null;
                     level_before: Level | null; level_after: Level | null };
 }
 export interface VocabProgress { levels: { level: string; groups: number; mastered: number }[]; boxes: Record<string, number>; cards: number }

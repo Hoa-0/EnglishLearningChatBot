@@ -121,3 +121,20 @@ def test_fill_question_payload_has_no_lemma(client, vcon):
             assert "word" not in q and "reading_title" not in q
         client.post(f"/api/words/sessions/{sid}/submit", json={"answer": 0 if q["type"] == "mcq4" else "x"}, headers=h())
         rv = client.post(f"/api/words/sessions/{sid}/next", headers=h()).json()
+
+
+def test_one_session_does_not_master_group(client, vcon):
+    sid = client.post("/api/words/sessions", json={"group": "A2-01"}, headers=h()).json()["session_id"]
+    from src.vocab.session import VocabSession
+    for _ in range(10):
+        it = VocabSession.load(vcon, "Lan", load_settings()).pending_item()
+        a = it["options"].index(it["answer"]) if it["type"] == "mcq4" else it["answer"][0]
+        client.post(f"/api/words/sessions/{sid}/submit", json={"answer": a}, headers=h())
+        nx = client.post(f"/api/words/sessions/{sid}/next", headers=h()).json()
+    assert nx["summary"]["mastered"] is False
+    g = client.get("/api/words/groups?level=A2", headers=h()).json()[0]
+    assert g["mastery"] >= 0.75 and g["mastered"] is False and g["correct_words"] == 10 and g["need_words"] == 15
+    d = client.get("/api/words/groups/A2-01", headers=h()).json()
+    assert d["mastered"] is False and d["correct_words"] == 10
+    assert next(x for x in client.get("/api/words/levels", headers=h()).json()["levels"] if x["level"] == "A2")["mastered"] == 0
+    assert {"level": "A2", "groups": 2, "mastered": 0} in client.get("/api/progress", headers=h()).json()["vocab"]["levels"]

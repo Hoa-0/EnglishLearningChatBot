@@ -46,7 +46,7 @@ export function Words() {
             <Link key={g.id} to={`/words/${g.id}`} className={`word-group ${g.mastered ? "mastered" : ""}`}>
               <span className="word-group-title">{g.label}</span>
               <span className="meter" aria-hidden><span style={{ width: pct(g.mastery ?? 0) }} /></span>
-              <span className="muted xs">{g.mastery == null ? "Chưa làm bài" : `${g.level_label?.label ?? ""} · ${pct(g.mastery)}`}
+              <span className="muted xs">{g.mastery == null ? "Chưa làm bài" : g.mastered ? "Đã vững" : `${pct(g.mastery)} · đúng ${g.correct_words}/${g.need_words} từ`}
                 {g.new_words > 0 ? ` · ${g.new_words} từ mới` : ""}</span>
             </Link>
           ))}
@@ -74,7 +74,8 @@ function SessionRunner({ d, setD, onExit }: { d: WordSessionState; setD: (s: Wor
       <Card title={`Kết quả: ${d.group?.label ?? ""}`}>
         <p>Bạn làm đúng {s.correct}/{s.n} câu. Mức nắm vững nhóm: {s.before != null ? pct(s.before) : "—"} → {s.after != null ? pct(s.after) : "—"}
           {s.level_after ? ` (${s.level_after.label})` : ""}.</p>
-        {s.mastered && <p>Bạn đã vững nhóm này.</p>}
+        {s.mastered ? <p>Bạn đã vững nhóm này.</p>
+          : s.correct_words != null && s.need_words != null && <p className="muted small">Đã làm đúng {s.correct_words}/{s.need_words} từ khác nhau trong nhóm; nhóm được tính là vững khi đủ {s.need_words} từ và mức nắm vững đạt 75%.</p>}
         <div className="row"><Button variant="primary" onClick={() => { void reloadMe(); onExit(); }}>Về nhóm từ</Button></div>
       </Card>
     );
@@ -129,7 +130,8 @@ export function WordGroup() {
       <div className="page-head">
         <Link to="/words" className="small">← Các nhóm từ</Link>
         <h1>{g.label}</h1>
-        <p>{g.mastery == null ? "Chưa làm bài nhóm này." : `Mức nắm vững: ${pct(g.mastery)} (${g.level_label?.label ?? ""})${g.mastered ? " — đã vững." : "."}`}</p>
+        <p>{g.mastery == null ? "Chưa làm bài nhóm này." : `Mức nắm vững: ${pct(g.mastery)} (${g.level_label?.label ?? ""})${g.mastered ? " — đã vững." : "."}`}
+          {!g.mastered && ` Đã làm đúng ${g.correct_words}/${g.need_words} từ khác nhau; cần đủ ${g.need_words} từ để tính là vững.`}</p>
       </div>
       {mode === "cards" && deck ? (
         <CardDeck cards={deck} doneText="Đã học xong thẻ mới của nhóm; các từ này sẽ được nhắc ôn từ ngày mai." onDone={() => void back()} />

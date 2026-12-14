@@ -162,3 +162,40 @@ def test_no_rows_in_kc_or_exercise(tmp_path):
         s.submit(_right(s))
         s.next()
     assert [con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in ("kc", "exercise", "attempt")] == before
+
+
+def _correct(con, user, words):
+    for w in words:
+        con.execute("INSERT INTO vocab_attempt(user_id, session_id, group_id, word, kind, answer, correct) "
+                    "VALUES (?, 'x', 'A2-01', ?, 'meaning', '0', 1)", (user, w))
+    con.commit()
+
+
+def test_mastered_requires_min_correct_words(tmp_path):
+    from src.vocab.session import group_status
+    con = _db(tmp_path)
+    g = _group(con)
+    s = VocabSession.start(con, "u", g, S)
+    for _ in range(s.k):
+        s.current()
+        s.submit(_right(s))
+        s.next()
+    sm = s.summary()
+    assert sm["after"] >= S["mastery"]["theta"] and sm["mastered"] is False      # 10 từ đúng < 15
+    st = group_status(con, "u", g, S)
+    assert st == {"mastery": sm["after"], "mastered": False, "correct_words": 10, "need_words": 15}
+    _correct(con, "u", g["words"][10:15])
+    assert group_status(con, "u", g, S)["mastered"] is True
+    assert group_status(con, "other", g, S) == {"mastery": None, "mastered": False, "correct_words": 0,
+                                                "need_words": 15}
+
+
+def test_small_group_needs_all_words(tmp_path):
+    from src.vocab.session import group_status
+    con = _db(tmp_path)
+    a1 = get_group(con, "A1-01", V["group_size"], V["levels"])               # 4 từ
+    con.execute("INSERT INTO vocab_mastery(user_id, group_id, p) VALUES ('u', 'A1-01', 0.9)")
+    _correct(con, "u", a1["words"][:3])
+    assert group_status(con, "u", a1, S)["need_words"] == 4 and group_status(con, "u", a1, S)["mastered"] is False
+    _correct(con, "u", a1["words"][3:])
+    assert group_status(con, "u", a1, S)["mastered"] is True
