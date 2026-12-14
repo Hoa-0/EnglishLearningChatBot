@@ -8,6 +8,8 @@
 - Chấm bằng DeBERTa thật (hoặc máy phục vụ với --serve, kèm chẩn đoán Qwen theo KC).
 - Câu trả lời: SimLearner (bộ mô phỏng ngày 9) khởi tạo từ điểm bài đầu; đúng/sai theo xác suất của nó, câu trả lời
   cụ thể từ src/bank/answers.py. Lộ trình, BKT, bài kiểm tra đi qua journey/PathSession như người dùng thật.
+- Từ vựng (nếu kho có câu ví dụ): hai nhóm A2 đầu — học thẻ và làm một lượt mỗi nhóm vào ngày đầu, ôn thẻ đến hạn
+  các ngày sau; đúng/nhớ với xác suất vocab_accuracy.
 - Hồ sơ được đánh dấu demo = 1 (giao diện gắn nhãn "Hồ sơ mẫu — người học giả lập").
 Từ chối chạy vào data/app.db (trừ khi có --allow-main-db).
 """
@@ -33,8 +35,44 @@ from src.personal.quiz import QuizSession  # noqa: E402
 from src.planner.path import ExerciseBank  # noqa: E402
 from src.prompts import ELLIPSE  # noqa: E402
 from src.sim.learner import SimLearner  # noqa: E402
+from src.vocab import cards as vocab_cards  # noqa: E402
+from src.vocab.groups import build_groups  # noqa: E402
+from src.vocab.session import VocabSession  # noqa: E402
 
 MAIN_DB = ROOT / "data" / "app.db"
+VOCAB_ACCURACY = 0.7          # tỉ lệ trả lời đúng / tự đánh giá "nhớ" của người học giả lập phần từ vựng
+
+
+def seed_vocab(con: sqlite3.Connection, user: str, cfg: dict, rng: random.Random, days: list[date]) -> dict:
+    """Hai nhóm A2 đầu: ngày đầu học thẻ mới và làm một lượt mỗi nhóm; các ngày sau ôn thẻ đến hạn (đồng hồ giả)."""
+    v, intervals = cfg["vocab"], cfg["personal"]["review"]["intervals_days"]
+    if not con.execute("SELECT 1 FROM vocab_example LIMIT 1").fetchone():
+        return {"sessions": 0, "cards": 0, "reviews": 0}
+    groups = [g for g in build_groups(con, int(v["group_size"]), v["levels"]) if g["level"] == "A2"][:2]
+    clock.set_now(datetime.combine(days[0], time(20, 0)))
+    sessions = 0
+    for g in groups:
+        for w in g["words"]:
+            vocab_cards.rate(con, user, w, rng.random() < VOCAB_ACCURACY, intervals)
+        s = VocabSession.start(con, user, g, cfg)
+        while s.current() is not None:
+            it = s.pending_item()
+            ok = rng.random() < VOCAB_ACCURACY
+            if it["type"] == "mcq4":
+                i = it["options"].index(it["answer"])
+                s.submit(i if ok else (i + 1) % len(it["options"]))
+            else:
+                s.submit(it["answer"][0] if ok else "x")
+            s.next()
+        sessions += 1
+    reviews = 0
+    for d in days[1:]:
+        clock.set_now(datetime.combine(d, time(20, 30)))
+        for w in vocab_cards.due_words(con, user, int(v["max_due_cards"])):
+            vocab_cards.rate(con, user, w, rng.random() < VOCAB_ACCURACY + 0.1, intervals)
+            reviews += 1
+    n = con.execute("SELECT COUNT(*) FROM vocab_card WHERE user_id = ?", (user,)).fetchone()[0]
+    return {"sessions": sessions, "cards": n, "reviews": reviews}
 
 
 def pick_essays(path: Path, n_checkpoints: int, rng: random.Random, min_words: int, max_words: int) -> list[dict]:
@@ -148,8 +186,12 @@ def _seed(con, user, stages, seed, scorer, graph, cfg, corrector, essays_csv, da
         sc, dg = grade(e["full_text"])
         journey.save_checkpoint(con, user, e["full_text"], sc, e["prompt"], diag=dg)
         all_scores.append(sc)
+    last = now[0].date()
+    vocab = seed_vocab(con, user, cfg, rng, [start.date() + timedelta(days=i)
+                                             for i in range((last - start.date()).days + 1)])
     return {"user": user, "stages": stages, "correct": correct_seq, "scores": all_scores,
-            "essays": [e["text_id_kaggle"] for e in essays], "placement": placement, "reviews": n_reviews}
+            "essays": [e["text_id_kaggle"] for e in essays], "placement": placement, "reviews": n_reviews,
+            "vocab": vocab}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -188,7 +230,8 @@ def main(argv: list[str] | None = None) -> int:
                days_per_stage=a.days_per_stage)
     acc = sum(out["correct"]) / len(out["correct"]) if out["correct"] else 0
     print(f"Hồ sơ “{out['user']}”: {out['stages']} chặng, {len(out['correct'])} bài luyện, đúng {acc:.0%}; "
-          f"kiểm tra đầu vào {out['placement']['correct']}/{out['placement']['n']}, {out['reviews']} lượt ôn")
+          f"kiểm tra đầu vào {out['placement']['correct']}/{out['placement']['n']}, {out['reviews']} lượt ôn; "
+          f"từ vựng {out['vocab']['sessions']} lượt học, {out['vocab']['cards']} thẻ, {out['vocab']['reviews']} lần ôn thẻ")
     for i, sc in enumerate(out["scores"]):
         label = "bài đầu" if i == 0 else f"kiểm tra chặng {i}"
         print(f"  {label:<18} " + " ".join(f"{c[:4]} {v:.2f}" for c, v in sc.items()))

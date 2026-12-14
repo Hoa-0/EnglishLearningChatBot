@@ -25,6 +25,10 @@ _SQL = {
     "error_log": "FROM error_log WHERE user_id IN ({q})",
     "review_box": "FROM review_box WHERE user_id IN ({q})",
     "mastery_history": "FROM mastery_history WHERE user_id IN ({q})",
+    "vocab_attempt": "FROM vocab_attempt WHERE user_id IN ({q})",
+    "vocab_session": "FROM vocab_session WHERE user_id IN ({q})",
+    "vocab_card": "FROM vocab_card WHERE user_id IN ({q})",
+    "vocab_mastery": "FROM vocab_mastery WHERE user_id IN ({q})",
     "exercise": "FROM exercise WHERE owner_user_id IN ({q})",              # bài từ lỗi cá nhân (sau attempt, quiz)
     "drill": "FROM drill WHERE user_id IN ({q})",
     "edit_decision": "FROM edit_decision WHERE essay_id IN (SELECT id FROM essay WHERE user_id IN ({q}))",

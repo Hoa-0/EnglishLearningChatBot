@@ -264,6 +264,65 @@ CREATE TABLE IF NOT EXISTS mastery_history (
 );
 CREATE INDEX IF NOT EXISTS idx_mastery_history ON mastery_history(user_id, kc, at);
 
+-- Luyện từ vựng (P6): câu ví dụ lấy từ bài đọc (nội dung, dựng lại cùng kho), thẻ Leitner theo từ,
+-- mức nắm vững BKT theo nhóm từ, lượt học. Nhóm từ không nằm trong bảng kc, bài không nằm trong exercise.
+CREATE TABLE IF NOT EXISTS vocab_example (
+    word       TEXT NOT NULL,
+    sentence   TEXT NOT NULL,
+    form       TEXT NOT NULL,
+    char_start INTEGER NOT NULL,
+    reading_id TEXT NOT NULL,
+    cefr       TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_vocab_example_word ON vocab_example(word);
+
+CREATE TABLE IF NOT EXISTS vocab_card (
+    user_id    TEXT NOT NULL,
+    word       TEXT NOT NULL,
+    box        INTEGER NOT NULL,
+    due_on     TEXT NOT NULL,
+    created_at TEXT,
+    updated_at TEXT,
+    PRIMARY KEY (user_id, word)
+);
+CREATE INDEX IF NOT EXISTS idx_vocab_card_due ON vocab_card(user_id, due_on);
+
+CREATE TABLE IF NOT EXISTS vocab_mastery (
+    user_id    TEXT NOT NULL,
+    group_id   TEXT NOT NULL,
+    p          REAL NOT NULL,
+    updated_at TEXT,
+    PRIMARY KEY (user_id, group_id)
+);
+
+CREATE TABLE IF NOT EXISTS vocab_session (
+    id         TEXT PRIMARY KEY,
+    user_id    TEXT NOT NULL,
+    group_id   TEXT NOT NULL,
+    status     TEXT NOT NULL CHECK (status IN ('active','done')),
+    step       INTEGER NOT NULL DEFAULT 0,
+    k          INTEGER NOT NULL,
+    state      TEXT NOT NULL,
+    pending    TEXT,
+    created_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_vocab_session_user ON vocab_session(user_id, status);
+
+CREATE TABLE IF NOT EXISTS vocab_attempt (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id        TEXT NOT NULL,
+    session_id     TEXT,
+    group_id       TEXT NOT NULL,
+    word           TEXT NOT NULL,
+    kind           TEXT NOT NULL CHECK (kind IN ('meaning','fill')),
+    answer         TEXT,
+    correct        INTEGER NOT NULL CHECK (correct IN (0,1)),
+    mastery_before REAL,
+    mastery_after  REAL,
+    created_at     TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_vocab_attempt_user ON vocab_attempt(user_id, group_id);
+
 -- Bài kiểm tra đầu vào và lượt ôn: trạng thái (JSON) và bài đang chờ; bài đã làm nằm ở attempt (kind).
 CREATE TABLE IF NOT EXISTS quiz (
     id                  TEXT PRIMARY KEY,

@@ -161,3 +161,19 @@ def test_seed_multi_day_progress(tmp_path):
     assert out["placement"]["n"] == 16 and out["reviews"] >= 1
     from src import clock
     assert clock._FAKE is None                                     # đồng hồ thật được trả lại sau khi seed
+
+
+def test_seed_demo_creates_vocab_activity(tmp_path):
+    from src.vocab.examples import build_examples
+    from tests.vocab_helpers import load_words
+    con = make_db(tmp_path / "v.db")
+    load_words(con)
+    build_examples(con, load_settings())
+    out = seed_demo.seed(con, "Hồ sơ mẫu", stages=2, seed=0, scorer=fake_scorer(), graph=SkillGraph(),
+                         cfg=load_settings(), essays_csv=essays_csv(tmp_path / "v.csv"))
+    u = "Hồ sơ mẫu"
+    for t in ("vocab_card", "vocab_attempt", "vocab_mastery"):
+        assert con.execute(f"SELECT COUNT(*) FROM {t} WHERE user_id = ?", (u,)).fetchone()[0] > 0, t
+    assert out["vocab"]["sessions"] == 2
+    days = {r[0] for r in con.execute("SELECT DISTINCT substr(updated_at, 1, 10) FROM vocab_card WHERE user_id = ?", (u,))}
+    assert len(days) >= 2                                          # ôn thẻ vào những ngày sau
