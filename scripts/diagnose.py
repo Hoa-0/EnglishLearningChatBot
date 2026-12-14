@@ -112,15 +112,13 @@ def main() -> int:
     scores, mastery, weak, diag = diagnose(con, a.user, text, a.prompt, serve=serve, kc=not a.no_kc)
     print_one(a.user, scores, mastery, weak)
     if diag:
-        print(f"
-Chẩn đoán KC ({diag['n_words']} từ, {diag['seconds']} giây): lỗi/100 từ "
+        print(f"\nChẩn đoán KC ({diag['n_words']} từ, {diag['seconds']} giây): lỗi/100 từ "
               + ", ".join(f"{k} {v:.2f}" for k, v in sorted(diag["rates"].items(), key=lambda x: int(x[0][1:]))))
         print("  KC được điều chỉnh (precision >= ngưỡng): "
               + (", ".join(f"{k} {diag['mastery_deberta'][k]:.2f} -> {diag['mastery'][k]:.2f}" for k in diag["adjusted"])
                  or "không có"))
     else:
-        print("
-(Không chẩn đoán KC: chưa cấu hình máy phục vụ hoặc dùng --no-kc.)")
+        print("\n(Không chẩn đoán KC: chưa cấu hình máy phục vụ hoặc dùng --no-kc.)")
     print(f"\nĐã lưu essay và mastery cho {a.user} vào {db_path()}")
     return 0
 
