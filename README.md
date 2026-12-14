@@ -50,6 +50,7 @@ src/
                            đầu vào và lượt ôn (quiz.py), cấp theo kỹ năng
   clock.py                 đồng hồ dùng chung (đặt được giờ giả cho test và hồ sơ mẫu nhiều ngày)
   kb/                      kho tri thức: đọc nguồn (xlsx bằng thư viện chuẩn), thẻ ngữ pháp, bảng kb_item/vocab, BM25
+  vocab/                   học từ vựng: nhóm theo cấp, câu ví dụ từ bài đọc, bài chọn nghĩa/điền từ, thẻ Leitner theo từ
   sim/                     người học giả lập và bộ chạy mô phỏng
   rl/                      môi trường Gymnasium cho PPO
 scripts/                   các bước xử lý dữ liệu, chạy thí nghiệm, công cụ dòng lệnh
@@ -286,6 +287,21 @@ DB tạo trước được điền lịch sử mastery, sổ lỗi và lịch ô
 python scripts/check_own_exercises.py            # chỉnh sửa vàng W&I; --serve: chỉnh sửa của Qwen
 # chấm cột valid (1/0) trong .local/own_exercise_check/sample.csv, rồi:
 python scripts/check_own_exercises.py --summarize
+```
+
+### Học từ vựng
+
+- **Nhóm từ** (`/words`): từ NGSL cấp A1–B2 chia theo cấp, trong mỗi cấp theo thứ hạng tần suất, mỗi nhóm 20 từ (nhóm cuối quá nhỏ gộp vào nhóm trước). Chủ đề chưa có, thêm sau khi có máy phục vụ. Cấp mặc định theo cấp viết, chưa có thì A2.
+- **Thẻ ghi nhớ**: mặt sau có nghĩa tiếng Việt (nghĩa máy dịch chưa kiểm có nhãn), định nghĩa tiếng Anh, câu ví dụ. Mỗi từ một hộp Leitner (1, 3, 7, 14, 30 ngày, như ôn tập kỹ năng); "Nhớ" lên hộp, "Chưa nhớ" về hộp đầu. Tự đánh giá không tính vào mức nắm vững. Thẻ đến hạn ở `/words/review` và thẻ "Ôn từ hôm nay" trên trang chủ.
+- **Làm bài** (10 câu mỗi lượt): chọn nghĩa (4 phương án) và điền từ vào câu ví dụ (gợi ý chữ cái đầu và nghĩa). Mỗi câu cập nhật mức nắm vững BKT của **nhóm** (bảng `vocab_mastery`, khởi tạo 0,1; vững khi ≥ θ). Nghĩa tiếng Việt chỉ làm đáp án khi đã kiểm tay, còn lại dùng định nghĩa tiếng Anh NGSL. Làm sai một từ thì từ đó về hộp đầu, ôn vào ngày mai.
+- Nhóm từ không nằm trong bảng `kc`, bài không nằm trong `exercise`: planner viết và mô phỏng không đổi. Tham số ở khối `vocab` của `config/settings.yaml`.
+
+Câu ví dụ lấy từ bài đọc OneStopEnglish cùng cấp (8–25 từ, tối đa 3 câu mỗi từ; bảng `vocab_example`). `build_kb.py` tự dựng lại bước này; chạy riêng hoặc kiểm tay 50 câu điền từ (mục tiêu ≥ 90% hợp lệ):
+
+```powershell
+python scripts/build_vocab_examples.py [--db data/demo.db]
+python scripts/check_vocab_examples.py           # -> .local/vocab_example_check/sample.csv, chấm cột valid (1/0)
+python scripts/check_vocab_examples.py --summarize
 ```
 
 ### Hồ sơ mẫu cho demo

@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Link } from "react-router";
 import { useApi } from "../api/useApi";
-import type { EssayListItem, ProgressResponse } from "../api/types";
+import type { EssayListItem, ProgressResponse, VocabProgress } from "../api/types";
 import { Card } from "../components/Card";
 import { ScoreTrend } from "../components/ScoreTrend";
 import { ErrorState, Loading } from "../components/States";
@@ -73,6 +73,22 @@ function ErrorsChart({ rows }: { rows: { name: string; v: number }[] }) {
   );
 }
 
+// Từ vựng: số nhóm đã vững theo cấp và số thẻ trong từng hộp Leitner (bảng đơn giản, không biểu đồ).
+function VocabCard({ v }: { v: VocabProgress }) {
+  const boxes = Object.entries(v.boxes).sort(([a], [b]) => Number(a) - Number(b));
+  return (
+    <Card title="Từ vựng" aside={<Link to="/words" className="small">Học từ</Link>}>
+      <table className="compare">
+        <thead><tr><th>Cấp</th><th>Nhóm đã vững</th></tr></thead>
+        <tbody>{v.levels.map((l) => <tr key={l.level}><td>{l.level}</td><td className="num">{l.mastered}/{l.groups}</td></tr>)}</tbody>
+      </table>
+      <p className="muted small" style={{ marginTop: 10 }}>
+        {v.cards === 0 ? "Chưa có thẻ từ nào." : `${v.cards} thẻ đang ôn — ${boxes.map(([b, n]) => `hộp ${b}: ${n}`).join(", ")}. Hộp càng cao, từ càng được nhắc thưa.`}
+      </p>
+    </Card>
+  );
+}
+
 export function Progress() {
   const { meta } = useAppData();
   const r = useApi<ProgressResponse>("/progress");
@@ -82,7 +98,7 @@ export function Progress() {
   const essayTimes = useMemo(() => (d?.essays ?? []).map((e) => toMs(e.created_at)), [d]);
   if (r.error) return <ErrorState message={r.error.message} />;
   if (!d || !meta) return <Loading />;
-  if (d.essays.length === 0) return <div className="stack-lg"><div className="page-head"><h1>Tiến bộ</h1></div><p>Hãy <Link to="/onboarding/write">viết bài đầu tiên</Link> để bắt đầu theo dõi.</p></div>;
+  if (d.essays.length === 0) return <div className="stack-lg"><div className="page-head"><h1>Tiến bộ</h1></div><p>Hãy <Link to="/onboarding/write">viết bài đầu tiên</Link> để bắt đầu theo dõi.</p>{d.vocab.cards > 0 && <VocabCard v={d.vocab} />}</div>;
   const group = crit ?? meta.criteria[0].code;
   const kcs = meta.kcs.filter((k) => k.criterion === group).map((k) => k.code);
   const name = (i: number) => (i === 0 ? "Bài đầu" : `Kiểm tra ${i}`);
@@ -120,6 +136,7 @@ export function Progress() {
         </table>
         <p className="muted xs">Cấp viết là khoảng ước lượng từ điểm bài viết; cấp ngữ pháp là ước lượng thô từ 16 câu.</p>
       </Card>
+      <VocabCard v={d.vocab} />
     </div>
   );
 }
