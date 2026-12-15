@@ -1,0 +1,68 @@
+"""Sinh câu hỏi đọc hiểu cho bài OneStopEnglish bằng Qwen trên máy phục vụ, lọc bằng kiểm tra tự trả lời.
+
+    python scripts/generate_reading_questions.py --serve [--max-passages N] [--retry-failed] [--db data/app.db]
+
+Chạy lần lượt (xen kẽ A2/B1/B2) cho đến khi hết bài hoặc máy phục vụ ngừng trả lời; mỗi bài ghi ngay một dòng vào
+reading.questions_file nên chạy lại thì tiếp từ chỗ dừng. --retry-failed: làm lại bài invalid/error.
+Sau đó nạp vào DB: python scripts/load_reading_questions.py [--db ...] (build_kb.py cũng tự nạp).
+"""
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src import config  # noqa: E402
+from src.db import connect  # noqa: E402
+from src.reading.generate import run  # noqa: E402
+
+
+def readings(db: Path) -> list[dict]:
+    con = connect(db)
+    out = [{"id": r[0], "title": r[1], "cefr": r[2], "text": json.loads(r[3]).get("text", "")}
+           for r in con.execute("SELECT id, title, cefr, body FROM kb_item WHERE kind = 'reading' ORDER BY id")]
+    con.close()
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--serve", action="store_true", help="dùng máy phục vụ (TLCN_SERVE_URL) — bắt buộc")
+    ap.add_argument("--db", help="DB có kho bài đọc (mặc định DB của ứng dụng)")
+    ap.add_argument("--max-passages", type=int)
+    ap.add_argument("--retry-failed", action="store_true")
+    a = ap.parse_args(argv)
+    if not a.serve:
+        print("Cần --serve: câu hỏi do Qwen trên máy phục vụ sinh.")
+        return 1
+    for k, v in config.load_env().items():
+        os.environ.setdefault(k, v)
+    from src.diagnosis.service import serve_from_config
+    serve = serve_from_config()
+    if serve is None:
+        print("Chưa cấu hình máy phục vụ (TLCN_SERVE_URL).")
+        return 1
+    try:
+        h = serve.chat.health()
+    except RuntimeError as e:
+        print("Máy phục vụ không trả lời: " + str(e).split(" tại ")[0])
+        return 1
+    if not h.get("chat"):
+        print("Máy phục vụ chưa nạp Qwen (chat).")
+        return 1
+    cfg = config.load_settings()["reading"]
+    db = Path(a.db) if a.db else config.db_path()
+    rs = readings(db)
+    out = ROOT / cfg["questions_file"]
+    print(f"{len(rs)} bài đọc; ghi vào {out.relative_to(ROOT)}")
+    res = run(serve.chat, rs, out, cfg, max_passages=a.max_passages, retry_failed=a.retry_failed,
+              health=lambda: bool(serve.chat.health().get("chat")))
+    print(f"Xong lượt này: {res['done']} bài, {res['passed']} câu đạt; dừng vì: {res['stopped'] or 'hết bài'}.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

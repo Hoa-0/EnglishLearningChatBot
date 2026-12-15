@@ -210,6 +210,7 @@ export interface ProgressResponse {
   profile: Record<string, ProfileRow>; labels: Record<string, string>;
   summary: { attempts: number; days_active: number; mastered: string[]; reviewing: string[] };
   vocab: VocabProgress;
+  reading: ReadingProgress;
 }
 // Học từ vựng (/words): nhóm NGSL theo cấp, thẻ Leitner theo từ, lượt học chọn nghĩa / điền từ
 export interface WordMeaning { vi: string | null; vi_label: string | null; en: string }
@@ -255,3 +256,18 @@ export interface GrammarPointsResponse {
   other_kcs: string[];
 }
 export interface TodayItem { kind: string; title: string; detail: string; to: string }
+// Đọc hiểu (/reading)
+export interface ReadingLevel { level: string; passages: number; read: number }
+export interface ReadingItem { id: string; title: string; cefr: string; words: number; n_questions: number; last: { correct: number; n: number } | null }
+export interface ReadingQuestion { id: number; kind: string; kind_label: string; question: string; options: string[] }
+export interface HardWord { word: string; form: string; cefr: string; meaning: WordMeaning }
+export interface ReadingPassageData {
+  id: string; title: string; cefr: string; text: string; source: string; license: string; label: string;
+  questions: ReadingQuestion[]; hard_words: HardWord[];
+}
+export interface ReadingResult {
+  correct: number; n: number;
+  results: { question_id: number; correct: boolean; answer: number; key: number; evidence: string | null; skill: string }[];
+  skills: { skill: string; label: string; before: number; after: number; level_after: Level }[];
+}
+export interface ReadingProgress { read: number; by_level: Record<string, number>; skills: { skill: string; label: string; p: number; level: Level }[] }

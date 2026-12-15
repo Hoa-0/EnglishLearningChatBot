@@ -13,7 +13,7 @@ const SKILLS = [
   { to: "/grammar", ico: "📘", t: "Ngữ pháp", d: "Luyện theo từng điểm ngữ pháp" },
   { to: "/words", ico: "🃏", t: "Từ vựng", d: "Thẻ ghi nhớ theo cấp, ôn đúng lúc" },
   { to: "/talk", ico: "💬", t: "Giao tiếp", d: "Trò chuyện theo tình huống" },
-  { to: "/reading", ico: "📖", t: "Đọc hiểu", d: "Sắp có" },
+  { to: "/reading", ico: "📖", t: "Đọc hiểu", d: "Bài đọc theo cấp, câu hỏi hiểu bài" },
 ];
 const TODAY_ICO: Record<string, string> = { placement: "🧪", review: "🔁", words: "🃏", grammar_point: "📘",
   vocab_group: "🔤", first_essay: "✍️" };
