@@ -26,6 +26,8 @@ _SQL = {
     "review_box": "FROM review_box WHERE user_id IN ({q})",
     "mastery_history": "FROM mastery_history WHERE user_id IN ({q})",
     "vocab_attempt": "FROM vocab_attempt WHERE user_id IN ({q})",
+    "reading_attempt": "FROM reading_attempt WHERE user_id IN ({q})",
+    "reading_mastery": "FROM reading_mastery WHERE user_id IN ({q})",
     "vocab_session": "FROM vocab_session WHERE user_id IN ({q})",
     "vocab_card": "FROM vocab_card WHERE user_id IN ({q})",
     "vocab_mastery": "FROM vocab_mastery WHERE user_id IN ({q})",

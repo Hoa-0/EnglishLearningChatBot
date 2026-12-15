@@ -323,3 +323,22 @@ grammar_points:
   recent: 10                  # tỉ lệ đúng gần đây tính trên chừng này lần làm gần nhất
   today_max: 4                # số việc tối đa trong "Hôm nay nên làm"
   check_sample: 100           # số bài lấy mẫu để kiểm tay độ chính xác phân loại
+
+# Đọc hiểu (P6 phần 3): câu hỏi trắc nghiệm do Qwen sinh trên máy phục vụ, lọc bằng kiểm tra tự trả lời (đúng khi có bài,
+# không đúng khi không có bài); 4 kỹ năng đọc R_MAIN/R_DETAIL/R_VOCAB/R_INFER cập nhật bằng BKT (khối bkt, dạng mcq4).
+reading:
+  questions_file: data/processed/reading/questions.jsonl
+  max_words: 900              # bài dài hơn: cắt ở ranh giới đoạn (trang đọc hiện đúng phần đã cắt)
+  questions_per_passage: 5
+  kinds: {main: 1, detail: 2, vocab: 1, inference: 1}
+  min_questions: 3            # bài cần ít nhất chừng này câu qua kiểm tra mới hiện cho người học
+  init_mastery: 0.3
+  max_failures: 3             # lỗi liên tiếp mà /health cũng hỏng → coi máy phục vụ đã dừng
+  passage_tries: 2            # máy phục vụ còn sống mà một bài lỗi chừng này lần → ghi status error, sang bài sau
+  retry_wait: 20              # giây chờ trước khi thử lại sau lỗi máy phục vụ
+  gen_max_new_tokens: 1400
+  answer_max_new_tokens: 60
+  max_hard_words: 15
+  page_size: 30
+  check_sample: 50
+  evidence_min_words: 5        # câu trích làm bằng chứng (trừ câu ý chính) phải có ít nhất chừng này từ
