@@ -24,7 +24,7 @@ function Row({ m, practice }: { m: MistakeItem; practice: boolean }) {
       <p className="mistake-line"><span className="muted xs">Bạn viết</span> <Diff a={m.original} b={m.correction} side="wrong" /></p>
       <p className="mistake-line"><span className="muted xs">Sửa lại</span> <Diff a={m.original} b={m.correction} side="right" /></p>
       <div className="row">
-        {m.link && <Link to={m.link} className="small">Xem bài viết</Link>}
+        {m.link && <Link to={m.link} className="small">{m.source === "conversation" ? "Xem hội thoại" : "Xem bài viết"}</Link>}
         {practice && <PracticeButton kc={m.kc} label="Luyện kỹ năng này" />}
       </div>
     </li>

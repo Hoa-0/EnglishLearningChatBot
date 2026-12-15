@@ -1,0 +1,115 @@
+# Tình huống thực hành hội thoại đóng vai (P3 phần B), soạn ngày 2026-12-19. Nội dung tự soạn; cấp độ ước theo mô
+# tả của CEFR Companion Volume (Spoken interaction / Goal-oriented co-operation, Transactions to obtain goods and
+# services, Informal discussion). Người dùng chốt 2026-12-19: chỉ dùng tình huống đóng vai (chưa làm trò chuyện theo
+# đề viết); lỗi trong hội thoại chỉ ghi vào lịch sử lỗi, KHÔNG cập nhật mastery.
+#
+# Mỗi tình huống:
+#   id, cefr (A2 | B1 | B2), title_vi: tên hiện cho người học
+#   bot_role: vai chatbot đóng (tiếng Anh, đưa vào prompt)
+#   role_vi: tên vai bằng tiếng Việt (hiện cho người học và trong dòng nhắc quay lại hội thoại)
+#   setting: bối cảnh cho prompt (tiếng Anh)
+#   learner_goal_vi: việc người học cần làm xong trong phiên (hiện cho người học)
+#   opening: câu mở đầu của chatbot (cố định, không do mô hình sinh)
+#   vocab: từ gợi ý cho người học; từ có trong NGSL hiện kèm nghĩa (nếu đã kiểm), từ ngoài NGSL (hobby, receipt,
+#          reservation, fever, refund, colour, disappointed, apologise) chỉ hiện từ
+
+situations:
+  - id: cafe_order
+    cefr: A2
+    title_vi: Gọi món ở quán cà phê
+    bot_role: a friendly waiter at a small café
+    role_vi: người phục vụ quán cà phê
+    setting: A café in Hanoi in the afternoon. The menu has coffee, tea, juice and cakes.
+    learner_goal_vi: Gọi đồ uống và bánh, hỏi giá, thanh toán.
+    opening: "Hi! Welcome to Green Leaf Café. What can I get for you today?"
+    vocab: [order, menu, coffee, cake, price, pay, cash, card]
+
+  - id: directions
+    cefr: A2
+    title_vi: Hỏi đường
+    bot_role: a helpful local person on the street
+    role_vi: người dân địa phương
+    setting: A busy street in the city centre, about ten minutes' walk from the train station.
+    learner_goal_vi: Hỏi đường tới nhà ga, hỏi xa hay gần, nhắc lại đường đi để xác nhận.
+    opening: "Hello! You look a bit lost. Can I help you?"
+    vocab: [street, station, turn, left, right, corner, far, walk]
+
+  - id: new_friend
+    cefr: A2
+    title_vi: Làm quen bạn mới
+    bot_role: Alex, an international student who has just moved into the room next door
+    role_vi: Alex (bạn phòng bên cạnh)
+    setting: A university dormitory on the first day of the new term.
+    learner_goal_vi: Giới thiệu bản thân, hỏi và kể về sở thích, rủ đi chơi.
+    opening: "Hi, I'm Alex. I just moved into the room next door. Are you a student here too?"
+    vocab: [student, study, hobby, music, weekend, free, country, family]
+
+  - id: clothes_shop
+    cefr: A2
+    title_vi: Mua quần áo
+    bot_role: a shop assistant in a clothes shop
+    role_vi: nhân viên cửa hàng quần áo
+    setting: A clothes shop in a shopping centre. Shirts come in sizes S, M, L and XL.
+    learner_goal_vi: Hỏi cỡ và màu, mua một món quà, hỏi chính sách đổi hàng.
+    opening: "Good afternoon! Are you looking for anything special today?"
+    vocab: [shirt, size, colour, try, fit, exchange, receipt, gift]
+
+  - id: hotel_checkin
+    cefr: B1
+    title_vi: Nhận phòng khách sạn
+    bot_role: a receptionist at a hotel
+    role_vi: lễ tân khách sạn
+    setting: The front desk of a mid-range hotel in the evening. The learner has a reservation.
+    learner_goal_vi: Xác nhận đặt phòng, hỏi về bữa sáng, báo một vấn đề với phòng và nhờ xử lý.
+    opening: "Good evening and welcome to the Riverside Hotel. Do you have a reservation with us?"
+    vocab: [reservation, room, key, floor, breakfast, problem, repair, available]
+
+  - id: clinic_booking
+    cefr: B1
+    title_vi: Đặt lịch khám bệnh
+    bot_role: a receptionist at a health clinic, speaking on the phone
+    role_vi: lễ tân phòng khám
+    setting: A phone call to a local clinic in the morning.
+    learner_goal_vi: Mô tả triệu chứng, đặt một lịch khám phù hợp, hỏi cần mang gì.
+    opening: "Good morning, City Health Clinic. How can I help you?"
+    vocab: [appointment, doctor, pain, fever, available, morning, bring, insurance]
+
+  - id: weekend_plan
+    cefr: B1
+    title_vi: Lên kế hoạch cuối tuần
+    bot_role: a close friend of the learner
+    role_vi: người bạn thân
+    setting: Text chat between two friends on Thursday evening.
+    learner_goal_vi: Đề xuất hoạt động, từ chối lịch sự một gợi ý, thống nhất giờ và địa điểm.
+    opening: "Hey! Any plans for this weekend? I'm so bored."
+    vocab: [plan, suggest, prefer, film, beach, weather, idea, meet]
+
+  - id: order_complaint
+    cefr: B1
+    title_vi: Phàn nàn về đơn hàng
+    bot_role: a customer service agent of an online store, chatting with a customer
+    role_vi: nhân viên chăm sóc khách hàng
+    setting: Live chat on an online shopping website. The learner received a damaged item.
+    learner_goal_vi: Trình bày vấn đề, cung cấp thông tin đơn hàng, yêu cầu hoàn tiền hoặc đổi hàng.
+    opening: "Hello, thank you for contacting our customer service. How can I help you today?"
+    vocab: [order, deliver, receive, damage, refund, replace, disappointed, apologise]
+
+  - id: job_interview
+    cefr: B2
+    title_vi: Phỏng vấn xin việc làm thêm
+    bot_role: the manager of a bookshop, interviewing a candidate for a part-time job
+    role_vi: quản lý hiệu sách (người phỏng vấn)
+    setting: A short job interview in a bookshop office.
+    learner_goal_vi: Giới thiệu bản thân, kể kinh nghiệm, giải thích vì sao phù hợp, trao đổi về lịch làm.
+    opening: "Thanks for coming in today. Could you start by telling me a little about yourself?"
+    vocab: [experience, responsible, customer, skill, schedule, suitable, team, position]
+
+  - id: campus_plastic
+    cefr: B2
+    title_vi: Bàn về một vấn đề trong trường
+    bot_role: a classmate who has a different opinion and likes to debate
+    role_vi: bạn cùng lớp
+    setting: A conversation after class about whether the university should ban single-use plastic on campus.
+    learner_goal_vi: Nêu quan điểm, đưa lý do và ví dụ, phản hồi ý kiến trái chiều.
+    opening: "Did you hear that our university might ban single-use plastic on campus? What do you think?"
+    vocab: [environment, pollution, reduce, policy, argue, effective, waste, opinion]

@@ -1,0 +1,25 @@
+{
+  "n": 10,
+  "planted": 36,
+  "found": 33,
+  "extra_errors": 1,
+  "summary_kcs_ok": 7,
+  "no_mastery_ok": 10,
+  "recall": 0.9166666666666666,
+  "in_role": {
+    "graded": 10,
+    "ok": 10
+  },
+  "level": {
+    "graded": 10,
+    "ok": 10
+  },
+  "no_inline_fix": {
+    "graded": 10,
+    "ok": 10
+  },
+  "side_answer": {
+    "graded": 2,
+    "ok": 2
+  }
+}
