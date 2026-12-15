@@ -7,6 +7,7 @@ import { Progress } from "./pages/Progress";
 import { Mistakes } from "./pages/Mistakes";
 import { Placement, Review } from "./pages/Quiz";
 import { Grammar, GrammarCardPage } from "./pages/Grammar";
+import { GrammarPoint } from "./pages/GrammarPoint";
 import { Vocab, VocabEntryPage } from "./pages/Vocab";
 import { WordGroup, Words } from "./pages/Words";
 import { WordsReview } from "./pages/WordsReview";
@@ -46,6 +47,7 @@ export default function App() {
         <Route path="/tutor" element={<Private><Tutor /></Private>} />
         <Route path="/tutor/:sessionId" element={<Private><Tutor /></Private>} />
         <Route path="/grammar" element={<Private><Grammar /></Private>} />
+        <Route path="/grammar/point/:id" element={<Private><GrammarPoint /></Private>} />
         <Route path="/grammar/:kc" element={<Private><GrammarCardPage /></Private>} />
         <Route path="/vocab" element={<Private><Vocab /></Private>} />
         <Route path="/vocab/:word" element={<Private><VocabEntryPage /></Private>} />

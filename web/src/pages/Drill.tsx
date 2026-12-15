@@ -47,6 +47,7 @@ export function Drill() {
   const { meta, reloadMe } = useAppData();
   const loc = useLocation();
   const wanted = (loc.state as { wanted?: string } | null)?.wanted;
+  const wantedLabel = (loc.state as { wantedLabel?: string } | null)?.wantedLabel;
   const cur = useApi<DrillCurrent>("/drills/current");
   const [answer, setAnswer] = useState<Answer>(null);
   const [busy, setBusy] = useState(false);
@@ -72,7 +73,10 @@ export function Drill() {
   }
   const again = async () => {
     setBusy(true); setErr(null);
-    try { await post("/drills", { kc: d.kc }); await reload(); }
+    try {                                            // luyện lại cùng điểm ngữ pháp nếu lượt vừa xong là luyện theo điểm
+      await (d.point ? post(`/grammar/points/${encodeURIComponent(d.point)}/practice`) : post("/drills", { kc: d.kc }));
+      await reload();
+    }
     catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
   };
   if (d.mode === "done") return <>{err && <div className="error-box">{err}</div>}<Summary d={d} onAgain={() => void again()} busy={busy} /></>;
@@ -110,9 +114,15 @@ export function Drill() {
         <div>
           <span className="muted small">Luyện thêm</span>
           <h1>{d.skill?.label}</h1>
+          {d.point_name && <span className="muted small">Điểm ngữ pháp: {d.point_name}</span>}
         </div>
         <QuizProgress step={d.progress.step} k={d.progress.k} reviewing={!!review} />
       </div>
+      {wantedLabel && (
+        <div className="note-box" role="status">
+          Bạn đang có lượt luyện thêm chưa xong. Làm xong lượt này rồi bấm luyện ở điểm “{wantedLabel}” để bắt đầu lượt mới.
+        </div>
+      )}
       {wanted && wanted !== d.kc && (
         <div className="note-box" role="status">
           Bạn đang có lượt luyện thêm “{d.skill?.label}” chưa xong. Làm xong lượt này rồi bấm Luyện thêm ở kỹ năng

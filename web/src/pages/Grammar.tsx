@@ -1,44 +1,63 @@
 import { Link, useParams } from "react-router";
 import { useApi } from "../api/useApi";
-import type { GrammarCard, GrammarSummary } from "../api/types";
+import type { GrammarCard, GrammarPointsResponse, GrammarSummary } from "../api/types";
 import { Card } from "../components/Card";
 import { KbSearch } from "../components/KbSearch";
 import { Pill } from "../components/Pill";
+import { PointPracticeButton } from "../components/PointPracticeButton";
 import { PracticeButton } from "../components/PracticeButton";
 import { ErrorState, Loading } from "../components/States";
 import { critLabel, useAppData } from "../state/app";
+import { pointStat } from "./GrammarPoint";
 
-// Danh sách thẻ ngữ pháp (chỉ thẻ đã kiểm tay), nhóm theo mặt của bài viết, kèm ô tìm kiếm chung.
+// Trang luyện ngữ pháp: 9 kỹ năng ngữ pháp, mỗi kỹ năng chia thành điểm nhỏ (tỉ lệ đúng gần đây, nút luyện 5 câu),
+// link tới thẻ kỹ năng; cuối trang là thẻ của các kỹ năng viết khác. Ô tìm kiếm chung giữ ở đầu.
 export function Grammar() {
-  const { meta } = useAppData();
+  const pts = useApi<GrammarPointsResponse>("/grammar/points");
   const { data, error } = useApi<{ cards: GrammarSummary[] }>("/kb/grammar");
-  const order = meta?.criteria.map((c) => c.code) ?? [];
   const cards = data?.cards ?? [];
-  // Thẻ có tiêu chí không nằm trong meta vẫn hiện (nhóm "Khác") để trang không trống.
-  const other = cards.filter((x) => !order.includes(x.criterion));
-  const groups = [...order.map((c) => ({ c, title: critLabel(meta, c), cards: cards.filter((x) => x.criterion === c) })),
-                  { c: "_other", title: "Khác", cards: other }].filter((g) => g.cards.length > 0);
+  const hasCard = new Set(cards.map((c) => c.kc));
+  const others = cards.filter((c) => pts.data?.other_kcs.includes(c.kc));
   return (
     <div className="stack-lg">
       <div className="page-head">
         <h1>Ngữ pháp</h1>
-        <p>Thẻ ngữ pháp cho từng kỹ năng viết: quy tắc ngắn, ví dụ sai và đúng, lỗi người Việt hay gặp, và bài luyện ngay bên dưới.</p>
+        <p>Mỗi kỹ năng ngữ pháp được chia thành các điểm nhỏ. Chọn điểm bạn hay sai để luyện 5 câu; mỗi câu vẫn cập nhật mức nắm vững của kỹ năng.</p>
       </div>
       <KbSearch />
-      {error ? <ErrorState message={error.message} /> : !data || !meta ? <Loading /> : groups.length === 0 ? (
-        <Card><p className="muted">Thẻ ngữ pháp đang được kiểm tay, sẽ hiện ở đây khi xong.</p></Card>
-      ) : groups.map((g) => (
-        <Card key={g.c} title={g.title}>
-          <div className="grid-2">
-            {g.cards.map((c) => (
-              <Link key={c.kc} to={`/grammar/${c.kc}`} className="kb-card">
-                <span className="spread"><b>{c.title}</b><Pill tone="gray">{c.cefr}</Pill></span>
-                <span className="muted small">{c.rule}</span>
-              </Link>
-            ))}
-          </div>
-        </Card>
-      ))}
+      {pts.error || error ? <ErrorState message={(pts.error ?? error)!.message} /> : !pts.data || !data ? <Loading /> : (
+        <>
+          {pts.data.kcs.map((k) => (
+            <Card key={k.kc} title={k.label} aside={
+              <span className="row small">{k.level && <span className="muted">{k.level.label}</span>}
+                {hasCard.has(k.kc) && <Link to={`/grammar/${k.kc}`}>Thẻ kỹ năng</Link>}</span>}>
+              <ul className="point-list">
+                {k.points.map((p) => (
+                  <li key={p.id} className="point-row">
+                    <div>
+                      <Link to={`/grammar/point/${p.id}`}><b>{p.name_vi}</b></Link>
+                      <div className="muted xs">{pointStat(p)}{p.exercises === 0 ? " · chưa có bài trong kho" : ""}</div>
+                    </div>
+                    <PointPracticeButton id={p.id} name={p.name_vi} disabled={p.exercises === 0} />
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          ))}
+          {others.length > 0 && (
+            <Card title="Kỹ năng viết khác">
+              <div className="grid-2">
+                {others.map((c) => (
+                  <Link key={c.kc} to={`/grammar/${c.kc}`} className="kb-card">
+                    <span className="spread"><b>{c.title}</b><Pill tone="gray">{c.cefr}</Pill></span>
+                    <span className="muted small">{c.rule}</span>
+                  </Link>
+                ))}
+              </div>
+            </Card>
+          )}
+        </>
+      )}
     </div>
   );
 }

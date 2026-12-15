@@ -125,6 +125,7 @@ export interface DrillQuestion extends Omit<Question, "tech"> { tech: { kc: stri
 export interface DrillReview extends ReviewCore { explain: string; tech: ReviewCore["tech"] & { difficulty: number } }
 export interface DrillCurrent {
   mode: "question" | "review" | "done" | "none"; drill_id: string | null; kc: string | null; skill: SkillCard | null;
+  point?: string | null; point_name?: string | null;
   question: DrillQuestion | null; review: DrillReview | null; progress: { step: number; k: number };
   summary: null | { kc: string; n: number; correct: number; before: number | null; after: number | null; skill: SkillCard;
                     level_before: Level | null; level_after: Level | null };
@@ -241,3 +242,16 @@ export interface WordSessionState {
                     level_before: Level | null; level_after: Level | null };
 }
 export interface VocabProgress { levels: { level: string; groups: number; mastered: number }[]; boxes: Record<string, number>; cards: number }
+// Điểm ngữ pháp (/grammar, /grammar/point/:id) và "Hôm nay nên làm"
+export interface GrammarPointRow {
+  id: string; kc: string; name_vi: string; exercises: number; reviewed: boolean;
+  n: number; correct: number; recent_n: number; recent_correct: number;
+}
+export interface GrammarPointDetail extends GrammarPointRow {
+  rule_vi?: string; examples?: { wrong: string; right: string }[]; kc_label: string; mastery: number | null; level: Level | null;
+}
+export interface GrammarPointsResponse {
+  kcs: { kc: string; label: string; mastery: number | null; level: Level | null; points: GrammarPointRow[] }[];
+  other_kcs: string[];
+}
+export interface TodayItem { kind: string; title: string; detail: string; to: string }
