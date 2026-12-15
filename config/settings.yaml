@@ -355,6 +355,9 @@ roleplay:
   max_turns: 20               # số lượt người học tối đa mỗi phiên (hết thì phải kết thúc phiên)
   side_min_vi_chars: 2        # lượt có từ 2 chữ cái tiếng Việt có dấu trở lên → câu hỏi phụ (trả lời bằng tiếng Việt)
   side_max_new_tokens: 200
+  init_mastery: 0.3           # P6 phần 4: mức Giao tiếp ban đầu mỗi cấp (BKT; mỗi phiên là một lần: đúng khi đạt mọi việc)
+  session_guess: 0.3          # xác suất "đoán đúng" của một phiên (Qwen chấm rộng tay; đánh giá v1 chấm đạt sai 4/31 việc)
+  goal_max_new_tokens: 200    # độ dài tối đa câu trả lời chấm mục tiêu (JSON) cuối phiên
   level_guides:               # hướng dẫn trình độ đưa vào prompt đóng vai (CEFR Companion Volume, nói gọn)
     A2: "Use very short, simple sentences (one or two per reply) and only common everyday words. No idioms."
     B1: "Use clear, simple sentences (two or three per reply) and everyday vocabulary. Avoid rare idioms."

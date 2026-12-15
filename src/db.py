@@ -264,6 +264,29 @@ CREATE TABLE IF NOT EXISTS roleplay_turn (
     created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_roleplay_turn_session ON roleplay_turn(session_id, id);
+-- Mục tiêu giao tiếp (P6 phần 4): kết quả chấm từng việc nhỏ khi kết thúc phiên (line: số lượt người học làm bằng
+-- chứng, 1-based, bỏ câu hỏi phụ) và mức thành thạo Giao tiếp theo cấp của tình huống (BKT).
+CREATE TABLE IF NOT EXISTS talk_goal_result (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id     TEXT NOT NULL REFERENCES roleplay_session(id),
+    user_id        TEXT NOT NULL,
+    level          TEXT NOT NULL,
+    goal_id        TEXT NOT NULL,
+    achieved       INTEGER NOT NULL CHECK (achieved IN (0,1)),
+    line           INTEGER,
+    mastery_before REAL,
+    mastery_after  REAL,
+    created_at     TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_talk_goal_result_user ON talk_goal_result(user_id, created_at);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_talk_goal_result ON talk_goal_result(session_id, goal_id);
+CREATE TABLE IF NOT EXISTS talk_mastery (
+    user_id    TEXT NOT NULL,
+    level      TEXT NOT NULL,
+    p          REAL NOT NULL,
+    updated_at TEXT,
+    PRIMARY KEY (user_id, level)
+);
 
 -- Lịch ôn Leitner theo KC; due_on là ngày lịch 'YYYY-MM-DD'.
 CREATE TABLE IF NOT EXISTS review_box (

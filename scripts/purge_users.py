@@ -1,5 +1,5 @@
 """Xóa mọi dữ liệu của một số hồ sơ (bài viết, chẩn đoán, lần làm, mastery, lộ trình, luyện thêm, chat, cá nhân hóa,
-bài từ lỗi cá nhân, hồ sơ). Không đụng kho bài chung.
+bài từ lỗi cá nhân, hội thoại đóng vai và mức Giao tiếp, hồ sơ). Không đụng kho bài chung.
 
     python scripts/purge_users.py --db data/app.db --users Thành Trung          # chỉ in số dòng sẽ xóa
     python scripts/purge_users.py --db data/app.db --users Thành Trung --yes    # xóa (một giao dịch)
@@ -29,6 +29,10 @@ _SQL = {
     "reading_attempt": "FROM reading_attempt WHERE user_id IN ({q})",
     "reading_mastery": "FROM reading_mastery WHERE user_id IN ({q})",
     "vocab_session": "FROM vocab_session WHERE user_id IN ({q})",
+    "talk_goal_result": "FROM talk_goal_result WHERE user_id IN ({q})",
+    "talk_mastery": "FROM talk_mastery WHERE user_id IN ({q})",
+    "roleplay_turn": "FROM roleplay_turn WHERE session_id IN (SELECT id FROM roleplay_session WHERE user_id IN ({q}))",
+    "roleplay_session": "FROM roleplay_session WHERE user_id IN ({q})",
     "vocab_card": "FROM vocab_card WHERE user_id IN ({q})",
     "vocab_mastery": "FROM vocab_mastery WHERE user_id IN ({q})",
     "exercise": "FROM exercise WHERE owner_user_id IN ({q})",              # bài từ lỗi cá nhân (sau attempt, quiz)
