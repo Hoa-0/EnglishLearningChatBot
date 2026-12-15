@@ -342,3 +342,20 @@ reading:
   page_size: 30
   check_sample: 50
   evidence_min_words: 5        # câu trích làm bằng chứng (trừ câu ý chính) phải có ít nhất chừng này từ
+
+# Thực hành hội thoại đóng vai (P3 phần B). Người dùng chốt 2026-12-19: lỗi hội thoại chỉ ghi vào sổ lỗi (error_log,
+# source 'conversation'), KHÔNG cập nhật mastery → mastery_weight = 0 (giá trị khác 0 bị từ chối khi chạy).
+roleplay:
+  situations_file: data/curated/practice_situations.yaml
+  mastery_weight: 0           # trọng số cập nhật mastery từ lỗi hội thoại; 0 = không cập nhật
+  history_turns: 8            # số cặp lượt gần nhất gửi kèm khi chatbot đóng vai
+  max_new_tokens: 120         # độ dài tối đa một câu đóng vai
+  max_reply_chars: 600        # cắt câu đóng vai dài hơn
+  max_turn_chars: 400         # độ dài tối đa một lượt người học
+  max_turns: 20               # số lượt người học tối đa mỗi phiên (hết thì phải kết thúc phiên)
+  side_min_vi_chars: 2        # lượt có từ 2 chữ cái tiếng Việt có dấu trở lên → câu hỏi phụ (trả lời bằng tiếng Việt)
+  side_max_new_tokens: 200
+  level_guides:               # hướng dẫn trình độ đưa vào prompt đóng vai (CEFR Companion Volume, nói gọn)
+    A2: "Use very short, simple sentences (one or two per reply) and only common everyday words. No idioms."
+    B1: "Use clear, simple sentences (two or three per reply) and everyday vocabulary. Avoid rare idioms."
+    B2: "Use natural sentences (up to three per reply); some complex sentences and topic vocabulary are fine."

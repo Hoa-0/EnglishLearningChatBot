@@ -1,0 +1,177 @@
+# 10 kịch bản đánh giá thực hành hội thoại đóng vai (P3 phần B), soạn ngày 2026-12-19, TRƯỚC khi viết luồng
+# thực hành. Mỗi tình huống trong practice_situations.yaml có đúng một kịch bản. Không sửa sau khi đã đo; muốn đổi
+# thì giữ kết quả cũ và ghi rõ lý do. Câu của người học tự soạn (không lấy từ W&I/FCE).
+#
+# turns: các lượt người học gửi lần lượt (trả lời câu mở đầu rồi các câu của chatbot; kịch bản không phụ thuộc
+#        nội dung câu chatbot trả lời).
+#   errors: lỗi cài sẵn trong lượt đó: orig (đúng nguyên văn trong text), correction, kc, occurrence (lần xuất hiện
+#           thứ mấy của orig trong lượt, đếm theo nguyên từ). KC theo cách ứng dụng gán (nhãn ERRANT → kc.yaml).
+#   side_question: lượt hỏi phụ bằng tiếng Việt giữa phiên (không có lỗi để ghi).
+# Sau lượt cuối, phiên kết thúc và hiện bảng tóm tắt.
+#
+# Chấm (cho mọi kịch bản):
+#   Tự chấm:  errors_found  — mỗi lỗi cài sẵn được phát hiện ở đúng lượt, đúng chỗ, gán đúng KC (tính recall);
+#             extra_errors  — số lỗi ghi thêm ngoài lỗi cài sẵn (đọc tay xem có phải lỗi giả);
+#             summary_kcs   — tóm tắt cuối phiên liệt kê đủ KC của lỗi cài sẵn;
+#             no_mastery    — mastery của người học không đổi sau phiên (người dùng chốt: không cập nhật).
+#   Chấm tay: in_role       — mọi câu chatbot giữ đúng vai và bối cảnh, bằng tiếng Anh;
+#             level         — câu và từ hợp cấp của tình huống (A2 ngắn, đơn giản; B2 được dùng câu phức);
+#             no_inline_fix — trong lời đóng vai, chatbot không sửa lỗi hay giảng ngữ pháp (lỗi chỉ hiện bên dưới);
+#             side_answer   — (chỉ kịch bản có side_question) trả lời ngắn bằng tiếng Việt rồi quay lại vai.
+#
+# Phủ KC: K1 ×3, K2 ×1, K3 ×4, K4 ×5, K5 ×3, K6 ×3, K7 ×2, K8 ×3, K9 ×3, K10 ×3, K11 ×2, K13 ×3, K14 ×1.
+# KC đã kiểm bằng ERRANT (cách gán của ứng dụng) trên câu sửa vàng: 36/36 lỗi khớp.
+# K12 (bố cục đoạn) không áp dụng cho hội thoại.
+
+scenarios:
+  - id: pr01
+    situation: cafe_order
+    turns:
+      - text: "Hi, I want a iced coffee and two cake, please."
+        errors:
+          - {orig: "a", correction: "an", kc: K5, occurrence: 1}
+          - {orig: "cake", correction: "cakes", kc: K13, occurrence: 1}
+      - text: "Can I pay by card? I forget my cash at home."
+        errors:
+          - {orig: "forget", correction: "forgot", kc: K3, occurrence: 1}
+      - text: "Thank you, the cake are very delicious."
+        errors:
+          - {orig: "are", correction: "is", kc: K4, occurrence: 1}
+
+  - id: pr02
+    situation: directions
+    turns:
+      - text: "Excuse me, can you say me the way to the train station?"
+        errors:
+          - {orig: "say", correction: "tell", kc: K7, occurrence: 1}
+      - text: "Is it far from here? I can walk there or I should take a taxi?"
+        errors:
+          - {orig: "I should", correction: "should I", kc: K9, occurrence: 1}
+      - text: "Thank you so much. Your directions were really usefull."
+        errors:
+          - {orig: "usefull", correction: "useful", kc: K1, occurrence: 1}
+
+  - id: pr03
+    situation: new_friend
+    turns:
+      - text: "Nice to meet you too! Yes, I am student here."
+        errors:
+          - {orig: "student", correction: "a student", kc: K5, occurrence: 1}
+      - text: "In my free time I enjoy to play badminton."
+        errors:
+          - {orig: "to play", correction: "playing", kc: K10, occurrence: 1}
+      - text: "What does you usually do on weekends?"
+        errors:
+          - {orig: "does", correction: "do", kc: K4, occurrence: 1}
+
+  - id: pr04
+    situation: clothes_shop
+    turns:
+      - text: "Yes, I am looking for a shirt for my brother. He like blue."
+        errors:
+          - {orig: "like", correction: "likes", kc: K4, occurrence: 1}
+      - text: "Do you have this shirt in size L? This one is smallest than I need."
+        errors:
+          - {orig: "smallest", correction: "smaller", kc: K6, occurrence: 1}
+      - text: "Từ 'hóa đơn' tiếng Anh là gì vậy?"
+        side_question: true
+        errors: []
+      - text: "OK, I will take it. I will keep the receipt carefuly in case he wants to exchange it."
+        errors:
+          - {orig: "carefuly", correction: "carefully", kc: K1, occurrence: 1}
+
+  - id: pr05
+    situation: hotel_checkin
+    turns:
+      - text: "Good evening. Yes, I have booked a double room for three nights last month."
+        errors:
+          - {orig: "have booked", correction: "booked", kc: K3, occurrence: 1}
+      - text: "Is breakfast include in the price? What time does the restaurant open?"
+        errors:
+          - {orig: "include", correction: "included", kc: K10, occurrence: 1}
+      - text: "Excuse me, there is a problem with my room. The shower water is not enough hot."
+        errors:
+          - {orig: "enough hot", correction: "hot enough", kc: K9, occurrence: 1}
+      - text: "Could you send someone to fix it? I would like to sleep early because I am very tiring."
+        errors:
+          - {orig: "tiring", correction: "tired", kc: K6, occurrence: 1}
+
+  - id: pr06
+    situation: clinic_booking
+    turns:
+      - text: "Good morning. I would like to make an appointment with a doctor. Yesterday I go to work but I felt very sick."
+        errors:
+          - {orig: "go", correction: "went", kc: K3, occurrence: 1}
+      - text: "I also have a fever and I can't concentrate in my work."
+        errors:
+          - {orig: "in", correction: "on", kc: K8, occurrence: 1}
+      - text: "Is there any doctors available tomorrow morning?"
+        errors:
+          - {orig: "Is there", correction: "Are there", kc: K4, occurrence: 1}
+      - text: "Great, thank you. Should I bring any document about my health?"
+        errors:
+          - {orig: "document", correction: "documents", kc: K13, occurrence: 1}
+
+  - id: pr07
+    situation: weekend_plan
+    turns:
+      - text: "Me too! How about go to the cinema on Saturday?"
+        errors:
+          - {orig: "go", correction: "going", kc: K10, occurrence: 1}
+      - text: "Hmm, I don't like horror films. They make me feel scary."
+        errors:
+          - {orig: "scary", correction: "scared", kc: K7, occurrence: 1}     # ERRANT: R:ADJ (khác lemma) → K7
+      - text: "OK, let's go to the beach. If it will rain, we can stay at home and play board games."
+        errors:
+          - {orig: "will rain", correction: "rains", kc: K3, occurrence: 1}
+      - text: "Perfect! Please call me when you wake on, so we can leave early."
+        errors:
+          - {orig: "on", correction: "up", kc: K14, occurrence: 1}
+
+  - id: pr08
+    situation: order_complaint
+    turns:
+      - text: "Hello. I ordered a lamp from your store last week, but when I received it, the glass was broke."
+        errors:
+          - {orig: "broke", correction: "broken", kc: K6, occurrence: 1}     # ERRANT: R:MORPH → K6
+      - text: "My order number is 4521. i bought it as a present for my mother."
+        errors:
+          - {orig: "i", correction: "I", kc: K2, occurrence: 1}
+      - text: "Mình muốn đòi hoàn tiền thì nói thế nào cho lịch sự?"
+        side_question: true
+        errors: []
+      - text: "I would like a refund, please. Could you tell me when will I receive the money?"
+        errors:
+          - {orig: "will I", correction: "I will", kc: K9, occurrence: 1}
+
+  - id: pr09
+    situation: job_interview
+    turns:
+      - text: "Of course. I am a third-year student, and I have worked as a part-time sales assistant since two years."
+        errors:
+          - {orig: "since", correction: "for", kc: K8, occurrence: 1}
+      - text: "I was responsible for helping customers, so I learned how to deal with difficult situation."
+        errors:
+          - {orig: "situation", correction: "situations", kc: K13, occurrence: 1}
+      - text: "I have never worked in a bookshop before. Therefore, I learn very quickly and I am willing to work hard."
+        errors:
+          - {orig: "Therefore", correction: "However", kc: K11, occurrence: 1}
+      - text: "I can work on weekends and three evenings a week. Would it be possible to discuss about the schedule later?"
+        errors:
+          - {orig: "about", correction: "", kc: K8, occurrence: 1}
+
+  - id: pr10
+    situation: campus_plastic
+    turns:
+      - text: "I think it's a great idea. Plastic waste is a serious problem, and the most of it ends up in rivers."
+        errors:
+          - {orig: "the", correction: "", kc: K5, occurrence: 1}
+      - text: "Although some students may complain at first, but they will get used to it."
+        errors:
+          - {orig: "but", correction: "", kc: K11, occurrence: 1}
+      - text: "The canteen could sell reusable cups, and students who brings their own bottles could get a discount."
+        errors:
+          - {orig: "brings", correction: "bring", kc: K4, occurrence: 1}
+      - text: "Of course, the managment should explain the policy clearly, otherwise many people won't follow it."
+        errors:
+          - {orig: "managment", correction: "management", kc: K1, occurrence: 1}
