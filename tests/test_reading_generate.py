@@ -69,12 +69,17 @@ def _answer_by_text(content: str, wanted: list[str | None]) -> str:
 class Fake:
     """Lượt sinh trả `gens`; có bài: trả theo nội dung `open_` (None = đáp án đúng); không có bài: theo `closed`."""
 
-    def __init__(self, gens, open_=None, closed=None):
+    def __init__(self, gens, open_=None, closed=None, multi=None):
         self.gens, self.open, self.closed, self.calls = list(gens), open_, closed, []
+        self.multi = multi or set()                     # câu (chỉ số) mà lượt "liệt kê mọi phương án đúng" trả 2 chữ
 
     def __call__(self, messages, max_new_tokens=320):
         last = messages[-1]["content"]
         self.calls.append(last[:40])
+        if "list ALL options" in last:
+            right = [q["options"][q["answer"]] for q in good_set()]
+            toks = _answer_by_text(last, right).split()
+            return " ".join(t + ("A" if t[-1] != "A" else "B") if i in self.multi else t for i, t in enumerate(toks))
         if "Answer each" in last:
             spec = self.open if "Passage:" in last else self.closed
             if isinstance(spec, str):
@@ -196,7 +201,7 @@ def test_constant_closed_reply_is_uninformative():
             last = messages[-1]["content"]
             if "Answer each" in last and "Passage:" not in last:
                 return "1:B 2:B 3:B 4:B 5:B"
-            if "Answer each" in last:                                   # có bài: trả đúng đáp án sau khi trộn
+            if "Answer each" in last or "list ALL options" in last:     # có bài: trả đúng đáp án sau khi trộn
                 return " ".join(f"{i}:{'ABCD'[k]}" for i, k in enumerate(self.keys, start=1))
             return self.gens.pop(0)
     f = Echo([json.dumps(good_set())])
@@ -235,3 +240,84 @@ def test_evidence_near_verbatim_accepted_short_rejected():
     s[2]["evidence"] = "the"
     got = parse_questions(json.dumps(s), text, KINDS)
     assert got[1]["valid"] is True and got[2]["valid"] is False
+
+
+# --- chạy song song (máy phục vụ có nhiều bản Qwen) ---------------------------------------------------------------
+class SlowServer(Server):
+    """Ghi lại số lời gọi chạy cùng lúc."""
+
+    def __init__(self, fail=False):
+        super().__init__(fail)
+        import threading
+        self.lock, self.active, self.peak = threading.Lock(), 0, 0
+
+    def __call__(self, messages, max_new_tokens=320):
+        import time as _t
+        with self.lock:
+            self.active += 1
+            self.peak = max(self.peak, self.active)
+        try:
+            _t.sleep(0.03)
+            return super().__call__(messages, max_new_tokens)
+        finally:
+            with self.lock:
+                self.active -= 1
+
+
+def test_run_workers_parallel_keeps_order(tmp_path):
+    out = tmp_path / "q.jsonl"
+    s = SlowServer()
+    res = run(s, _readings(), out, CFG, sleep=lambda s: None, log=lambda *a: None, workers=2)
+    ids = [json.loads(line)["reading_id"] for line in out.read_text(encoding="utf-8").splitlines()]
+    assert ids == ["rA20", "rB10", "rB20", "rA21", "rB11", "rB21"] and res["done"] == 6
+    assert s.peak == 2
+
+
+def test_run_workers_respects_max_passages(tmp_path):
+    out = tmp_path / "q.jsonl"
+    res = run(SlowServer(), _readings(), out, CFG, max_passages=3, sleep=lambda s: None, log=lambda *a: None,
+              workers=2)
+    assert res["done"] == 3 and res["stopped"] == "limit"
+    assert len(out.read_text(encoding="utf-8").splitlines()) == 3
+
+
+def test_run_workers_dead_server_stops_without_lines(tmp_path):
+    out = tmp_path / "q.jsonl"
+    res = run(SlowServer(fail=True), _readings(), out, CFG, sleep=lambda s: None, log=lambda *a: None,
+              health=lambda: False, workers=2)
+    assert res["stopped"] == "server" and (not out.exists() or out.read_text() == "")
+
+
+def test_pick_workers_defaults_to_server_replicas():
+    from src.reading.generate import pick_workers
+    assert pick_workers(None, {"chat": True}) == 1                     # máy phục vụ cũ: không báo số bản
+    assert pick_workers(None, {"qwen_replicas": 2}) == 2
+    assert pick_workers(1, {"qwen_replicas": 2}) == 1                  # người chạy chọn thì theo người chạy
+    assert pick_workers(None, {"qwen_replicas": 0}) == 1
+
+
+def test_second_correct_option_rejected():
+    row = process_passage(Fake([json.dumps(good_set())], multi={2}), R, CFG)
+    assert [x["passed"] for x in row["questions"]] == [True, True, False, True, True]
+    assert row["questions"][2]["unique"] is False and len(row["questions"][2]["all_correct"]) == 2
+
+
+def test_parse_all_correct_and_vocab_term():
+    from src.reading.generate import parse_all_correct, vocab_term_ok
+    assert parse_all_correct("ok\n1:B 2:AC 3:X 4:B,D", 5) == [{1}, {0, 2}, None, {1, 3}, None]
+    text = "Bonuses are a method of payment that can be used with discretion."
+    assert not vocab_term_ok({"kind": "vocab", "question": "What does the word 'discreetly' mean?"}, text)
+    assert vocab_term_ok({"kind": "vocab", "question": "What does 'discretion' mean here?"}, text)
+    assert vocab_term_ok({"kind": "detail", "question": "What does 'xyz' mean?"}, text)
+    assert vocab_term_ok({"kind": "vocab", "question": "What does the word mean?"}, text)
+
+
+def test_recheck_row_only_narrows_passed():
+    from src.reading.generate import recheck_row
+    row = process_passage(Fake([json.dumps(good_set())], closed={0}), R, CFG)
+    for q in row["questions"]:
+        for k in ("unique", "all_correct", "term_ok"):
+            q.pop(k)
+    out = recheck_row(Fake([], multi={3}), row, TEXT, CFG)
+    assert [x["passed"] for x in out["questions"]] == [False, True, True, False, True]
+    assert recheck_row(Fake([]), out, TEXT, CFG) is out             # đã kiểm rồi: không gọi lại
