@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from server.analysis import cefr_model, practice_kcs
 from server.deps import get_bank, get_con, get_settings, get_user
-from server.exercise_view import TYPE_VI, review_base, source_label
+from server.exercise_view import review_base, source_label, type_label
 from server.labels import card, kcs_by_code
 from server.locks import user_lock
 from server.schemas import SubmitIn
@@ -47,7 +47,7 @@ def _mode(q: QuizSession | None) -> str:
 
 def _question(q: QuizSession, cur: dict, mastery: dict, ui: dict) -> dict:
     ex = cur["exercise"]
-    return {"exercise_id": ex["id"], "step": cur["step"], "type": ex["type"], "type_label": TYPE_VI[ex["type"]],
+    return {"exercise_id": ex["id"], "step": cur["step"], "type": ex["type"], "type_label": type_label(ex),
             "prompt": ex["prompt"], "options": ex["options"], "skill": card(cur["kc"], mastery.get(cur["kc"]), ui),
             "own": ex.get("owner_user_id") is not None, "source_label": source_label(json.loads(ex["source"] or "{}")),
             "tech": {"kc": cur["kc"], "difficulty": ex["difficulty"], "mastery": mastery.get(cur["kc"]),

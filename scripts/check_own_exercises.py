@@ -6,7 +6,7 @@
 
 Đọc bài W&I dev trong data/raw (chỉ đọc). Mặc định dùng chỉnh sửa vàng W&I (đo riêng bộ sinh bài, không cần máy phục vụ);
 --serve dùng chỉnh sửa của Qwen qua máy phục vụ (đo cả lỗi của mô hình). Sinh như ứng dụng (variants_from_essay +
-make_exercises), không ghi DB. Kết quả là dữ liệu dẫn xuất Cambridge nên chỉ ghi vào .local/.
+focus_exercises: dạng phần in đậm), không ghi DB. Kết quả là dữ liệu dẫn xuất Cambridge nên chỉ ghi vào .local/.
 """
 import argparse
 import csv
@@ -20,8 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.bank.errant_bank import make_exercises  # noqa: E402
-from src.personal.own_exercises import variants_from_essay  # noqa: E402
+from src.personal.own_exercises import focus_exercises, variants_from_essay  # noqa: E402
 
 OUT_DIR = ROOT / ".local" / "own_exercise_check"
 FIELDS = ["essay", "kc", "type", "prompt", "options", "answer", "valid", "note"]
@@ -33,7 +32,7 @@ def sample(essays: list[dict], precision: dict[str, float], min_precision: float
     items = []
     for e in essays:
         for idx, v in variants_from_essay(e["text"], e["diag"], precision, min_precision, clean_cfg):
-            for ex in make_exercises(v, {"corpus": "own", "file": None, "essay_id": e["id"]}, 0.5,
+            for ex in focus_exercises(v, {"corpus": "own", "file": None, "essay_id": e["id"]}, 0.5,
                                      random.Random(f"own:{e['id']}:{idx}")):
                 items.append({"essay": e["id"], "kc": ex["kc"], "type": ex["type"], "prompt": ex["prompt"],
                               "options": " || ".join(ex["options"]) if ex["options"] else "", "answer": ex["answer"]})
