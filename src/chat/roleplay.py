@@ -3,12 +3,14 @@ chatbot đóng vai bằng tiếng Anh ở trình độ của tình huống.
 
     sid = start(con, user, "cafe_order", settings, situations)
     turns = take_turn(con, user, sid, text, find_errors=..., llm=..., side_answer=..., settings=..., situations=...)
-    summary = end(con, user, sid, situations)
+    summary = end(con, user, sid, situations, judge=lambda situation, turns: ..., settings=settings)
 
 Mỗi lượt người học: tìm lỗi (`find_errors`, ở ứng dụng là Qwen + ERRANT như bài viết) → ghi sổ lỗi (error_log,
 source 'conversation') → chatbot trả lời trong vai. Lỗi KHÔNG được nhắc trong lời đóng vai; giao diện hiện nhẹ bên
 dưới lượt đó. Lượt viết bằng tiếng Việt là câu hỏi phụ: trả lời ngắn bằng tiếng Việt (`side_answer`), không tìm lỗi,
-rồi nhắc quay lại vai. Không cập nhật mastery (roleplay.mastery_weight = 0, người dùng chốt 2026-12-19).
+rồi nhắc quay lại vai. Lỗi không cập nhật mastery các KC viết (roleplay.mastery_weight = 0, người dùng chốt
+2026-12-19). Kết thúc phiên: Qwen chấm các việc của mục tiêu giao tiếp (src/chat/talk_goals.py), cập nhật mức Giao
+tiếp riêng theo cấp (người dùng chốt 2026-12-20).
 Không có máy phục vụ thì không có chế độ này (server từ chối).
 """
 import json
@@ -21,12 +23,14 @@ from typing import Callable
 import yaml
 
 from src import clock
+from src.chat import talk_goals
 from src.config import ROOT, load_kcs
 from src.personal.errors import log_error
 from src.personal.sentences import apply_in_sentence, sentence_edits
 
 VI_LETTERS = set("àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ")
-REQUIRED_FIELDS = ("cefr", "title_vi", "bot_role", "role_vi", "setting", "learner_goal_vi", "opening", "vocab")
+REQUIRED_FIELDS = ("cefr", "title_vi", "bot_role", "role_vi", "setting", "learner_goal_vi", "opening", "vocab",
+                   "goals")
 RETURN_LINE = "↩ Quay lại hội thoại: bạn trả lời tiếp câu của {role} ở trên nhé."
 SYSTEM = (
     "You are role-playing a conversation with a Vietnamese learner of English.\n"
@@ -57,6 +61,7 @@ def load_situations(settings: dict, path: Path | None = None) -> dict[str, dict]
         missing = [k for k in REQUIRED_FIELDS if not s.get(k)]
         if missing:
             raise ValueError(f"{p}: tình huống {sid} thiếu {', '.join(missing)}")
+        talk_goals.check_goals(sid, s["goals"])
     return out
 
 
@@ -228,14 +233,34 @@ def summarize(con: sqlite3.Connection, s: dict, situations: dict) -> dict:
     return {"turns": len(learner), "total_errors": sum(e["count"] for e in errors), "errors": errors, "vocab": vocab}
 
 
-def end(con: sqlite3.Connection, user: str, sid: str, situations: dict) -> dict:
+def end(con: sqlite3.Connection, user: str, sid: str, situations: dict, *,
+        judge: Callable[[dict, list[dict]], list[dict]] | None = None, settings: dict | None = None) -> dict:
+    """Kết thúc phiên và lưu tóm tắt. Có `judge` (và settings) và có ít nhất một lượt tiếng Anh: chấm các việc của
+    mục tiêu, cập nhật mức Giao tiếp của cấp — cùng một giao dịch với việc đóng phiên. Chấm lỗi: phiên vẫn mở
+    (RoleplayError), người học bấm kết thúc lại. Phiên đã kết thúc: trả tóm tắt cũ, không chấm lại."""
+    if judge is not None and settings is None:
+        raise ValueError("end(judge=...) cần settings")
     s = get(con, user, sid)
     if s is None:
         raise RoleplayError("Không tìm thấy phiên hội thoại này.")
     if s["status"] == "done":
         return s["summary"]
     summary = summarize(con, s, situations)
+    situation = situations[s["situation"]]
+    results = None
+    if judge is not None and talk_goals.learner_lines(s["turns"]):
+        try:
+            results = judge(situation, s["turns"])
+        except talk_goals.JudgeError as e:
+            raise RoleplayError(f"{e}; hãy bấm kết thúc lại.") from e
+    summary["goals"], summary["talk_mastery"] = results, None
     with con:
-        con.execute("UPDATE roleplay_session SET status = 'done', summary = ?, ended_at = ? WHERE id = ?",
-                    (json.dumps(summary, ensure_ascii=False), clock.now(), sid))
-    return summary
+        # chỉ yêu cầu đóng được phiên (còn 'active') mới ghi: hai yêu cầu kết thúc chồng nhau không ghi hai lần
+        closed = con.execute("UPDATE roleplay_session SET status = 'done', ended_at = ? WHERE id = ? AND "
+                             "status = 'active'", (clock.now(), sid)).rowcount
+        if closed:
+            if results is not None:
+                summary["talk_mastery"] = talk_goals.record(con, user, sid, situation["cefr"], results, settings)
+            con.execute("UPDATE roleplay_session SET summary = ? WHERE id = ?",
+                        (json.dumps(summary, ensure_ascii=False), sid))
+    return summary if closed else get(con, user, sid)["summary"]

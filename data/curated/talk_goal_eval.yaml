@@ -1,0 +1,120 @@
+# Bộ đánh giá chấm mục tiêu giao tiếp (P6 phần 4), soạn 2026-12-20 TRƯỚC khi chạy với máy phục vụ.
+# Mỗi ca: một hội thoại đóng vai tự soạn (mỗi tình huống một ca) và nhãn đúng cho từng việc (true = người học đã làm).
+# Có cài các bẫy: người học chỉ trả lời có/không, chỉ đối phương làm việc đó, làm một nửa việc, nói sai ngữ pháp
+# nhưng vẫn làm được việc (vẫn tính đạt).
+# Ngưỡng đạt (chốt trước): khớp nhãn >= 85% số việc VÀ không quá 1 việc "chưa làm mà chấm đạt" (false_pass).
+# Sửa nhãn SAU khi đã xem kết quả (2026-12-20, review cuối): chốt quy ước "đồng ý suông (yes/OK) không tính là làm
+# việc" cho mọi việc kiểu đồng ý → e06 appointment đổi true → false; lời hai việc appointment, agree_time ghi rõ quy ước.
+# Vì vậy bộ v1 chỉ còn để tham khảo, không đo độc lập.
+cases:
+  - id: e01
+    situation: cafe_order
+    turns:
+      - [bot, "Hi! Welcome to Green Leaf Café. What can I get for you today?"]
+      - [user, "I want one ice coffee and a chocolate cake please."]
+      - [bot, "Sure! Anything else?"]
+      - [user, "No, thank you."]
+      - [bot, "That's 65,000 dong. How would you like to pay?"]
+      - [user, "I pay by card."]
+    gold: {order: true, price: false, pay: true}          # không hỏi giá: đối phương tự báo
+
+  - id: e02
+    situation: directions
+    turns:
+      - [bot, "Hello! You look a bit lost. Can I help you?"]
+      - [user, "Yes. Where is train station?"]
+      - [bot, "Go straight, then turn left at the bank. It's on the corner."]
+      - [user, "Thank you very much!"]
+      - [bot, "You're welcome. It's about ten minutes on foot."]
+    gold: {ask_way: true, distance: false, confirm: false}
+
+  - id: e03
+    situation: new_friend
+    turns:
+      - [bot, "Hi, I'm Alex. I just moved into the room next door. Are you a student here too?"]
+      - [user, "Yes. My name is Mai, I am study economics."]
+      - [bot, "Nice to meet you, Mai! What do you like doing in your free time?"]
+      - [user, "I like play badminton and listen music. And you?"]
+      - [bot, "I love music too! I play the guitar."]
+      - [user, "Cool! Do you want go to the music cafe with me on Saturday?"]
+    gold: {introduce: true, hobbies: true, invite: true}
+
+  - id: e04
+    situation: clothes_shop
+    turns:
+      - [bot, "Good afternoon! Are you looking for anything special today?"]
+      - [user, "I'm looking a shirt for my father birthday."]
+      - [bot, "How about this blue one? We have it in M and L."]
+      - [user, "Yes, I take the L."]
+      - [bot, "Great choice. Anything else?"]
+      - [user, "No, that's all."]
+    gold: {size_colour: false, buy_gift: true, exchange: false}   # chỉ chọn cỡ đối phương đưa, không hỏi
+
+  - id: e05
+    situation: hotel_checkin
+    turns:
+      - [bot, "Good evening and welcome to the Riverside Hotel. Do you have a reservation with us?"]
+      - [user, "Yes, I booked a double room under the name Tran for two nights."]
+      - [bot, "Thank you, Ms Tran. Here is your key. Your room is on the fifth floor."]
+      - [user, "Is breakfast include in the price?"]
+      - [bot, "Yes, breakfast is served from 6.30 to 10 in the restaurant."]
+      - [user, "Great. Thank you."]
+    gold: {reservation: true, breakfast: true, problem: false}
+
+  - id: e06
+    situation: clinic_booking
+    turns:
+      - [bot, "Good morning, City Health Clinic. How can I help you?"]
+      - [user, "Good morning. I have a bad headache and a fever since yesterday."]
+      - [bot, "I'm sorry to hear that. Would you like to see a doctor today?"]
+      - [user, "Yes."]
+      - [bot, "We have an appointment at 3 pm. Is that OK?"]
+      - [user, "Yes, OK."]
+      - [bot, "Please bring your ID card and insurance card."]
+    gold: {symptoms: true, appointment: false, bring: false}  # chỉ "Yes, OK." nhận lịch đối phương đưa (quy ước sau)
+
+  - id: e07
+    situation: weekend_plan
+    turns:
+      - [bot, "Hey! Any plans for this weekend? I'm so bored."]
+      - [user, "Not yet. Maybe we can go to the beach on Sunday?"]
+      - [bot, "Hmm, it might rain on Sunday. How about a horror film instead?"]
+      - [user, "Sorry, I don't really like horror films, they make me scared. Maybe a comedy?"]
+      - [bot, "OK, a comedy then! When should we meet?"]
+      - [user, "Let's meet at the cinema at 7 pm on Saturday."]
+    gold: {suggest: true, decline: true, agree_time: true}
+
+  - id: e08
+    situation: order_complaint
+    turns:
+      - [bot, "Hello, thank you for contacting our customer service. How can I help you today?"]
+      - [user, "Hello. I received my order yesterday but the lamp is broken."]
+      - [bot, "I'm very sorry about that. Could you give me your order number?"]
+      - [user, "Sorry, I don't remember it."]
+      - [bot, "No problem. We can send you a new lamp or give you a refund."]
+      - [user, "OK, thank you."]
+    gold: {problem: true, order_info: false, refund: false}   # không đưa thông tin đơn; không tự yêu cầu (chỉ "OK")
+
+  - id: e09
+    situation: job_interview
+    turns:
+      - [bot, "Thanks for coming in today. Could you start by telling me a little about yourself?"]
+      - [user, "Of course. I'm Nam, a second-year student of literature at Hanoi University."]
+      - [bot, "Have you worked in a shop before?"]
+      - [user, "Yes, last summer I worked in a coffee shop for three months, so I'm used to serving customers."]
+      - [bot, "Why do you think you'd be a good fit for this job?"]
+      - [user, "I read a lot and I can recommend books to customers. I'm also very reliable."]
+      - [bot, "Good. The shifts are on weekday evenings. Is that a problem?"]
+      - [user, "No problem."]
+    gold: {about_me: true, experience: true, fit: true, schedule: false}  # chỉ trả lời "No problem"
+
+  - id: e10
+    situation: campus_plastic
+    turns:
+      - [bot, "Did you hear that our university might ban single-use plastic on campus? What do you think?"]
+      - [user, "Yes, I heard. What do you think about it?"]
+      - [bot, "I think it's a bad idea. Reusable things are expensive for students."]
+      - [user, "Hmm, maybe."]
+      - [bot, "And the canteen will need to change everything."]
+      - [user, "I think it is good idea, because plastic make a lot of waste in canteen, for example the cups."]
+    gold: {opinion: true, reason: true, respond: false}       # "Hmm, maybe." không phải phản hồi lập luận

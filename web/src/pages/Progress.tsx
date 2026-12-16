@@ -144,6 +144,13 @@ export function Progress() {
           <tbody>{d.reading.skills.map((s) => <tr key={s.skill}><td>{s.label}</td><td className="num">{Math.round(s.p * 100)}% ({s.level.label})</td></tr>)}</tbody>
         </table>
       </Card>
+      <Card title="Giao tiếp" aside={<Link to="/talk" className="small">Trò chuyện</Link>}>
+        <p className="muted small">Đã xong {d.talk.sessions} phiên; làm được {d.talk.goals_done}/{d.talk.goals_total} việc trong các mục tiêu đã chấm.</p>
+        <table className="compare">
+          <thead><tr><th>Trình độ</th><th>Mức Giao tiếp</th></tr></thead>
+          <tbody>{d.talk.levels.map((m) => <tr key={m.level}><td>{m.level}</td><td className="num">{Math.round(m.p * 100)}% ({m.label})</td></tr>)}</tbody>
+        </table>
+      </Card>
     </div>
   );
 }

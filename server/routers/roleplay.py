@@ -1,17 +1,21 @@
 """Thực hành hội thoại đóng vai (trang /roleplay, P3 phần B). Cần máy phục vụ: Qwen gốc đóng vai và trả lời câu hỏi
-phụ, Qwen + LoRA tìm lỗi từng lượt (như bài viết). Lỗi ghi sổ lỗi, không đổi mastery (src/chat/roleplay.py)."""
+phụ, Qwen + LoRA tìm lỗi từng lượt (như bài viết). Lỗi ghi sổ lỗi, không đổi mastery KC viết (src/chat/roleplay.py).
+Kết thúc phiên: Qwen chấm các việc của mục tiêu giao tiếp, cập nhật mức Giao tiếp theo cấp (src/chat/talk_goals.py)."""
 import sqlite3
 
 from fastapi import APIRouter, Depends, HTTPException
 
+from server.locks import user_lock
 from server.deps import get_bot, get_con, get_kb_index_all, get_serve, get_settings, get_user
 from server.schemas import RoleplayStartIn, RoleplayTurnIn
 from src.bank.m2 import build_connective_rule, build_errant_map
 from src.chat import roleplay as rp
+from src.chat import talk_goals
 from src.chat.grounding import ground_question
 from src.config import load_kcs
 from src.diagnosis.kc import Diagnoser
 from src.diagnosis.service import _annotator
+from src.ui_labels import mastery_level
 
 router = APIRouter(prefix="/api/roleplay")
 NOT_FOUND = "Không tìm thấy phiên hội thoại này."
@@ -60,7 +64,22 @@ def _session_view(s: dict, situations: dict) -> dict:
 
 
 def _situation_view(s: dict) -> dict:
-    return {k: s[k] for k in ("id", "cefr", "title_vi", "learner_goal_vi", "bot_role", "role_vi", "vocab")}
+    return {**{k: s[k] for k in ("id", "cefr", "title_vi", "learner_goal_vi", "bot_role", "role_vi", "vocab")},
+            "goals": [{"id": g["id"], "vi": g["vi"], "phrases": g["phrases"]} for g in s["goals"]]}
+
+
+def _mastery_view(con, user: str, settings: dict) -> list[dict]:
+    return [{"level": lv, "p": p, "label": mastery_level(p, settings["ui"])["label"]}
+            for lv, p in talk_goals.talk_mastery(con, user, settings).items()]
+
+
+def talk_progress(con: sqlite3.Connection, user: str, settings: dict) -> dict:
+    """Cho trang Tiến bộ: số phiên đã kết thúc, số việc đạt / đã chấm, mức Giao tiếp theo cấp."""
+    done = con.execute("SELECT COUNT(*) FROM roleplay_session WHERE user_id = ? AND status = 'done'",
+                       (user,)).fetchone()[0]
+    n, k = con.execute("SELECT COUNT(*), COALESCE(SUM(achieved), 0) FROM talk_goal_result WHERE user_id = ?",
+                       (user,)).fetchone()
+    return {"sessions": done, "goals_total": n, "goals_done": k, "levels": _mastery_view(con, user, settings)}
 
 
 def _get(con, user, sid) -> dict:
@@ -75,7 +94,7 @@ def situations(user: str = Depends(get_user), con: sqlite3.Connection = Depends(
                settings: dict = Depends(get_settings), serve=Depends(get_serve)):
     sits = _situations(settings)
     return {"available": serve is not None, "message": None if serve else NO_SERVE,
-            "situations": [_situation_view(s) for s in sits.values()],
+            "situations": [_situation_view(s) for s in sits.values()], "mastery": _mastery_view(con, user, settings),
             "sessions": [{**r, "title_vi": sits.get(r["situation"], {}).get("title_vi")}
                          for r in rp.list_sessions(con, user)]}
 
@@ -119,7 +138,17 @@ def turn(sid: str, body: RoleplayTurnIn, user: str = Depends(get_user), con: sql
 
 @router.post("/sessions/{sid}/end")
 def end(sid: str, user: str = Depends(get_user), con: sqlite3.Connection = Depends(get_con),
-        settings: dict = Depends(get_settings)):
-    _get(con, user, sid)
-    summary = rp.end(con, user, sid, _situations(settings))
+        settings: dict = Depends(get_settings), serve=Depends(get_serve)):
+    with user_lock(user):                         # hai yêu cầu kết thúc chồng nhau (hai tab, bấm lại) chạy lần lượt
+        s = _get(con, user, sid)
+        if s["status"] == "done":
+            return {"summary": s["summary"]}
+        if serve is None and talk_goals.learner_lines(s["turns"]):
+            raise HTTPException(503, NO_SERVE)
+        judge = None if serve is None else (
+            lambda situation, turns: talk_goals.judge(serve.chat, situation, turns, settings))
+        try:
+            summary = rp.end(con, user, sid, _situations(settings), settings=settings, judge=judge)
+        except rp.RoleplayError as e:
+            raise HTTPException(503, str(e))
     return {"summary": summary}

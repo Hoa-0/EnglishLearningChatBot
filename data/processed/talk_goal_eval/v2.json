@@ -1,0 +1,14 @@
+{
+  "n": 31,
+  "agree": 28,
+  "accuracy": 0.9032258064516129,
+  "false_pass": 1,
+  "false_fail": 2,
+  "thresholds": {
+    "min_accuracy": 0.85,
+    "max_false_pass": 1
+  },
+  "passed": true,
+  "set": "v2",
+  "note": "soạn trước khi chạy; người gắn nhãn đã biết luật lời đáp suông"
+}

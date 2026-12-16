@@ -211,19 +211,26 @@ export interface ProgressResponse {
   summary: { attempts: number; days_active: number; mastered: string[]; reviewing: string[] };
   vocab: VocabProgress;
   reading: ReadingProgress;
+  talk: TalkProgress;
 }
 // Thực hành hội thoại đóng vai (/talk, P3 phần B)
-export interface RoleplaySituation { id: string; cefr: "A2" | "B1" | "B2"; title_vi: string; learner_goal_vi: string; bot_role: string; role_vi: string; vocab: string[] }
+export interface RoleplayGoal { id: string; vi: string; phrases: string[] }
+export interface RoleplaySituation { id: string; cefr: "A2" | "B1" | "B2"; title_vi: string; learner_goal_vi: string; bot_role: string; role_vi: string; vocab: string[]; goals: RoleplayGoal[] }
+export interface TalkLevel { level: string; p: number; label: string }
+export interface TalkProgress { sessions: number; goals_total: number; goals_done: number; levels: TalkLevel[] }
 export interface RoleplayError { kc: string; kc_name: string; orig: string; correction: string; sentence: string; sentence_fixed: string }
 export interface RoleplayTurn { id: number; role: "user" | "bot" | "side"; text: string; side: boolean; source: string | null; errors: RoleplayError[] }
 export interface RoleplaySummary {
   turns: number; total_errors: number;
   errors: { kc: string; name: string; count: number; examples: { original: string; correction: string }[] }[];
   vocab: { word: string; meaning: string | null; used: boolean }[];
+  // mục tiêu giao tiếp: null khi phiên không có lượt tiếng Anh (hoặc phiên cũ, trước khi có chấm mục tiêu)
+  goals?: { id: string; vi: string; achieved: boolean; line: number | null; evidence: string | null }[] | null;
+  talk_mastery?: { level: string; before: number; after: number } | null;
 }
 export interface RoleplaySession { id: string; status: "active" | "done"; situation: RoleplaySituation | null; turns: RoleplayTurn[]; summary: RoleplaySummary | null }
 export interface RoleplayHome {
-  available: boolean; message: string | null; situations: RoleplaySituation[];
+  available: boolean; message: string | null; situations: RoleplaySituation[]; mastery: TalkLevel[];
   sessions: { id: string; situation: string; title_vi: string | null; status: "active" | "done"; created_at: string }[];
 }
 // Học từ vựng (/words): nhóm NGSL theo cấp, thẻ Leitner theo từ, lượt học chọn nghĩa / điền từ
