@@ -329,6 +329,7 @@ ins.good { background: var(--fix-50); color: var(--fix); font-weight: 700; text-
 .ex-card { background: var(--card); border-radius: 24px; padding: var(--s8); box-shadow: var(--shadow-card); display: grid; gap: var(--s5); }
 .ex-prompt { font-size: 22px; line-height: 1.55; font-weight: 600; }
 .ex-prompt.small-q { font-size: var(--t-lg); }
+.ex-prompt .focus { font-weight: 800; color: var(--orange-d); text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; }
 .options { display: grid; gap: var(--s3); }
 .options.mcq4 { grid-template-columns: 1fr 1fr; }
 @media (max-width: 640px) { .options.mcq4 { grid-template-columns: 1fr; } .ex-card { padding: var(--s5); } }

@@ -5,6 +5,7 @@ import { Button } from "./Button";
 import { SkillMeter } from "./SkillMeter";
 import { TechPanel, f3 } from "./TechPanel";
 import { diffWords } from "./diff";
+import { focusParts } from "./ExercisePrompt";
 
 // Câu mẫu của trợ lý mở đầu bằng "Bạn trả lời" / "Đáp án đúng" — trong khung này đã hiện ở trên nên bỏ đi.
 function trimRepeat(text: string) {
@@ -12,6 +13,9 @@ function trimRepeat(text: string) {
 }
 
 function KeyText({ review }: { review: ReviewCore }) {
+  // Bài phần in đậm: cả câu với phần đã sửa được tô.
+  const f = focusParts(review.type, review.prompt);
+  if (f) return <span lang="en">{f[0]}<ins className="good">{review.key}</ins>{f[2]}</span>;
   // Bài sửa câu: tô các từ của đáp án khác câu sai (chỗ sửa).
   if (review.type === "fix" && !review.key.includes("\n")) {
     return <span lang="en">{diffWords(review.prompt, review.key).map((w, i) => <span key={i}>{i > 0 && " "}{w.changed ? <ins className="good">{w.text}</ins> : w.text}</span>)}</span>;

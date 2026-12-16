@@ -13,6 +13,7 @@ import { SkillMeter } from "../components/SkillMeter";
 import { ErrorState, Loading } from "../components/States";
 import { TechPanel, f2 } from "../components/TechPanel";
 import { useAppData } from "../state/app";
+import { fixStart } from "../components/ExercisePrompt";
 
 function Summary({ d, onAgain, busy }: { d: DrillCurrent; onAgain: () => void; busy: boolean }) {
   const nav = useNavigate();
@@ -86,7 +87,7 @@ export function Drill() {
     if (!q || submitting.current || !isComplete(q.type, q.options, answer, q.prompt)) return;
     submitting.current = true; setBusy(true); setErr(null);
     try {
-      const a = q.type === "fix" ? ((answer as string) ?? q.prompt) : answer;
+      const a = q.type === "fix" ? ((answer as string) ?? fixStart(q.type, q.prompt)) : answer;
       await post("/drills/submit", { exercise_id: q.exercise_id, answer: a });
       await reload();
     } catch (e) {

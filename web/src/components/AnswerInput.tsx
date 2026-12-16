@@ -1,4 +1,5 @@
 import type { ExerciseType } from "../api/types";
+import { fixStart, focusParts } from "./ExercisePrompt";
 
 export type Answer = number | string | string[] | null;
 
@@ -30,8 +31,8 @@ export function AnswerInput({ type, prompt, options, value, onChange, onSubmit, 
   if (type === "fix") {
     return (
       <label className="stack" style={{ gap: 6 }}>
-        <span className="muted small">Sửa trực tiếp câu dưới đây rồi nộp</span>
-        <textarea className="input answer-input fix" lang="en" autoFocus rows={2} value={(value as string) ?? prompt} disabled={disabled}
+        <span className="muted small">{focusParts(type, prompt) ? "Sửa phần in đậm rồi nộp" : "Sửa trực tiếp câu dưới đây rồi nộp"}</span>
+        <textarea className="input answer-input fix" lang="en" autoFocus rows={focusParts(type, prompt) ? 1 : 2} value={(value as string) ?? fixStart(type, prompt)} disabled={disabled}
           onChange={(e) => onChange(e.target.value)} onKeyDown={enter} spellCheck={false} />
       </label>
     );
@@ -56,6 +57,6 @@ export function AnswerInput({ type, prompt, options, value, onChange, onSubmit, 
 export function isComplete(type: ExerciseType, options: string[] | null, v: Answer, prompt: string) {
   if (type === "choose" || type === "mcq4") return typeof v === "number";
   if (type === "order") return Array.isArray(v) && v.length === (options?.length ?? 0);
-  if (type === "fix") return ((v as string) ?? prompt).trim().length > 0;
+  if (type === "fix") return ((v as string) ?? fixStart(type, prompt)).trim().length > 0;
   return typeof v === "string" && v.trim().length > 0;
 }

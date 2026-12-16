@@ -5,6 +5,7 @@ import { AnswerInput, isComplete, type Answer } from "./AnswerInput";
 import { Button } from "./Button";
 import { Pill } from "./Pill";
 import type { ExerciseType, SkillCard } from "../api/types";
+import { ExercisePrompt } from "./ExercisePrompt";
 
 export function QuizProgress({ step, k, reviewing, label = "Bài" }: { step: number; k: number; reviewing: boolean; label?: string }) {
   const shown = reviewing ? step : step + 1;
@@ -33,8 +34,7 @@ export function ExerciseCard({ question, review, answer, onAnswer, onSubmit, bus
         <span className="muted small">{ex.type_label}</span>
         {badge}
       </div>
-      {ex.type !== "choose" && ex.type !== "order" && <p className="ex-prompt" lang="en">{ex.prompt}</p>}
-      {ex.type === "choose" && <p className="ex-prompt small-q">Câu nào viết đúng?</p>}
+      <ExercisePrompt type={ex.type} prompt={ex.prompt} />
       {q && !review && (
         <>
           <AnswerInput type={q.type} prompt={q.prompt} options={q.options} value={answer} onChange={onAnswer} onSubmit={onSubmit} disabled={busy} />
