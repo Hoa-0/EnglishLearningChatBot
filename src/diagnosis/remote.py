@@ -5,7 +5,9 @@
     scorer = HttpScorer("https://<tên>.trycloudflare.com")
     scorer.score("<bài viết>")                 # -> {"cohesion": 3.1, ...} (DeBERTa, POST /score)
 API: POST {url}/correct {"sentences": [...]} -> {"corrected": [...]}; POST {url}/score {"texts": [...]} ->
-{"scores": [{tiêu chí: điểm}], "goal_thresholds": {...}}; GET {url}/health -> {"deberta": bool, "qwen": bool}.
+{"scores": [{tiêu chí: điểm}], "goal_thresholds": {...}}; GET {url}/health -> {"deberta": bool, "qwen": bool};
+POST {url}/chat {"messages": [{"role", "content"}], "max_new_tokens"} -> {"reply": "..."} (MR6: Qwen gốc, tắt
+adapter GEC).
 Khóa API (tùy chọn) gửi trong header X-API-Key. Dùng urllib của thư viện chuẩn, không thêm thư viện.
 """
 import json
@@ -76,3 +78,15 @@ class HttpScorer(_Client):
 
     def score(self, text: str) -> dict[str, float]:
         return self.score_batch([text])[0]
+
+
+class HttpChat(_Client):
+    """Chatbot giải thích lỗi (MR6): Qwen gốc trên máy phục vụ, POST /chat."""
+
+    def __call__(self, messages: list[dict], max_new_tokens: int = 320) -> str:
+        if not messages:
+            raise ValueError("Cần ít nhất một tin nhắn")
+        reply = self._call("/chat", {"messages": messages, "max_new_tokens": int(max_new_tokens)}).get("reply")
+        if not isinstance(reply, str) or not reply.strip():
+            raise RuntimeError("Máy phục vụ trả lời rỗng")
+        return reply.strip()

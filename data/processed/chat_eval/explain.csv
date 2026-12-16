@@ -1,0 +1,136 @@
+﻿n,exercise_id,kc,type,prompt,answer,key,explanation,source,error,correct_ok,kc_ok
+1,113133,K1,choose,Chọn câu viết đúng.,I have choosen sailing because I would like to try a new sport. I love water but I have never tried this sport before.,I have chosen sailing because I would like to try a new sport. I love water but I have never tried this sport before.,"Đáp án đúng là ""I have chosen sailing"" vì ""chosen"" là dạng quá khứ của ""choose"" (động từ), còn ""choosen"" là sai – không tồn tại trong tiếng Anh.  
+Quy tắc: Phân biệt động từ *advise* (động từ) và danh từ *advice*; dùng đúng dạng từ (động từ phải đúng dạng quá khứ).  
+Lỗi của người học: dùng ""choosen"" thay vì ""chosen"".",llm,,y,y
+2,45015,K2,choose,Chọn câu viết đúng.,"As we know the countryside has no pollution compared to big towns, because there aren't cars, lorries, mopeds or any other motor vehicles.","As we know, the countryside has no pollution compared to big towns, because there aren't cars, lorries, mopeds or any other motor vehicles.","Đáp án đúng có dấu phẩy sau ""As we know"" vì đây là mệnh đề phụ đứng đầu câu.  
+Người học sai do thiếu dấu phẩy sau ""As we know"", vi phạm quy tắc: dùng dấu phẩy sau mệnh đề phụ đứng đầu câu.  
+Quy tắc: Viết hoa đầu câu, dùng dấu phẩy sau mệnh đề phụ đứng đầu câu.",llm,,y,y
+3,77378,K3,fix,"Secondly, the times, it's on at 14.30 and 19.30 so I choose 19.30.","Secondly, the times, it's on at 14.30 and 19.30 so I choose 19.30.","Secondly, the times, it's on at 14.30 and 19.30 so I chose 19.30.","Vì việc chọn thời gian xảy ra ở quá khứ (trước khi quyết định), nên dùng thì quá khứ đơn: *chose*.  
+Người học dùng *choose* (hiện tại đơn) sai vì chưa xác định thời điểm là quá khứ.  
+Quy tắc: Việc đã xong trong quá khứ dùng quá khứ đơn.",llm,,y,y
+4,89686,K4,fix,"When the show began I had my biggest disappointment, instead of the great Danny Brook, there were another actor, totally unknown.","When the show began I had my biggest disappointment, instead of the great Danny Brook, there were another actor, totally unknown.","When the show began I had my biggest disappointment, instead of the great Danny Brook, there was another actor, totally unknown.","Vì ""there were"" dùng với danh từ số nhiều, còn ""another actor"" là danh từ số ít nên phải dùng ""there was"".  
+Quy tắc: Chủ ngữ số ít ngôi thứ ba (ngôi thứ ba, số ít) thêm -s/-es (there was), số nhiều thì không (there were).",llm,,y,y
+5,105008,K5,fix,In advertisement the cast was very interesting-Danny Brook and Tina Truelove.,In advertisement the cast was very interesting-Danny Brook and Tina Truelove.,In the advertisement the cast was very interesting-Danny Brook and Tina Truelove.,"Câu sai vì thiếu ""the"" trước ""advertisement"". ""Advertisement"" là danh từ số nhiều, không đếm được, nên dùng mạo từ **the** khi nói đến một quảng cáo cụ thể.  
+Quy tắc: Danh từ không đếm được hoặc số nhiều không dùng mạo từ trừ khi nói đến một cái cụ thể (dùng **the**).",llm,,n,y
+6,40327,K6,choose,Chọn câu viết đúng.,"Maybe he's too coward to admit it, but yes, he's in love with Celine.","Maybe he's too cowardly to admit it, but yes, he's in love with Celine.","Vì ""coward"" là danh từ, không thể đứng sau ""too"" để bổ nghĩa cho động từ ""to admit"". Cần dùng ""cowardly"" – dạng tính từ – để bổ nghĩa cho động từ.  
+Quy tắc: Sau mạo từ hoặc tính từ phải là danh từ; bổ nghĩa cho động từ thì dùng trạng từ.  
+Sai ở: ""coward"" → phải là ""cowardly"".",llm,,n,y
+7,100084,K7,fix,"Firstly, I read in the advertisement that the actor would be Danny Brook, and this is one of the reasons why I came to the theatre.","Firstly, I read in the advertisement that the actor would be Danny Brook, and this is one of the reasons why I came to the theatre.","Firstly, I read in the advertisement that the actor would be Danny Brook, and this is one of the reasons why I went to the theatre.","Đáp án đúng là ""went"" vì ""go"" (dạng động từ đi) phải dùng dạng quá khứ khi nói về hành động đã xảy ra trước đó. ""Came"" (đi đến) là dạng quá khứ của ""come"", dùng khi nói về việc đến một nơi, nhưng ở đây ""come to the theatre"" không phù hợp với ngữ cảnh ""I read... and this is one of the reasons why I..."" – cần dùng ""went"" để chỉ hành động đi đến sân khấu.  
+
+Quy tắc: Dùng từ đúng dạng quá khứ trong ngữ cảnh đã xảy ra; không nhầm lẫn giữa các động từ có nghĩa gần nhau như come/go.",llm,,n,y
+8,77223,K8,choose,Chọn câu viết đúng.,"The worst thing was that the actor and actress were not the people who had been written in the advertisement, because of that I was extremely disappointed.","The worst thing was that the actor and actress were not the people who had been written about in the advertisement, because of that I was extremely disappointed.","Vì ""written about"" là cụm cố định, nghĩa là ""được nhắc đến"", còn ""written in"" không đúng ngữ cảnh.  
+Quy tắc: Dùng ""interested in"", ""written about"", ""on Monday"" theo cụm cố định, không dịch từng từ.  
+Sai ở: ""written in"" → phải là ""written about"".",llm,,y,y
+9,50088,K9,fix,"A lot of people like it, because I think it is the cheapest sport.","A lot of people like it, because I think it is the cheapest sport.","A lot of people like it, I think because it is the cheapest sport.","Câu sai vì dùng dấu phẩy nối hai mệnh đề độc lập (""A lot of people like it, because I think..."") – đây là lỗi comma splice. Đáp án đúng tách hai mệnh đề bằng dấu chấm và đặt ""I think"" trước ""because"", giữ đúng trật tự từ.  
+Quy tắc: Hai mệnh đề độc lập không được nối bằng dấu phẩy; phải dùng dấu chấm hoặc liên từ, và giữ đúng trật tự từ (câu hỏi đảo trợ động từ, câu hỏi gián tiếp thì không).",llm,,n,y
+10,74187,K10,choose,Chọn câu viết đúng.,The friend gave me his toy gun and I gone onto the street.,The friend gave me his toy gun and I went onto the street.,"Đáp án đúng: *I went onto the street* vì sau động từ *go*, dạng quá khứ là *went*, không phải *gone*.  
+Lỗi của người học: dùng *gone* (dạng quá khứ hoàn thành) thay vì *went* (dạng quá khứ đơn).  
+Quy tắc: Sau động từ *go*, dùng *went* khi nói hành động quá khứ; *gone* chỉ dùng khi mô tả trạng thái hoặc sau cụm *have gone*.",llm,,n,y
+11,23333,K11,choose,Chọn câu viết đúng.,"Every sport focuses on some parts of the body, however basketball is the most complete sport.","Every sport focuses on some parts of the body, but basketball is the most complete sport.","Đáp án đúng dùng ""but"" vì ""but"" là từ nối chỉ mâu thuẫn, phù hợp với quan hệ ""nhưng"" giữa hai ý. ""However"" là trạng từ, không thể đứng trước mệnh đề chính như vậy.  
+Quy tắc: Dùng ""but"" để nối hai ý đối lập, ""however"" chỉ dùng làm trạng từ đứng ở đầu hoặc cuối câu, không đứng giữa hai mệnh đề.",llm,,y,y
+12,123266,K12,order,Sắp xếp các câu thành một đoạn văn hợp lý.,"1. 0
+2. 1
+3. 2
+4. 3
+5. 4","1. We all have made many friends in our lives.
+2. Some of our friends are very close friends, while others are just casual friends.
+3. Three of my best friends are men I met in Iran from 1974 to 1976.
+4. Roger Bourret is my best friend.
+5. He is also an English teacher.","Đáp án đúng bắt đầu bằng câu chủ đề tổng quát (We all have made many friends...), rồi phát triển ý theo trình tự logic: phân loại bạn bè → giới thiệu 3 người bạn → cụ thể hóa bạn thân Roger Bourret → bổ sung thông tin về nghề nghiệp.  
+
+Người học sai vì bắt đầu bằng câu cá nhân (Roger Bourret...) mà không có câu mở đầu tổng quát.  
+
+**Quy tắc:** Đoạn văn phải mở bằng câu chủ đề, sau đó phát triển ý theo trình tự hợp lý (thời gian, lý do, ví dụ) và dùng từ nối để nối các câu.",llm,,y,y
+13,60083,K13,choose,Chọn câu viết đúng.,"Firstly, shopping may be uncomfortable, because more often than not we can hear tiring music there, saleswomen can be too intrusive and the queue are usually very long.","Firstly, shopping may be uncomfortable, because more often than not we can hear tiring music there, saleswomen can be too intrusive and the queues are usually very long.","Đáp án đúng là ""queues"" vì ""queue"" là danh từ đếm được, khi số nhiều phải thêm -s.  
+Người học sai ở ""the queue are"" → ""queue"" (số ít) không thể đi với ""are"" (động từ số nhiều).  
+Quy tắc: Danh từ đếm được dùng số nhiều khi chỉ hơn một (ví dụ: two cats, queues are long); không đếm được không thêm -s (much information).",llm,,y,y
+14,57044,K14,fix,The other girls left out earlier because they were preparing something special for her.,The other girls left out earlier because they were preparing something special for her.,The other girls left earlier because they were preparing something special for her.,"Câu sai vì ""left out"" dùng sai: ""leave out"" có nghĩa là ""bỏ sót"", nhưng ở đây nghĩa là ""ra đi trước"". Cụm ""leave early"" mới đúng nghĩa.  
+Quy tắc: Cụm động từ như *leave out* (bỏ sót) không thể thay bằng *leave* (ra đi) nếu không đúng nghĩa. Đổi tiểu từ là đổi nghĩa.",llm,,y,y
+15,8780,K1,fix,"This is the method of making bank notes, and the operater should pay attention to the printed sheets and how to inspect them.","This is the method of making bank notes, and the operater should pay attention to the printed sheets and how to inspect them.","This is the method of making bank notes, and the operator should pay attention to the printed sheets and how to inspect them.","Đáp án đúng là ""operator"" vì ""operator"" là từ đúng về mặt chính tả và nghĩa (người vận hành), trong khi ""operater"" là lỗi do dùng sai âm thanh hoặc viết sai chữ.  
+Quy tắc: Viết đúng từng chữ cái; chú ý các cặp dễ nhầm như *operator* (danh từ) và *operate* (động từ).",llm,,y,y
+16,10342,K2,fix,"In conclusion, Public transport is our future means of transport. I mean for most citizens.","In conclusion, Public transport is our future means of transport. I mean for most citizens.","In conclusion, public transport is our future means of transport. I mean for most citizens.","Đáp án đúng viết hoa ""public"" thành ""public"" vì ""public"" là danh từ chung, không viết hoa đầu câu.  
+Lỗi của người học: dùng sai dạng từ – viết hoa ""Public"" khi không cần thiết.  
+Quy tắc: Tên riêng, đại từ I và đầu câu viết hoa; từ chung như ""public"", ""transport"" không viết hoa trừ khi là tên riêng.",llm,,n,n
+17,81793,K3,choose,Chọn câu viết đúng.,"Modern technology has completely changed my daily life, which became more comfortable, and easier.","Modern technology has completely changed my daily life, which has become more comfortable, and easier.","Vì ""which"" chỉ việc kéo dài đến hiện tại, nên dùng hiện tại hoàn thành: *has become*.  
+Người học dùng *became* (quá khứ đơn) sai, vì việc thay đổi đời sống vẫn tiếp diễn.  
+Quy tắc: Nếu hành động bắt đầu ở quá khứ và kéo dài đến hiện tại, dùng hiện tại hoàn thành (has/have + past participle).",llm,,y,y
+18,100858,K4,fix,"I used to write letters but it takes time to arrive there or sometimes disappear, so E-mail is brilliant for my life.","I used to write letters but it takes time to arrive there or sometimes disappear, so E-mail is brilliant for my life.","I used to write letters but it takes time to arrive there or sometimes disappears, so E-mail is brilliant for my life.","Đáp án đúng: ""disappears"" vì chủ ngữ ""it"" là số ít, ngôi thứ ba → thêm -s.  
+Người học sai ở ""disappear"" → quên chia động từ cho chủ ngữ số ít.  
+Quy tắc: Chủ ngữ số ít ngôi thứ ba (he, she, it) thêm -s/-es; số nhiều không thêm.",llm,,y,y
+19,37904,K5,fix,"After Moscow, you can visit towns of the Gold Ring.","After Moscow, you can visit towns of the Gold Ring.","After Moscow, you can visit the towns of the Gold Ring.","Vì ""towns"" là danh từ số nhiều, nên dùng mạo từ **the** khi nói về một tập hợp cụ thể (Gold Ring – vòng vàng của Nga).  
+Quy tắc: Danh từ số nhiều hoặc không đếm được không dùng mạo từ khi nói chung, nhưng nếu chỉ đến một tập hợp cụ thể thì dùng **the**.  
+Người học sai ở chỗ thiếu **the** trước ""towns"".",llm,,y,y
+20,114350,K6,fix,One of the causes of my disappointing was the substitute actor that played in the show.,One of the causes of my disappointing was the substitute actor that played in the show.,One of the causes of my disappointment was the substitute actor that played in the show.,"Sai ở ""disappointing"" → phải là ""disappointment"".  
+""Disappointing"" là tính từ, không thể đứng sau mạo từ ""my"". Sau ""my"" cần danh từ (""my disappointment"").  
+Quy tắc: Sau mạo từ hoặc tính từ phải là danh từ; bổ nghĩa cho danh từ là tính từ, không phải tính từ đứng sau mạo từ.",llm,,y,y
+21,103489,K7,choose,Chọn câu viết đúng.,"On the other hand, the quality of service in the shops and supermarkets has decrease a lot these last few years.","On the other hand, the quality of service in the shops and supermarkets has deteriorated a lot these last few years.","Đáp án đúng là ""deteriorated"" vì đây là từ phù hợp với việc chất lượng dịch vụ suy giảm theo thời gian. ""Decrease"" thường dùng với số lượng, vật thể cụ thể, không dùng để nói về chất lượng dịch vụ.  
+Quy tắc: Không nhầm các cặp từ gần nghĩa như *decrease/deteriorate* – chỉ dùng *deteriorate* khi nói về chất lượng, tình trạng xấu đi.",llm,,y,y
+22,50944,K8,fix,"Unfortunately, the hospital was already closed to visitors, so he had to wait the next morning.","Unfortunately, the hospital was already closed to visitors, so he had to wait the next morning.","Unfortunately, the hospital was already closed to visitors, so he had to wait until the next morning.","Đáp án đúng dùng ""wait **until** the next morning"" vì ""wait until"" là cụm cố định, chỉ thời gian chờ đến lúc nào đó. ""Wait the next morning"" là sai vì thiếu giới từ phù hợp.  
+Quy tắc: Giới từ và collocation thường cố định (ví dụ: interested in, on Monday, make a decision, wait until) – phải học cụm, không dịch từng từ.",llm,,y,y
+23,44629,K9,choose,Chọn câu viết đúng.,"This situation only is present in Caceres when it is a rainy day, but in other cities, like Madrid and Barcelona, it is a daily situation.","This situation is only present in Caceres when it is a rainy day, but in other cities, like Madrid and Barcelona, it is a daily situation.","Đáp án đúng: ""This situation **is** only present..."" vì phải duy trì trật tự từ đúng – câu hỏi đảo trợ động từ không được đảo.  
+Người học sai ở ""only is"" → sai dạng từ, đảo trật tự.  
+Quy tắc: Câu phải có chủ ngữ và động từ chính đúng thứ tự; không đảo trợ động từ khi không phải câu hỏi.",llm,,n,n
+24,21711,K10,choose,Chọn câu viết đúng.,"Idon't know the end of the story, but I don't think that is a happy one ...","Idon't know the end of the story, but I don't think that it is a happy one ...","Đáp án đúng có ""it"" vì ""that"" chỉ danh từ trước đó (the end of the story), nhưng ""that"" không thể đứng sau ""a happy one"" mà phải có vật trung gian (it).  
+Quy tắc: Sau danh từ (like ""the end""), khi nói về tính chất của nó, phải dùng ""it"" (không dùng ""that"" trực tiếp).  
+Lỗi của người học: thiếu ""it"", dẫn đến câu không tự nhiên và sai cấu trúc.",llm,,n,y
+25,114712,K11,fix,"Thank you very much for your excellent programme, especially for the visit to The National Art Gallery.","Thank you very much for your excellent programme, especially for the visit to The National Art Gallery.","Thank you very much for your excellent programme, and especially for the visit to The National Art Gallery.","Đáp án đúng có ""and"" để nối hai mục cảm ơn, tạo mạch lạc. Người học sai vì thiếu từ nối giữa hai ý.  
+Quy tắc: Dùng ""and"" để thêm ý, nối hai danh từ hoặc cụm danh từ; ""because"", ""however"" dùng cho quan hệ nguyên nhân, đối lập.",llm,,n,y
+26,123374,K12,order,Sắp xếp các câu thành một đoạn văn hợp lý.,"1. 0
+2. 1
+3. 2
+4. 3","1. Working abroad may improve students’ language skills and confidence.
+2. However, students often need to earn money during the holidays to support their studies and working abroad may not provide the opportunity to save.
+3. Also, the cost of travel means that only students who are able to afford it have the chance to do this.
+4. Therefore, the college should only recommend working abroad if there is financial support from the college for students that need it.","Đáp án đúng bắt đầu bằng câu chủ đề (Working abroad...), rồi phát triển theo trình tự logic: lý do (cần tiền, không tiết kiệm), dẫn đến kết luận (nên có hỗ trợ tài chính).  
+Người học sai vì bắt đầu bằng câu không phải chủ đề và không sắp xếp theo trình tự hợp lý.  
+Quy tắc: Đoạn văn mở bằng câu chủ đề, các câu sau phát triển ý theo trình tự hợp lý (lý do, ví dụ) và kết bằng kết luận.",llm,,y,y
+27,67134,K13,fix,"I would like to point out another of his attribute, which is his pride.","I would like to point out another of his attribute, which is his pride.","I would like to point out another of his attributes, which is his pride.","Sai ở ""attribute"" → phải là ""attributes"" vì ""attribute"" là danh từ đếm được, dùng số nhiều khi chỉ hơn một.  
+Quy tắc: Danh từ đếm được dùng số nhiều khi chỉ hơn một (ví dụ: two cats, attributes).",llm,,y,y
+28,56492,K14,fix,"The World Cup, the Olympics and other international games work for ease tensions between different nations.","The World Cup, the Olympics and other international games work for ease tensions between different nations.","The World Cup, the Olympics and other international games work to ease tensions between different nations.","Đáp án đúng là ""work **to** ease"" vì cụm động từ ""work **to**"" nghĩa là ""giúp đỡ"", ""làm để"".  
+Người học sai ở ""work **for**"" – ""for"" không đi với ""ease"" trong cụm này.  
+Quy tắc: Cụm động từ như *work to*, *look forward to*, *set up*, *find out* có tiểu từ cố định, đổi tiểu từ thì đổi nghĩa.",llm,,n,y
+29,97699,K1,choose,Chọn câu viết đúng.,I would like to know how much money people ussually take and how much clothing.,I would like to know how much money people usually take and how much clothing.,"Đáp án đúng là ""usually"" vì ""usual"" (danh từ) cần được viết thành ""usually"" (dạng từ đại từ).  
+Người học viết sai ở ""ussually"" → thiếu chữ ""l"", dùng sai dạng từ.  
+Quy tắc: Phân biệt ""usual"" (danh từ) và ""usually"" (động từ/dạng từ); viết đúng từ và dạng từ để tránh lỗi dùng sai.",llm,,n,n
+30,110729,K2,choose,Chọn câu viết đúng.,"The people who were there to watch the show were very angry and they were shouting because they had to wait too long, And I absolutely agreed with them.",The people who were there to watch the show were very angry and they were shouting because they had to wait too long. And I absolutely agreed with them.,"Đáp án đúng có dấu phẩy sau mệnh đề phụ ""And I absolutely agreed with them"" vì đó là mệnh đề đứng sau, không phải tiếp nối bằng ""long,"".  
+
+Người học sai vì dùng dấu phẩy sau ""long"" – đây là lỗi dùng sai dấu phẩy.  
+
+Quy tắc: Dùng dấu phẩy sau mệnh đề phụ đứng đầu câu; không dùng dấu phẩy giữa hai câu độc lập nếu không có liên kết rõ ràng.",llm,,n,y
+31,20465,K3,choose,Chọn câu viết đúng.,When I finished my studies I will spend long hours with children.,When I finish my studies I will spend long hours with children.,"Vì việc sẽ dành thời gian với trẻ em xảy ra **sau khi hoàn thành** học tập (tương lai), nên dùng hiện tại đơn *finish* (không dùng quá khứ *finished*).  
+Quy tắc: Nếu hành động xảy ra sau một sự kiện tương lai (since, after), dùng hiện tại đơn.  
+Sai ở ""finished"" → phải là ""finish"".",llm,,y,y
+32,47071,K4,choose,Chọn câu viết đúng.,"The course is going to finish, so the teacher want us to go out to a restaurant.","The course is going to finish, so the teacher wants us to go out to a restaurant.","Đáp án đúng là ""the teacher wants"" vì chủ ngữ ""the teacher"" là số ít, ngôi thứ ba nên động từ phải có -s: wants.  
+Người học sai ở ""want"" → thiếu -s.  
+Quy tắc: Chủ ngữ số ít ngôi thứ ba (he, she, it, the teacher) thêm -s/-es vào động từ.",llm,,y,y
+33,71923,K5,choose,Chọn câu viết đúng.,In my opinion the worst thing which may happen is extremely long queue for the changing room.,In my opinion the worst thing which may happen is an extremely long queue for the changing room.,"Đáp án đúng là ""an"" vì ""queue"" là danh từ đếm được số ít, nhắc lần đầu và không xác định, nên dùng **a/an**.  
+Người học sai do thiếu từ ""an"", viết ""extremely long queue"" mà không có mạo từ.  
+Quy tắc: Danh từ đếm được số ít (lần đầu, không xác định) dùng **a/an**, còn danh từ số nhiều hoặc không đếm được thì không dùng mạo từ.",llm,,y,y
+34,2099,K6,choose,Chọn câu viết đúng.,"Whatever the choice is, it will leave a mark on their lifes forever.","Whatever the choice is, it will leave a mark on their lives forever.","Đáp án đúng: ""lives"" vì ""life"" là danh từ, số nhiều là ""lives"".  
+Người học sai ở ""lifes"" – dùng sai dạng từ, vì ""life"" không có dạng ""lifes"".  
+Quy tắc: Sau mạo từ hoặc tính từ phải là danh từ; danh từ số nhiều phải đúng dạng (life → lives).",llm,,y,y
+35,10368,K7,fix,I think the sheep should be transferred to a place where is specialisation in animals with the same condition.,I think the sheep should be transferred to a place where is specialisation in animals with the same condition.,I think the sheep should be transferred to a place where there is specialisation in animals with the same condition.,"Đáp án đúng có ""there is"" vì cần cấu trúc ""where there is"" để chỉ nơi có sự chuyên môn.  
+Người học sai ở chỗ thiếu ""there"" – không thể dùng ""where is"" như một mệnh đề danh từ.  
+Quy tắc: Trong câu ""where + có tính chất"", phải dùng ""where there is/are"", không dùng ""where is"".",llm,,y,y
+36,97203,K8,choose,Chọn câu viết đúng.,"At first, I thought I would have a wonderful night out since I had read the advertisement of the show, however, it was misleading.","At first, I thought I would have a wonderful night out since I had read the advertisement for the show, however, it was misleading.","Đáp án đúng dùng ""advertisement for the show"" vì ""advertising for"" là cụm cố định, chỉ sự quảng bá một sự kiện. ""Advertisement of"" không đúng về mặt collocation.  
+Quy tắc: Giới từ thường cố định với từ đi kèm (interested in, on Monday, make a decision) – nên học cụm, không dịch từng từ.",llm,,y,y
+37,27825,K9,choose,Chọn câu viết đúng.,"After waiting for 20 minutes, she decided to call the police; they said ""wait for the morning, maybe he went somewhere, now we can't help you"".","After waiting for 20 minutes, she decided to call the police; they said ""wait for the morning, maybe he went somewhere, we can't help you now"".","Đáp án đúng: ""we can't help you now"" vì ""now"" đứng sau ""you"" để giữ trật tự từ đúng (câu gián tiếp).  
+Người học sai vì đặt ""now"" trước ""we can't help you"", gây sai trật tự từ.  
+Quy tắc: Câu gián tiếp phải giữ đúng trật tự từ; không đảo vị trí từ như ""now"" trước ""you"".",llm,,n,y
+38,89527,K10,choose,Chọn câu viết đúng.,"And about the traffic, sometimes it makes you feel don't want to go out because of the traffic.","And about the traffic, sometimes it makes you feel you don't want to go out because of the traffic.","Đáp án đúng có ""you don't want to go out"" vì cần mệnh đề quan hệ đầy đủ. Người học thiếu ""you"", dẫn đến câu không hoàn chỉnh.  
+Quy tắc: Sau ""make you feel"", phải có mệnh đề đầy đủ dạng ""you + verb"", không thể bỏ ""you"".",llm,,n,y
+39,123294,K11,mcq4,"One of the great characteristics of animals that is better than human characteristics is that animals have only true love and understanding. Humans may love other humans, ___ they can be critical of the ones they love.",because,but,"Đáp án đúng là *but* vì nó thể hiện sự đối lập giữa ""animals have true love"" và ""humans can be critical of those they love"".  
+*But* là từ nối chỉ mâu thuẫn, phù hợp với quan hệ đối lập.  
+*Because* chỉ nguyên nhân – sai vì không có mối quan hệ nguyên nhân – kết quả ở đây.  
+Quy tắc: *However*, *but* dùng để chỉ đối lập; *although*, *despite* dùng để chỉ điều kiện hoặc tình huống.",llm,,n,y
+40,123308,K12,order,Sắp xếp các câu thành một đoạn văn hợp lý.,"1. 0
+2. 1
+3. 2
+4. 3
+5. 4","1. Good writing is not easy.
+2. It is especially not easy for foreign people; however, it is not easy for native speakers, either.
+3. To become a good writer requires lots of hard work and a lot of practice.
+4. It is impossible to become a good writer without more and more practice.
+5. To write well, a person must pay attention to spelling, grammar, transitions from one idea to the next, good sentence variety and structure, and topic development.","Đáp án đúng bắt đầu bằng câu chủ đề ""Good writing is not easy"", rồi phát triển theo trình tự logic: lý do (khó với người nước ngoài và bản xứ), cần luyện tập, và các yếu tố cụ thể để viết tốt.  
+
+Người học sai vì bắt đầu bằng câu không phải câu chủ đề (""To become a good writer...""), vi phạm quy tắc: **đoạn văn phải mở bằng câu chủ đề, sau đó phát triển ý theo trình tự hợp lý**.",llm,,y,y

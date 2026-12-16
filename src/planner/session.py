@@ -2,8 +2,12 @@
 
     s = PathSession.start(con, user)        # hoặc PathSession.load(con, user) sau khi tải lại trang
     cur = s.current()                       # {"step", "kc", "agent", "exercise"} hoặc None khi xong
+    s.hint()                                # MR6: đánh dấu đã xin gợi ý cho bài đang chờ
     fb = s.submit(answer)                   # chấm, cập nhật mastery, ghi attempt, chọn bài kế tiếp
-Chọn bài dùng seed theo (seed, path_id, bước) nên tải lại trang luôn ra cùng bài đang chờ.
+    s.reviewing                             # True sau khi nộp: giao diện hiện kết quả bài vừa làm
+    s.next()                                # người học bấm "Câu tiếp theo": hết xem kết quả
+Chọn bài dùng seed theo (seed, path_id, bước) nên tải lại trang luôn ra cùng bài đang chờ. Cờ xem kết quả và
+cờ gợi ý nằm trong state JSON nên tải lại trang vẫn đúng chỗ.
 """
 import json
 import random
@@ -31,16 +35,17 @@ def _seen(con: sqlite3.Connection, user_id: str) -> dict[int, int]:
         "SELECT exercise_id, MAX(id) FROM attempt WHERE user_id = ? GROUP BY exercise_id", (user_id,))}
 
 
-def _dump_state(st: PathState, goal_criteria: list[str]) -> str:
+def _dump_state(st: PathState, goal_criteria: list[str], ui: dict | None = None) -> str:
     return json.dumps({"goals": st.goals, "goal_criteria": goal_criteria, "current": st.current,
-                       "gains": dict(st.gains), "detour": st.detour, "s_used": sorted(st.s_used)})
+                       "gains": dict(st.gains), "detour": st.detour, "s_used": sorted(st.s_used), **(ui or {})})
 
 
-def _load_state(raw: str) -> tuple[PathState, list[str]]:
+def _load_state(raw: str) -> tuple[PathState, list[str], dict]:
     d = json.loads(raw)
     st = PathState(goals=d["goals"], current=d["current"], detour=d["detour"], s_used=set(d["s_used"]))
     st.gains = defaultdict(list, d["gains"])
-    return st, d["goal_criteria"]
+    ui = {"reviewing": bool(d.get("reviewing", False)), "hinted": bool(d.get("hinted", False))}
+    return st, d["goal_criteria"], ui
 
 
 class PathSession:
@@ -51,7 +56,8 @@ class PathSession:
         self._bank = bank
         self.path_id, self.user_id = row["id"], row["user_id"]
         self.status, self.step, self.k, self.seed = row["status"], row["step"], row["k"], row["seed"]
-        self.state, self.goal_criteria = _load_state(row["state"])
+        self.state, self.goal_criteria, ui = _load_state(row["state"])
+        self.reviewing, self.hinted = ui["reviewing"], ui["hinted"]
         self.pending = (row["pending_exercise_id"], row["pending_kc"], row["pending_agent"])
 
     @property
@@ -105,27 +111,46 @@ class PathSession:
             return None
         return {"exercise_id": row["exercise_id"], "kc": row["kc"], "agent": row["agent"], "step": row["step"],
                 "correct": bool(row["correct"]), "key": json.loads(row["key"]), "type": row["type"],
-                "difficulty": row["difficulty"], "before": row["mastery_before"], "after": row["mastery_after"]}
+                "difficulty": row["difficulty"], "before": row["mastery_before"], "after": row["mastery_after"],
+                "answer": json.loads(row["answer"]) if row["answer"] is not None else None,
+                "hinted": bool(row["hinted"]), "exercise": load_exercise(self.con, row["exercise_id"])}
 
     def history(self) -> list[dict]:
         rows = self.con.execute(
-            "SELECT a.step, a.agent, a.correct, a.mastery_before, a.mastery_after, e.kc, e.type, e.difficulty, "
+            "SELECT a.step, a.agent, a.correct, a.mastery_before, a.mastery_after, a.hinted, e.kc, e.type, e.difficulty, "
             "e.id AS exercise_id FROM attempt a JOIN exercise e ON e.id = a.exercise_id "
             "WHERE a.path_id = ? ORDER BY a.id", (self.path_id,)).fetchall()
         return [{"step": r["step"], "kc": r["kc"], "agent": r["agent"], "exercise_id": r["exercise_id"],
                  "type": r["type"], "difficulty": r["difficulty"], "correct": bool(r["correct"]),
-                 "before": r["mastery_before"], "after": r["mastery_after"], "path_id": self.path_id}
+                 "before": r["mastery_before"], "after": r["mastery_after"], "hinted": bool(r["hinted"]),
+                 "path_id": self.path_id}
                 for r in rows]
 
     # --- ghi ----------------------------------------------------------------
+    def hint(self) -> None:
+        """Đánh dấu người học đã xin gợi ý cho bài đang chờ (MR6): lần nộp bài này cập nhật giảm trọng số."""
+        if self.status != "active" or self.pending[0] is None or self.reviewing:
+            raise RuntimeError("Không có bài nào đang chờ trả lời")
+        if not self.hinted:
+            self.hinted = True
+            self._save()
+
+    def next(self) -> None:
+        """Người học xem xong kết quả bài vừa nộp (MR6): sang bài kế tiếp (hoặc bảng tổng kết nếu đã xong)."""
+        if self.reviewing:
+            self.reviewing = False
+            self._save()
+
     def submit(self, answer) -> dict:
         if self.status != "active" or self.pending[0] is None:
             raise RuntimeError(f"Lộ trình {self.path_id} đã kết thúc")
-        ex_id, kc, agent = self.pending
+        ex_id, kc, agent = self.pending                    # đang xem kết quả bài trước: nộp tiếp coi như đã next()
         r = submit_attempt(self.con, self.user_id, ex_id, answer, agent=agent, path_id=self.path_id,
-                           step=self.step + 1, params=self.cfg["bkt"])
+                           step=self.step + 1, params=self.cfg["bkt"], hinted=self.hinted,
+                           hint_weight=(self.cfg.get("chat") or {}).get("hint_weight", 1.0))
         self.state.record(kc, r["after"] - r["before"])
         self.step += 1
+        self.reviewing, self.hinted = True, False
         if self.step >= self.k:
             self.status, self.pending = "done", (None, None, None)
             self._save()
@@ -157,4 +182,6 @@ class PathSession:
             self.con.execute(
                 "UPDATE path SET status = ?, step = ?, state = ?, pending_exercise_id = ?, pending_kc = ?, "
                 "pending_agent = ?, updated_at = datetime('now') WHERE id = ?",
-                (self.status, self.step, _dump_state(self.state, self.goal_criteria), *self.pending, self.path_id))
+                (self.status, self.step,
+                 _dump_state(self.state, self.goal_criteria, {"reviewing": self.reviewing, "hinted": self.hinted}),
+                 *self.pending, self.path_id))

@@ -1,0 +1,12 @@
+{
+  "mode": "llm",
+  "seed": 0,
+  "n_explain": 40,
+  "n_hint": 20,
+  "hint_leaks_after_filter": 0,
+  "raw_model_hint_leaks": 0,
+  "explain_sources": {
+    "llm": 40,
+    "template": 0
+  }
+}

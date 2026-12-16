@@ -53,8 +53,10 @@ def load_exercise(con: sqlite3.Connection, exercise_id: int) -> dict:
 
 def submit_attempt(con: sqlite3.Connection, user_id: str, exercise_id: int, answer,
                    agent: str | None = None, path_id: str | None = None, step: int | None = None,
-                   params: dict | None = None) -> dict:
-    """Chấm, cập nhật mastery của KC bài tập, ghi attempt và mastery trong CÙNG một giao dịch."""
+                   params: dict | None = None, hinted: bool = False, hint_weight: float | None = None) -> dict:
+    """Chấm, cập nhật mastery của KC bài tập, ghi attempt và mastery trong CÙNG một giao dịch.
+    hinted (MR6): người học đã xin gợi ý trước khi trả lời -> cập nhật giảm trọng số
+    p <- p + w·(p_BKT − p), w = hint_weight (mặc định chat.hint_weight trong settings.yaml)."""
     params = params or load_settings()["bkt"]
     ex = load_exercise(con, exercise_id)
     row = con.execute("SELECT p FROM mastery WHERE user_id = ? AND kc = ?", (user_id, ex["kc"])).fetchone()
@@ -63,12 +65,18 @@ def submit_attempt(con: sqlite3.Connection, user_id: str, exercise_id: int, answ
     before = row["p"]
     correct = grade(ex, answer)
     after = bkt_update(before, correct, ex["type"], params)
+    if hinted:
+        w = load_settings()["chat"]["hint_weight"] if hint_weight is None else hint_weight
+        if not 0 <= w <= 1:
+            raise ValueError(f"hint_weight phải trong [0, 1]: {w}")
+        after = before + w * (after - before)
     with con:
         con.execute(
             "INSERT INTO attempt(user_id, exercise_id, path_id, step, agent, answer, correct, "
-            "mastery_before, mastery_after) VALUES (?,?,?,?,?,?,?,?,?)",
+            "mastery_before, mastery_after, hinted) VALUES (?,?,?,?,?,?,?,?,?,?)",
             (user_id, exercise_id, path_id, step, agent, json.dumps(answer, ensure_ascii=False),
-             int(correct), before, after))
+             int(correct), before, after, int(hinted)))
         con.execute("UPDATE mastery SET p = ?, updated_at = datetime('now') WHERE user_id = ? AND kc = ?",
                     (after, user_id, ex["kc"]))
-    return {"exercise_id": exercise_id, "kc": ex["kc"], "correct": correct, "before": before, "after": after}
+    return {"exercise_id": exercise_id, "kc": ex["kc"], "correct": correct, "before": before, "after": after,
+            "hinted": hinted}
