@@ -1,7 +1,8 @@
 """Câu ví dụ cho bài điền từ lấy từ bài đọc cùng cấp."""
 from src.config import load_settings
 from src.kb.store import write_kb
-from src.vocab.examples import build_examples, examples_for, find_examples, split_sentences
+from src.vocab.examples import (build_examples, definition_pos, examples_for, find_examples, pos_matches,
+                                 split_sentences)
 from tests.vocab_helpers import make_vocab_db, reading, word
 
 CFG = load_settings()["vocab"]
@@ -23,7 +24,7 @@ def test_split_sentences():
 
 def test_match_form_case_insensitive():
     text = f"Accidents happen {PAD} every day."
-    rows = find_examples([_w("accident")], [_r("r1", "A2", text)], CFG)
+    rows = find_examples([_w("accident")], [_r("r1", "A2", text)], {**CFG, "example_base_form": False})
     assert len(rows) == 1
     r = rows[0]
     assert r["form"] == "Accidents" and r["char_start"] == 0 and r["reading_id"] == "r1" and r["cefr"] == "A2"
@@ -89,3 +90,25 @@ def test_build_kb_rebuilds_examples(tmp_path, monkeypatch):
     assert bk.main(["--db", str(tmp_path / "v.db")]) == 0
     con = connect(tmp_path / "v.db")
     assert con.execute("SELECT COUNT(*) FROM vocab_example").fetchone()[0] > 0
+
+
+def test_base_form_only():
+    text = f"Accidents happen {PAD} every day. An accident happened {PAD} today."
+    rows = find_examples([_w("accident")], [_r("r1", "A2", text)], CFG)
+    assert [r["form"] for r in rows] == ["accident"]
+
+
+def test_definition_pos_and_match():
+    assert definition_pos("to disagree; to protest", ["noun", "verb"]) == "VERB"
+    assert definition_pos("the time that existed before now", ["adjective", "preposition"]) == "NOUN"
+    assert definition_pos("control of money", ["noun", "verb"]) == "NOTVERB"
+    assert definition_pos("large", ["adjective"]) is None and definition_pos("", ["noun"]) is None
+    assert pos_matches("VERB", "VERB") and not pos_matches("VERB", "NOUN")
+    assert pos_matches("NOTVERB", "NOUN") and not pos_matches("NOTVERB", "AUX") and pos_matches(None, "X")
+
+
+def test_pos_check_skips_other_sense():
+    w = {**_w("object", "B1", ["object", "objects"]), "pos": ["noun", "verb"], "definition": "to disagree; to protest"}
+    text = f"The heat sink must be cooler than the object {PAD}. Some relatives may object to the plan {PAD}."
+    rows = find_examples([w], [_r("r1", "B1", text)], CFG)
+    assert [r["sentence"].startswith("Some relatives") for r in rows] == [True]
