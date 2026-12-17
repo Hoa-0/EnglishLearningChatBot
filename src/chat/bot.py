@@ -8,9 +8,11 @@ Chỉ sinh văn bản: không ghi DB, không đổi mastery hay lộ trình. G�
 `bot.last_error`.
 """
 import re
+from functools import lru_cache
 
 from src.chat import templates
 from src.chat.context import context_text, essay_edit_text, essay_text, normalize
+from src.chat.describe import describe_changes, describe_edit
 from src.config import load_settings
 
 SYSTEM = ("Bạn là trợ lý giúp người Việt học viết tiếng Anh. Trả lời bằng tiếng Việt, ngắn gọn (tối đa khoảng "
@@ -28,6 +30,21 @@ ASK_HINT = ("Đưa ra MỘT gợi ý ngắn (1–2 câu) giúp người học t�
             "viết lại câu đúng, không cho biết phương án nào đúng, không nêu từ cần điền.")
 ASK_EXPLAIN_ESSAY = ("Giải thích ngắn gọn (2–4 câu) vì sao chỗ này trong câu của người học cần sửa như trên, dựa vào "
                      "quy tắc đã cho. Không nêu thêm lỗi khác.")
+# MR7 bước 1 (chat.explain_version == 1): ngữ cảnh có câu mô tả chỉnh sửa dựng từ ERRANT (src/chat/describe.py);
+# mô hình nêu loại lỗi trước, chỉ giải thích đúng chỗ sửa đó.
+ONLY_THIS = "Chỉ giải thích đúng chỗ sửa này; không nói về chỗ khác trong câu."
+ASK_EXPLAIN_V1 = ("Câu đầu tiên nêu loại lỗi, dùng đúng mô tả ở dòng \"Loại lỗi\" (không tự đổi loại lỗi). Sau đó "
+                  "giải thích ngắn gọn vì sao đáp án đúng, nêu quy tắc liên quan trong 1–2 câu; nếu người học trả lời "
+                  "sai, chỉ ra chỗ sai. " + ONLY_THIS)
+ASK_EXPLAIN_ESSAY_V1 = ("Câu đầu tiên nêu loại lỗi, dùng đúng mô tả ở dòng \"Loại lỗi\" (không tự đổi loại lỗi). Sau "
+                        "đó giải thích ngắn gọn (2–3 câu) vì sao chỗ này cần sửa như trên, dựa vào quy tắc đã cho. "
+                        + ONLY_THIS)
+# MR7 bước 3 (chat.explain_version == 3): ngữ cảnh có các ý quy tắc + cặp ví dụ của thẻ ngữ pháp P4 đã kiểm tay
+# (data/curated/grammar_cards.yaml, `reviewed: true`) cho KC của lỗi; mô hình chỉ được nêu quy tắc từ đó.
+ONLY_CARD = ("Quy tắc bạn nêu phải lấy từ phần \"Kiến thức đã kiểm\" ở ngữ cảnh; nếu không ý nào khớp đúng chỗ sửa thì "
+             "chỉ mô tả chỗ sửa, không tự đặt ra quy tắc hay thuật ngữ khác.")
+ASK_EXPLAIN_V3 = ASK_EXPLAIN + " " + ONLY_CARD
+ASK_EXPLAIN_ESSAY_V3 = ASK_EXPLAIN_ESSAY + " " + ONLY_CARD
 LLM_LABEL = "**Trợ lý giải thích thêm** _(do mô hình sinh, có thể chưa chính xác)_:"
 ASK_SUMMARY = ("Tóm tắt (gộp cả tóm tắt trước đó nếu có) thành tối đa 5 gạch đầu dòng tiếng Việt: lỗi hoặc kỹ năng "
                "đã bàn, điều người học còn vướng. Không thêm thông tin mới.")
@@ -76,11 +93,33 @@ def leaks(text: str, key_values: list[str]) -> bool:
     return False
 
 
+@lru_cache(maxsize=1)
+def _reviewed_cards() -> dict[str, dict]:
+    from src.kb.grammar import load_cards_from_config
+    return {c["kc"]: c for c in load_cards_from_config() if c["reviewed"]}
+
+
+def card_grounding(kc: str | None, cards: dict[str, dict] | None = None) -> str | None:
+    """Phần "Kiến thức đã kiểm" cho một KC: các ý quy tắc và cặp ví dụ có giải thích của thẻ đã kiểm tay.
+    KC không có thẻ đã kiểm → None."""
+    card = (cards if cards is not None else _reviewed_cards()).get(kc or "")
+    if not card:
+        return None
+    lines = [f"Kiến thức đã kiểm ({card['title']}):", *(f"- {p}" for p in card["points"])]
+    pairs = [p for p in card["pairs"] if p.get("explanation")]
+    if pairs:
+        lines.append("Ví dụ:")
+        lines += [f"- {p['wrong']} → {p['right']}: {p['explanation']}" for p in pairs]
+    return "\n".join(lines)
+
+
 class ChatBot:
-    def __init__(self, llm=None, cfg: dict | None = None):
+    def __init__(self, llm=None, cfg: dict | None = None, cards: dict[str, dict] | None = None):
         self.llm = llm
+        self.cards = cards
         self.cfg = (cfg or load_settings()).get("chat") or {}
         self.last_error: str | None = None
+        self.explain_version = int(self.cfg.get("explain_version", 0))
 
     # --- gọi Qwen ----------------------------------------------------------------------
     def _llm(self, context: str, request: str, history: list[dict] | None = None) -> str | None:
@@ -146,7 +185,16 @@ class ChatBot:
         """Luôn hiện câu mẫu (dữ kiện từ dữ liệu: đáp án, chỗ sửa, quy tắc) trước; lời Qwen (nếu có) thêm
         bên dưới với nhãn riêng — đánh giá cho thấy Qwen giải thích sai khoảng 1/3 trường hợp."""
         base = templates.explain(ctx)
-        out = self._llm(context_text(ctx), ASK_EXPLAIN)
+        context, ask = context_text(ctx), ASK_EXPLAIN
+        if self.explain_version == 1:
+            desc = describe_changes(ctx.get("etype"), ctx.get("changes") or [])
+            if desc:
+                context, ask = f"{context}\n{desc}", ASK_EXPLAIN_V1
+        elif self.explain_version == 3:
+            ground = card_grounding(ctx.get("kc"), self.cards)
+            if ground:
+                context, ask = f"{context}\n\n{ground}", ASK_EXPLAIN_V3
+        out = self._llm(context, ask)
         return (f"{base}\n\n{LLM_LABEL}\n\n{out}", "llm") if out else (base, "template")
 
     def explain_essay(self, ctx: dict) -> tuple[str, str]:
@@ -158,7 +206,14 @@ class ChatBot:
         if ex:
             context = (f"Ví dụ giải thích mẫu cho kỹ năng này:\nCâu sai: {ex['wrong']}\nCâu đúng: {ex['right']}\n"
                        f"Giải thích: {ex['explanation']}\n\n{context}")
-        out = self._llm(context, ASK_EXPLAIN_ESSAY)
+        ask = ASK_EXPLAIN_ESSAY
+        if self.explain_version == 1:
+            context, ask = f"{context}\n{describe_edit(ctx.get('etype'), ctx['orig'], ctx['correction'])}", ASK_EXPLAIN_ESSAY_V1
+        elif self.explain_version == 3:
+            ground = card_grounding(ctx.get("kc"), self.cards)
+            if ground:
+                context, ask = f"{context}\n\n{ground}", ASK_EXPLAIN_ESSAY_V3
+        out = self._llm(context, ask)
         return (f"{base}\n\n{LLM_LABEL}\n\n{out}", "llm") if out else (base, "template")
 
     def hint(self, ctx: dict) -> tuple[str, str]:
