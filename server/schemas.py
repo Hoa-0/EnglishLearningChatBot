@@ -1,4 +1,6 @@
 """Thân request (Pydantic). Phản hồi trả dict JSON, cấu trúc mô tả ở từng endpoint và web/src/api/types.ts."""
+from typing import Literal
+
 from pydantic import BaseModel
 
 
@@ -14,6 +16,16 @@ class ExerciseRef(BaseModel):
 class SubmitIn(BaseModel):
     exercise_id: int
     answer: int | str | list[str] | list[int]     # order: câu theo thứ tự hoặc chỉ số phương án
+
+
+class DecisionItem(BaseModel):
+    index: int
+    decision: Literal["accept", "ignore"] | None
+
+
+class DecisionsIn(BaseModel):
+    decisions: list[DecisionItem]
+    source: Literal["single", "bulk"] = "single"
 
 
 class ChatIn(BaseModel):

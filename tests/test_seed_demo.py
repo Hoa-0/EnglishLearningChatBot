@@ -119,3 +119,30 @@ def test_purge_only_target_users(tmp_path):
         assert users == {"Lan"}, t
     assert con.execute("SELECT COUNT(*) FROM exercise").fetchone()[0] == n_ex
     assert journey.phase(con, "Lan") == "reviewing"
+
+
+def test_seed_demo_serve_failure_exits_cleanly(tmp_path):
+    con = make_db(tmp_path / "s.db")
+    calls = []
+
+    def corrector(sents):
+        calls.append(1)
+        if len(calls) >= 2:
+            raise RuntimeError("timeout")
+        return list(sents)
+    with pytest.raises(SystemExit) as ex:
+        seed_demo.seed(con, "Hồ sơ mẫu", stages=1, seed=0, scorer=fake_scorer(), graph=SkillGraph(),
+                       cfg=load_settings(), corrector=corrector, essays_csv=essays_csv(tmp_path / "e.csv"))
+    assert "máy phục vụ" in str(ex.value).lower()
+
+
+def test_seed_serve_requires_qwen_loaded(tmp_path, monkeypatch):
+    import src.diagnosis.service as svc
+    db = tmp_path / "d.db"
+    make_db(db).close()
+    fake = SimpleNamespace(url="http://x", scorer=SimpleNamespace(health=lambda: {"deberta": True, "qwen": False}),
+                           corrector=None, chat=None)
+    monkeypatch.setattr(svc, "serve_from_config", lambda cfg=None: fake)
+    with pytest.raises(SystemExit) as ex:
+        seed_demo.main(["--db", str(db), "--serve"])
+    assert "qwen" in str(ex.value).lower()

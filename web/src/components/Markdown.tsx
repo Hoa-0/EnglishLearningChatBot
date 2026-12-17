@@ -4,7 +4,7 @@ import { Fragment, type ReactNode } from "react";
 // `mã`, [liên kết](url). Dựng bằng phần tử React (không dùng innerHTML) nên không có nguy cơ chèn mã.
 function inline(text: string): ReactNode[] {
   const out: ReactNode[] = [];
-  const re = /(\*\*[^*]+\*\*|_[^_\s][^_]*_|`[^`]+`|\[[^\]]+\]\((?:[^()\s]|\([^()\s]*\))+\))/g;
+  const re = /(\*\*[^*]+\*\*|(?<![\p{L}\p{N}_])_[^_\s][^_]*_(?![\p{L}\p{N}_])|`[^`]+`|\[[^\]]+\]\((?:[^()\s]|\([^()\s]*\))+\))/gu;
   let last = 0, m: RegExpExecArray | null, i = 0;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));

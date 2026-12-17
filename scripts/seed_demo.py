@@ -64,11 +64,17 @@ def seed(con: sqlite3.Connection, user: str, stages: int, seed: int, scorer, gra
     essays = pick_essays(Path(essays_csv), stages, rng, ui["essay_min_words"], ui["essay_max_words"])
 
     def grade(text):
-        scores = scorer.score(text)
-        diag = None
-        if corrector is not None:
-            from src.diagnosis.service import diagnose_essay
-            diag = diagnose_essay(text, scores, corrector, cfg)
+        try:
+            scores = scorer.score(text)
+            diag = None
+            if corrector is not None:
+                from src.diagnosis.service import diagnose_essay
+                diag = diagnose_essay(text, scores, corrector, cfg)
+        except (RuntimeError, OSError, ValueError) as e:
+            if corrector is None:
+                raise
+            raise SystemExit(f"Máy phục vụ lỗi giữa chừng ({e}). DB có thể đã ghi dở: chép lại data/app.db sang "
+                             "DB demo rồi chạy lại khi máy phục vụ ổn định.")
         return scores, diag
 
     scores0, diag0 = grade(essays[0]["full_text"])
@@ -118,6 +124,12 @@ def main(argv: list[str] | None = None) -> int:
         serve = serve_from_config(cfg)
         if serve is None:
             raise SystemExit("--serve cần TLCN_SERVE_URL (hoặc serve.url trong settings.yaml)")
+        try:
+            status = serve.scorer.health()
+        except Exception as e:                       # kiểm trước khi ghi gì vào DB
+            raise SystemExit(f"Máy phục vụ không trả lời ({e}). Kiểm tra notebook model_serve và TLCN_SERVE_URL.")
+        if not (status or {}).get("qwen") or not (status or {}).get("deberta"):
+            raise SystemExit(f"Máy phục vụ chưa nạp đủ mô hình (health: {status}); cần cả DeBERTa và Qwen để chẩn đoán.")
         scorer, corrector = serve.scorer, serve.corrector
     else:
         from src.scoring.model import get_scorer

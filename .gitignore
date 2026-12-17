@@ -34,3 +34,6 @@ data/*.db.bak*
 web/node_modules/
 web/dist/
 web/*.tsbuildinfo
+
+# Tài liệu thiết kế, kế hoạch (chỉ giữ trên máy)
+docs/superpowers/

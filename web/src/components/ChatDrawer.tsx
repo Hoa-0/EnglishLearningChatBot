@@ -40,8 +40,9 @@ export function ChatBubble({ m }: { m: ChatMsg }) {
 
 // Ngăn trợ lý trượt từ phải. ask: câu hỏi gửi ngay khi mở (bấm chip gợi ý ở nơi khác).
 export function ChatDrawer({ open, onClose, context, ask, onAsked }:
-  { open: boolean; onClose: () => void; context: ChatContext; ask?: { label: string; intent: string } | null; onAsked?: () => void }) {
+  { open: boolean; onClose: () => void; context: ChatContext; ask?: { label: string; intent: string | null } | null; onAsked?: () => void }) {
   const [thread, setThread] = useState<ChatThread | null>(null);
+  const [tech] = useTechMode();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [q, setQ] = useState("");
@@ -99,7 +100,7 @@ export function ChatDrawer({ open, onClose, context, ask, onAsked }:
             <footer className="drawer-foot">
               {thread && thread.suggestions.length > 0 && (
                 <div className="chips">
-                  {thread.suggestions.map((s) => <button key={s.intent} className="chip" disabled={busy} onClick={() => void send(s.label, s.intent)}>{s.label}</button>)}
+                  {thread.suggestions.map((s) => <button key={s.intent} className="chip" disabled={busy} onClick={() => void send(s.label, s.intent)}>{tech ? s.label : stripCodes(s.label)}</button>)}
                 </div>
               )}
               {thread?.free_allowed ? (

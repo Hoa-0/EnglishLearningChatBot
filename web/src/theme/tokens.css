@@ -51,3 +51,13 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }
+
+/* Màu 5 nhóm lỗi (khác đỏ "lỗi" và xanh "chỗ sửa"; dùng cho gạch chân và chấm chú giải) */
+:root {
+  --g-conventions: #2f6db5;
+  --g-grammar: #c42b3c;
+  --g-vocabulary: #8a4fbf;
+  --g-sentence: #b5651d;
+  --g-cohesion: #0f7d75;
+  --g-other: #7a8b89;
+}

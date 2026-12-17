@@ -3,14 +3,14 @@ import { Card } from "./Card";
 import { Pill } from "./Pill";
 
 // Trang khung cho kỹ năng Giai đoạn 2: nói rõ sẽ có gì (theo ROADMAP), không phải trang trống.
-export function ComingSoon({ icon, title, intro, items, phase }: { icon: string; title: string; intro: string; items: string[]; phase: string }) {
+export function ComingSoon({ icon, title, intro, items }: { icon: string; title: string; intro: string; items: string[] }) {
   return (
     <div className="stack-lg">
       <Card>
         <div className="soon-hero">
           <div className="soon-icon" aria-hidden>{icon}</div>
           <div className="stack">
-            <div className="row"><h1>{title}</h1><Pill tone="gray">Sắp có ({phase})</Pill></div>
+            <div className="row"><h1>{title}</h1><Pill tone="gray">Sắp có</Pill></div>
             <p className="muted" style={{ maxWidth: "62ch" }}>{intro}</p>
           </div>
         </div>

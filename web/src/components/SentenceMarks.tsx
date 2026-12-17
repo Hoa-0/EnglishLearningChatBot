@@ -2,13 +2,13 @@ import type { EssayResult } from "../api/types";
 import { EditChip } from "./EditChip";
 
 // Bài viết theo từng câu; câu có lỗi được đánh dấu (viền theo nhóm tiêu chí), chỉnh sửa liệt kê dưới câu.
-// Tô đến từng chữ để P1.
+// Dùng khi bài không có vị trí tô từng chữ (không có chẩn đoán theo câu).
 export function SentenceMarks({ essay }: { essay: EssayResult }) {
   if (!essay.sentences) {
     return (
       <div className="stack">
         <p className="essay-text" style={{ whiteSpace: "pre-wrap", fontSize: 17, lineHeight: 1.75 }}>{essay.text}</p>
-        <div className="note-box">Bật máy phục vụ (notebooks/model_serve.ipynb) để thấy lỗi theo từng câu. Hiện kết quả chỉ dựa trên điểm sáu tiêu chí.</div>
+        <div className="note-box">Bật máy phục vụ (notebooks/model_serve.ipynb) để thấy lỗi ngay trong bài. Hiện kết quả chỉ dựa trên điểm sáu tiêu chí.</div>
       </div>
     );
   }
