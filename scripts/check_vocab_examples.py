@@ -27,10 +27,17 @@ FIELDS = ["word", "cefr", "prompt", "answer", "hint", "reading_id", "valid", "no
 def sample(con: sqlite3.Connection, n: int, seed: int) -> list[dict]:
     words = [r[0] for r in con.execute("SELECT DISTINCT word FROM vocab_example ORDER BY word")]
     rng = random.Random(seed)
-    picked = sorted(rng.sample(words, min(n, len(words))))
-    rows = []
-    for w in picked:
+    order = rng.sample(words, len(words))
+    items = {}
+    for w in order:                         # bỏ từ không ra được câu điền (gợi ý chứa chính từ đó)
+        if len(items) >= n:
+            break
         it = fill_item(con, w, random.Random(f"{seed}:{w}"))
+        if it:
+            items[w] = it
+    rows = []
+    for w in sorted(items):
+        it = items[w]
         cefr = con.execute("SELECT cefr FROM vocab WHERE word = ?", (w,)).fetchone()[0]
         rows.append({"word": w, "cefr": cefr, "prompt": it["prompt"], "answer": it["answer"][0],
                      "hint": f"{it['hint']['first_letter']} — {it['hint']['meaning']['text']}",

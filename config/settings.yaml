@@ -321,6 +321,8 @@ vocab:
   examples_per_word: 3
   example_min_words: 8
   example_max_words: 25
+  example_base_form: true     # câu điền từ chỉ dùng dạng gốc của từ (dạng biến đổi thường để dạng gốc cũng đúng)
+  example_pos_check: true     # từ loại trong câu (spaCy) phải khớp từ loại của định nghĩa NGSL làm gợi ý
   reading_level: {A1: A2, A2: A2, B1: B1, B2: B2}   # cấp từ -> cấp bài đọc ưu tiên lấy câu ví dụ
 
 # Điểm ngữ pháp (P6 phần 2): 9 KC ngữ pháp chia thành điểm nhỏ (file points_file); mastery vẫn theo KC.
