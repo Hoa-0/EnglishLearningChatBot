@@ -5,7 +5,7 @@ import yaml
 
 from src.config import ROOT, load_edges, load_kcs, load_settings
 from src.db import connect, create_schema, load_graph
-from src.kb.search import Index, build_index, strip_accents, tokenize
+from src.kb.search import Index, build_index, strip_accents, strip_query_phrases, tokenize
 from src.kb.store import write_kb
 
 QUESTIONS = ROOT / "data" / "curated" / "kb_eval_questions.yaml"
@@ -70,6 +70,42 @@ def test_search_unaccented_query_finds_card():
 def test_search_exact_word_first():
     assert _index().search("AVOIDED")[0].id == "vocab:avoid"
     assert _index().search("went")[0].id == "vocab:go"
+
+
+QDOCS = DOCS + [
+    _doc("grammar:K7", "grammar", "Chọn từ say tell", "say nói điều gì, tell bảo ai", "K7", "A2"),
+    _doc("vocab:differ", "vocab", "differ khác nhau", "to be unlike", None, "B1"),
+    _doc("vocab:mean", "vocab", "mean nghĩa là", "to have a meaning", None, "A1"),
+    _doc("vocab:the", "vocab", "the", "definite article", None, "A1"),
+]
+RANKS = {"avoid": 851, "go": 40, "book": 300, "differ": 1500, "mean": 120, "the": 1}
+
+
+def _qindex(stop=("nghĩa là gì", "khác nhau", "chỗ nào")):
+    return Index.build(QDOCS, k1=1.2, b=0.75, title_weight=3, lemmas=LEMMAS, query_stopwords=stop,
+                       ranks=RANKS, exact_min_rank=300)
+
+
+def test_strip_query_phrases_accent_insensitive():
+    assert strip_query_phrases("Say với tell KHAC NHAU chỗ nào?", ["khác nhau", "chỗ nào"]) == "say với tell ?"
+    assert strip_query_phrases("từ nối khác", ["khác nhau"]) == "từ nối khác"
+
+
+def test_search_ignores_question_phrases():
+    ids = [h.id for h in _qindex().search("say với tell khác nhau chỗ nào")]
+    assert ids[0] == "grammar:K7" and "vocab:differ" not in ids
+    assert "vocab:differ" in [h.id for h in _qindex(stop=()).search("say với tell khác nhau chỗ nào")]
+
+
+def test_search_single_english_word_in_vietnamese_question_first():
+    assert _qindex().search("avoid nghĩa là gì")[0].id == "vocab:avoid"
+    assert _qindex().search("từ avoided dùng sao")[0].id == "vocab:avoid"
+
+
+def test_search_exact_boost_skips_common_and_multiple_words():
+    assert _qindex().search("khi nào dùng the mạo từ")[0].id == "grammar:K5"    # the: thứ hạng 1 < 300
+    assert _qindex().search("the")[0].id == "vocab:the"                         # chỉ một từ: vẫn lên đầu
+    assert _qindex().search("say với tell")[0].id == "grammar:K7"              # nhiều từ tiếng Anh: không ưu tiên
 
 
 def test_search_filters():

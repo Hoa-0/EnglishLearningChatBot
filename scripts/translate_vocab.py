@@ -4,7 +4,8 @@
 
 Đọc từ trong bảng vocab (chạy build_kb.py trước), gửi theo lô (`kb.translate_batch`), ghi nối vào
 data/processed/kb/vocab_vi.csv sau mỗi lô; chạy lại thì bỏ qua từ đã có (chạy tiếp được khi đứt). Dòng trả về sai
-định dạng bị bỏ, lần chạy sau sẽ thử lại. Nghĩa là máy sinh: trang hiện nhãn "do mô hình sinh, chưa kiểm" cho tới
+định dạng bị bỏ, lần chạy sau sẽ thử lại; nghĩa dài quá MAX_MEANING_CHARS thì giữ phần trước dấu chấm phẩy đầu
+tiên (nếu phần đó vẫn dài quá thì bỏ dòng). Nghĩa là máy sinh: trang hiện nhãn "do mô hình sinh, chưa kiểm" cho tới
 khi người dùng kiểm (review_vocab_sample.py). Chạy build_kb.py sau khi dịch để nạp nghĩa vào DB.
 """
 import argparse
@@ -38,6 +39,8 @@ def parse_reply(reply: str, words: list[str]) -> dict[str, str]:
         if not m:
             continue
         w, meaning = m.group(1).lower(), m.group(2).strip().strip("`").strip()
+        if len(meaning) > MAX_MEANING_CHARS:            # quá dài: giữ nghĩa đầu (trước dấu chấm phẩy) nếu đủ ngắn
+            meaning = meaning.split(";", 1)[0].strip()
         if w in wanted and meaning and len(meaning) <= MAX_MEANING_CHARS:
             out[w] = meaning
     return out

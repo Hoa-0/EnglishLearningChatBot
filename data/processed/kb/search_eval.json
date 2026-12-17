@@ -1,0 +1,79 @@
+{
+  "n": 50,
+  "recall": 0.9,
+  "by_group": {
+    "grammar": {
+      "n": 30,
+      "recall": 0.9333333333333333
+    },
+    "vocab_en_vi": {
+      "n": 10,
+      "recall": 1.0
+    },
+    "vocab_vi_en": {
+      "n": 10,
+      "recall": 0.7
+    }
+  },
+  "misses": [
+    {
+      "q": "say với tell khác nhau chỗ nào",
+      "relevant": [
+        "grammar:K7"
+      ],
+      "got": [
+        "vocab:relatively",
+        "vocab:tell",
+        "vocab:ask"
+      ]
+    },
+    {
+      "q": "who và which dùng khi nào",
+      "relevant": [
+        "grammar:K10"
+      ],
+      "got": [
+        "vocab:mouth",
+        "vocab:throat",
+        "vocab:wood"
+      ]
+    },
+    {
+      "q": "từ nào nghĩa là giảm bớt",
+      "relevant": [
+        "vocab:reduce"
+      ],
+      "got": [
+        "grammar:K8",
+        "vocab:reduction",
+        "vocab:bread"
+      ]
+    },
+    {
+      "q": "đắt tiền tiếng anh",
+      "relevant": [
+        "vocab:expensive"
+      ],
+      "got": [
+        "vocab:silver",
+        "vocab:money",
+        "vocab:cash"
+      ]
+    },
+    {
+      "q": "quyết định tiếng anh là gì",
+      "relevant": [
+        "vocab:decide"
+      ],
+      "got": [
+        "vocab:decision",
+        "vocab:council",
+        "vocab:independence"
+      ]
+    }
+  ],
+  "k": 3,
+  "skipped_groups": [],
+  "n_total": 50,
+  "db": "data/app.db"
+}

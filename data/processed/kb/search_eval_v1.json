@@ -1,0 +1,156 @@
+{
+  "n": 50,
+  "recall": 0.76,
+  "by_group": {
+    "grammar": {
+      "n": 30,
+      "recall": 0.8666666666666667
+    },
+    "vocab_en_vi": {
+      "n": 10,
+      "recall": 0.5
+    },
+    "vocab_vi_en": {
+      "n": 10,
+      "recall": 0.7
+    }
+  },
+  "misses": [
+    {
+      "q": "its với it's khác nhau thế nào",
+      "relevant": [
+        "grammar:K2"
+      ],
+      "got": [
+        "vocab:how",
+        "vocab:anyway",
+        "vocab:various"
+      ]
+    },
+    {
+      "q": "say với tell khác nhau chỗ nào",
+      "relevant": [
+        "grammar:K7"
+      ],
+      "got": [
+        "vocab:various",
+        "vocab:variety",
+        "vocab:differ"
+      ]
+    },
+    {
+      "q": "who và which dùng khi nào",
+      "relevant": [
+        "grammar:K10"
+      ],
+      "got": [
+        "vocab:whenever",
+        "vocab:when",
+        "vocab:wherever"
+      ]
+    },
+    {
+      "q": "look for với look after khác nhau sao",
+      "relevant": [
+        "grammar:K14"
+      ],
+      "got": [
+        "vocab:various",
+        "vocab:variety",
+        "vocab:differ"
+      ]
+    },
+    {
+      "q": "avoid nghĩa là gì",
+      "relevant": [
+        "vocab:avoid"
+      ],
+      "got": [
+        "vocab:undergo",
+        "grammar:K7",
+        "vocab:literally"
+      ]
+    },
+    {
+      "q": "nghĩa của từ opportunity",
+      "relevant": [
+        "vocab:opportunity"
+      ],
+      "got": [
+        "grammar:K6",
+        "grammar:K7",
+        "vocab:phrase"
+      ]
+    },
+    {
+      "q": "từ afford dùng thế nào",
+      "relevant": [
+        "vocab:afford"
+      ],
+      "got": [
+        "vocab:how",
+        "vocab:anyway",
+        "grammar:K5"
+      ]
+    },
+    {
+      "q": "encourage có nghĩa gì",
+      "relevant": [
+        "vocab:encourage"
+      ],
+      "got": [
+        "vocab:mean",
+        "vocab:nothing",
+        "vocab:owner"
+      ]
+    },
+    {
+      "q": "schedule dịch ra tiếng việt",
+      "relevant": [
+        "vocab:schedule"
+      ],
+      "got": [
+        "grammar:K7",
+        "vocab:agency",
+        "vocab:laughter"
+      ]
+    },
+    {
+      "q": "từ nào nghĩa là giảm bớt",
+      "relevant": [
+        "vocab:reduce"
+      ],
+      "got": [
+        "grammar:K7",
+        "grammar:K6",
+        "grammar:K14"
+      ]
+    },
+    {
+      "q": "đắt tiền tiếng anh",
+      "relevant": [
+        "vocab:expensive"
+      ],
+      "got": [
+        "vocab:silver",
+        "vocab:laughter",
+        "vocab:historic"
+      ]
+    },
+    {
+      "q": "quyết định tiếng anh là gì",
+      "relevant": [
+        "vocab:decide"
+      ],
+      "got": [
+        "vocab:committee",
+        "vocab:decision",
+        "vocab:council"
+      ]
+    }
+  ],
+  "k": 3,
+  "skipped_groups": [],
+  "n_total": 50,
+  "db": "data/app.db"
+}
