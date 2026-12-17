@@ -55,3 +55,20 @@ def test_load_env_parses_and_follows_file_changes(monkeypatch, tmp_path):
     env.unlink()
     config.load_env(env)
     assert "TLCN_T_URL" not in os.environ and os.environ["TLCN_T_SHELL"] == "from-shell"
+
+
+def test_kc_display_fields_present():
+    from src.config import load_kcs, load_settings
+    kcs = load_kcs()
+    assert len(kcs) == 14
+    for k in kcs:
+        for f in ("label_vi", "example_wrong", "example_right"):
+            assert isinstance(k.get(f), str) and k[f].strip(), (k["code"], f)
+        assert k["example_wrong"] != k["example_right"]
+    ui = load_settings()["ui"]
+    for key in ("score_bands", "score_labels", "mastery_bands", "mastery_labels",
+                "essay_min_words", "essay_max_words", "essay_hard_max_words"):
+        assert key in ui
+    for b, lab in (("score_bands", "score_labels"), ("mastery_bands", "mastery_labels")):
+        assert ui[b] == sorted(ui[b]) and len(ui[lab]) == len(ui[b]) + 1
+    assert ui["essay_min_words"] < ui["essay_max_words"] < ui["essay_hard_max_words"]

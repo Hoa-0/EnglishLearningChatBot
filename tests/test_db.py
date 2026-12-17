@@ -28,3 +28,29 @@ def test_migrate_split_mastery_copies_parent_for_old_users(tmp_path):
     p = dict(con.execute("SELECT kc, p FROM mastery WHERE user_id = 'u'").fetchall())
     assert p["K13"] == 0.3 and p["K14"] == 0.7                             # K13 <- K4, K14 <- K8
     assert migrate_split_mastery(con, load_kcs()) == 0                     # chạy lại không thêm gì
+
+
+def test_migrate_adds_essay_path_id(tmp_path):
+    con = connect(tmp_path / "old.db")
+    con.execute("CREATE TABLE essay (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL, "
+                "round INTEGER NOT NULL DEFAULT 1, prompt TEXT, text TEXT NOT NULL, word_count INTEGER, "
+                "cohesion REAL, syntax REAL, vocabulary REAL, phraseology REAL, grammar REAL, conventions REAL, "
+                "created_at TEXT NOT NULL DEFAULT (datetime('now')))")
+    con.execute("INSERT INTO essay(user_id, text) VALUES ('u', 'cũ')")
+    con.commit()
+    create_schema(con)
+    cols = {r[1] for r in con.execute("PRAGMA table_info(essay)")}
+    assert "path_id" in cols
+    assert con.execute("SELECT text, path_id FROM essay").fetchone()[:] == ("cũ", None)
+
+
+def test_save_diagnosis_stores_path_id(tmp_path):
+    from src.bkt.store import save_diagnosis
+    from src.config import load_criteria
+    con = connect(tmp_path / "t.db")
+    create_schema(con)
+    load_graph(con, load_kcs(), load_edges())
+    con.execute("INSERT INTO path(id, user_id, status, step, k, seed, state) VALUES ('u-1','u','done',10,10,0,'{}')")
+    con.commit()
+    eid, _ = save_diagnosis(con, "u", "x " * 160, {c: 3.0 for c in load_criteria()}, init=False, path_id="u-1")
+    assert con.execute("SELECT path_id FROM essay WHERE id = ?", (eid,)).fetchone()[0] == "u-1"

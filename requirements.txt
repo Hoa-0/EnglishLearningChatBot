@@ -8,7 +8,6 @@ pyyaml
 pandas
 numpy
 scipy
-streamlit
 pytest
 pypdf          # đọc chữ từ PDF College ESL Writers (ngày 4)
 matplotlib     # biểu đồ E_p ngày 9
@@ -17,3 +16,7 @@ gymnasium      # MR2: môi trường RL quanh SimLearner
 sb3-contrib    # MR2: MaskablePPO (kéo theo stable-baselines3)
 errant         # MR1: gán nhãn lỗi ERRANT; cần thêm: python -m spacy download en_core_web_sm
 pyBKT          # MR4: ước lượng tham số BKT từ dữ liệu làm bài thật
+# Giao diện web React + FastAPI (người dùng cho phép 2026-12-17)
+fastapi        # API bọc phần lõi, phục vụ web/dist
+uvicorn        # chạy FastAPI
+httpx          # TestClient của FastAPI trong tests/api

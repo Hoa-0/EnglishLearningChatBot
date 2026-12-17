@@ -1,0 +1,110 @@
+// Kiểu dữ liệu khớp phản hồi của FastAPI (server/routers/*). Giữ cùng tên trường.
+export type Phase = "no_essay" | "practice" | "reviewing" | "checkpoint_due" | "ready";
+export type Level = { label: string; level: number };
+
+export interface SkillCard {
+  code: string; label: string; description: string; example_wrong: string; example_right: string;
+  criterion: string; level: number | null; level_label: string | null;
+}
+
+export interface UiConfig {
+  score_bands: number[]; score_labels: string[]; mastery_bands: number[]; mastery_labels: string[];
+  essay_min_words: number; essay_max_words: number; essay_hard_max_words: number; error_margin: number;
+}
+
+export interface Meta {
+  app: { policy: string; path_length: number; hint_weight: number };
+  criteria: { code: string; label: string }[];
+  kcs: SkillCard[];
+  ui: UiConfig;
+  serve: { configured: boolean; url: string | null };
+}
+
+export interface Me {
+  user: string; phase: Phase; essay_count: number; demo: boolean;
+  mastery: Record<string, { p: number; level: number; label: string }>;
+  stage: { index: number; done_steps: number; k: number; status: "active" | "done" } | null;
+}
+
+export interface Prompts { prompts: string[]; suggested: string; instruction: string }
+
+export type Scores = Record<string, number>;
+export interface Edit { orig: string; correction: string; kc: string; label: string; criterion: string; type: string }
+
+export interface EssayResult {
+  id: number; kind: "diagnostic" | "checkpoint" | "rewrite_legacy"; round: number; prompt: string | null;
+  text: string; word_count: number; created_at: string;
+  scores: Record<string, { value: number; label: string; level: number }>;
+  summary: string; goal_criteria: string[];
+  goal_kcs: (SkillCard & { errors: number })[];
+  sentences: { text: string; edits: Edit[] }[] | null;
+  compare: { previous_essay_id: number | null; before: Scores; after: Scores; e_p: number | null;
+             goal_criteria: string[]; stage_index: number } | null;
+  serve_error: string | null;
+  tech: {
+    scores_raw: Scores; threshold: number; error_margin: number;
+    diag: null | { adjusted: string[]; counts: Record<string, number>; mastery_deberta: Scores; mastery: Scores;
+                   precision: Record<string, number>; n_words: number; seconds: number; alpha: number;
+                   min_precision: number };
+  };
+}
+
+export interface EssayListItem {
+  id: number; round: number; prompt: string | null; word_count: number; created_at: string; scores: Scores;
+  kind: EssayResult["kind"];
+}
+
+export interface StageStep {
+  step: number; correct: boolean; hinted: boolean; kc: string; label: string; type: string;
+  before: number; after: number; criterion: string;
+}
+
+export interface StageSummary {
+  index: number; path_id: string; status: "active" | "done"; k: number; goal_criteria: string[];
+  start_essay_id: number | null; goal_skills: SkillCard[]; steps: StageStep[];
+  checkpoint: { essay_id: number; before: Scores; after: Scores; e_p: number | null } | null;
+}
+
+export interface JourneyResponse { phase: Phase; stages: StageSummary[] }
+
+export interface PlannerTech { kc: string; agent: string; difficulty: number; mastery: number; reason: string; policy: string }
+
+export type ExerciseType = "choose" | "mcq4" | "fill" | "fix" | "order";
+
+export interface Question {
+  exercise_id: number; step: number; type: ExerciseType; type_label: string; prompt: string;
+  options: string[] | null; skill: SkillCard; hinted: boolean; source_label: string; tech: PlannerTech;
+}
+
+export interface Review {
+  exercise_id: number; step: number; correct: boolean; type: ExerciseType; type_label: string; prompt: string;
+  options: string[] | null; your_answer: string | null; key: string; skill: SkillCard;
+  mastery: { before: number; after: number; delta: number; change: "up" | "down" | "same";
+             level_before: Level; level_after: Level };
+  hinted: boolean; hint_weight: number; bkt_note: string | null;
+  suggestions: Suggestion[]; is_last: boolean;
+  tech: PlannerTech & { before: number; after: number; hint_weight: number;
+                        bkt: { learn: number; slip: number; guess: Record<string, number> } };
+}
+
+export interface ChatMsg { id: number; role: "user" | "assistant"; kind: "explain" | "hint" | "free"; text: string; source: "llm" | "template" | null }
+export interface Suggestion { label: string; intent: string }
+
+export interface Current {
+  mode: "question" | "review" | "stage_done" | "none";
+  question: Question | null; review: Review | null; progress: { step: number; k: number }; chat: ChatMsg[];
+}
+
+export interface ChatThread { messages: ChatMsg[]; suggestions: Suggestion[]; free_allowed: boolean; mode: "llm" | "template" }
+
+export interface SkillDetail extends SkillCard {
+  p: number | null; attempts: number; recent_accuracy: number | null; recent_errors: { orig: string; correction: string }[];
+}
+export interface SkillsResponse { groups: { criterion: string; label: string; skills: SkillDetail[] }[] }
+
+export interface TechGraph {
+  nodes: { code: string; label: string; criterion: string; p: number | null; goal: boolean; current: boolean }[];
+  edges: { from: string; to: string; kind: "prereq" | "similar" }[];
+}
+
+export interface UserItem { name: string; demo: boolean }

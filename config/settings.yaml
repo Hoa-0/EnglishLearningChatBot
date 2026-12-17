@@ -241,3 +241,15 @@ chat:
   max_new_tokens: 320    # độ dài tối đa một câu trả lời của Qwen
   history_turns: 6       # số lượt hỏi–đáp gần nhất gửi kèm khi hỏi tự do
   timeout: 120           # giây chờ máy phục vụ trả lời
+
+# Giao diện web (2026-12-17): số liệu thành lời. Cận dưới thuộc nấc trên (3.0 -> "Khá").
+# score_bands: ngưỡng mục tiêu 3.0 (goals) và 3.75; mastery_bands: 0.4, θ_pre 0.625, θ 0.75.
+ui:
+  score_bands: [3.0, 3.75]
+  score_labels: [Cần luyện, Khá, Tốt]
+  mastery_bands: [0.4, 0.625, 0.75]
+  mastery_labels: [Mới bắt đầu, Đang học, Khá, Vững]
+  essay_min_words: 150        # bài viết ít hơn thì không chấm
+  essay_max_words: 250        # gợi ý độ dài (thanh đếm từ chuyển cam khi vượt)
+  essay_hard_max_words: 1000  # dài hơn thì từ chối
+  error_margin: 0.47          # sai số DeBERTa trung bình mỗi tiêu chí (scoring.eval), hiện ở chế độ kỹ thuật

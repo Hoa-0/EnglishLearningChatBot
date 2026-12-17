@@ -9,6 +9,9 @@ criteria: [cohesion, syntax, vocabulary, phraseology, grammar, conventions]
 kcs:
   - code: K1
     name: Chính tả
+    label_vi: "Viết đúng chính tả"
+    example_wrong: "I recieve many emails every day."
+    example_right: "I receive many emails every day."
     criterion: conventions
     cefr: A1
     description: Viết đúng chính tả các từ quen thuộc; phân biệt các cặp dễ nhầm như advise/advice.
@@ -18,6 +21,9 @@ kcs:
 
   - code: K2
     name: Dấu câu, viết hoa
+    label_vi: "Dấu câu và viết hoa"
+    example_wrong: "my friend and i dont like it."
+    example_right: "My friend and I don't like it."
     criterion: conventions
     cefr: A1
     description: Dùng dấu chấm, phẩy, viết hoa đầu câu và tên riêng đủ chính xác để người đọc theo được.
@@ -27,6 +33,9 @@ kcs:
 
   - code: K3
     name: Thì động từ
+    label_vi: "Dùng đúng thì của động từ"
+    example_wrong: "I have visited Hanoi last year."
+    example_right: "I visited Hanoi last year."
     criterion: grammar
     cefr: A2
     description: Chọn đúng thì để diễn tả hiện tại, quá khứ, hoàn thành trong ngữ cảnh quen thuộc.
@@ -36,6 +45,9 @@ kcs:
 
   - code: K4
     name: Hòa hợp chủ–vị
+    label_vi: "Chia động từ theo chủ ngữ"
+    example_wrong: "She go to school by bus."
+    example_right: "She goes to school by bus."
     criterion: grammar
     cefr: A1
     description: Chia động từ hợp với chủ ngữ (he goes, they go, there are).
@@ -45,6 +57,9 @@ kcs:
 
   - code: K5
     name: Mạo từ
+    label_vi: "Dùng mạo từ a / an / the"
+    example_wrong: "He is best student in class."
+    example_right: "He is the best student in the class."
     criterion: grammar
     cefr: A1
     description: Dùng a/an/the hoặc không mạo từ đúng với danh từ.
@@ -54,6 +69,9 @@ kcs:
 
   - code: K6
     name: Dạng từ
+    label_vi: "Dùng đúng dạng của từ"
+    example_wrong: "She speaks English very good."
+    example_right: "She speaks English very well."
     criterion: vocabulary
     cefr: A2
     description: Dùng đúng dạng từ (danh, động, tính, trạng) và biến tố của từ.
@@ -63,6 +81,9 @@ kcs:
 
   - code: K7
     name: Chọn từ
+    label_vi: "Chọn từ đúng nghĩa"
+    example_wrong: "I want to make a travel to Japan."
+    example_right: "I want to take a trip to Japan."
     criterion: vocabulary
     cefr: A2
     description: Chọn từ đúng nghĩa trong ngữ cảnh; không nhầm các cặp như say/tell, lend/borrow.
@@ -72,6 +93,9 @@ kcs:
 
   - code: K8
     name: Giới từ, collocation
+    label_vi: "Giới từ và kết hợp từ"
+    example_wrong: "I am interested on music."
+    example_right: "I am interested in music."
     criterion: phraseology
     cefr: B1
     description: Dùng đúng giới từ đi kèm và các kết hợp từ thông dụng (interested in, on Monday, make a decision).
@@ -81,6 +105,9 @@ kcs:
 
   - code: K9
     name: Câu trọn vẹn
+    label_vi: "Viết câu trọn vẹn"
+    example_wrong: "Because I was tired. I went home."
+    example_right: "Because I was tired, I went home."
     criterion: syntax
     cefr: A2
     description: Viết câu đủ thành phần; tránh câu cụt, câu dính (run-on, comma splice) và sai trật tự từ.
@@ -90,6 +117,9 @@ kcs:
 
   - code: K10
     name: Câu phức
+    label_vi: "Viết câu phức"
+    example_wrong: "The man is my uncle he lives next door."
+    example_right: "The man who lives next door is my uncle."
     criterion: syntax
     cefr: B1
     description: Viết đúng mệnh đề quan hệ, câu điều kiện, cấu trúc to-V / V-ing.
@@ -99,6 +129,9 @@ kcs:
 
   - code: K11
     name: Từ nối
+    label_vi: "Dùng từ nối giữa các ý"
+    example_wrong: "It was raining. Moreover, we stayed at home."
+    example_right: "It was raining. Therefore, we stayed at home."
     criterion: cohesion
     cefr: B1
     description: Dùng từ nối (because, however, therefore...) để liên kết ý thành chuỗi mạch lạc.
@@ -149,6 +182,9 @@ kcs:
 
   - code: K12
     name: Bố cục đoạn
+    label_vi: "Sắp xếp ý trong đoạn văn"
+    example_wrong: "(Đoạn văn mở đầu bằng một ví dụ, ý chính nằm ở câu cuối.)"
+    example_right: "(Câu đầu nêu ý chính, các câu sau giải thích và đưa ví dụ.)"
     criterion: cohesion
     cefr: B1
     description: Tổ chức đoạn văn có câu chủ đề, ý sắp theo trình tự hợp lý.
@@ -161,6 +197,9 @@ kcs:
   # chuyển mastery của người dùng cũ (scripts/init_db.py).
   - code: K13
     name: Số ít, số nhiều
+    label_vi: "Danh từ số ít, số nhiều"
+    example_wrong: "There are many informations on the website."
+    example_right: "There is a lot of information on the website."
     criterion: grammar
     cefr: A1
     description: Dùng đúng danh từ số ít, số nhiều, đếm được, không đếm được (two cats, much information).
@@ -171,6 +210,9 @@ kcs:
 
   - code: K14
     name: Cụm động từ
+    label_vi: "Dùng cụm động từ"
+    example_wrong: "Please turn off your phone and look it."
+    example_right: "Please turn off your phone and look at it."
     criterion: phraseology
     cefr: B1
     description: Dùng đúng tiểu từ của cụm động từ (look forward to, set up, find out).

@@ -20,12 +20,13 @@ Mỗi vòng học gồm năm bước:
 | Planner | KnowLP theo luật (P/S/D-Agent) và KnowLP-G theo lợi ích kỳ vọng (mặc định: `planner.policy: knowlp_g`). |
 | Mô phỏng | Người học giả lập với BKT; so sánh chính sách ngẫu nhiên, thứ tự cố định, KnowLP, KnowLP-G và PPO. |
 | Chẩn đoán lỗi | Qwen3-4B-Instruct + LoRA sửa câu. Trên W&I dev: F0.5 0,540 ở mức sửa, 0,656 ở mức phát hiện. |
-| Giao diện | Streamlit một trang: Viết → Chẩn đoán → Lộ trình → Viết lại, kèm trang Nguồn. |
+| Giao diện | Ứng dụng web React (TypeScript, Vite) gọi API FastAPI: viết bài → kết quả chẩn đoán → hành trình luyện theo chặng (10 bài + bài viết kiểm tra) → trợ lý giải thích; chế độ chi tiết kỹ thuật cho lúc bảo vệ; khung cho các kỹ năng Giai đoạn 2. |
 
 ## Cấu trúc thư mục
 
 ```
-app/app.py                 giao diện Streamlit
+server/                    API FastAPI bọc phần lõi (main.py, deps.py, routers/)
+web/                       giao diện React + TypeScript (Vite); bản build ở web/dist do FastAPI phục vụ
 config/
   settings.yaml            mọi tham số: θ, τ, BKT, planner, mô phỏng, RL, chẩn đoán, máy phục vụ
   kc.yaml                  14 KC (mã, tên, tiêu chí, cấp CEFR, nhãn ERRANT)
@@ -140,18 +141,48 @@ python scripts/eval_gec.py --pred data/processed/gec/dev_pred.jsonl --detection
 
 ## Chạy ứng dụng
 
+Cần Node.js (đã thử Node 26, npm 11) để build giao diện **một lần**:
+
 ```powershell
-streamlit run app/app.py
+cd web; npm install; npm run build; cd ..
 ```
 
-- Người dùng được xác định bằng tham số URL `?user=...`, ví dụ `http://localhost:8501/?user=u1`.
-- Mọi trạng thái nằm trong `data/app.db`, nên tải lại trang vẫn tiếp tục đúng chỗ.
+Sau đó chạy bằng một lệnh rồi mở `http://127.0.0.1:8000`:
+
+```powershell
+python scripts/serve_web.py                     # DB theo TLCN_DB, mặc định data/app.db
+python scripts/serve_web.py --db data/demo.db   # hồ sơ mẫu cho buổi demo
+```
+
+- Không có đăng nhập: người dùng chọn hoặc tạo hồ sơ (tên) ở trang đầu; tên lưu trong trình duyệt và gửi qua header `X-User`.
+- Mọi trạng thái (bài viết, mức nắm vững, chặng, bài đang chờ) nằm trong DB, nên tải lại trang vẫn tiếp tục đúng chỗ.
+- Công tắc **Chi tiết kỹ thuật** ở góc trên hiện điểm thô, mastery dạng số, lý do planner chọn bài, công thức BKT và đồ thị 14 KC.
+- Tài liệu API: `http://127.0.0.1:8000/api/docs`.
 - Muốn thử mà không ghi vào DB thật, hãy chạy trên một bản sao:
 
 ```powershell
 Copy-Item data/app.db data/tmp.db
-$env:TLCN_DB = "data/tmp.db"
-streamlit run app/app.py
+python scripts/serve_web.py --db data/tmp.db
+```
+
+### Hồ sơ mẫu cho demo
+
+Hồ sơ mẫu chạy qua hệ thống thật: bài viết ELLIPSE thật, DeBERTa chấm thật, lộ trình và BKT thật; chỉ câu trả lời do người học giả lập (bộ mô phỏng ngày 9) đưa ra. Giao diện gắn nhãn "Hồ sơ mẫu — người học giả lập".
+
+```powershell
+Copy-Item data/app.db data/demo.db
+python scripts/seed_demo.py --db data/demo.db --stages 3     # --serve: chấm và chẩn đoán qua máy phục vụ
+```
+
+Script từ chối chạy vào `data/app.db`. Xóa một hồ sơ: `python scripts/purge_users.py --db <file> --users <tên>` (thêm `--yes` để xóa thật).
+
+### Chế độ phát triển
+
+Hai cửa sổ: API tự nạp lại khi sửa code Python, Vite tự nạp lại giao diện (mở `http://localhost:5173`, `/api` được chuyển sang cổng 8000):
+
+```powershell
+$env:TLCN_DB = "data/tmp.db"; uvicorn server.main:app --reload --port 8000
+cd web; npm run dev
 ```
 
 ### Máy phục vụ mô hình (tùy chọn)
@@ -170,7 +201,7 @@ TLCN_SERVE_URL=https://<địa-chỉ>.trycloudflare.com
 TLCN_SERVE_KEY=<khóa>
 ```
 
-   Ứng dụng đọc lại `.env` mỗi lượt chạy. Khi URL tunnel đổi, sửa file rồi bấm lại trên trang là được, không cần khởi động lại Streamlit.
+   Ứng dụng đọc lại `.env` ở mỗi request. Khi URL tunnel đổi, sửa file rồi thao tác lại trên trang là được, không cần khởi động lại máy chủ.
 
    Có hai cách khác. Biến đặt trong shell được ưu tiên hơn `.env`:
    - đặt biến môi trường: `$env:TLCN_SERVE_URL = "..."`, `$env:TLCN_SERVE_KEY = "..."`;
