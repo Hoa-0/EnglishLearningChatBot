@@ -113,3 +113,26 @@ def test_adj_form_participles_are_word_class(wrong, right, errant, want):
 ])
 def test_review_fixes_classify(kc, wrong, right, errant, want):
     assert classify(fx(kc, wrong, right, errant)) == want
+
+
+# Luật bổ sung sau lần kiểm tay đầu (80%): câu tự viết, không lấy từ dữ liệu Cambridge.
+CASES_V2 = [
+    ("K8", "My new phone is much more expensive that my old phone.", "My new phone is much more expensive than my old phone.", "R:PREP", "K8_other"),
+    ("K8", "In the future, most of people will work from home.", "In the future, most people will work from home.", "U:PREP", "K8_other"),
+    ("K8", "We paid ten dollars each for to watch the film.", "We paid ten dollars each to watch the film.", "U:PREP", "K8_other"),
+    ("K8", "She found a better job asking her old teacher for help.", "She found a better job by asking her old teacher for help.", "M:PREP", "K8_other"),
+    ("K8", "Everyone on the team works very hard every day.", "Everyone in the team works very hard every day.", "R:PREP", "prep_in_on_at"),
+    ("K8", "They were friends, so each of them could trust on the other.", "They were friends, so each of them could trust in the other.", "R:PREP", "prep_after_verb"),
+    ("K8", "I am really looking forward for the summer holiday.", "I am really looking forward to the summer holiday.", "R:PREP", "prep_after_verb"),
+    ("K3", "Many old houses in the town were destroyed every year by floods.", "Many old houses in the town are destroyed every year by floods.", "R:VERB:TENSE", "tense_present_simple"),
+    ("K3", "The school has been opened in 1995 by the mayor.", "The school was opened in 1995 by the mayor.", "R:VERB:TENSE", "tense_past_simple"),
+    ("K3", "Sometimes you had to wait for the bus for an hour.", "Sometimes you have to wait for the bus for an hour.", "R:VERB:TENSE", "tense_present_simple"),
+    ("K10", "The plan has turn out to be very useful for us.", "The plan has turned out to be very useful for us.", "R:VERB:FORM", "K10_other"),
+    ("K9", "We should take the early train or the late one?", "Should we take the early train or the late one?", "R:WO", "K9_other"),
+    ("K14", "There was a campaign for repair the old bridge in town.", "There was a campaign to repair the old bridge in town.", "R:PART", "K14_other"),
+]
+
+
+@pytest.mark.parametrize("kc,wrong,right,errant,want", CASES_V2, ids=[f"v2_{i}_{c[4]}" for i, c in enumerate(CASES_V2)])
+def test_rules_v2(kc, wrong, right, errant, want):
+    assert classify(fx(kc, wrong, right, errant)) == want

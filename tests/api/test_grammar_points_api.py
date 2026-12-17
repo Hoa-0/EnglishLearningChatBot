@@ -34,15 +34,20 @@ def test_points_list_shape_and_hidden_rule(client, pcon):
     assert [k["kc"] for k in d["kcs"]] == load_settings()["grammar_points"]["kcs"]
     k5 = next(k for k in d["kcs"] if k["kc"] == "K5")
     the = next(p for p in k5["points"] if p["id"] == "art_the")
-    assert the["exercises"] == 8 and the["n"] == 0 and the["reviewed"] is False and "rule_vi" not in the
+    assert the["exercises"] == 8 and the["n"] == 0 and the["reviewed"] is True and "rule_vi" not in the
     assert k5["mastery"] is not None and k5["label"]
     assert set(d["other_kcs"]) <= {"K1", "K2", "K7", "K11", "K12"}
 
 
-def test_point_detail_404_and_hidden(client, pcon):
+def test_point_detail_404_and_hidden(client, pcon, monkeypatch):
     assert client.get("/api/grammar/points/nope", headers=h()).status_code == 404
     p = client.get("/api/grammar/points/art_the", headers=h()).json()
-    assert p["name_vi"] and "rule_vi" not in p and "examples" not in p and p["exercises"] == 8
+    assert p["name_vi"] and p["rule_vi"] and p["examples"] and p["exercises"] == 8
+    from server.routers import grammar_points as gpr
+    real = gpr.points_by_id()
+    monkeypatch.setattr(gpr, "points_by_id", lambda: {**real, "art_the": {**real["art_the"], "reviewed": False}})
+    p = client.get("/api/grammar/points/art_the", headers=h()).json()
+    assert p["reviewed"] is False and "rule_vi" not in p and "examples" not in p
 
 
 def test_points_page_with_empty_exercise_point(client, con):
