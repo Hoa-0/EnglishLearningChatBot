@@ -12,7 +12,7 @@ points:
       - {wrong: "Water boiled at 100 degrees Celsius.", right: "Water boils at 100 degrees Celsius."}
       - {wrong: "Every morning she is drinking a cup of tea.", right: "Every morning she drinks a cup of tea."}
     textbook_sections: ["Simple Present Tense"]
-    reviewed: false
+    reviewed: true
   - id: tense_past_simple
     kc: K3
     name_vi: Quá khứ đơn
@@ -21,7 +21,7 @@ points:
       - {wrong: "Last summer we go to Da Nang with our parents.", right: "Last summer we went to Da Nang with our parents."}
       - {wrong: "I have seen him at the station yesterday.", right: "I saw him at the station yesterday."}
     textbook_sections: ["Simple Past"]
-    reviewed: false
+    reviewed: true
   - id: tense_present_perfect
     kc: K3
     name_vi: Hiện tại hoàn thành
@@ -30,7 +30,7 @@ points:
       - {wrong: "I live in this city since 2018.", right: "I have lived in this city since 2018."}
       - {wrong: "She already finished her homework, so she can go out.", right: "She has already finished her homework, so she can go out."}
     textbook_sections: ["Present Perfect"]
-    reviewed: false
+    reviewed: true
   - id: tense_past_perfect
     kc: K3
     name_vi: Quá khứ hoàn thành
@@ -39,7 +39,7 @@ points:
       - {wrong: "When we arrived, the film already started.", right: "When we arrived, the film had already started."}
       - {wrong: "He told me he has lost his keys the day before.", right: "He told me he had lost his keys the day before."}
     textbook_sections: ["Past Perfect"]
-    reviewed: false
+    reviewed: true
   - id: tense_continuous
     kc: K3
     name_vi: Thì tiếp diễn
@@ -48,7 +48,7 @@ points:
       - {wrong: "Look! The children play in the rain now.", right: "Look! The children are playing in the rain now."}
       - {wrong: "I read a book when the phone rang.", right: "I was reading a book when the phone rang."}
     textbook_sections: ["Continuous", "Progressive"]
-    reviewed: false
+    reviewed: true
   - id: tense_future_modal
     kc: K3
     name_vi: will/would, can/could
@@ -57,7 +57,7 @@ points:
       - {wrong: "She said that she will call me the next day.", right: "She said that she would call me the next day."}
       - {wrong: "Tomorrow I would visit my grandmother.", right: "Tomorrow I will visit my grandmother."}
     textbook_sections: ["Future"]
-    reviewed: false
+    reviewed: true
   - id: tense_passive
     kc: K3
     name_vi: Câu bị động
@@ -66,7 +66,7 @@ points:
       - {wrong: "This bridge built in 1990.", right: "This bridge was built in 1990."}
       - {wrong: "English is speaking in many countries.", right: "English is spoken in many countries."}
     textbook_sections: ["Passive"]
-    reviewed: false
+    reviewed: true
   # --- K4 hòa hợp chủ ngữ – động từ ----------------------------------------------------------------------------------
   - id: sva_be
     kc: K4
@@ -76,7 +76,7 @@ points:
       - {wrong: "There is many students in the library.", right: "There are many students in the library."}
       - {wrong: "The quality of these products are very good.", right: "The quality of these products is very good."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
   - id: sva_verb_s
     kc: K4
     name_vi: Động từ thêm -s/-es
@@ -85,7 +85,7 @@ points:
       - {wrong: "My brother work in a big hospital.", right: "My brother works in a big hospital."}
       - {wrong: "She don't like spicy food.", right: "She doesn't like spicy food."}
     textbook_sections: ["Special Present Tense Grammar Rules"]
-    reviewed: false
+    reviewed: true
   # --- K5 mạo từ -----------------------------------------------------------------------------------------------------
   - id: art_the
     kc: K5
@@ -95,7 +95,7 @@ points:
       - {wrong: "The money is not the most important thing in life.", right: "Money is not the most important thing in life."}
       - {wrong: "I bought a shirt and a hat. Shirt was cheap.", right: "I bought a shirt and a hat. The shirt was cheap."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
   - id: art_a_an
     kc: K5
     name_vi: Dùng hay bỏ "a/an", a hay an
@@ -104,7 +104,7 @@ points:
       - {wrong: "My father is engineer.", right: "My father is an engineer."}
       - {wrong: "It takes a hour to get there.", right: "It takes an hour to get there."}
     textbook_sections: ["Articles"]
-    reviewed: false
+    reviewed: true
   - id: art_a_vs_the
     kc: K5
     name_vi: Chọn a/an hay the
@@ -113,7 +113,7 @@ points:
       - {wrong: "A sun rises in the east.", right: "The sun rises in the east."}
       - {wrong: "I saw the strange man outside, but I didn't know him.", right: "I saw a strange man outside, but I didn't know him."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
   - id: art_other_det
     kc: K5
     name_vi: Từ hạn định khác (my, this, some…)
@@ -122,7 +122,7 @@ points:
       - {wrong: "Please give me those book on the table.", right: "Please give me that book on the table."}
       - {wrong: "There aren't some apples left.", right: "There aren't any apples left."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
   # --- K6 dạng của từ ------------------------------------------------------------------------------------------------
   - id: form_adj_adv
     kc: K6
@@ -132,7 +132,7 @@ points:
       - {wrong: "She speaks English very good.", right: "She speaks English very well."}
       - {wrong: "He drives very careful.", right: "He drives very carefully."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
   - id: form_word_class
     kc: K6
     name_vi: Danh từ, động từ, tính từ cùng gốc
@@ -141,7 +141,7 @@ points:
       - {wrong: "Her succeed made her parents proud.", right: "Her success made her parents proud."}
       - {wrong: "This information is very use for students.", right: "This information is very useful for students."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
   - id: form_possessive
     kc: K6
     name_vi: Sở hữu 's
@@ -150,7 +150,7 @@ points:
       - {wrong: "I borrowed my friend book yesterday.", right: "I borrowed my friend's book yesterday."}
       - {wrong: "The students's bags are in the classroom.", right: "The students' bags are in the classroom."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
   - id: form_comparison
     kc: K6
     name_vi: So sánh hơn, so sánh nhất
@@ -159,7 +159,7 @@ points:
       - {wrong: "This test is more easy than the last one.", right: "This test is easier than the last one."}
       - {wrong: "It is the most cheapest hotel in town.", right: "It is the cheapest hotel in town."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
   # --- K8 giới từ ----------------------------------------------------------------------------------------------------
   - id: prep_in_on_at
     kc: K8
@@ -169,7 +169,7 @@ points:
       - {wrong: "The meeting starts on 9 o'clock.", right: "The meeting starts at 9 o'clock."}
       - {wrong: "I was born at 2005.", right: "I was born in 2005."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
   - id: prep_after_verb
     kc: K8
     name_vi: Giới từ sau động từ
@@ -178,7 +178,7 @@ points:
       - {wrong: "It depends of the weather.", right: "It depends on the weather."}
       - {wrong: "We discussed about the problem for an hour.", right: "We discussed the problem for an hour."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
   - id: prep_after_adj
     kc: K8
     name_vi: Giới từ sau tính từ
@@ -187,7 +187,7 @@ points:
       - {wrong: "She is very interested on music.", right: "She is very interested in music."}
       - {wrong: "My brother is good in maths.", right: "My brother is good at maths."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
   - id: prep_after_noun
     kc: K8
     name_vi: Giới từ sau danh từ
@@ -196,7 +196,7 @@ points:
       - {wrong: "There was a big increase of prices last year.", right: "There was a big increase in prices last year."}
       - {wrong: "This is the main reason of the problem.", right: "This is the main reason for the problem."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
   # --- K9 câu trọn vẹn, trật tự từ -----------------------------------------------------------------------------------
   - id: wo_indirect_question
     kc: K9
@@ -206,7 +206,7 @@ points:
       - {wrong: "Can you tell me where is the post office?", right: "Can you tell me where the post office is?"}
       - {wrong: "I don't know what time does the train leave.", right: "I don't know what time the train leaves."}
     textbook_sections: ["WH Question"]
-    reviewed: false
+    reviewed: true
   - id: wo_position
     kc: K9
     name_vi: Vị trí trạng từ, tính từ trong câu
@@ -215,7 +215,7 @@ points:
       - {wrong: "She goes always to school by bike.", right: "She always goes to school by bike."}
       - {wrong: "I like very much football.", right: "I like football very much."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
   # --- K10 câu phức --------------------------------------------------------------------------------------------------
   - id: vform_to_ing
     kc: K10
@@ -225,16 +225,16 @@ points:
       - {wrong: "I enjoy to play badminton after school.", right: "I enjoy playing badminton after school."}
       - {wrong: "She decided studying abroad.", right: "She decided to study abroad."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
   - id: pron_personal
     kc: K10
     name_vi: Đại từ nhân xưng, tân ngữ, phản thân
     rule_vi: Chủ ngữ dùng I/he/they, tân ngữ dùng me/him/them; đại từ phải khớp số với danh từ nó thay thế; đại từ phản thân khi chủ ngữ và tân ngữ là một.
     examples:
-      - {wrong: "My parents bought a new car and I like it colour. They let I drive it.", right: "My parents bought a new car and I like its colour. They let me drive it."}
+      - {wrong: "My parents bought a new car and they let I drive it.", right: "My parents bought a new car and they let me drive it."}
       - {wrong: "These shoes are nice, but it is too expensive.", right: "These shoes are nice, but they are too expensive."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
   - id: pron_relative
     kc: K10
     name_vi: who / which / that
@@ -243,7 +243,7 @@ points:
       - {wrong: "The woman which lives next door is a doctor.", right: "The woman who lives next door is a doctor."}
       - {wrong: "This is the book who I told you about.", right: "This is the book that I told you about."}
     textbook_sections: ["Relative", "Adjective Clause"]
-    reviewed: false
+    reviewed: true
   - id: clause_conditional
     kc: K10
     name_vi: Câu điều kiện
@@ -252,7 +252,7 @@ points:
       - {wrong: "If it will rain tomorrow, we will stay at home.", right: "If it rains tomorrow, we will stay at home."}
       - {wrong: "If I have a lot of money, I would travel around the world.", right: "If I had a lot of money, I would travel around the world."}
     textbook_sections: ["Conditional"]
-    reviewed: false
+    reviewed: true
   # --- K13 số ít, số nhiều -------------------------------------------------------------------------------------------
   - id: num_countable
     kc: K13
@@ -262,7 +262,7 @@ points:
       - {wrong: "I have three brother and one sister.", right: "I have three brothers and one sister."}
       - {wrong: "Every students must wear a uniform.", right: "Every student must wear a uniform."}
     textbook_sections: ["Nouns"]
-    reviewed: false
+    reviewed: true
   - id: num_uncountable
     kc: K13
     name_vi: Danh từ không đếm được
@@ -271,7 +271,7 @@ points:
       - {wrong: "She gave me some useful advices.", right: "She gave me some useful advice."}
       - {wrong: "We need more informations about the course.", right: "We need more information about the course."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
   # --- K14 cụm động từ -----------------------------------------------------------------------------------------------
   - id: phrasal_particle
     kc: K14
@@ -281,10 +281,10 @@ points:
       - {wrong: "Please turn of the lights when you leave.", right: "Please turn off the lights when you leave."}
       - {wrong: "I grew in a small village near the sea.", right: "I grew up in a small village near the sea."}
     textbook_sections: []
-    reviewed: false
+    reviewed: true
 
 # Danh từ không đếm được thường gặp (dùng cho điểm num_uncountable).
 uncountable: [information, advice, equipment, furniture, knowledge, homework, news, luggage, baggage, research, evidence,
   traffic, money, music, weather, work, progress, accommodation, behaviour, behavior, feedback, software, staff,
   transport, transportation, scenery, vocabulary, pollution, rubbish, garbage, health, entertainment, fun, happiness,
-  housework, machinery, clothing, jewellery, jewelry, knowledge, homework, permission, damage, litter, stuff]
+  housework, machinery, clothing, jewellery, jewelry, permission, damage, litter, stuff]
