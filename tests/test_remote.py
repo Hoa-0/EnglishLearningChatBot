@@ -191,3 +191,19 @@ def test_timeout_raises_runtime(monkeypatch):
 def test_chat_strips_think(monkeypatch):
     _fake_urlopen(monkeypatch, json.dumps({"reply": "<think>x\ny</think>\nĐáp"}).encode())
     assert _chat()(MSGS) == "Đáp"
+
+
+def test_errors_never_contain_server_host(monkeypatch):
+    """Thông báo lỗi được chép nguyên cho người học (đóng vai, nộp bài): không được lộ địa chỉ máy phục vụ."""
+    import urllib.error
+    import urllib.request
+
+    from src.diagnosis.remote import HttpChat
+    c = HttpChat("https://secret-host.trycloudflare.com", timeout=1)
+
+    def down(*a, **k):
+        raise urllib.error.URLError("timed out")
+    monkeypatch.setattr(urllib.request, "urlopen", down)
+    with pytest.raises(RuntimeError) as e:
+        c([{"role": "user", "content": "hi"}])
+    assert "secret-host" not in str(e.value) and "https://" not in str(e.value) and "/chat" in str(e.value)
