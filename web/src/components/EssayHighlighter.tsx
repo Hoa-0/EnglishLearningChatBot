@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { ApiError, api, post } from "../api/client";
 import type { Correction, Corrections, Decision, EssayResult } from "../api/types";
-import { CorrectionCard } from "./CorrectionCard";
+import { CorrectionCard, type Explanation } from "./CorrectionCard";
 import { CorrectedText } from "./CorrectedText";
 
 type Seg = { kind: "text"; text: string } | { kind: "edit"; edit: Correction };
@@ -47,9 +47,12 @@ export function EssayHighlighter({ essay, onAsk }: { essay: EssayResult; onAsk: 
   const [text, setText] = useState(essay.text);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [explained, setExplained] = useState<Record<number, Explanation>>({});
+  const [explaining, setExplaining] = useState<number | null>(null);
+  const [explainErr, setExplainErr] = useState<{ index: number; msg: string } | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { setCorr(essay.corrections!); setOpen(null); }, [essay]);
+  useEffect(() => { setCorr(essay.corrections!); setOpen(null); setExplained({}); }, [essay]);
   useEffect(() => {
     api<{ text: string }>(`/essays/${essay.id}/corrected?mode=accepted`).then((d) => setText(d.text)).catch(() => {});
   }, [essay.id]);
@@ -93,6 +96,14 @@ export function EssayHighlighter({ essay, onAsk }: { essay: EssayResult; onAsk: 
     const box = boxRef.current!.getBoundingClientRect(), r = el.getBoundingClientRect();
     setOpen({ index, top: r.bottom - box.top + 8, left: Math.min(Math.max(0, r.left - box.left - 20), box.width - 320) });
   };
+  const explain = async (index: number) => {
+    setExplaining(index); setExplainErr(null);
+    try {
+      const r = await post<Explanation>(`/essays/${essay.id}/explain`, { index });
+      setExplained((m) => ({ ...m, [index]: r }));
+    } catch (e) { setExplainErr({ index, msg: (e as Error).message }); }
+    finally { setExplaining(null); }
+  };
   const errorsLeft = corr.edits.filter((e) => e.severity === "error" && !e.decision);
 
   return (
@@ -122,6 +133,9 @@ export function EssayHighlighter({ essay, onAsk }: { essay: EssayResult; onAsk: 
         {current && open && (
           <div className="corr-pop" style={{ top: open.top, left: open.left }}>
             <CorrectionCard edit={current} busy={busy} onClose={() => setOpen(null)}
+              explanation={explained[current.index] ?? null} explaining={explaining === current.index}
+              explainError={explainErr?.index === current.index ? explainErr.msg : null}
+              onExplain={() => void explain(current.index)}
               onDecide={(d) => void send([{ index: current.index, decision: d }], "single")}
               onAsk={() => onAsk({ label: current.orig && current.correction
                 ? `Vì sao “${current.orig}” nên sửa thành “${current.correction}”?`

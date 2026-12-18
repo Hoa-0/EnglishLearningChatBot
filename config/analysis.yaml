@@ -1,0 +1,36 @@
+# Câu chữ cho trang phân tích bài viết. Mỗi tiêu chí có 3 câu mô tả theo nấc điểm của ui.score_bands
+# (Cần luyện < 3.0 <= Khá < 3.75 <= Tốt). Viết theo hướng mô tả bài viết, không chấm người viết.
+
+levels:
+  cohesion:
+    - "Các ý còn rời rạc: câu nối với nhau chưa rõ, người đọc phải tự đoán quan hệ giữa các ý."
+    - "Các ý được nối với nhau khá rõ, đôi chỗ từ nối chưa đúng quan hệ hoặc đoạn văn còn lan man."
+    - "Ý được sắp xếp mạch lạc, từ nối và đoạn văn dẫn người đọc theo lập luận một cách tự nhiên."
+  syntax:
+    - "Nhiều câu thiếu thành phần, dính nhau hoặc sai trật tự từ; câu chủ yếu đơn giản."
+    - "Câu phần lớn đúng cấu trúc và có thử câu phức, đôi chỗ còn câu dính hoặc mệnh đề chưa chuẩn."
+    - "Câu đa dạng, dùng câu phức chắc tay; hầu như không có lỗi cấu trúc câu."
+  vocabulary:
+    - "Vốn từ hạn chế, lặp từ nhiều; nhiều từ dùng sai nghĩa hoặc sai dạng."
+    - "Vốn từ đủ để diễn đạt ý, có một số từ chưa đúng nghĩa hoặc sai dạng từ."
+    - "Từ ngữ phong phú và chính xác, chọn từ hợp ngữ cảnh."
+  phraseology:
+    - "Nhiều cụm từ dịch từng chữ, giới từ và kết hợp từ thường sai."
+    - "Phần lớn cụm từ tự nhiên, đôi chỗ sai giới từ hoặc kết hợp từ chưa quen."
+    - "Dùng cụm từ, thành ngữ và kết hợp từ tự nhiên như người bản ngữ."
+  grammar:
+    - "Lỗi ngữ pháp nhiều (thì, chia động từ, mạo từ), có chỗ làm người đọc hiểu sai."
+    - "Ngữ pháp nhìn chung đúng, còn lỗi lặp lại ở một vài điểm nhưng không cản trở việc hiểu."
+    - "Ngữ pháp chính xác, lỗi hiếm và nhỏ."
+  conventions:
+    - "Nhiều lỗi chính tả, dấu câu, viết hoa khiến bài khó đọc."
+    - "Chính tả và dấu câu phần lớn đúng, còn vài lỗi nhỏ."
+    - "Chính tả, dấu câu và viết hoa gần như không có lỗi."
+
+# Chú giải các số thống kê (hiện khi di chuột hoặc bấm vào dấu hỏi).
+stats_help:
+  words: "Số từ trong bài."
+  sentences: "Số câu, tách theo dấu chấm câu."
+  avg_sentence_len: "Số từ trung bình mỗi câu. Bài luận B1–B2 thường khoảng 15–20 từ một câu."
+  mattr: "Độ đa dạng từ vựng (MATTR): tỉ lệ từ khác nhau, tính trung bình trên từng đoạn 50 từ liên tiếp. Càng gần 1 càng ít lặp từ; bài luận thường khoảng 0,7–0,8."
+  per_100_words: "Số lỗi trên 100 từ, chỉ tính lỗi mô hình khá chắc chắn."

@@ -1,4 +1,4 @@
-"""Xóa mọi dữ liệu của một số hồ sơ (bài viết, chẩn đoán, lần làm, mastery, lộ trình, chat, hồ sơ). Không đụng kho bài.
+"""Xóa mọi dữ liệu của một số hồ sơ (bài viết, chẩn đoán, lần làm, mastery, lộ trình, luyện thêm, chat, hồ sơ). Không đụng kho bài.
 
     python scripts/purge_users.py --db data/app.db --users Thành Trung          # chỉ in số dòng sẽ xóa
     python scripts/purge_users.py --db data/app.db --users Thành Trung --yes    # xóa (một giao dịch)
@@ -13,10 +13,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.db import connect, create_schema  # noqa: E402
 
-# thứ tự xóa theo khóa ngoại: chat -> essay/exercise; attempt -> path; essay.path_id -> path
+# thứ tự xóa theo khóa ngoại: chat -> essay/exercise; attempt -> path, drill; essay.path_id -> path
 _SQL = {
     "chat": "FROM chat WHERE user_id IN ({q})",
     "attempt": "FROM attempt WHERE user_id IN ({q})",
+    "drill": "FROM drill WHERE user_id IN ({q})",
     "edit_decision": "FROM edit_decision WHERE essay_id IN (SELECT id FROM essay WHERE user_id IN ({q}))",
     "essay_diag": "FROM essay_diag WHERE essay_id IN (SELECT id FROM essay WHERE user_id IN ({q}))",
     "essay": "FROM essay WHERE user_id IN ({q})",

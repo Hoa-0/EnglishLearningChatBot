@@ -10,7 +10,7 @@ Chỉ sinh văn bản: không ghi DB, không đổi mastery hay lộ trình. G�
 import re
 
 from src.chat import templates
-from src.chat.context import context_text, essay_text, normalize
+from src.chat.context import context_text, essay_edit_text, essay_text, normalize
 from src.config import load_settings
 
 SYSTEM = ("Bạn là trợ lý giúp người Việt học viết tiếng Anh. Trả lời bằng tiếng Việt, ngắn gọn (tối đa khoảng "
@@ -20,6 +20,8 @@ ASK_EXPLAIN = ("Giải thích ngắn gọn vì sao đáp án đúng là như tr�
                "Nêu quy tắc liên quan trong 1–2 câu.")
 ASK_HINT = ("Đưa ra MỘT gợi ý ngắn (1–2 câu) giúp người học tự tìm ra đáp án. Tuyệt đối không nêu đáp án, không "
             "viết lại câu đúng, không cho biết phương án nào đúng, không nêu từ cần điền.")
+ASK_EXPLAIN_ESSAY = ("Giải thích ngắn gọn (2–4 câu) vì sao chỗ này trong câu của người học cần sửa như trên, dựa vào "
+                     "quy tắc đã cho. Không nêu thêm lỗi khác.")
 LLM_LABEL = "**Trợ lý giải thích thêm** _(do mô hình sinh, có thể chưa chính xác)_:"
 
 
@@ -68,6 +70,18 @@ class ChatBot:
         bên dưới với nhãn riêng — đánh giá cho thấy Qwen giải thích sai khoảng 1/3 trường hợp."""
         base = templates.explain(ctx)
         out = self._llm(context_text(ctx), ASK_EXPLAIN)
+        return (f"{base}\n\n{LLM_LABEL}\n\n{out}", "llm") if out else (base, "template")
+
+    def explain_essay(self, ctx: dict) -> tuple[str, str]:
+        """Giải thích một lỗi trên bài viết: câu mẫu trước, lời Qwen sau (có nhãn). Qwen nhận thêm một ví dụ giải
+        thích mẫu của cùng KC (few-shot) để giữ đúng giọng và độ dài."""
+        base = templates.explain_essay(ctx)
+        context = essay_edit_text(ctx)
+        ex = ctx.get("example")
+        if ex:
+            context = (f"Ví dụ giải thích mẫu cho kỹ năng này:\nCâu sai: {ex['wrong']}\nCâu đúng: {ex['right']}\n"
+                       f"Giải thích: {ex['explanation']}\n\n{context}")
+        out = self._llm(context, ASK_EXPLAIN_ESSAY)
         return (f"{base}\n\n{LLM_LABEL}\n\n{out}", "llm") if out else (base, "template")
 
     def hint(self, ctx: dict) -> tuple[str, str]:

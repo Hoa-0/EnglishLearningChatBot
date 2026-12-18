@@ -55,7 +55,8 @@ def load_exercise(con: sqlite3.Connection, exercise_id: int) -> dict:
 
 def submit_attempt(con: sqlite3.Connection, user_id: str, exercise_id: int, answer,
                    agent: str | None = None, path_id: str | None = None, step: int | None = None,
-                   params: dict | None = None, hinted: bool = False, hint_weight: float | None = None) -> dict:
+                   params: dict | None = None, hinted: bool = False, hint_weight: float | None = None,
+                   drill_id: str | None = None) -> dict:
     """Chấm, cập nhật mastery của KC bài tập, ghi attempt và mastery trong CÙNG một giao dịch.
     hinted (MR6): người học đã xin gợi ý trước khi trả lời -> cập nhật giảm trọng số
     p <- p + w·(p_BKT − p), w = hint_weight (mặc định chat.hint_weight trong settings.yaml)."""
@@ -75,9 +76,9 @@ def submit_attempt(con: sqlite3.Connection, user_id: str, exercise_id: int, answ
     with con:
         con.execute(
             "INSERT INTO attempt(user_id, exercise_id, path_id, step, agent, answer, correct, "
-            "mastery_before, mastery_after, hinted) VALUES (?,?,?,?,?,?,?,?,?,?)",
+            "mastery_before, mastery_after, hinted, drill_id) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
             (user_id, exercise_id, path_id, step, agent, json.dumps(answer, ensure_ascii=False),
-             int(correct), before, after, int(hinted)))
+             int(correct), before, after, int(hinted), drill_id))
         con.execute("UPDATE mastery SET p = ?, updated_at = datetime('now') WHERE user_id = ? AND kc = ?",
                     (after, user_id, ex["kc"]))
     return {"exercise_id": exercise_id, "kc": ex["kc"], "correct": correct, "before": before, "after": after,

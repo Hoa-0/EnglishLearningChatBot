@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import type { SkillCard as Skill } from "../api/types";
 import { SkillMeter } from "./SkillMeter";
 import { Pill } from "./Pill";
+import { PracticeButton } from "./PracticeButton";
 
-// Thẻ kỹ năng: tên dễ hiểu, mô tả, ví dụ sai → đúng, nấc nắm vững.
-export function SkillCard({ skill, errors, children }: { skill: Skill; errors?: number; children?: ReactNode }) {
+// Thẻ kỹ năng: tên dễ hiểu, mô tả, ví dụ sai → đúng, nấc nắm vững; practice: nút luyện thêm 5 bài.
+export function SkillCard({ skill, errors, children, practice }: { skill: Skill; errors?: number; children?: ReactNode; practice?: boolean }) {
   return (
     <div className="skill-card">
       <div className="spread">
@@ -18,6 +19,7 @@ export function SkillCard({ skill, errors, children }: { skill: Skill; errors?: 
       </div>
       <SkillMeter level={skill.level} label={skill.level_label} />
       {children}
+      {practice && <div><PracticeButton kc={skill.code} /></div>}
     </div>
   );
 }

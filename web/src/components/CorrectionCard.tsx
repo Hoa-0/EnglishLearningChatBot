@@ -1,12 +1,22 @@
 import { useEffect, useRef } from "react";
 import type { Correction, Decision } from "../api/types";
 import { useTechMode } from "../state/techMode";
+import { AssistantText } from "./ChatDrawer";
+import { PracticeButton } from "./PracticeButton";
 
 const OP: Record<string, string> = { R: "thay", M: "thiếu", U: "thừa" };
 
-// Thẻ của một chỉnh sửa: gốc → đề xuất, kỹ năng, lỗi hay gợi ý, chấp nhận / bỏ qua, hỏi trợ lý.
-export function CorrectionCard({ edit, onDecide, onAsk, onClose, busy }:
-  { edit: Correction; onDecide: (d: Decision) => void; onAsk: () => void; onClose: () => void; busy: boolean }) {
+// Câu mẫu mở đầu bằng chỗ sửa và nguyên nhân — trong thẻ đã hiện ở trên nên bỏ đi.
+const trimRepeat = (text: string) =>
+  text.split(/\n\s*\n/).filter((p) => !/^(Chỗ sửa|Nguyên nhân thường gặp)\s*:/.test(p.trim())).join("\n\n");
+
+export type Explanation = { text: string; source: "llm" | "template" | null };
+
+// Thẻ của một chỉnh sửa: gốc → đề xuất, kỹ năng, nguyên nhân thường gặp, lỗi hay gợi ý, chấp nhận / bỏ qua,
+// giải thích (hiện ngay trong thẻ), luyện thêm kỹ năng này, hỏi thêm trợ lý.
+export function CorrectionCard({ edit, onDecide, onAsk, onClose, busy, explanation, explaining, explainError, onExplain }:
+  { edit: Correction; onDecide: (d: Decision) => void; onAsk: () => void; onClose: () => void; busy: boolean;
+    explanation: Explanation | null; explaining: boolean; explainError: string | null; onExplain: () => void }) {
   const [tech] = useTechMode();
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { ref.current?.querySelector<HTMLButtonElement>(".corr-actions button")?.focus(); }, [edit.index]);
@@ -24,6 +34,7 @@ export function CorrectionCard({ edit, onDecide, onAsk, onClose, busy }:
           : <><del className="bad">{edit.orig}</del> <span aria-hidden>→</span> <ins className="good">{edit.correction}</ins></>}
       </div>
       <div className="corr-skill"><span className={`dot-g g-${edit.group}`} aria-hidden />{edit.label}</div>
+      {edit.cause && <p className="corr-cause"><b>Nguyên nhân thường gặp:</b> {edit.cause}</p>}
       <p className="muted xs">{edit.severity === "suggestion"
         ? "Đề xuất của mô hình, mô hình không chắc lắm ở loại lỗi này — hãy tự cân nhắc."
         : "Đề xuất của mô hình sửa lỗi, có thể chưa chính xác."}</p>
@@ -32,7 +43,19 @@ export function CorrectionCard({ edit, onDecide, onAsk, onClose, busy }:
           aria-pressed={edit.decision === "accept"}>✓ Chấp nhận</button>
         <button className={`btn sm ghost ${edit.decision === "ignore" ? "on" : ""}`} disabled={busy} onClick={() => toggle("ignore")}
           aria-pressed={edit.decision === "ignore"}>Bỏ qua</button>
-        <button className="btn quiet sm" onClick={onAsk}>Hỏi trợ lý</button>
+      </div>
+      {explanation ? (
+        <div className="corr-explain explain" aria-live="polite"><AssistantText text={trimRepeat(explanation.text)} /></div>
+      ) : (
+        <div className="row corr-more">
+          <button className="btn sm ghost" disabled={explaining} onClick={onExplain}>{explaining ? "Đang giải thích…" : "Giải thích"}</button>
+          {edit.practice_available && edit.kc && <PracticeButton kc={edit.kc} />}
+        </div>
+      )}
+      {explainError && <p className="error-inline" role="alert">{explainError}</p>}
+      <div className="row corr-more">
+        {explanation && edit.practice_available && edit.kc && <PracticeButton kc={edit.kc} />}
+        <button className="btn quiet sm" onClick={onAsk}>Hỏi thêm trợ lý</button>
       </div>
       {tech && (
         <dl className="kv corr-tech">

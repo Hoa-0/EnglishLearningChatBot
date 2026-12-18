@@ -36,6 +36,16 @@ def _seen(con: sqlite3.Connection, user_id: str) -> dict[int, int]:
         "SELECT exercise_id, MAX(id) FROM attempt WHERE user_id = ? GROUP BY exercise_id", (user_id,))}
 
 
+def _reserved(con: sqlite3.Connection, user_id: str) -> dict[int, int]:
+    """Bài đang chờ trả lời ở chặng và ở lượt luyện thêm: không được chọn lại ở nơi kia (lộ đáp án). Giá trị rất lớn
+    để D-Agent coi như vừa làm (khi đã làm hết thì bài này xếp sau cùng)."""
+    rows = list(con.execute("SELECT pending_exercise_id FROM path WHERE user_id = ? AND status = 'active'", (user_id,)))
+    if con.execute("SELECT 1 FROM sqlite_master WHERE name = 'drill'").fetchone():
+        rows += list(con.execute("SELECT pending_exercise_id FROM drill WHERE user_id = ? AND status = 'active'",
+                                 (user_id,)))
+    return {r[0]: 10 ** 12 for r in rows if r[0] is not None}
+
+
 def _dump_state(st: PathState, goal_criteria: list[str], ui: dict | None = None) -> str:
     return json.dumps({"goals": st.goals, "goal_criteria": goal_criteria, "current": st.current,
                        "gains": dict(st.gains), "detour": st.detour, "s_used": sorted(st.s_used), **(ui or {})})
@@ -162,7 +172,7 @@ class PathSession:
     def _advance(self) -> None:
         """Chọn bài kế tiếp (hoặc kết thúc) rồi lưu trạng thái."""
         p = self.cfg["planner"]
-        self.state.seen = _seen(self.con, self.user_id)
+        self.state.seen = {**_seen(self.con, self.user_id), **_reserved(self.con, self.user_id)}
         rng = random.Random(f"{self.seed}:{self.path_id}:{self.step + 1}")
         mastery = get_mastery(self.con, self.user_id)
         if p.get("policy", "knowlp") == "knowlp_g":    # cải tiến (khối improve): không dừng ở θ, chạy đủ k bài

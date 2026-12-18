@@ -253,3 +253,10 @@ ui:
   essay_max_words: 250        # gợi ý độ dài (thanh đếm từ chuyển cam khi vượt)
   essay_hard_max_words: 1000  # dài hơn thì từ chối
   error_margin: 0.47          # sai số DeBERTa trung bình mỗi tiêu chí (scoring.eval), hiện ở chế độ kỹ thuật
+
+# Trang phân tích bài viết (2026-12-18). Câu chữ mô tả ở config/analysis.yaml.
+analysis:
+  cefr_interval_mass: 0.8     # khoảng CEFR hiển thị: đoạn nấc liên tục ngắn nhất có tổng xác suất >= 0.8
+  cefr_min_words_train: 100   # chỉ huấn luyện mô hình CEFR trên bài W&I 2024 >= 100 từ
+  drill_length: 5             # số bài một lượt luyện thêm
+  mattr_window: 50            # cửa sổ MATTR (độ đa dạng từ vựng)
