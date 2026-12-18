@@ -1,0 +1,12 @@
+{
+  "error_ref": {
+    "n": 10,
+    "auto_ok": 10
+  },
+  "knowledge": {
+    "n": 10,
+    "auto_ok": 10
+  },
+  "llm": true,
+  "db": "bản sao tạm của data/app.db"
+}

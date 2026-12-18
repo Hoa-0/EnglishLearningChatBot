@@ -11,7 +11,7 @@
 #   setting: bối cảnh cho prompt (tiếng Anh)
 #   learner_goal_vi: việc người học cần làm xong trong phiên (hiện cho người học)
 #   opening: câu mở đầu của chatbot (cố định, không do mô hình sinh)
-#   goals: 2–4 việc nhỏ của mục tiêu (P6 phần 4, soạn tay 2026-12-20, cần kiểm tay): id, vi (hiện cho người học),
+#   goals: 2–4 việc nhỏ của mục tiêu (P6 phần 4, soạn tay 2026-12-20, đã kiểm tay 2026-12-20): id, vi (hiện cho người học),
 #          en (mô tả cho Qwen chấm cuối phiên), phrases (2–3 cụm từ gợi ý; … là chỗ người học tự điền)
 #   vocab: từ gợi ý cho người học; từ có trong NGSL hiện kèm nghĩa (nếu đã kiểm), từ ngoài NGSL (hobby, receipt,
 #          reservation, fever, refund, colour, disappointed, apologise) chỉ hiện từ
@@ -78,8 +78,8 @@ situations:
         en: "Introduce themselves (name, where they are from, or what they study)."
         phrases: ["I'm … and I'm from …", "I study … here.", "Nice to meet you."]
       - id: hobbies
-        vi: Hỏi và kể về sở thích
-        en: "Talk about their own hobby or interest, or ask Alex about his."
+        vi: Kể hoặc hỏi về sở thích
+        en: "Talk about their own hobby or interest, or ask Alex about Alex's hobbies."
         phrases: ["In my free time I like …", "What do you do at the weekend?", "Do you like …?"]
       - id: invite
         vi: Rủ đi chơi
@@ -101,7 +101,7 @@ situations:
         en: "Ask about a size or a colour of an item."
         phrases: ["Do you have this in size M?", "Have you got it in blue?", "What colours does it come in?"]
       - id: buy_gift
-        vi: Mua một món quà
+        vi: Chọn mua một món (ví dụ làm quà)
         en: "Say they want to buy an item, for example as a gift, or decide to take it."
         phrases: ["I'm looking for a gift for …", "I'll take it.", "I'd like to buy this shirt."]
       - id: exchange
@@ -158,7 +158,7 @@ situations:
   - id: weekend_plan
     cefr: B1
     title_vi: Lên kế hoạch cuối tuần
-    bot_role: a close friend of the learner
+    bot_role: a close friend of the learner who suggests weekend activities (at least one idea the learner might not like)
     role_vi: người bạn thân
     setting: Text chat between two friends on Thursday evening.
     learner_goal_vi: Đề xuất hoạt động, từ chối lịch sự một gợi ý, thống nhất giờ và địa điểm.
@@ -243,7 +243,7 @@ situations:
         en: "State their opinion on banning single-use plastic."
         phrases: ["In my opinion, …", "I'm in favour of / against …", "I strongly believe that …"]
       - id: reason
-        vi: Đưa lý do và ví dụ
+        vi: Đưa lý do hoặc ví dụ
         en: "Give a reason or an example to support their view."
         phrases: ["The main reason is that …", "For example, …", "This is because …"]
       - id: respond
