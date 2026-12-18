@@ -1,0 +1,294 @@
+# Thẻ ngữ pháp cho 14 KC: phần BỔ SUNG cho config/kc.yaml (tên, quy tắc, nguyên nhân, ví dụ lấy từ kc.yaml).
+#
+# Cách kiểm tay:
+#   1. python scripts/build_kb.py --preview   -> .local/grammar_cards_preview.md (thẻ ghép đủ, đúng như sẽ hiện)
+#   2. Sửa nội dung ở đây (hoặc trong kc.yaml) nếu cần, rồi đặt `reviewed: true` cho thẻ đã kiểm.
+#   3. python scripts/build_kb.py              -> nạp lại DB; thẻ chưa kiểm KHÔNG hiện trên trang và tìm kiếm.
+#
+# points: 3–5 ý quy tắc ngắn. pairs: cặp ví dụ thêm (sai/đúng/giải thích), câu tự viết, không lấy từ W&I/FCE.
+# keywords_vi / keywords_en: cách người học hay hỏi, dùng cho tìm kiếm. see_also: KC liên quan (cộng thêm cạnh
+# tương đồng trong edges.yaml). sources: nguồn tham khảo.
+
+K1:
+  points:
+    - "Nhiều từ có chữ cái đôi: necessary (1 c, 2 s), accommodation (2 c, 2 m), different, beginning."
+    - "Quy tắc i trước e, trừ sau c: believe, friend nhưng receive, ceiling."
+    - "Cặp gần giống khác nghĩa: advice (danh từ) / advise (động từ), lose (mất) / loose (lỏng), than / then."
+    - "Thêm -ing, -ed: bỏ e câm (make → making), gấp đôi phụ âm cuối sau một nguyên âm ngắn được nhấn (stop → stopped)."
+  pairs:
+    - wrong: "I will loose my keys if I am not careful."
+      right: "I will lose my keys if I am not careful."
+      explanation: "lose là động từ (đánh mất); loose là tính từ (lỏng)."
+    - wrong: "She is beggining a new job."
+      right: "She is beginning a new job."
+      explanation: "begin nhấn âm cuối nên gấp đôi n khi thêm -ing; chữ g không gấp đôi."
+  keywords_vi: ["chính tả", "viết sai chữ", "đánh vần", "sai chính tả", "chữ cái đôi", "viết đúng từ", "chinh ta", "nhầm advice advise"]
+  keywords_en: ["spelling", "misspelling", "double letters"]
+  see_also: []
+  sources:
+    - "Bissonnette, ESL Grammar The Way You Like It, 2.10 Often Misspelled Vocabulary (CC BY-NC 4.0)"
+    - "CEFR Companion Volume: Orthographic control"
+  reviewed: false
+
+K2:
+  points:
+    - "Viết hoa chữ đầu câu, tên riêng (Hanoi, Monday, Vietnamese) và đại từ I."
+    - "Dạng rút gọn luôn có dấu nháy: don't, can't, it's (= it is); its (của nó) không có dấu nháy."
+    - "Mệnh đề phụ đứng đầu câu thì có dấu phẩy sau nó: When I got home, I cooked dinner."
+    - "Không nối hai câu hoàn chỉnh chỉ bằng dấu phẩy; dùng dấu chấm hoặc thêm and, but, so."
+  pairs:
+    - wrong: "The company changed it's name last year."
+      right: "The company changed its name last year."
+      explanation: "its là tính từ sở hữu (của nó); it's là dạng rút gọn của it is."
+    - wrong: "If it rains we will stay at home."
+      right: "If it rains, we will stay at home."
+      explanation: "Mệnh đề điều kiện đứng đầu câu cần dấu phẩy trước mệnh đề chính."
+  keywords_vi: ["dấu câu", "dấu phẩy", "viết hoa", "dấu nháy", "chữ hoa", "dau phay", "viet hoa", "khi nào viết hoa", "its hay it's"]
+  keywords_en: ["punctuation", "capitalization", "comma", "apostrophe", "contraction"]
+  see_also: [K9]
+  sources:
+    - "Bissonnette, ESL Grammar The Way You Like It, 1.11 Capitalization Rules; 2.13, 3.11, 4.11 Punctuation Rules (CC BY-NC 4.0)"
+  reviewed: false
+
+K3:
+  points:
+    - "Quá khứ đơn (went, visited) cho việc đã xong ở một thời điểm xác định: yesterday, last year, in 2020, ago."
+    - "Hiện tại hoàn thành (have visited) cho việc còn liên quan tới hiện tại hoặc không nói thời điểm: since, for, already, yet, ever."
+    - "Hiện tại đơn cho thói quen và sự thật (She works in a bank); hiện tại tiếp diễn cho việc đang diễn ra lúc nói."
+    - "Trong một đoạn, giữ nhất quán thì; chỉ đổi thì khi thời điểm thật sự đổi."
+  pairs:
+    - wrong: "I live in Da Nang since 2018."
+      right: "I have lived in Da Nang since 2018."
+      explanation: "since nối một mốc quá khứ với hiện tại, nên dùng hiện tại hoàn thành."
+    - wrong: "Every morning she is drinking coffee before work."
+      right: "Every morning she drinks coffee before work."
+      explanation: "Every morning chỉ thói quen, nên dùng hiện tại đơn."
+  keywords_vi: ["thì", "chia thì", "quá khứ đơn", "hiện tại hoàn thành", "hiện tại đơn", "thi qua khu", "since for", "dùng thì nào", "động từ quá khứ"]
+  keywords_en: ["tense", "past simple", "present perfect", "present simple", "verb tense"]
+  see_also: []
+  sources:
+    - "Bissonnette, ESL Grammar The Way You Like It, 1.07 Simple Present, 1.09 Simple Past, 3.04 Simple versus Perfect Tenses (CC BY-NC 4.0)"
+    - "CEFR-J Grammar Profile"
+  reviewed: false
+
+K4:
+  points:
+    - "Chủ ngữ ngôi thứ ba số ít (he, she, it, my friend) ở hiện tại đơn: động từ thêm -s/-es (goes, watches); have → has."
+    - "Chủ ngữ số nhiều hoặc I, you, we, they: động từ giữ nguyên (they go)."
+    - "Chủ ngữ dài: tìm danh từ chính. The price of these phones is… (danh từ chính là price, số ít)."
+    - "There is + danh từ số ít/không đếm được; there are + danh từ số nhiều."
+    - "Câu phủ định và câu hỏi: does/doesn't mang -s, động từ chính giữ nguyên (She doesn't like…)."
+  pairs:
+    - wrong: "My brother don't like coffee."
+      right: "My brother doesn't like coffee."
+      explanation: "My brother là ngôi thứ ba số ít nên trợ động từ là doesn't."
+    - wrong: "There is many people in the park."
+      right: "There are many people in the park."
+      explanation: "people là danh từ số nhiều nên dùng there are."
+  keywords_vi: ["chia động từ", "thêm s", "quên s", "hòa hợp chủ ngữ", "động từ số ít", "chủ ngữ số nhiều", "chia dong tu", "he she it thêm s", "there is there are"]
+  keywords_en: ["subject-verb agreement", "third person s", "verb agreement"]
+  see_also: []
+  sources:
+    - "Bissonnette, ESL Grammar The Way You Like It, 1.07 Simple Present Tense, 2.03 Special Present Tense Grammar Rules (CC BY-NC 4.0)"
+    - "CEFR-J Grammar Profile"
+  reviewed: false
+
+K5:
+  points:
+    - "Danh từ đếm được số ít không đứng một mình: cần a/an, the, my, this… (a book, the book, my book)."
+    - "a trước âm phụ âm, an trước âm nguyên âm, theo cách đọc chứ không theo chữ: an hour, a university."
+    - "the khi người đọc biết đang nói tới cái nào: đã nhắc trước đó, chỉ có một (the sun), so sánh nhất (the best)."
+    - "Nói chung chung với danh từ số nhiều hoặc không đếm được thì không dùng the: Dogs are friendly. Water is important."
+  pairs:
+    - wrong: "She is engineer at a big company."
+      right: "She is an engineer at a big company."
+      explanation: "engineer là danh từ đếm được số ít, bắt đầu bằng âm nguyên âm nên cần an."
+    - wrong: "The money is not everything in life."
+      right: "Money is not everything in life."
+      explanation: "Nói về tiền nói chung (không đếm được, chung chung) nên không dùng the."
+  keywords_vi: ["mạo từ", "a an the", "khi nào dùng the", "dùng a hay an", "thiếu a", "mao tu", "quên the", "danh từ cần a"]
+  keywords_en: ["article", "articles", "determiner", "definite article", "indefinite article"]
+  see_also: []
+  sources:
+    - "CEFR-J Grammar Profile"
+    - "CEFR Companion Volume: Grammatical accuracy"
+  reviewed: false
+
+K6:
+  points:
+    - "Mỗi chỗ trong câu cần đúng loại từ: danh từ sau a/the/tính từ, tính từ trước danh từ hoặc sau be, trạng từ bổ nghĩa cho động từ."
+    - "Đuôi thường gặp: danh từ -tion, -ment, -ness, -ity; tính từ -ful, -ous, -al, -ive; trạng từ -ly."
+    - "good là tính từ, well là trạng từ: She is a good singer / She sings well."
+    - "Tính từ -ed tả cảm xúc của người (I am bored), -ing tả thứ gây ra cảm xúc (The film is boring)."
+  pairs:
+    - wrong: "I was very interesting in the lesson."
+      right: "I was very interested in the lesson."
+      explanation: "Tả cảm xúc của người nói nên dùng tính từ đuôi -ed."
+    - wrong: "We need to find a solve for this problem."
+      right: "We need to find a solution for this problem."
+      explanation: "Sau a cần danh từ; solve là động từ, danh từ là solution."
+  keywords_vi: ["dạng từ", "loại từ", "từ loại", "danh từ tính từ trạng từ", "đuôi từ", "dang tu", "good hay well", "interested hay interesting"]
+  keywords_en: ["word form", "parts of speech", "suffix", "adjective adverb"]
+  see_also: []
+  sources:
+    - "Bissonnette, ESL Grammar The Way You Like It, 1.05 Parts of Speech, 4.04 Active and Passive Adjectives (CC BY-NC 4.0)"
+  reviewed: false
+
+K7:
+  points:
+    - "Nhiều từ dịch ra tiếng Việt giống nhau nhưng dùng khác nhau: say (nói điều gì) / tell (bảo ai), lend (cho mượn) / borrow (mượn)."
+    - "see (thấy) / watch (xem chăm chú, phim, trận đấu) / look at (nhìn vào)."
+    - "Học từ cùng câu ví dụ để biết từ đó đi với từ nào, không chỉ học nghĩa."
+    - "Khi phân vân, chọn từ đơn giản, phổ biến mà mình chắc cách dùng."
+  pairs:
+    - wrong: "He said me that he was tired."
+      right: "He told me that he was tired."
+      explanation: "tell cần người nghe đứng ngay sau (tell me); say không đi thẳng với người nghe."
+    - wrong: "I watched a strange man outside my window."
+      right: "I saw a strange man outside my window."
+      explanation: "Chỉ việc nhìn thấy, không chủ ý theo dõi, nên dùng see."
+  keywords_vi: ["chọn từ", "dùng từ", "từ gần nghĩa", "nhầm nghĩa", "say tell", "lend borrow", "chon tu", "dùng sai từ", "từ đồng nghĩa"]
+  keywords_en: ["word choice", "vocabulary", "confusing words", "synonyms"]
+  see_also: []
+  sources:
+    - "Bissonnette, ESL Grammar The Way You Like It, 5.02 Homonyms (CC BY-NC 4.0)"
+    - "CEFR Companion Volume: Vocabulary control"
+  reviewed: false
+
+K8:
+  points:
+    - "Giới từ chỉ thời gian: at + giờ (at 7 o'clock), on + ngày (on Monday), in + tháng, năm, buổi (in May, in the morning)."
+    - "Giới từ chỉ nơi chốn: at + điểm (at school), in + bên trong (in the room), on + bề mặt (on the table)."
+    - "Nhiều tính từ, động từ đi với giới từ cố định: interested in, good at, depend on, listen to, arrive at/in."
+    - "Kết hợp từ cố định: make a decision, do homework, take a photo, heavy rain; học cả cụm."
+  pairs:
+    - wrong: "We arrived to the airport at night."
+      right: "We arrived at the airport at night."
+      explanation: "arrive đi với at (một điểm) hoặc in (thành phố, nước), không đi với to."
+    - wrong: "I will do a decision tomorrow."
+      right: "I will make a decision tomorrow."
+      explanation: "decision đi với make: make a decision là kết hợp cố định."
+  keywords_vi: ["giới từ", "in on at", "từ đi kèm", "kết hợp từ", "dùng giới từ nào", "gioi tu", "interested in", "make hay do"]
+  keywords_en: ["preposition", "prepositions", "collocation", "dependent preposition"]
+  see_also: []
+  sources:
+    - "Bissonnette, ESL Grammar The Way You Like It, 4.01 Prepositions (CC BY-NC 4.0)"
+  reviewed: false
+
+K9:
+  points:
+    - "Mỗi câu cần chủ ngữ và động từ chính: Is very hot today → It is very hot today."
+    - "Mệnh đề bắt đầu bằng because, when, although… không đứng một mình; ghép với mệnh đề chính."
+    - "Hai câu hoàn chỉnh không nối bằng dấu phẩy; dùng dấu chấm, dấu chấm phẩy hoặc and, but, so."
+    - "Trật tự cơ bản: chủ ngữ + động từ + tân ngữ + nơi chốn + thời gian; câu hỏi đảo trợ động từ lên trước (Where do you live?)."
+  pairs:
+    - wrong: "I don't know where is the station."
+      right: "I don't know where the station is."
+      explanation: "Câu hỏi nằm trong câu khác (câu hỏi gián tiếp) giữ trật tự chủ ngữ + động từ, không đảo."
+    - wrong: "Is very important to sleep well."
+      right: "It is very important to sleep well."
+      explanation: "Câu tiếng Anh cần chủ ngữ; dùng it làm chủ ngữ giả."
+  keywords_vi: ["câu trọn vẹn", "câu thiếu chủ ngữ", "trật tự từ", "dấu phẩy nối câu", "câu cụt", "cau tron ven", "thiếu chủ ngữ", "đảo ngữ câu hỏi"]
+  keywords_en: ["sentence structure", "fragment", "run-on sentence", "comma splice", "word order"]
+  see_also: [K2]
+  sources:
+    - "Bissonnette, ESL Grammar The Way You Like It, 1.04 Parts of an English Sentence, 3.14 Conjunctions (CC BY-NC 4.0)"
+  reviewed: false
+
+K10:
+  points:
+    - "Mệnh đề quan hệ: who cho người, which cho vật, that cho cả hai; đặt ngay sau danh từ nó bổ nghĩa."
+    - "Sau một số động từ là to-V (want, decide, hope), sau một số là V-ing (enjoy, finish, avoid)."
+    - "Câu điều kiện loại 1: If + hiện tại đơn, will + V. Loại 2: If + quá khứ đơn, would + V."
+    - "Sau giới từ dùng V-ing: interested in learning, before going."
+  pairs:
+    - wrong: "I decided buying a new bike."
+      right: "I decided to buy a new bike."
+      explanation: "decide đi với to-V."
+    - wrong: "If I will have time, I will call you."
+      right: "If I have time, I will call you."
+      explanation: "Trong mệnh đề if của câu điều kiện loại 1 dùng hiện tại đơn, không dùng will."
+  keywords_vi: ["câu phức", "mệnh đề quan hệ", "who which that", "to V hay V-ing", "câu điều kiện", "cau phuc", "động từ nguyên mẫu", "if will"]
+  keywords_en: ["complex sentence", "relative clause", "gerund infinitive", "conditional"]
+  see_also: []
+  sources:
+    - "Bissonnette, ESL Grammar The Way You Like It, 3.08 Gerunds and Infinitives, 4.07 Relative Adjective Clauses, 4.08 Conditional Clauses (CC BY-NC 4.0)"
+    - "CEFR-J Grammar Profile"
+  reviewed: false
+
+K11:
+  points:
+    - "Chọn từ nối theo quan hệ giữa hai ý: thêm ý (moreover, in addition), đối lập (however, although), nguyên nhân (because), kết quả (therefore, so)."
+    - "however, therefore, moreover là trạng từ: đứng đầu câu mới, sau là dấu phẩy (It rained. However, we went out.)."
+    - "although, because, while là liên từ: nối hai mệnh đề trong cùng một câu."
+    - "Không dùng although và but cùng lúc; chọn một."
+  pairs:
+    - wrong: "Although he was tired, but he kept working."
+      right: "Although he was tired, he kept working."
+      explanation: "although đã nối hai mệnh đề nên không thêm but."
+    - wrong: "I was hungry, however I didn't eat."
+      right: "I was hungry. However, I didn't eat."
+      explanation: "however là trạng từ, không nối hai mệnh đề bằng dấu phẩy; tách câu và thêm dấu phẩy sau however."
+  keywords_vi: ["từ nối", "liên từ", "however although", "nối câu", "tu noi", "dùng moreover", "từ chuyển ý", "but although"]
+  keywords_en: ["connectives", "linking words", "transition words", "conjunctions", "cohesion"]
+  see_also: [K12]
+  sources:
+    - "Bissonnette, ESL Grammar The Way You Like It, 4.09 Transition Words by Group, 4.13 Transition Words Used as Conjunctive Adverbs (CC BY-NC 4.0)"
+  reviewed: false
+
+K12:
+  points:
+    - "Câu đầu (câu chủ đề) nêu ý chính của cả đoạn."
+    - "Các câu sau giải thích, đưa lý do hoặc ví dụ cho ý chính, theo một trình tự rõ (thời gian, mức quan trọng)."
+    - "Mỗi đoạn một ý chính; câu không liên quan thì bỏ hoặc chuyển sang đoạn khác."
+    - "Có thể kết đoạn bằng một câu tóm lại ý chính hoặc nêu kết luận."
+  pairs:
+    - wrong: "(Đoạn văn kể ba việc trong ngày, rồi câu cuối mới nói: 'That is why I love weekends.')"
+      right: "(Mở đầu: 'I love weekends for three reasons.' Ba câu sau nêu ba lý do theo thứ tự.)"
+      explanation: "Câu chủ đề đặt đầu đoạn giúp người đọc biết ngay đoạn văn nói về gì."
+  keywords_vi: ["bố cục đoạn", "câu chủ đề", "viết đoạn văn", "sắp xếp ý", "bo cuc doan", "đoạn văn mạch lạc", "mở đoạn"]
+  keywords_en: ["paragraph", "topic sentence", "paragraph structure", "organisation"]
+  see_also: [K11]
+  sources:
+    - "Bissonnette, ESL Grammar The Way You Like It, 1.12 Writing Passages, 2.07 Model Paragraphs (CC BY-NC 4.0)"
+  reviewed: false
+
+K13:
+  points:
+    - "Danh từ đếm được: số nhiều thêm -s/-es (books, boxes) hoặc dạng bất quy tắc (child → children, person → people)."
+    - "Danh từ không đếm được không có số nhiều: information, advice, furniture, homework, equipment."
+    - "many + danh từ số nhiều; much + không đếm được; a lot of đi với cả hai."
+    - "one of the + danh từ số nhiều: one of the best students."
+  pairs:
+    - wrong: "One of my friend lives in Hue."
+      right: "One of my friends lives in Hue."
+      explanation: "Sau one of là danh từ số nhiều; động từ chia theo one nên vẫn là lives."
+    - wrong: "We bought some new furnitures."
+      right: "We bought some new furniture."
+      explanation: "furniture là danh từ không đếm được, không thêm -s."
+  keywords_vi: ["số ít số nhiều", "thêm s danh từ", "danh từ đếm được", "không đếm được", "so nhieu", "many much", "information có s không"]
+  keywords_en: ["plural", "singular", "countable", "uncountable", "noun number"]
+  see_also: []
+  sources:
+    - "CEFR-J Grammar Profile"
+  reviewed: false
+
+K14:
+  points:
+    - "Cụm động từ = động từ + tiểu từ (up, out, off, on…); nghĩa thường khác động từ gốc: give up (bỏ cuộc), find out (tìm ra)."
+    - "Đổi tiểu từ là đổi nghĩa: look for (tìm), look after (chăm sóc), look up (tra cứu)."
+    - "Cụm tách được: tân ngữ là đại từ thì phải đặt giữa (turn it off, không nói turn off it)."
+    - "Một số động từ cần giới từ đi kèm mới có tân ngữ: listen to music, wait for the bus, fill in a form."
+  pairs:
+    - wrong: "I am looking forward to meet you."
+      right: "I am looking forward to meeting you."
+      explanation: "to trong look forward to là giới từ, nên động từ sau nó ở dạng V-ing."
+    - wrong: "The music is too loud. Please turn down it."
+      right: "The music is too loud. Please turn it down."
+      explanation: "Tân ngữ là đại từ (it) phải đứng giữa động từ và tiểu từ."
+  keywords_vi: ["cụm động từ", "phrasal verb", "động từ đi với giới từ", "look for look after", "cum dong tu", "turn off", "tiểu từ"]
+  keywords_en: ["phrasal verb", "phrasal verbs", "particle", "two-word verb"]
+  see_also: [K8]
+  sources:
+    - "Bissonnette, ESL Grammar The Way You Like It, 2.01 Two-word Verbs (CC BY-NC 4.0)"
+  reviewed: false

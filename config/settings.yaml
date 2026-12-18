@@ -260,3 +260,18 @@ analysis:
   cefr_min_words_train: 100   # chỉ huấn luyện mô hình CEFR trên bài W&I 2024 >= 100 từ
   drill_length: 5             # số bài một lượt luyện thêm
   mattr_window: 50            # cửa sổ MATTR (độ đa dạng từ vựng)
+
+# Kho tri thức và tra cứu (2026-12-18).
+kb:
+  raw_dir: data/raw/kb
+  processed_dir: data/processed/kb
+  bm25_k1: 1.2
+  bm25_b: 0.75
+  title_weight: 3             # token của tên + từ khóa lặp lại 3 lần khi tính BM25
+  search_k: 10                # số kết quả tối đa của ô tìm kiếm
+  eval_k: 3                   # recall@3 khi đánh giá truy xuất
+  vocab_page_size: 50
+  translate_batch: 20         # số từ mỗi lần gửi Qwen dịch nghĩa
+  review_sample: 100          # số nghĩa tiếng Việt lấy ngẫu nhiên để kiểm tay
+  review_seed: 42
+  max_query_chars: 200        # cắt truy vấn dài hơn

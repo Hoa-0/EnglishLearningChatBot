@@ -479,3 +479,29 @@ del.faded { color: var(--ink-3); text-decoration: line-through; }
 .drill-progress > span.on { background: var(--orange); }
 .drill-progress .muted { margin-left: 6px; }
 @media (max-width: 600px) { .sw, .stats-row { grid-template-columns: 1fr; } .err-top li { grid-template-columns: 1fr auto; } .err-top li .practice-btn { grid-column: 1 / -1; } }
+
+/* Kho tri thức: tìm kiếm, thẻ ngữ pháp, từ vựng */
+.kb-search { display: grid; gap: var(--s3); }
+.kb-results { display: grid; gap: var(--s4); background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s4); }
+.kb-group ul, .kb-words { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.kb-group h4 { margin-bottom: 4px; }
+.kb-group a { display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: 4px 10px; padding: 8px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; }
+.kb-group a:hover, .kb-group a:focus-visible { background: var(--teal-50); }
+.kb-snippet { grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kb-level { font-size: var(--t-xs); font-weight: 700; color: var(--ink-2); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; }
+.kb-card { display: grid; gap: 6px; border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s4); color: var(--ink); text-decoration: none; background: #fff; }
+.kb-card:hover, .kb-card:focus-visible { border-color: var(--teal); }
+.kb-points { margin: var(--s3) 0 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.kb-words li { display: grid; grid-template-columns: minmax(90px, max-content) minmax(60px, max-content) auto 1fr; align-items: baseline; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--line-2); }
+.kb-words li a { font-size: 16px; }
+.kb-meaning { min-width: 0; }
+.kb-machine { color: var(--ink-2); font-size: var(--t-xs); font-style: italic; }
+.kb-pager { justify-content: space-between; margin-top: var(--s4); }
+.kb-kv { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; }
+.kb-kv dt { color: var(--ink-2); font-weight: 600; } .kb-kv dd { margin: 0; }
+.corr-links { gap: 14px; }
+@media (max-width: 600px) {
+  .kb-words li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .kb-words li .kb-meaning { flex-basis: 100%; }
+  .kb-kv { grid-template-columns: 1fr; gap: 2px; } .kb-kv dd { margin-bottom: 8px; }
+}

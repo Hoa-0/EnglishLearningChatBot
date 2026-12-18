@@ -9,6 +9,7 @@ from src import journey
 from src.bank.textbook import split_sentences
 from src.bkt.store import get_mastery, load_diag
 from src.config import load_criteria
+from src.kb.store import lemma_of, reviewed_kcs
 from src.planner.goals import select_goals
 from src.ui_labels import score_label
 
@@ -56,10 +57,12 @@ def essay_result(con: sqlite3.Connection, row, settings: dict, serve_error: str 
     diag = load_diag(con, row["id"])
     corrections = corrections_view(con, row, diag, settings)
     if corrections:
-        kcs, practice = kcs_by_code(), practice_kcs(con)
+        kcs, practice, cards = kcs_by_code(), practice_kcs(con), reviewed_kcs(con)
         for e in corrections["edits"]:
             e["cause"] = kcs[e["kc"]].get("cause_vi") if e["kc"] else None
             e["practice_available"] = bool(e["kc"]) and e["kc"] in practice
+            e["grammar_card"] = bool(e["kc"]) and e["kc"] in cards
+            e["vocab_word"] = lemma_of(con, e["correction"]) if e["kc"] == "K7" else None
     analysis, tech_cefr = analysis_block(row["text"], scores, goal_crit, corrections, settings)
     diag = load_diag(con, row["id"])                     # có thể vừa được dựng lại chỉnh sửa (bài cũ)
     counts = (diag or {}).get("counts_display") or (diag or {}).get("counts", {})
