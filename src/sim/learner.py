@@ -7,6 +7,8 @@
 - Học (BKT chuẩn, sau mọi lần làm): h ← h + (1 − h)·learn·(prereq_learn_factor nếu có tiên quyết h < θ).
 - Điểm: s_c = 1 + 4·trung bình h của các KC thuộc c; điểm quan sát cộng nhiễu Gauss σ_c, kẹp [1, 5].
 θ ở đây là mastery.theta (0.75), độc lập với θ_pre của planner. Độ khó bài không ảnh hưởng (như roadmap).
+`sim.learner_bkt` (tùy chọn) = learn/slip riêng theo KC cho NGƯỜI HỌC GIẢ (ước lượng từ dữ liệu thật SLAM, khối
+`bkt_estimated`); planner vẫn dùng tham số đặt tay. KC không có trong đó dùng bkt.learn/bkt.slip; guess vẫn theo dạng bài.
 """
 import random
 from statistics import mean
@@ -16,6 +18,11 @@ from src.config import load_criteria, load_kcs
 from src.kc.graph import SkillGraph
 
 
+def learner_bkt_from(block: dict | None) -> dict[str, dict]:
+    """Khối bkt_estimated → {KC: {learn, slip}} cho người học giả."""
+    return {kc: {"learn": float(v["learn"]), "slip": float(v["slip"])} for kc, v in (block or {}).items()}
+
+
 class SimLearner:
     def __init__(self, scores: dict[str, float], rng: random.Random, graph: SkillGraph, cfg: dict,
                  sim_cfg: dict | None = None):
@@ -23,6 +30,7 @@ class SimLearner:
         self.sc = sim_cfg or cfg["sim"]
         self.theta = cfg["mastery"]["theta"]
         self.bkt = cfg["bkt"]
+        self.kc_bkt = self.sc.get("learner_bkt") or {}
         lo, hi = cfg["mastery"]["init_min"], cfg["mastery"]["init_max"]
         kcs = load_kcs()
         self.by_crit = {c: [k["code"] for k in kcs if k["criterion"] == c] for c in load_criteria()}
@@ -35,7 +43,8 @@ class SimLearner:
         return any(self.h[j] < self.theta for j in self.graph.similar(kc))
 
     def p_correct(self, kc: str, kind: str) -> float:
-        slip = self.bkt["slip"] + (self.confusion[kc] if self._similar_unmastered(kc) else 0.0)
+        base = self.kc_bkt.get(kc, {}).get("slip", self.bkt["slip"])
+        slip = base + (self.confusion[kc] if self._similar_unmastered(kc) else 0.0)
         h = self.h[kc]
         return h * (1 - slip) + (1 - h) * guess_for(kind, self.bkt)
 
@@ -45,7 +54,7 @@ class SimLearner:
     def practice(self, kc: str) -> None:
         factor = (self.sc["prereq_learn_factor"]
                   if any(self.h[p] < self.theta for p in self.graph.prereqs(kc)) else 1.0)
-        self.h[kc] += (1 - self.h[kc]) * self.bkt["learn"] * factor
+        self.h[kc] += (1 - self.h[kc]) * self.kc_bkt.get(kc, {}).get("learn", self.bkt["learn"]) * factor
         for j in self.graph.similar(kc):                  # luyện KC này là luyện so sánh cho KC tương đồng
             self.confusion[j] = max(0.0, self.confusion[j] - self.sc["confusion_decay"])
 

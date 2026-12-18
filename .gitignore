@@ -41,3 +41,9 @@ docs/superpowers/
 # Mô hình và đặc trưng CEFR (dẫn xuất từ dữ liệu Cambridge, không công bố)
 models/cefr/
 data/processed/cefr/
+
+# Dữ liệu ngoài tải về (SLAM 2018: CC BY-NC 4.0, tải qua guestbook Dataverse; không phân phối lại)
+data/external/
+# Kết quả từng dòng của mô phỏng với tham số SLAM (~32 MB mỗi file; chạy lại ra y hệt: scripts/run_improve.py --eval-only --no-ppo --learner-bkt ...)
+data/processed/improve_slam/**/results.csv
+data/processed/improve_slam/results.csv

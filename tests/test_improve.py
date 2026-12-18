@@ -103,3 +103,13 @@ def test_v3_env_episode_length_and_reward_telescopes():
             total += r
         assert env.n_done == info["length"]
         assert total == pytest.approx((inf["e_p_obs"] or 0.0) - phi0)
+
+
+def test_sim_config_carries_estimated_learner_params_into_every_scenario():
+    from scripts.run_improve import sim_config
+    cfg = load_settings()
+    est = {"K5": {"learn": 0.02, "slip": 0.05}}
+    assert sim_config(cfg, None, None) is cfg["sim"]
+    s = sim_config(cfg, 0.3, est)
+    assert s["prereq_learn_factor"] == 0.3 and s["learner_bkt"] == est
+    assert sim_config(cfg, None, est)["learner_bkt"] == est and "learner_bkt" not in cfg["sim"]
