@@ -1,0 +1,91 @@
+{
+  "n_rows": 100,
+  "n_graded": 100,
+  "kc_accuracy": 0.79,
+  "correction_valid_rate": 0.89,
+  "correction_unsure": 0,
+  "by_kc": {
+    "K1": {
+      "n": 8,
+      "kc_ok": 8,
+      "correction_ok": 8
+    },
+    "K2": {
+      "n": 8,
+      "kc_ok": 8,
+      "correction_ok": 8
+    },
+    "K3": {
+      "n": 8,
+      "kc_ok": 8,
+      "correction_ok": 8
+    },
+    "K4": {
+      "n": 8,
+      "kc_ok": 8,
+      "correction_ok": 8
+    },
+    "K5": {
+      "n": 8,
+      "kc_ok": 7,
+      "correction_ok": 7
+    },
+    "K6": {
+      "n": 8,
+      "kc_ok": 7,
+      "correction_ok": 6
+    },
+    "K7": {
+      "n": 8,
+      "kc_ok": 3,
+      "correction_ok": 5
+    },
+    "K8": {
+      "n": 8,
+      "kc_ok": 6,
+      "correction_ok": 7
+    },
+    "K9": {
+      "n": 8,
+      "kc_ok": 5,
+      "correction_ok": 6
+    },
+    "K10": {
+      "n": 7,
+      "kc_ok": 4,
+      "correction_ok": 6
+    },
+    "K11": {
+      "n": 7,
+      "kc_ok": 7,
+      "correction_ok": 7
+    },
+    "K13": {
+      "n": 7,
+      "kc_ok": 7,
+      "correction_ok": 7
+    },
+    "K14": {
+      "n": 7,
+      "kc_ok": 1,
+      "correction_ok": 6
+    }
+  },
+  "confusions": {
+    "K14→K10": 3,
+    "K9→none": 2,
+    "K7→K10": 2,
+    "K8→K10": 2,
+    "K14→K8": 2,
+    "K7→none": 1,
+    "K10→K7": 1,
+    "K6→none": 1,
+    "K7→K4": 1,
+    "K5→K7": 1,
+    "K7→K9": 1,
+    "K9→K5": 1,
+    "K10→K6": 1,
+    "K10→K1": 1,
+    "K14→none": 1
+  }
+}

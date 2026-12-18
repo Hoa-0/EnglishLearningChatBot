@@ -11,6 +11,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from server import timing
+from server.deps import db_file
 from server.routers import chat, drills, essays, journey, kb, meta, personal, roleplay, skills, tech, tutor, vocab_practice, grammar_points, reading
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +22,7 @@ DIST = ROOT / "web" / "dist"
 def create_app(db_path: str | None = None) -> FastAPI:
     app = FastAPI(title="Luyện viết tiếng Anh — API", docs_url="/api/docs", openapi_url="/api/openapi.json")
     app.state.db_path = db_path
+    timing.install(app, db_file)                    # nhật ký thời gian phản hồi (bảng api_timing)
     if os.environ.get("TLCN_DEV") == "1":
         app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                            allow_methods=["*"], allow_headers=["*"])

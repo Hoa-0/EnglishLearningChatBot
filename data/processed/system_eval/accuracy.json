@@ -1,0 +1,202 @@
+[
+  {
+    "key": "gec_f05",
+    "aspect": "Sửa lỗi (Qwen + LoRA)",
+    "metric": "F0.5 sửa lỗi (ERRANT)",
+    "value": 0.5398702785196491,
+    "n": null,
+    "data": "W&I dev",
+    "baseline": null,
+    "note": "mốc không sửa gì: F0.5 = 0"
+  },
+  {
+    "key": "gec_p",
+    "aspect": "Sửa lỗi (Qwen + LoRA)",
+    "metric": "Precision / Recall",
+    "value": 0.5796804588283491,
+    "n": null,
+    "data": "W&I dev",
+    "baseline": null,
+    "note": "recall 0.424"
+  },
+  {
+    "key": "gec_det_f05",
+    "aspect": "Sửa lỗi (Qwen + LoRA)",
+    "metric": "F0.5 phát hiện lỗi (đúng vị trí)",
+    "value": 0.6555373037399245,
+    "n": null,
+    "data": "W&I dev",
+    "baseline": null,
+    "note": null
+  },
+  {
+    "key": "kc_precision",
+    "aspect": "Gán KC cho lỗi",
+    "metric": "Precision trung bình theo KC (so nhãn vàng)",
+    "value": 0.6127172066582951,
+    "n": 12,
+    "data": "W&I dev",
+    "baseline": null,
+    "note": "thấp nhất K7 0.37, cao nhất K1 0.78"
+  },
+  {
+    "key": "kc_hand",
+    "aspect": "Gán KC cho lỗi",
+    "metric": "Nhãn KC đúng (kiểm tay 100 chỉnh sửa)",
+    "value": 0.79,
+    "n": 100,
+    "data": "W&I dev, chỉnh sửa của Qwen",
+    "baseline": null,
+    "note": "chỉnh sửa hợp lệ 89%"
+  },
+  {
+    "key": "deberta",
+    "aspect": "Chấm điểm (DeBERTa)",
+    "metric": "MCRMSE 6 tiêu chí, 200 từ đầu (thấp hơn là tốt)",
+    "value": 0.4667,
+    "n": null,
+    "data": "ELLIPSE test",
+    "baseline": 0.651,
+    "note": null
+  },
+  {
+    "key": "cefr_exact",
+    "aspect": "Ước lượng cấp CEFR",
+    "metric": "Đúng cấp",
+    "value": 0.4536082474226804,
+    "n": 388,
+    "data": "tập test CEFR",
+    "baseline": 0.35309278350515466,
+    "note": null
+  },
+  {
+    "key": "cefr_within1",
+    "aspect": "Ước lượng cấp CEFR",
+    "metric": "Lệch tối đa một nấc",
+    "value": 0.9097938144329897,
+    "n": 388,
+    "data": "tập test CEFR",
+    "baseline": 0.770618556701031,
+    "note": null
+  },
+  {
+    "key": "kb_recall3",
+    "aspect": "Truy xuất kho tri thức",
+    "metric": "recall@3",
+    "value": 0.9,
+    "n": 50,
+    "data": "50 câu hỏi tự soạn",
+    "baseline": null,
+    "note": "grammar 0.93, vocab_en_vi 1.00, vocab_vi_en 0.70"
+  },
+  {
+    "key": "placement_vs_writing",
+    "aspect": "Kiểm tra đầu vào",
+    "metric": "Mức khớp với cấp viết",
+    "value": null,
+    "n": null,
+    "data": "—",
+    "baseline": null,
+    "note": "không đo được: cần người học thật làm cả bài kiểm tra đầu vào và bài viết"
+  },
+  {
+    "key": "reading_v1",
+    "aspect": "Nội dung sinh / phân loại (kiểm tay)",
+    "metric": "Câu hỏi đọc hiểu hợp lệ (lần đầu)",
+    "value": 0.8367346938775511,
+    "n": 49,
+    "data": "mẫu ngẫu nhiên",
+    "baseline": null,
+    "note": null
+  },
+  {
+    "key": "reading_v2",
+    "aspect": "Nội dung sinh / phân loại (kiểm tay)",
+    "metric": "Câu hỏi đọc hiểu hợp lệ (sau khi sửa)",
+    "value": 0.94,
+    "n": 50,
+    "data": "mẫu ngẫu nhiên",
+    "baseline": null,
+    "note": null
+  },
+  {
+    "key": "vocab_v1",
+    "aspect": "Nội dung sinh / phân loại (kiểm tay)",
+    "metric": "Bài điền từ hợp lệ (lần đầu)",
+    "value": 0.8,
+    "n": 50,
+    "data": "mẫu ngẫu nhiên",
+    "baseline": null,
+    "note": null
+  },
+  {
+    "key": "vocab_v2",
+    "aspect": "Nội dung sinh / phân loại (kiểm tay)",
+    "metric": "Bài điền từ hợp lệ (sau khi sửa)",
+    "value": 0.86,
+    "n": 50,
+    "data": "mẫu ngẫu nhiên",
+    "baseline": null,
+    "note": null
+  },
+  {
+    "key": "grammar_v1",
+    "aspect": "Nội dung sinh / phân loại (kiểm tay)",
+    "metric": "Bài đúng điểm ngữ pháp (lần đầu)",
+    "value": 0.8,
+    "n": 100,
+    "data": "mẫu ngẫu nhiên",
+    "baseline": null,
+    "note": null
+  },
+  {
+    "key": "grammar_v2",
+    "aspect": "Nội dung sinh / phân loại (kiểm tay)",
+    "metric": "Bài đúng điểm ngữ pháp (sau khi sửa)",
+    "value": 0.9,
+    "n": 100,
+    "data": "mẫu ngẫu nhiên",
+    "baseline": null,
+    "note": null
+  },
+  {
+    "key": "own_exercises",
+    "aspect": "Nội dung sinh / phân loại (kiểm tay)",
+    "metric": "Bài từ lỗi cá nhân hợp lệ (dạng phần in đậm)",
+    "value": 0.84,
+    "n": 50,
+    "data": "W&I, chỉnh sửa Qwen",
+    "baseline": null,
+    "note": null
+  },
+  {
+    "key": "roleplay_recall",
+    "aspect": "Thực hành hội thoại",
+    "metric": "Tìm thấy lỗi cài sẵn",
+    "value": 0.9166666666666666,
+    "n": 36,
+    "data": "10 kịch bản tự soạn",
+    "baseline": null,
+    "note": null
+  },
+  {
+    "key": "talk_goals",
+    "aspect": "Thực hành hội thoại",
+    "metric": "Chấm mục tiêu khớp nhãn",
+    "value": 0.9032258064516129,
+    "n": 31,
+    "data": "10 hội thoại tự soạn (v2)",
+    "baseline": null,
+    "note": "chấm đạt sai 1"
+  },
+  {
+    "key": "explain_exercise",
+    "aspect": "Giải thích lỗi",
+    "metric": "Lời giải thích đúng (chấm tay)",
+    "value": 0.625,
+    "n": 40,
+    "data": "40 bài luyện",
+    "baseline": null,
+    "note": null
+  }
+]
