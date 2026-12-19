@@ -294,7 +294,7 @@ def _k9(s, errant: str) -> str | None:
 
 def _k10(s, errant: str) -> str | None:
     words = set(s["orig"]) | set(s["cor"])
-    if "VERB:FORM" in errant:
+    if "VERB:FORM" in errant or "PART" in errant:     # PART: "to" trước động từ, gán lại từ KC cụm động từ
         # chỉ khi có V-ing hoặc to; turn → turned sau has là phân từ, không phải to V / V-ing
         return "vform_to_ing" if "to" in words or any(w.endswith("ing") for w in words) else None
     if words & (_REL - {"that"}):

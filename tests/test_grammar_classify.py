@@ -136,3 +136,13 @@ CASES_V2 = [
 @pytest.mark.parametrize("kc,wrong,right,errant,want", CASES_V2, ids=[f"v2_{i}_{c[4]}" for i, c in enumerate(CASES_V2)])
 def test_rules_v2(kc, wrong, right, errant, want):
     assert classify(fx(kc, wrong, right, errant)) == want
+
+
+def test_part_to_infinitive_relabelled_to_k10_is_to_ing_point():
+    ex = fx("K10", "I just need a moment for finish my work.", "I just need a moment to finish my work.", "R:PART")
+    assert classify(ex) == "vform_to_ing"
+
+
+def test_part_to_preposition_relabelled_to_k8_is_prep_after_adj():
+    ex = fx("K8", "She is capable to work without any help.", "She is capable of work without any help.", "R:PART")
+    assert classify(ex) == "prep_after_adj"
