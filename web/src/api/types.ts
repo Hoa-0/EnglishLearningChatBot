@@ -124,13 +124,18 @@ export interface ReviewCore {
 export interface DrillQuestion extends Omit<Question, "tech"> { tech: { kc: string; difficulty: number; mastery: number | null } }
 export interface DrillReview extends ReviewCore { explain: string; tech: ReviewCore["tech"] & { difficulty: number } }
 export interface DrillCurrent {
-  mode: "question" | "review" | "done" | "none"; kc: string | null; skill: SkillCard | null;
+  mode: "question" | "review" | "done" | "none"; drill_id: string | null; kc: string | null; skill: SkillCard | null;
   question: DrillQuestion | null; review: DrillReview | null; progress: { step: number; k: number };
   summary: null | { kc: string; n: number; correct: number; before: number | null; after: number | null; skill: SkillCard;
                     level_before: Level | null; level_after: Level | null };
 }
 
-export interface ChatMsg { id: number; role: "user" | "assistant"; kind: "explain" | "hint" | "free"; text: string; source: "llm" | "template" | null }
+export interface ChatSource { label: string; url: string | null; kc?: string; word?: string }
+export interface ChatMeta {
+  intent?: string | null; refs?: { n: number } | null; sources?: ChatSource[]; out_of_range?: boolean;
+  drill?: { drill_id: string; kc: string; resumed: boolean };
+}
+export interface ChatMsg { id: number; role: "user" | "assistant"; kind: "explain" | "hint" | "free"; text: string; source: "llm" | "template" | null; meta?: ChatMeta | null }
 export interface Suggestion { label: string; intent: string }
 
 export interface Current {
@@ -167,3 +172,7 @@ export interface VocabEntry {
   forms: string[]; source: string; license: string;
 }
 export interface VocabPage { words: VocabEntry[]; total: number; page: number; size: number }
+
+// Trò chuyện chung với trợ lý (/api/tutor)
+export interface TutorSession { id: string; title: string | null; created_at: string; updated_at: string }
+export interface TutorThread { session: TutorSession; messages: ChatMsg[]; suggestions: { label: string; intent: null }[]; mode: "llm" | "template" }

@@ -50,7 +50,7 @@ export function EssayResult() {
   const { meta } = useAppData();
   const { data: e, error } = useApi<Result>(`/essays/${id}`);
   const [chat, setChat] = useState(false);
-  const [ask, setAsk] = useState<{ label: string; intent: string | null } | null>(null);
+  const [ask, setAsk] = useState<{ label: string; intent: string | null; focus?: number } | null>(null);
   const serveError = (loc.state as { serveError?: string } | null)?.serveError;
   if (error) return <ErrorState message={error.message} />;
   if (!e || !meta) return <Loading text="Đang tải kết quả…" />;

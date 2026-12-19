@@ -21,7 +21,7 @@ function segments(text: string, edits: Correction[]): Seg[] {
   return out;
 }
 
-function Mark({ e, active, onOpen }: { e: Correction; active: boolean; onOpen: (el: HTMLElement) => void }) {
+function Mark({ e, num, active, onOpen }: { e: Correction; num: number; active: boolean; onOpen: (el: HTMLElement) => void }) {
   const ref = useRef<HTMLButtonElement>(null);
   useEffect(() => { if (!active && ref.current?.dataset.wasActive === "1") { ref.current.focus(); ref.current.dataset.wasActive = ""; }
     if (active && ref.current) ref.current.dataset.wasActive = "1"; }, [active]);
@@ -33,14 +33,14 @@ function Mark({ e, active, onOpen }: { e: Correction; active: boolean; onOpen: (
     : (e.orig || <span aria-hidden>‸</span>);
   return (
     <button type="button" ref={ref} className={cls} onClick={(ev) => onOpen(ev.currentTarget)}
-      aria-label={`${e.severity === "error" ? "Lỗi" : "Gợi ý"} ${e.label}: ${what}${e.decision ? (e.decision === "accept" ? ", đã chấp nhận" : ", đã bỏ qua") : ""}`}>
-      {body}
+      aria-label={`${e.severity === "error" ? "Lỗi" : "Gợi ý"} số ${num}, ${e.label}: ${what}${e.decision ? (e.decision === "accept" ? ", đã chấp nhận" : ", đã bỏ qua") : ""}`}>
+      {body}<sup className="mk-num" aria-hidden>{num}</sup>
     </button>
   );
 }
 
 // Bài viết có tô lỗi từng chữ: bấm lỗi để xem đề xuất, chấp nhận / bỏ qua; áp dụng tất cả; bản đã sửa.
-export function EssayHighlighter({ essay, onAsk }: { essay: EssayResult; onAsk: (q: { label: string; intent: string | null }) => void }) {
+export function EssayHighlighter({ essay, onAsk }: { essay: EssayResult; onAsk: (q: { label: string; intent: string | null; focus?: number }) => void }) {
   const [corr, setCorr] = useState<Corrections>(essay.corrections!);
   const [open, setOpen] = useState<{ index: number; top: number; left: number } | null>(null);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
@@ -63,6 +63,8 @@ export function EssayHighlighter({ essay, onAsk }: { essay: EssayResult; onAsk: 
   }, []);
 
   const shown = corr.edits.filter((e) => !hidden.has(e.group));
+  // Số thứ tự trên màn hình = vị trí trong corrections.edits (đủ cả lỗi bị lọc), khớp số trợ lý hiểu ("lỗi thứ hai").
+  const numOf = (e: Correction) => corr.edits.findIndex((x) => x.index === e.index) + 1;
   const segs = useMemo(() => segments(essay.text, shown), [essay.text, shown]);
   const counts = corr.groups.map((g) => ({ ...g, n: corr.edits.filter((e) => e.group === g.key).length })).filter((g) => g.n > 0);
   const decided = corr.edits.filter((e) => e.decision).length;
@@ -128,18 +130,19 @@ export function EssayHighlighter({ essay, onAsk }: { essay: EssayResult; onAsk: 
       <div className="hl-box" ref={boxRef} onClick={(ev) => { if (ev.target === ev.currentTarget) setOpen(null); }}>
         <p className="hl-text" lang="en">
           {segs.map((s, i) => s.kind === "text" ? <Fragment key={i}>{s.text}</Fragment>
-            : <Mark key={i} e={s.edit} active={open?.index === s.edit.index} onOpen={(el) => openAt(s.edit.index, el)} />)}
+            : <Mark key={i} e={s.edit} num={numOf(s.edit)} active={open?.index === s.edit.index} onOpen={(el) => openAt(s.edit.index, el)} />)}
         </p>
         {current && open && (
           <div className="corr-pop" style={{ top: open.top, left: open.left }}>
-            <CorrectionCard edit={current} busy={busy} onClose={() => setOpen(null)}
+            <CorrectionCard edit={current} num={numOf(current)} busy={busy} onClose={() => setOpen(null)}
               explanation={explained[current.index] ?? null} explaining={explaining === current.index}
               explainError={explainErr?.index === current.index ? explainErr.msg : null}
               onExplain={() => void explain(current.index)}
               onDecide={(d) => void send([{ index: current.index, decision: d }], "single")}
               onAsk={() => onAsk({ label: current.orig && current.correction
                 ? `Vì sao “${current.orig}” nên sửa thành “${current.correction}”?`
-                : current.orig ? `Vì sao nên bỏ “${current.orig}”?` : `Vì sao cần thêm “${current.correction}”?`, intent: null })} />
+                : current.orig ? `Vì sao nên bỏ “${current.orig}”?` : `Vì sao cần thêm “${current.correction}”?`, intent: null,
+                focus: numOf(current) })} />
           </div>
         )}
       </div>

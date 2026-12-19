@@ -241,6 +241,16 @@ chat:
   max_new_tokens: 320    # độ dài tối đa một câu trả lời của Qwen
   history_turns: 6       # số lượt hỏi–đáp gần nhất gửi kèm khi hỏi tự do
   timeout: 120           # giây chờ máy phục vụ trả lời
+  history_msg_chars: 1200  # mỗi tin nhắn cũ gửi kèm cắt tới chừng này ký tự
+  summarize_after: 12    # quá chừng này lượt chưa tóm tắt thì Qwen tóm tắt các lượt cũ (lưu chat_memory)
+  session_title_chars: 72  # tiêu đề phiên /tutor = dòng đầu tin nhắn đầu tiên, cắt
+  context_max_chars: 6000  # ngữ cảnh người học tổng hợp (trang /tutor) cắt
+  context_max_edits: 12   # số lỗi của bài viết mới nhất đưa vào ngữ cảnh /tutor
+  kb_top_k: 3            # số mục kho tri thức tối đa làm căn cứ cho câu hỏi kiến thức
+  kb_min_score: 1.0      # điểm BM25 tối thiểu để coi một mục là căn cứ
+  vocab_min_rank: 300    # từ tiếng Anh trong câu hỏi (thứ hạng NGSL >= ngưỡng này) được tra thẳng làm căn cứ
+  max_reply_chars: 2000  # cắt câu trả lời dài hơn
+  max_question_chars: 500
 
 # Giao diện web (2026-12-17): số liệu thành lời. Cận dưới thuộc nấc trên (3.0 -> "Khá").
 # score_bands: ngưỡng mục tiêu 3.0 (goals) và 3.75; mastery_bands: 0.4, θ_pre 0.625, θ 0.75.

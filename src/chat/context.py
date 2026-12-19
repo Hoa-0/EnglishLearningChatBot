@@ -10,6 +10,7 @@ import re
 import sqlite3
 
 from src.config import load_kcs
+from src.diagnosis.spans import apply_edits, split_sentences_with_offsets
 from src.kc.graph import SkillGraph
 
 TYPE_VI = {"choose": "Chọn câu viết đúng", "mcq4": "Chọn đáp án đúng", "fill": "Điền vào chỗ trống",
@@ -221,6 +222,21 @@ def essay_edit_context(sentence: str, orig: str, correction: str, corrected_sent
             "example": k.get("explain_example") if k else None}
 
 
+def edit_context(text: str, edit: dict, kcs: dict) -> dict:
+    """Ngữ cảnh giải thích một chỉnh sửa đang hiển thị (vị trí ký tự trong bài gốc)."""
+    sent, start = text, 0
+    for s, s0, cmap in split_sentences_with_offsets(text):
+        end = cmap[-1] + 1 if cmap else s0
+        if s0 <= edit["char_start"] <= end:
+            sent, start = text[s0:end], s0
+            break
+    local = {**edit, "char_start": edit["char_start"] - start, "char_end": edit["char_end"] - start}
+    if not (0 <= local["char_start"] <= local["char_end"] <= len(sent)):
+        sent, local = text, edit
+    corrected = apply_edits(sent, [local], {0})
+    return essay_edit_context(sent, edit["orig"], edit["correction"], corrected, edit.get("kc"), kcs)
+
+
 def essay_edit_text(ctx: dict) -> str:
     lines = [f"Câu của người học: {ctx['sentence']}",
              f"Chỗ sửa: '{ctx['orig'] or '∅'}' → '{ctx['correction'] or '∅'}'",
@@ -229,3 +245,63 @@ def essay_edit_text(ctx: dict) -> str:
         lines += [f"Kỹ năng (KC): {ctx['kc']} {ctx['kc_name']}", f"Quy tắc: {ctx['rule']}",
                   f"Nguyên nhân thường gặp: {ctx['cause']}"]
     return "\n".join(lines)
+
+
+# --- ngữ cảnh người học tổng hợp (trang /tutor) ---------------------------------------------
+def learner_context(con: sqlite3.Connection, user_id: str, settings: dict, edits: list[dict] | None = None) -> dict:
+    """Tóm tắt việc học của một người cho trò chuyện chung. `edits`: chỉnh sửa của bài viết có chẩn đoán mới nhất
+    theo thứ tự hiển thị (server dựng bằng corrections_view; số thứ tự khớp màn hình). `answer_keys` chỉ để kiểm lộ
+    đáp án, KHÔNG được đưa vào văn bản gửi mô hình."""
+    from src.bkt.store import get_mastery
+    from src.config import load_criteria
+    from src.planner.session import PathSession
+    from src.ui_labels import mastery_level, score_label
+    ui, kcs = settings["ui"], kc_info()
+    row = con.execute("SELECT * FROM essay WHERE user_id = ? ORDER BY id DESC LIMIT 1", (user_id,)).fetchone()
+    ctx = {"has_essay": row is not None, "scores": {}, "errors": [], "error_counts": {}, "mastery": {},
+           "weakest": [], "stage": None, "pending": None, "answer_keys": []}
+    if row is None:
+        return ctx
+    ctx["scores"] = {c: (row[c], score_label(row[c], ui)["label"]) for c in load_criteria() if row[c] is not None}
+    max_edits = int(settings["chat"]["context_max_edits"])
+    for i, e in enumerate(edits or [], 1):
+        if e.get("kc"):
+            ctx["error_counts"][e["kc"]] = ctx["error_counts"].get(e["kc"], 0) + 1
+        if i <= max_edits:
+            k = kcs.get(e.get("kc"))
+            ctx["errors"].append({"n": i, "kc": e.get("kc"), "label": (k.get("label_vi") or k["name"]) if k else None,
+                                  "orig": e["orig"], "correction": e["correction"]})
+    mastery = get_mastery(con, user_id)
+    ctx["mastery"] = {kc: mastery_level(p, ui)["label"] for kc, p in mastery.items()}
+    ctx["weakest"] = [(kc, kcs[kc].get("label_vi") or kcs[kc]["name"])
+                      for kc, _ in sorted(mastery.items(), key=lambda t: t[1])[:5] if kc in kcs]
+    s = PathSession.load(con, user_id, settings=settings)
+    if s is not None and s.status == "active":
+        cur = s.current()
+        ctx["stage"] = {"step": s.step + 1, "k": s.k}
+        if cur:
+            ex = cur["exercise"]
+            ctx["pending"] = {"kc": cur["kc"], "label": kcs[cur["kc"]].get("label_vi"), "type": ex["type"],
+                              "prompt": ex["prompt"], "options": ex.get("options")}
+            ctx["answer_keys"] = _key_values(ex)
+    return ctx
+
+
+def learner_context_text(ctx: dict, max_chars: int) -> str:
+    if not ctx["has_essay"]:
+        return "Người học chưa có bài viết nào; chưa có điểm, lỗi hay mức nắm vững."[:max_chars]
+    lines = ["Điểm bài viết mới nhất: " + "; ".join(f"{c} {v:.1f} ({lab})" for c, (v, lab) in ctx["scores"].items())]
+    if ctx["errors"]:
+        lines.append("Lỗi trong bài viết mới nhất (số thứ tự như trên màn hình):")
+        lines += [f"{e['n']}. {e['orig'] or '(thiếu)'} → {e['correction'] or '(bỏ)'}"
+                  + (f" — {e['label']}" if e["label"] else "") for e in ctx["errors"]]
+    if ctx["weakest"]:
+        lines.append("Kỹ năng yếu nhất: " + ", ".join(f"{lab} ({ctx['mastery'].get(kc, '')})"
+                                                       for kc, lab in ctx["weakest"]))
+    if ctx["stage"]:
+        lines.append(f"Đang ở bài {ctx['stage']['step']}/{ctx['stage']['k']} của chặng luyện tập.")
+    if ctx["pending"]:
+        p = ctx["pending"]
+        opts = f" Phương án: {' | '.join(p['options'])}" if p.get("options") else ""
+        lines.append(f"Bài đang chờ (chưa nộp, KHÔNG nêu đáp án): kỹ năng {p['label']}; đề: {p['prompt']}{opts}")
+    return "\n".join(lines)[:max_chars]

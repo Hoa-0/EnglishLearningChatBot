@@ -154,3 +154,42 @@ def _lowest_crit(ctx: dict) -> str:
 
 def _q(s: str) -> str:
     return f"“{s}”" if "\n" not in s else "\n" + s
+
+
+# --- trợ lý đa lượt (src/chat/tutor.py) -----------------------------------------------------------
+OFF_TOPIC = ("Mình là trợ lý học tiếng Anh nên chỉ giúp được các câu hỏi về tiếng Anh: lỗi trong bài, ngữ pháp, "
+             "từ vựng, bài luyện. Bạn thử hỏi về một lỗi hoặc một điểm ngữ pháp nhé.")
+CONVERSATION = ("Chế độ luyện trò chuyện bằng tiếng Anh sẽ có ở trang Giao tiếp. Trong lúc chờ, bạn có thể hỏi mình "
+                "về lỗi trong bài hoặc xin bài luyện thêm.")
+NO_KB_NOTE = "Không tìm thấy nội dung trong kho tri thức; câu trả lời dưới đây do mô hình sinh."
+NO_KB_NO_LLM = ("Mình chưa tìm thấy nội dung phù hợp trong kho tri thức, và chưa kết nối máy phục vụ nên chưa trả lời "
+                "tự do được. Bạn thử tra ở trang Ngữ pháp hoặc Từ vựng, hoặc hỏi lại bằng từ khóa khác.")
+NO_LLM_NOTE = "_(Chưa kết nối máy phục vụ nên đây là câu trả lời mẫu dựng từ dữ liệu.)_"
+NO_LEAK = ("Mình không nêu đáp án của bài bạn đang làm. Hãy thử tự làm trước, cần thì bấm Gợi ý ở bài đó nhé.")
+
+
+def out_of_range(n_objects: int, requested: int | None) -> str:
+    if n_objects == 0:
+        return "Bài này chưa có lỗi nào được đánh số, nên mình chưa biết bạn hỏi lỗi nào."
+    asked = f" (bạn hỏi lỗi số {requested})" if requested else ""
+    return f"Bài này có {n_objects} lỗi được đánh số 1–{n_objects}{asked}. Bạn muốn hỏi lỗi số mấy?"
+
+
+def which_error(labels: list[str]) -> str:
+    """labels: mô tả lỗi theo thứ tự (1-based)."""
+    if not labels:
+        return "Bạn muốn hỏi về lỗi nào? Hiện chưa có lỗi nào được đánh số trên màn hình."
+    shown = "\n".join(f"{i}. {lab}" for i, lab in enumerate(labels[:5], 1))
+    more = f"\n… và {len(labels) - 5} lỗi khác." if len(labels) > 5 else ""
+    return f"Bạn muốn hỏi lỗi số mấy? Ví dụ: “lỗi thứ hai sai ở đâu?”\n\n{shown}{more}"
+
+
+def examples(label: str, pairs: list[tuple[str, str]], bank_pair: tuple[str, str] | None) -> str:
+    lines = [f"Ví dụ về {label}:"] + [f"- ✗ {w} → ✓ {r}" for w, r in pairs]
+    if bank_pair:
+        lines.append(f"- ✗ {bank_pair[0]} → ✓ {bank_pair[1]} (câu thật của người học)")
+    return "\n".join(lines)
+
+
+def drill_opening(label: str) -> str:
+    return f"Mình mở một lượt luyện “{label}” ngay dưới đây. Làm xong bài nào thì bấm Câu tiếp theo."

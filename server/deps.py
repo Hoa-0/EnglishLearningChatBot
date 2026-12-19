@@ -20,7 +20,7 @@ from src.prompts import load_prompts
 from src.scoring import model as scoring
 
 _BANKS: dict[str, ExerciseBank] = {}
-_KB_INDEX: dict[str, tuple[str | None, Index]] = {}   # DB → (phiên bản kho, chỉ mục tìm kiếm)
+_KB_INDEX: dict[tuple[str, bool], tuple[str | None, Index]] = {}   # (DB, có thẻ chưa kiểm) → (phiên bản, chỉ mục)
 _KB_LOCK = threading.Lock()       # request đến cùng lúc khi chỉ mục chưa có: chỉ dựng một lần
 _READY: set[str] = set()          # DB đã kiểm (lược đồ + KC + kho): không chạy lại DDL mỗi request (tránh tranh khóa ghi)
 
@@ -92,16 +92,28 @@ def prompts() -> tuple[str, ...]:
     return tuple(load_prompts(29))
 
 
-def get_kb_index(request: Request, con: sqlite3.Connection = Depends(get_con),
-                 settings: dict = Depends(get_settings)) -> Index:
+def _kb_index(request: Request, con: sqlite3.Connection, settings: dict, include_unreviewed: bool) -> Index:
     """Chỉ mục tìm kiếm của kho tri thức, dựng lại khi build_kb.py ghi phiên bản mới (không theo mtime DB: mỗi lần
     người học nộp bài DB đã đổi)."""
-    path, version = db_file(request), kb_version(con)
-    cached = _KB_INDEX.get(path)
+    key, version = (db_file(request), include_unreviewed), kb_version(con)
+    cached = _KB_INDEX.get(key)
     if cached is None or cached[0] != version:
         with _KB_LOCK:
-            cached = _KB_INDEX.get(path)
+            cached = _KB_INDEX.get(key)
             if cached is None or cached[0] != version:
-                cached = (version, build_index(con, settings))
-                _KB_INDEX[path] = cached
+                cached = (version, build_index(con, settings, include_unreviewed=include_unreviewed))
+                _KB_INDEX[key] = cached
     return cached[1]
+
+
+def get_kb_index(request: Request, con: sqlite3.Connection = Depends(get_con),
+                 settings: dict = Depends(get_settings)) -> Index:
+    """Chỉ mục cho trang tra cứu: chỉ thẻ ngữ pháp đã kiểm."""
+    return _kb_index(request, con, settings, False)
+
+
+def get_kb_index_all(request: Request, con: sqlite3.Connection = Depends(get_con),
+                     settings: dict = Depends(get_settings)) -> Index:
+    """Chỉ mục cho trợ lý: có cả thẻ chưa kiểm để tìm ra KC; nội dung đưa vào câu trả lời vẫn theo src.chat.grounding
+    (thẻ chưa kiểm chỉ dùng phần kc.yaml)."""
+    return _kb_index(request, con, settings, True)

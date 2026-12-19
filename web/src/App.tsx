@@ -5,6 +5,7 @@ import { useProfile } from "./state/profile";
 import { Mistakes, Placement, Progress, Reading, Talk } from "./pages/coming";
 import { Grammar, GrammarCardPage } from "./pages/Grammar";
 import { Vocab, VocabEntryPage } from "./pages/Vocab";
+import { Tutor } from "./pages/Tutor";
 import { Landing } from "./pages/Landing";
 import { WriteEssay } from "./pages/WriteEssay";
 import { EssayResult } from "./pages/EssayResult";
@@ -37,6 +38,8 @@ export default function App() {
         <Route path="/drill" element={<Private><Drill /></Private>} />
         <Route path="/skills" element={<Private><Skills /></Private>} />
         <Route path="/history" element={<Private><History /></Private>} />
+        <Route path="/tutor" element={<Private><Tutor /></Private>} />
+        <Route path="/tutor/:sessionId" element={<Private><Tutor /></Private>} />
         <Route path="/grammar" element={<Private><Grammar /></Private>} />
         <Route path="/grammar/:kc" element={<Private><GrammarCardPage /></Private>} />
         <Route path="/vocab" element={<Private><Vocab /></Private>} />

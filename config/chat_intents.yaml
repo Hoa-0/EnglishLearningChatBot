@@ -1,0 +1,105 @@
+# Luật nhận diện ý định cho trợ lý (src/chat/intent.py). So khớp theo cụm từ nguyên vẹn trên văn bản đã bỏ dấu và
+# viết thường (viết có dấu ở đây cho dễ đọc). Thứ tự ưu tiên = thứ tự khóa dưới đây. Không khớp luật nào: câu có nhắc
+# một lỗi trên màn hình → about_error; không thì Qwen phân loại (máy phục vụ tắt → knowledge).
+# off_topic bị bỏ qua khi câu hỏi có dấu hiệu đang học tiếng Anh (learning_cues).
+
+off_topic:
+  - thời tiết hôm nay
+  - hôm nay thời tiết
+  - dự báo thời tiết
+  - bóng đá
+  - kết quả trận
+  - nấu ăn
+  - công thức nấu
+  - chứng khoán
+  - giá vàng
+  - viết code
+  - lập trình
+  - giải toán
+  - bài toán
+  - xổ số
+  - tin tức
+  - chính trị
+conversation:
+  - luyện nói
+  - luyện giao tiếp
+  - trò chuyện tiếng anh
+  - trò chuyện bằng tiếng anh
+  - nói chuyện bằng tiếng anh
+  - nói chuyện tiếng anh
+  - role play
+  - đóng vai
+  - let's talk
+similar_exercise:
+  - bài tương tự
+  - bài tập tương tự
+  - câu tương tự
+  - bài tập thêm
+  - thêm bài tập
+  - cho mình luyện
+  - cho tôi luyện
+  - muốn luyện
+  - luyện thêm
+  - cho bài tập
+  - cho mình bài
+  - practice
+  - exercise
+explain_more:
+  - chưa hiểu
+  - không hiểu
+  - giải thích thêm
+  - giải thích lại
+  - giải thích kỹ hơn
+  - nói rõ hơn
+  - đơn giản hơn
+  - dễ hiểu hơn
+  - nghĩa là sao
+example:
+  - ví dụ
+  - cho ví dụ
+  - lấy ví dụ
+  - example
+about_error:
+  - sai ở đâu
+  - sai chỗ nào
+  - sai gì
+  - sao sai
+  - lại sai
+  - vì sao sửa
+  - tại sao sửa
+  - tại sao lại sửa
+  - sửa thế nào
+  - sửa sao
+  - sửa như thế nào
+knowledge:
+  - khi nào dùng
+  - khi nào
+  - là gì
+  - nghĩa là gì
+  - nghĩa gì
+  - có nghĩa
+  - khác nhau
+  - phân biệt
+  - cách dùng
+  - dùng thế nào
+  - dùng như thế nào
+  - dùng sao
+  - có cần
+  - có dạng
+  - quy tắc
+  - how to
+  - what is
+  - meaning
+learning_cues:
+  - tiếng anh
+  - nghĩa
+  - là gì
+  - ngữ pháp
+  - từ vựng
+  - english
+  - grammar
+
+# Từ hỏi/đệm tiếng Việt bỏ khỏi câu tìm kiếm trong kho tri thức (src/chat/grounding.py): chúng khớp rất nhiều thẻ nên
+# tạo căn cứ giả ("zzqx là gì" khớp mọi thẻ có chữ "là", "gì").
+query_stopwords: [là, gì, nào, khi, sao, thế, như, có, không, cho, mình, tôi, bạn, em, anh, chị, vậy, nhé, ạ, ơi,
+                  được, cái, này, đó, kia, thì, mà, với, và, hay, hoặc, của, ở, đâu, ra, lại, nữa, rồi, đi, nhỉ, chứ]

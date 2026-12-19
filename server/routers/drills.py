@@ -78,7 +78,8 @@ def get_current(user: str = Depends(get_user), con: sqlite3.Connection = Depends
     ui = settings["ui"]
     d = _load(con, user, bank, settings)
     mode = _mode(d)
-    out = {"mode": mode, "question": None, "review": None, "summary": None, "kc": d.kc if d else None,
+    out = {"mode": mode, "drill_id": d.id if d else None, "question": None, "review": None, "summary": None,
+           "kc": d.kc if d else None,
            "skill": None, "progress": {"step": d.step if d else 0,
                                        "k": d.k if d else settings["analysis"]["drill_length"]}}
     if d is None:
