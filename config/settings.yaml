@@ -373,6 +373,7 @@ roleplay:
   history_turns: 8            # số cặp lượt gần nhất gửi kèm khi chatbot đóng vai
   max_new_tokens: 120         # độ dài tối đa một câu đóng vai
   max_reply_chars: 600        # cắt câu đóng vai dài hơn
+  echo_similarity: 0.8        # câu hỏi của vai giống câu hỏi người học vừa gửi từ mức này (Jaccard tập từ) thì bỏ
   max_turn_chars: 400         # độ dài tối đa một lượt người học
   max_turns: 20               # số lượt người học tối đa mỗi phiên (hết thì phải kết thúc phiên)
   side_min_vi_chars: 2        # lượt có từ 2 chữ cái tiếng Việt có dấu trở lên → câu hỏi phụ (trả lời bằng tiếng Việt)
