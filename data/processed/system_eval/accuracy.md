@@ -3,7 +3,7 @@
 | Sửa lỗi (Qwen + LoRA) | F0.5 sửa lỗi (ERRANT) | 0.540 | — | — | W&I dev | mốc không sửa gì: F0.5 = 0 |
 | Sửa lỗi (Qwen + LoRA) | Precision / Recall | 0.580 | — | — | W&I dev | recall 0.424 |
 | Sửa lỗi (Qwen + LoRA) | F0.5 phát hiện lỗi (đúng vị trí) | 0.656 | — | — | W&I dev |  |
-| Gán KC cho lỗi | Precision trung bình theo KC (so nhãn vàng) | 0.613 | — | 12 | W&I dev | thấp nhất K7 0.37, cao nhất K1 0.78 |
+| Gán KC cho lỗi | Precision trung bình theo KC (so nhãn vàng) | 0.612 | — | 11 | W&I dev | thấp nhất K7 0.37, cao nhất K1 0.78 |
 | Gán KC cho lỗi | Nhãn KC đúng (kiểm tay 100 chỉnh sửa) | 0.790 | — | 100 | W&I dev, chỉnh sửa của Qwen | chỉnh sửa hợp lệ 89% |
 | Chấm điểm (DeBERTa) | MCRMSE 6 tiêu chí, 200 từ đầu (thấp hơn là tốt) | 0.467 | 0.651 | — | ELLIPSE test |  |
 | Ước lượng cấp CEFR | Đúng cấp | 0.454 | 0.353 | 388 | tập test CEFR |  |

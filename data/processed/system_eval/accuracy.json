@@ -33,8 +33,8 @@
     "key": "kc_precision",
     "aspect": "Gán KC cho lỗi",
     "metric": "Precision trung bình theo KC (so nhãn vàng)",
-    "value": 0.6127172066582951,
-    "n": 12,
+    "value": 0.6115424867000875,
+    "n": 11,
     "data": "W&I dev",
     "baseline": null,
     "note": "thấp nhất K7 0.37, cao nhất K1 0.78"

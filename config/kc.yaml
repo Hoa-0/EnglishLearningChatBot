@@ -141,7 +141,7 @@ kcs:
       wrong: "It depends of the weather."
       right: "It depends on the weather."
       explanation: "depend luôn đi với on (depend on something)."
-    errant: [PREP]                 # MR3 (2026-12-06): PART tách sang K14
+    errant: [PREP, "PART:to_prep"]   # PART tách sang K14 (2026-12-06); PART:to_prep = "to" trước động từ sửa thành giới từ khác (capable to → of), xem src/bank/m2.py
 
   - code: K9
     name: Câu trọn vẹn
@@ -175,7 +175,7 @@ kcs:
       wrong: "I enjoy to play football with my friends."
       right: "I enjoy playing football with my friends."
       explanation: "enjoy luôn đi với V-ing, không đi với to-V."
-    errant: [VERB:FORM, PRON]
+    errant: [VERB:FORM, PRON, "PART:to_inf"]   # PART:to_inf = lỗi "to" trước động từ (for do → to do, must to go), không phải tiểu từ
 
   - code: K11
     name: Từ nối

@@ -301,3 +301,45 @@ def test_kc_of_edit_connective_relabel_and_synonym_swap():
     assert kc_of_edit(Edit(3, 4, "R:ADV", "however"), toks, emap, rule) == ("K11", "connective")
     toks2 = "Moreover , the food was cold .".split()
     assert kc_of_edit(Edit(0, 1, "R:OTHER", "In addition"), toks2, emap, rule) is None   # đổi đồng nghĩa
+
+
+# --- "to" trước động từ (ERRANT gắn PART) không phải cụm động từ ---------------------------------
+KCS_PART = [
+    {"code": "K8", "errant": ["PREP", "PART:to_prep"]},
+    {"code": "K10", "errant": ["VERB:FORM", "PART:to_inf"]},
+    {"code": "K14", "errant": ["PART"]},
+]
+
+
+def test_kc_of_edit_part_to_infinitive_goes_to_infinitive_kc():
+    from src.bank.m2 import Edit, kc_of_edit
+    emap = build_errant_map(KCS_PART)
+    toks = "I need a moment for do work .".split()
+    assert kc_of_edit(Edit(3, 4, "R:PART", "to"), toks, emap, None) == ("K10", "to_infinitive")
+    toks2 = "I was lucky enough have it .".split()
+    assert kc_of_edit(Edit(4, 4, "M:PART", "to"), toks2, emap, None) == ("K10", "to_infinitive")
+    toks3 = "You must to go now .".split()
+    assert kc_of_edit(Edit(2, 3, "U:PART", ""), toks3, emap, None) == ("K10", "to_infinitive")
+
+
+def test_kc_of_edit_part_to_preposition_goes_to_preposition_kc():
+    from src.bank.m2 import Edit, kc_of_edit
+    emap = build_errant_map(KCS_PART)
+    toks = "She is capable to work alone .".split()
+    assert kc_of_edit(Edit(3, 4, "R:PART", "of"), toks, emap, None) == ("K8", "dependent_preposition")
+
+
+def test_kc_of_edit_real_particle_stays_phrasal_verb():
+    from src.bank.m2 import Edit, kc_of_edit
+    emap = build_errant_map(KCS_PART)
+    toks = "We will take over the problem .".split()
+    assert kc_of_edit(Edit(3, 4, "R:PART", "on"), toks, emap, None) == ("K14", None)
+    toks2 = "Please fill this form .".split()
+    assert kc_of_edit(Edit(2, 2, "M:PART", "in"), toks2, emap, None) == ("K14", None)
+
+
+def test_kc_of_edit_part_to_without_relabel_keys_keeps_part_kc():
+    from src.bank.m2 import Edit, kc_of_edit
+    emap = build_errant_map([{"code": "K14", "errant": ["PART"]}])
+    toks = "I need a moment for do work .".split()
+    assert kc_of_edit(Edit(3, 4, "R:PART", "to"), toks, emap, None) == ("K14", None)
