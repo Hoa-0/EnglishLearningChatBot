@@ -56,14 +56,18 @@ def essay_result(con: sqlite3.Connection, row, settings: dict, serve_error: str 
     goal_crit, goal_kcs = select_goals(scores, mastery, settings=settings) if mastery else ([], [])
     diag = load_diag(con, row["id"])
     corrections = corrections_view(con, row, diag, settings)
+    practice = practice_kcs(con)          # nút Luyện thêm chỉ hiện với KC có bài trong kho (không thì POST /drills 409)
     if corrections:
-        kcs, practice, cards = kcs_by_code(), practice_kcs(con), reviewed_kcs(con)
+        kcs, cards = kcs_by_code(), reviewed_kcs(con)
         for e in corrections["edits"]:
             e["cause"] = kcs[e["kc"]].get("cause_vi") if e["kc"] else None
             e["practice_available"] = bool(e["kc"]) and e["kc"] in practice
             e["grammar_card"] = bool(e["kc"]) and e["kc"] in cards
             e["vocab_word"] = lemma_of(con, e["correction"]) if e["kc"] == "K7" else None
     analysis, tech_cefr = analysis_block(row["text"], scores, goal_crit, corrections, settings)
+    if analysis["errors"]:
+        for t in analysis["errors"]["top_kcs"]:
+            t["practice_available"] = t["kc"] in practice
     diag = load_diag(con, row["id"])                     # có thể vừa được dựng lại chỉnh sửa (bài cũ)
     counts = (diag or {}).get("counts_display") or (diag or {}).get("counts", {})
     compare = None
@@ -85,7 +89,8 @@ def essay_result(con: sqlite3.Connection, row, settings: dict, serve_error: str 
             "scores": {c: {"value": v, **score_label(v, ui)} for c, v in scores.items()},
             "summary": summary_text(scores, goal_crit, threshold) if goal_crit else "",
             "goal_criteria": goal_crit,
-            "goal_kcs": [{**card(k, mastery.get(k), ui), "errors": int(counts.get(k, 0))} for k in goal_kcs],
+            "goal_kcs": [{**card(k, mastery.get(k), ui), "errors": int(counts.get(k, 0)),
+                          "practice_available": k in practice} for k in goal_kcs],
             "sentences": sentences_view(row["text"], diag, ui), "corrections": corrections,
             "compare": compare, "serve_error": serve_error, "analysis": analysis,
             "tech": {"scores_raw": scores, "threshold": threshold, "error_margin": ui["error_margin"],

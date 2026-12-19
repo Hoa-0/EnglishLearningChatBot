@@ -27,7 +27,7 @@ export interface Cefr { label: string; low: string; high: string }
 export interface EssayStats { words: number; sentences: number; avg_sentence_len: number; mattr: number | null }
 export interface Analysis {
   stats: EssayStats; levels: Record<string, string>; strengths: string[]; weaknesses: string[];
-  errors: null | { per_100_words: number; by_group: { key: string; n: number }[]; top_kcs: { kc: string; n: number }[] };
+  errors: null | { per_100_words: number; by_group: { key: string; n: number }[]; top_kcs: { kc: string; n: number; practice_available: boolean }[] };
   cefr: Cefr | null; cefr_test: { within_interval: number; n: number } | null;
 }
 
@@ -59,7 +59,7 @@ export interface EssayResult {
   text: string; word_count: number; created_at: string;
   scores: Record<string, { value: number; label: string; level: number }>;
   summary: string; goal_criteria: string[];
-  goal_kcs: (SkillCard & { errors: number })[];
+  goal_kcs: (SkillCard & { errors: number; practice_available: boolean })[];
   sentences: { text: string; edits: Edit[] }[] | null;
   corrections: Corrections | null;
   compare: { previous_essay_id: number | null; before: Scores; after: Scores; e_p: number | null;
@@ -147,7 +147,7 @@ export interface ChatThread { messages: ChatMsg[]; suggestions: Suggestion[]; fr
 
 export interface SkillDetail extends SkillCard {
   p: number | null; attempts: number; recent_accuracy: number | null; recent_errors: { orig: string; correction: string }[];
-  grammar_card: boolean;
+  grammar_card: boolean; practice_available: boolean;
 }
 export interface SkillsResponse { groups: { criterion: string; label: string; skills: SkillDetail[] }[] }
 

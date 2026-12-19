@@ -104,7 +104,7 @@ export function EssayResult() {
         {e.goal_kcs.length === 0 ? <p className="muted">Các kỹ năng của phần mục tiêu đều đã vững.</p> : (
           <div className="stack">
             <div className="grid-2">
-              {e.goal_kcs.slice(0, 4).map((k) => <SkillCard key={k.code} skill={k} errors={e.sentences ? k.errors : undefined} practice />)}
+              {e.goal_kcs.slice(0, 4).map((k) => <SkillCard key={k.code} skill={k} errors={e.sentences ? k.errors : undefined} practice={k.practice_available} />)}
             </div>
             {e.goal_kcs.length > 4 && <p className="muted small">và {e.goal_kcs.length - 4} kỹ năng khác trong cùng phần.</p>}
           </div>

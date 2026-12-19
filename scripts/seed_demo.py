@@ -120,16 +120,13 @@ def main(argv: list[str] | None = None) -> int:
     corrector = None
     if a.serve:
         load_env()
-        from src.diagnosis.service import serve_from_config
+        from src.diagnosis.service import serve_from_config, serve_health_problem
         serve = serve_from_config(cfg)
         if serve is None:
             raise SystemExit("--serve cần TLCN_SERVE_URL (hoặc serve.url trong settings.yaml)")
-        try:
-            status = serve.scorer.health()
-        except Exception as e:                       # kiểm trước khi ghi gì vào DB
-            raise SystemExit(f"Máy phục vụ không trả lời ({e}). Kiểm tra notebook model_serve và TLCN_SERVE_URL.")
-        if not (status or {}).get("qwen") or not (status or {}).get("deberta"):
-            raise SystemExit(f"Máy phục vụ chưa nạp đủ mô hình (health: {status}); cần cả DeBERTa và Qwen để chẩn đoán.")
+        problem = serve_health_problem(serve)        # kiểm trước khi ghi gì vào DB
+        if problem:
+            raise SystemExit(problem)
         scorer, corrector = serve.scorer, serve.corrector
     else:
         from src.scoring.model import get_scorer

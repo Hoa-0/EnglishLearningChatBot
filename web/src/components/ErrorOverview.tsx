@@ -1,7 +1,7 @@
 import type { Analysis, Meta } from "../api/types";
 import { PracticeButton } from "./PracticeButton";
 
-// Tóm tắt lỗi: số lỗi trên 100 từ và ba kỹ năng nhiều lỗi nhất, mỗi kỹ năng có nút luyện thêm.
+// Tóm tắt lỗi: số lỗi trên 100 từ và ba kỹ năng nhiều lỗi nhất, kỹ năng có bài trong kho thì có nút luyện thêm.
 export function ErrorOverview({ errors, meta, help }: { errors: NonNullable<Analysis["errors"]>; meta: Meta; help?: string }) {
   const label = (kc: string) => meta.kcs.find((k) => k.code === kc)?.label ?? kc;
   return (
@@ -17,7 +17,7 @@ export function ErrorOverview({ errors, meta, help }: { errors: NonNullable<Anal
             <li key={t.kc}>
               <span className="err-name">{label(t.kc)}</span>
               <span className="muted small num">{t.n} lỗi</span>
-              <PracticeButton kc={t.kc} />
+              {t.practice_available && <PracticeButton kc={t.kc} />}
             </li>
           ))}
         </ol>

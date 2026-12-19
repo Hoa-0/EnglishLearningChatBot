@@ -23,10 +23,18 @@ export function Tutor() {
     setSessions(r.sessions);
     return r.sessions;
   }, []);
-  const create = useCallback(async () => {
-    const r = await post<{ session: TutorSession }>("/tutor/sessions");
-    await loadSessions();
-    nav(`/tutor/${r.session.id}`);
+  // Một lần tạo tại một thời điểm: StrictMode chạy effect hai lần, bấm "mới" liên tục cũng chỉ gửi một yêu cầu.
+  // Server dùng lại phiên mới nhất nếu phiên đó chưa có tin nhắn.
+  const creating = useRef<Promise<void> | null>(null);
+  const create = useCallback(() => {
+    creating.current ??= (async () => {
+      try {
+        const r = await post<{ session: TutorSession }>("/tutor/sessions");
+        await loadSessions();
+        nav(`/tutor/${r.session.id}`);
+      } finally { creating.current = null; }
+    })();
+    return creating.current;
   }, [loadSessions, nav]);
 
   useEffect(() => {
@@ -67,7 +75,7 @@ export function Tutor() {
       </div>
       <div className="tutor">
         <nav className="tutor-list" aria-label="Các cuộc trò chuyện">
-          <button className="btn sm" onClick={() => void create()} disabled={busy}>+ Cuộc trò chuyện mới</button>
+          <button className="btn sm" onClick={() => { create().catch((e) => setErr((e as Error).message)); }} disabled={busy}>+ Cuộc trò chuyện mới</button>
           {sessions.map((s) => (
             <Link key={s.id} to={`/tutor/${s.id}`} className={s.id === sessionId ? "active" : ""} aria-current={s.id === sessionId ? "page" : undefined}>
               <span className="small">{s.title ?? "Cuộc trò chuyện mới"}</span>

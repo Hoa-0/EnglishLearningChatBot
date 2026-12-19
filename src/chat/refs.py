@@ -45,7 +45,9 @@ NUM_WORDS = {"nhat": 1, "mot": 1, "hai": 2, "ba": 3, "bon": 4, "tu": 4, "nam": 5
              "chin": 9, "muoi": 10}
 NO_PREFIX = {"hai", "ba", "bon", "bay", "tam", "chin", "muoi"}   # không có "thứ/số": "lỗi sau" là lỗi tiếp theo
 NOUN = r"(?:loi|cau)"          # "chỗ" được đổi thành "lỗi" trên văn bản CÓ dấu trước khi bỏ dấu: "cho" (= give) không phải tham chiếu
-_NUM = re.compile(rf"\b{NOUN}\s+(?:(thu|so)\s+)?(\d+|{'|'.join(NUM_WORDS)})\b")
+_UNIT = "mot|hai|ba|bon|tu|nam|lam|sau|bay|tam|chin"        # hàng đơn vị sau "mười/mươi" ("mười lăm", "hai mươi mốt")
+_TENS = rf"(?:(?:hai|ba|bon|nam|sau|bay|tam|chin)\s+)?muoi(?:\s+(?:{_UNIT}))?"   # 10–99 viết bằng chữ
+_NUM = re.compile(rf"\b{NOUN}\s+(?:(thu|so)\s+)?(\d+|{_TENS}|{'|'.join(NUM_WORDS)})\b")
 _FIRST = re.compile(rf"\b{NOUN}\s+(?:dau tien|dau)\b")
 _LAST = re.compile(rf"\b{NOUN}\s+cuoi(?:\s+cung)?\b")
 _NEXT = re.compile(rf"\b{NOUN}\s+(?:tiep theo|ke tiep|tiep|sau)\b")
@@ -53,13 +55,23 @@ _DEIXIS = re.compile(r"\b(?:loi|cau|cai|bai)\s+(?:do|nay|ay|kia|tren)\b")
 _IT = re.compile(r"(?<!\w)nó(?!\w)")
 
 
+def _words_value(words: list[str]) -> int:
+    """["hai", "muoi", "mot"] → 21; ["muoi", "lam"] → 15; ["ba"] → 3."""
+    if "muoi" not in words:
+        return NUM_WORDS[words[0]]
+    i = words.index("muoi")
+    tens = NUM_WORDS[words[0]] if i == 1 else 1
+    unit = words[i + 1] if i + 1 < len(words) else None
+    return tens * 10 + (5 if unit == "lam" else NUM_WORDS.get(unit, 0))
+
+
 def _number(q: str) -> int | None:
     for m in _NUM.finditer(q):
         prefix, tok = m.group(1), m.group(2)
         if tok.isdigit():
             return int(tok)
-        if prefix or tok in NO_PREFIX:
-            return NUM_WORDS[tok]
+        if prefix or tok.split()[0] in NO_PREFIX:
+            return _words_value(tok.split())
     return None
 
 

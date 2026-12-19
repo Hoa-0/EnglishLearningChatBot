@@ -6,6 +6,7 @@ import type { ChatMsg, ChatThread } from "../api/types";
 import { ChatDrillCard } from "./ChatDrillCard";
 import { Markdown } from "./Markdown";
 import { useTechMode } from "../state/techMode";
+import { useAppData } from "../state/app";
 
 // Câu mẫu của lõi ghi mã KC ("K7 Chọn từ"); màn hình học ẩn mã, chế độ kỹ thuật giữ nguyên.
 const stripCodes = (t: string) => t.replace(/\bK\d{1,2}\s+(?=\p{L})/gu, "");
@@ -37,6 +38,8 @@ export const liveDrillId = (msgs: ChatMsg[]) => [...msgs].reverse().find((m) => 
 export function ChatBubble({ m, liveDrill }: { m: ChatMsg; liveDrill?: number | null }) {
   const sources = m.meta?.sources ?? [];
   const drill = m.meta?.drill;
+  const { meta } = useAppData();
+  const drillLabel = drill ? meta?.kcs.find((k) => k.code === drill.kc)?.label ?? drill.kc : "";   // tên kỹ năng, không phải mã KC
   return (
     <div className={`bubble ${m.role}`}>
       {m.role === "assistant" ? <AssistantText text={m.text} /> : m.text}
@@ -45,7 +48,7 @@ export function ChatBubble({ m, liveDrill }: { m: ChatMsg; liveDrill?: number | 
           <span key={i}>{i > 0 && "; "}{s.url ? <Link to={s.url}>{s.label}</Link> : s.label}</span>))}
         </div>
       )}
-      {drill && <ChatDrillCard drillId={drill.drill_id} label={drill.kc} live={m.id === liveDrill} />}
+      {drill && <ChatDrillCard drillId={drill.drill_id} label={drillLabel} live={m.id === liveDrill} />}
       {m.role === "assistant" && m.source && <div className="bubble-src">{m.source === "llm" ? "Qwen" : "câu mẫu"}</div>}
     </div>
   );

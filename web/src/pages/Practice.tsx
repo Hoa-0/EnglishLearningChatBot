@@ -66,8 +66,9 @@ export function Practice() {
     finally { setHintBusy(false); }
   };
   const next = async () => {
-    setBusy(true);
+    setBusy(true); setErr(null);
     try { await post("/journey/next"); await refresh(); await reloadMe(); window.scrollTo({ top: 0 }); }
+    catch (e) { if (e instanceof ApiError && e.status === 409) await refresh().catch(() => undefined); else setErr(e instanceof ApiError ? e.message : "Không chuyển được sang câu tiếp theo. Hãy thử lại."); }
     finally { setBusy(false); }
   };
 
@@ -103,6 +104,7 @@ export function Practice() {
         {review && (ex.type === "choose" || ex.type === "mcq4") && (
           <div className={`options ${ex.type}`}>{(ex.options ?? []).map((o, i) => <div key={i} className={`option static ${o === review.key ? "is-key" : ""}`}><span className="option-key">{String.fromCharCode(65 + i)}</span><span lang="en">{o}</span></div>)}</div>
         )}
+        {review && err && <div className="error-box" role="alert">{err}</div>}
         <p className="muted xs">Nguồn: {shown?.source_label ?? "kho bài tập"}</p>
       </section>
       {q && !review && (

@@ -73,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default=".local/error_highlight_check")
     a = ap.parse_args(argv)
     from src.config import load_env, load_settings
-    from src.diagnosis.service import diagnose_essay, serve_from_config
+    from src.diagnosis.service import diagnose_essay, serve_from_config, serve_health_problem
     cfg = load_settings()
     corrector = lambda sents: list(sents)                       # noqa: E731 — bộ sửa đồng nhất
     if a.serve:
@@ -81,6 +81,9 @@ def main(argv: list[str] | None = None) -> int:
         serve = serve_from_config(cfg)
         if serve is None:
             raise SystemExit("--serve cần TLCN_SERVE_URL (máy phục vụ)")
+        problem = serve_health_problem(serve, need=("qwen",))   # URL sai/máy tắt: báo rõ, không in traceback
+        if problem:
+            raise SystemExit(problem)
         corrector = serve.corrector
     essays, total, n_bad, t0 = [], 0, 0, time.time()
     for d in load_dev(a.n, a.seed):

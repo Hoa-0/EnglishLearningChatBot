@@ -72,8 +72,17 @@ def test_analysis_without_diag(client, con, no_cefr):
 
 def test_analysis_with_diag_counts_errors(client, con, no_cefr):
     a = get(client, essay_with(con))["analysis"]
-    assert a["errors"]["top_kcs"] == [{"kc": "K4", "n": 1}]                # K7/khác là gợi ý: không tính
+    assert a["errors"]["top_kcs"] == [{"kc": "K4", "n": 1, "practice_available": True}]   # K7/khác là gợi ý: không tính
     assert a["errors"]["per_100_words"] > 0
+
+
+def test_practice_flag_false_when_kc_has_no_exercises(client, con, no_cefr):
+    eid = essay_with(con)
+    con.execute("DELETE FROM exercise WHERE kc = 'K4'")
+    con.commit()
+    r = get(client, eid)
+    assert r["analysis"]["errors"]["top_kcs"] == [{"kc": "K4", "n": 1, "practice_available": False}]
+    assert all(k["practice_available"] is (k["code"] != "K4") for k in r["goal_kcs"])
 
 
 def test_edits_have_cause_and_practice_flag(client, con, no_cefr):

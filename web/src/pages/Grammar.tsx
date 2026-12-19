@@ -13,8 +13,11 @@ export function Grammar() {
   const { meta } = useAppData();
   const { data, error } = useApi<{ cards: GrammarSummary[] }>("/kb/grammar");
   const order = meta?.criteria.map((c) => c.code) ?? [];
-  const groups = order.map((c) => ({ c, cards: (data?.cards ?? []).filter((x) => x.criterion === c) }))
-    .filter((g) => g.cards.length > 0);
+  const cards = data?.cards ?? [];
+  // Thẻ có tiêu chí không nằm trong meta vẫn hiện (nhóm "Khác") để trang không trống.
+  const other = cards.filter((x) => !order.includes(x.criterion));
+  const groups = [...order.map((c) => ({ c, title: critLabel(meta, c), cards: cards.filter((x) => x.criterion === c) })),
+                  { c: "_other", title: "Khác", cards: other }].filter((g) => g.cards.length > 0);
   return (
     <div className="stack-lg">
       <div className="page-head">
@@ -22,10 +25,10 @@ export function Grammar() {
         <p>Thẻ ngữ pháp cho từng kỹ năng viết: quy tắc ngắn, ví dụ sai và đúng, lỗi người Việt hay gặp, và bài luyện ngay bên dưới.</p>
       </div>
       <KbSearch />
-      {error ? <ErrorState message={error.message} /> : !data ? <Loading /> : data.cards.length === 0 ? (
+      {error ? <ErrorState message={error.message} /> : !data || !meta ? <Loading /> : groups.length === 0 ? (
         <Card><p className="muted">Thẻ ngữ pháp đang được kiểm tay, sẽ hiện ở đây khi xong.</p></Card>
       ) : groups.map((g) => (
-        <Card key={g.c} title={critLabel(meta, g.c)}>
+        <Card key={g.c} title={g.title}>
           <div className="grid-2">
             {g.cards.map((c) => (
               <Link key={c.kc} to={`/grammar/${c.kc}`} className="kb-card">

@@ -39,6 +39,21 @@ def serve_from_config(cfg: dict | None = None) -> ServeModels | None:
                        HttpChat(url, chat_timeout, key))
 
 
+def serve_health_problem(serve: ServeModels, need: tuple[str, ...] = ("deberta", "qwen")) -> str | None:
+    """Hỏi /health trước khi chạy script --serve. Trả thông điệp lỗi tiếng Việt (URL sai, máy tắt, thiếu mô hình) hoặc
+    None nếu máy sẵn sàng."""
+    try:
+        status = serve.scorer.health()
+    except Exception as e:                       # URL sai (ValueError), máy tắt (OSError), JSON hỏng...
+        return f"Máy phục vụ không trả lời ({e}). Kiểm tra notebook model_serve và TLCN_SERVE_URL."
+    missing = [m for m in need if not (status or {}).get(m)]
+    if missing:
+        names = {"deberta": "DeBERTa", "qwen": "Qwen"}
+        return (f"Máy phục vụ chưa nạp đủ mô hình (health: {status}); cần "
+                f"{' và '.join(names.get(m, m) for m in need)} để chẩn đoán.")
+    return None
+
+
 @lru_cache(maxsize=1)
 def _annotator():
     import errant
