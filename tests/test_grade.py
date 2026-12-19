@@ -23,10 +23,16 @@ def test_choose_accepts_text_or_index_of_option():
     assert not grade(e, "He go home.") and not grade(e, 0)
 
 
-def test_mcq4_ignores_case_and_extra_spaces():
+def test_mcq4_ignores_extra_spaces_but_not_case():
     e = ex("mcq4", "However", ["However", "Because", "Although", "So that"])
-    assert grade(e, "  however ") and grade(e, 0)
-    assert not grade(e, "because")
+    assert grade(e, "  However ") and grade(e, 0)
+    assert not grade(e, "however") and not grade(e, "Because")
+
+
+def test_choose_options_differing_only_in_case_have_one_right_answer():
+    e = ex("choose", "I want to become a journalist.",
+           ["I want to become a Journalist.", "I want to become a journalist."], kc="K2")
+    assert grade(e, 1) and not grade(e, 0)
 
 
 def test_out_of_range_index_is_wrong():
@@ -97,5 +103,6 @@ def test_single_correct_option():
     base = {"type": "mcq4", "options": ["a", "b", "c", "d"]}
     assert single_correct_option({**base, "answer": "b"}) is True
     assert single_correct_option({**base, "answer": "z"}) is False                         # 0 phương án đúng
-    assert single_correct_option({**base, "options": ["a", "b", "A", "c"], "answer": "a"}) is False   # 2 đúng
+    assert single_correct_option({**base, "options": ["a", "b", "a", "c"], "answer": "a"}) is False   # 2 đúng (trùng)
+    assert single_correct_option({**base, "options": ["a", "b", "A", "c"], "answer": "a"}) is True    # khác hoa thường: 1 đúng
     assert single_correct_option({"type": "fix", "options": None, "answer": "Right."}) is True

@@ -147,7 +147,7 @@ def _mcq_k12(con):
     """K12 chỉ có 2 bài trắc nghiệm: bài mơ hồ (2 phương án đúng) ở đúng độ khó = mastery, bài thường ở xa."""
     m = get_mastery(con, "Lan")["K12"]
     con.executemany("INSERT INTO exercise(kc,type,prompt,options,answer,difficulty,source) VALUES (?,?,?,?,?,?,?)",
-                    [("K12", "mcq4", "ambiguous", json.dumps(["x", "y", "X", "z"]), json.dumps("x"), m, "{}"),
+                    [("K12", "mcq4", "ambiguous", json.dumps(["x", "y", "x", "z"]), json.dumps("x"), m, "{}"),
                      ("K12", "mcq4", "clear", json.dumps(["x", "y", "w", "z"]), json.dumps("y"),
                       0.0 if m > 0.5 else 1.0, "{}")])
     con.commit()
