@@ -24,3 +24,8 @@ def test_task_summary_rates_and_steps():
     s = {r["task"]: r for r in pm.task_summary(runs)}
     assert s["essay"]["completion"] == pytest.approx(0.5) and s["essay"]["requests_mean"] == 1.5
     assert s["reading"]["completion"] == 1.0 and s["essay"]["errors"] == ["x"]
+
+
+def test_markdown_records_server_hardware():
+    md = pm.render_md([], [], {"gpus": 1, "qwen_replicas": None, "qwen_4bit": False, "qwen_model": "Q"})
+    assert "1 GPU" in md and "1 bản Qwen" in md and "Q" in md

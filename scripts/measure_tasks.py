@@ -146,8 +146,16 @@ def run_tasks(client, con, user: str, essay: str, talk_turns: list[str]) -> list
     return out
 
 
-def render_md(tasks: list[dict], perf: list[dict]) -> str:
-    lines = ["## Năm nhiệm vụ mẫu (chạy qua API)", "", "| Nhiệm vụ | Số lần | Hoàn thành | Request TB | Thời gian TB (s) |",
+def server_info(h: dict) -> dict:
+    return {"gpus": h.get("gpus"), "qwen_replicas": h.get("qwen_replicas") or 1, "qwen_4bit": h.get("qwen_4bit"),
+            "qwen_model": h.get("qwen_model")}
+
+
+def render_md(tasks: list[dict], perf: list[dict], server: dict | None = None) -> str:
+    s = server_info(server or {})
+    lines = [f"Máy phục vụ lúc đo: {s['gpus']} GPU, {s['qwen_replicas']} bản Qwen ({s['qwen_model']}, "
+             f"4-bit: {s['qwen_4bit']}), qua tunnel; một người dùng tại một thời điểm.", "",
+             "## Năm nhiệm vụ mẫu (chạy qua API)", "", "| Nhiệm vụ | Số lần | Hoàn thành | Request TB | Thời gian TB (s) |",
              "|---|---|---|---|---|"]
     lines += [f"| {t['name']} | {t['runs']} | {t['completion']:.0%} | {t['requests_mean']:.1f} | {t['seconds_mean']} |"
               for t in tasks]
@@ -172,8 +180,10 @@ def main(argv: list[str] | None = None) -> int:
         os.environ.setdefault(k, v)
     from src.diagnosis.service import serve_from_config
     serve = serve_from_config(config.load_settings())
+    health = {}
     try:                                                # phải TRẢ LỜI được: không đo nhầm chế độ dự phòng
-        ok = serve is not None and serve.chat.health().get("chat")
+        health = serve.chat.health() if serve is not None else {}
+        ok = bool(health.get("chat"))
     except RuntimeError:
         ok = False
     if not ok:
@@ -201,11 +211,12 @@ def main(argv: list[str] | None = None) -> int:
     con.close()
     tasks, perf = task_summary(runs), timing_summary([tuple(r) for r in rows])
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "tasks.json").write_text(json.dumps({"users": a.users, "tasks": tasks}, ensure_ascii=False, indent=2) + "\n",
+    (OUT / "tasks.json").write_text(json.dumps({"users": a.users, "server": server_info(health), "tasks": tasks},
+                                               ensure_ascii=False, indent=2) + "\n",
                                     encoding="utf-8")
     (OUT / "performance.json").write_text(json.dumps(perf, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (OUT / "performance.md").write_text(render_md(tasks, perf), encoding="utf-8")
-    print(render_md(tasks, perf))
+    (OUT / "performance.md").write_text(render_md(tasks, perf, health), encoding="utf-8")
+    print(render_md(tasks, perf, health))
     return 0
 
 

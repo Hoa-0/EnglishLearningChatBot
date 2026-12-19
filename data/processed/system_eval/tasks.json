@@ -1,0 +1,56 @@
+{
+  "users": 10,
+  "server": {
+    "gpus": 1,
+    "qwen_replicas": 1,
+    "qwen_4bit": false,
+    "qwen_model": "Qwen/Qwen3-4B-Instruct-2507"
+  },
+  "tasks": [
+    {
+      "task": "essay",
+      "name": "Viết bài chẩn đoán, xem phân tích",
+      "runs": 10,
+      "completion": 1.0,
+      "requests_mean": 2,
+      "seconds_mean": 34.18,
+      "errors": []
+    },
+    {
+      "task": "stage",
+      "name": "Làm hết một chặng luyện tập (10 bài)",
+      "runs": 10,
+      "completion": 1.0,
+      "requests_mean": 32,
+      "seconds_mean": 57.02,
+      "errors": []
+    },
+    {
+      "task": "tutor",
+      "name": "Hỏi trợ lý về một lỗi",
+      "runs": 10,
+      "completion": 1.0,
+      "requests_mean": 2,
+      "seconds_mean": 17.23,
+      "errors": []
+    },
+    {
+      "task": "reading",
+      "name": "Đọc một bài và nộp câu trả lời",
+      "runs": 10,
+      "completion": 1.0,
+      "requests_mean": 3,
+      "seconds_mean": 0.18,
+      "errors": []
+    },
+    {
+      "task": "talk",
+      "name": "Đóng vai một tình huống đến tóm tắt",
+      "runs": 10,
+      "completion": 1.0,
+      "requests_mean": 5,
+      "seconds_mean": 21.47,
+      "errors": []
+    }
+  ]
+}

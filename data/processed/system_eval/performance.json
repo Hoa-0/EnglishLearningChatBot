@@ -1,0 +1,128 @@
+[
+  {
+    "route": "/api/essays",
+    "method": "POST",
+    "n": 10,
+    "errors": 0,
+    "p50_s": 22.598,
+    "p95_s": 132.879,
+    "max_s": 132.879
+  },
+  {
+    "route": "/api/essays/{essay_id}",
+    "method": "GET",
+    "n": 10,
+    "errors": 0,
+    "p50_s": 0.068,
+    "p95_s": 0.168,
+    "max_s": 0.168
+  },
+  {
+    "route": "/api/journey/current",
+    "method": "GET",
+    "n": 110,
+    "errors": 0,
+    "p50_s": 0.01,
+    "p95_s": 0.025,
+    "max_s": 0.063
+  },
+  {
+    "route": "/api/journey/next",
+    "method": "POST",
+    "n": 100,
+    "errors": 0,
+    "p50_s": 0.017,
+    "p95_s": 0.03,
+    "max_s": 0.095
+  },
+  {
+    "route": "/api/journey/stages",
+    "method": "POST",
+    "n": 10,
+    "errors": 0,
+    "p50_s": 0.039,
+    "p95_s": 15.348,
+    "max_s": 15.348
+  },
+  {
+    "route": "/api/journey/submit",
+    "method": "POST",
+    "n": 100,
+    "errors": 0,
+    "p50_s": 0.276,
+    "p95_s": 16.626,
+    "max_s": 29.685
+  },
+  {
+    "route": "/api/reading/passages",
+    "method": "GET",
+    "n": 10,
+    "errors": 0,
+    "p50_s": 0.014,
+    "p95_s": 0.267,
+    "max_s": 0.267
+  },
+  {
+    "route": "/api/reading/passages/{rid}",
+    "method": "GET",
+    "n": 10,
+    "errors": 0,
+    "p50_s": 0.023,
+    "p95_s": 0.114,
+    "max_s": 0.114
+  },
+  {
+    "route": "/api/reading/passages/{rid}/submit",
+    "method": "POST",
+    "n": 10,
+    "errors": 0,
+    "p50_s": 0.018,
+    "p95_s": 0.03,
+    "max_s": 0.03
+  },
+  {
+    "route": "/api/roleplay/sessions",
+    "method": "POST",
+    "n": 10,
+    "errors": 0,
+    "p50_s": 0.057,
+    "p95_s": 0.135,
+    "max_s": 0.135
+  },
+  {
+    "route": "/api/roleplay/sessions/{sid}/end",
+    "method": "POST",
+    "n": 10,
+    "errors": 0,
+    "p50_s": 6.362,
+    "p95_s": 6.986,
+    "max_s": 6.986
+  },
+  {
+    "route": "/api/roleplay/sessions/{sid}/turns",
+    "method": "POST",
+    "n": 30,
+    "errors": 0,
+    "p50_s": 5.336,
+    "p95_s": 5.958,
+    "max_s": 5.977
+  },
+  {
+    "route": "/api/tutor/sessions",
+    "method": "POST",
+    "n": 10,
+    "errors": 0,
+    "p50_s": 0.015,
+    "p95_s": 0.84,
+    "max_s": 0.84
+  },
+  {
+    "route": "/api/tutor/sessions/{sid}/messages",
+    "method": "POST",
+    "n": 10,
+    "errors": 0,
+    "p50_s": 17.482,
+    "p95_s": 21.01,
+    "max_s": 21.01
+  }
+]
