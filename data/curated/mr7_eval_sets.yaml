@@ -1,0 +1,623 @@
+confirmed: true
+confirmed_at: '2026-12-20'
+note: 'Bộ đánh giá MR7. Chỉ id + mã băm (không chứa câu chữ W&I/FCE). Bộ mới seed 1, loại mục của bộ cũ; chốt (confirmed:
+  true) trước khi chạy, sau đó không sửa prompt theo từng câu của bộ mới. Cờ (flags) gắn trước khi chạy, cùng tiêu chí cho
+  bộ cũ và bộ mới; báo tỉ lệ đúng cả khi có và khi bỏ mục có cờ.'
+flags:
+  bad_key: đáp án sai, đề vỡ hoặc đáp án rất đáng ngờ
+  odd_context: '"câu" dính tiêu đề/đề mục, nhiều câu dính nhau hoặc cả bài không dấu câu'
+  order_index: 'bài sắp xếp: câu trả lời giả hiện dạng chỉ số'
+exercise:
+  source_db: data/app.db
+  old:
+  - id: 113133
+    kc: K1
+    type: choose
+    hash: 3896ca7e0974
+  - id: 45015
+    kc: K2
+    type: choose
+    hash: 1732b79d58ca
+  - id: 77378
+    kc: K3
+    type: fix
+    hash: 66d9b355bbf1
+  - id: 89686
+    kc: K4
+    type: fix
+    hash: a5ba143e8944
+  - id: 105008
+    kc: K5
+    type: fix
+    hash: e3a4e1362633
+  - id: 40327
+    kc: K6
+    type: choose
+    hash: 82ea18fc5870
+  - id: 100084
+    kc: K7
+    type: fix
+    hash: 9de7bfd773d6
+  - id: 77223
+    kc: K8
+    type: choose
+    hash: dcf43a088f35
+  - id: 50088
+    kc: K9
+    type: fix
+    hash: a11a2dfb4709
+  - id: 74187
+    kc: K10
+    type: choose
+    hash: bad817317680
+  - id: 23333
+    kc: K11
+    type: choose
+    hash: fae2a15972c7
+  - id: 123266
+    kc: K12
+    type: order
+    hash: aafa5d8109a0
+    flags:
+    - order_index
+  - id: 60083
+    kc: K13
+    type: choose
+    hash: 3ce65c00eb3f
+  - id: 57044
+    kc: K14
+    type: fix
+    hash: 71361b4dfe99
+  - id: 8780
+    kc: K1
+    type: fix
+    hash: 444902a378d1
+  - id: 10342
+    kc: K2
+    type: fix
+    hash: 7779a56b30f1
+  - id: 81793
+    kc: K3
+    type: choose
+    hash: 75ff7af1927e
+  - id: 100858
+    kc: K4
+    type: fix
+    hash: 7a61ae13435c
+  - id: 37904
+    kc: K5
+    type: fix
+    hash: 3ae4e84764b7
+  - id: 114350
+    kc: K6
+    type: fix
+    hash: 544b8bd5f178
+  - id: 103489
+    kc: K7
+    type: choose
+    hash: 24cd1a779351
+  - id: 50944
+    kc: K8
+    type: fix
+    hash: fdf8c0f35402
+  - id: 44629
+    kc: K9
+    type: choose
+    hash: decdb04be2f9
+  - id: 21711
+    kc: K10
+    type: choose
+    hash: 73568c0d75d0
+  - id: 114712
+    kc: K11
+    type: fix
+    hash: eab7b8628158
+  - id: 123374
+    kc: K12
+    type: order
+    hash: 9d8552d748be
+    flags:
+    - order_index
+  - id: 67134
+    kc: K13
+    type: fix
+    hash: 6c5d73956f15
+  - id: 56492
+    kc: K14
+    type: fix
+    hash: 6f4da6094d34
+  - id: 97699
+    kc: K1
+    type: choose
+    hash: 10a285047b94
+  - id: 110729
+    kc: K2
+    type: choose
+    hash: 503dc2406a71
+  - id: 20465
+    kc: K3
+    type: choose
+    hash: 48e9d01137ff
+  - id: 47071
+    kc: K4
+    type: choose
+    hash: f1b36fc8f82b
+  - id: 71923
+    kc: K5
+    type: choose
+    hash: 7db2dc93b3b1
+  - id: 2099
+    kc: K6
+    type: choose
+    hash: 3fd0dad303af
+  - id: 10368
+    kc: K7
+    type: fix
+    hash: 6c9ca3e6f836
+  - id: 97203
+    kc: K8
+    type: choose
+    hash: 5eac6d3ee75d
+  - id: 27825
+    kc: K9
+    type: choose
+    hash: 6784a5cc4cc6
+  - id: 89527
+    kc: K10
+    type: choose
+    hash: 007aacbb38af
+  - id: 123294
+    kc: K11
+    type: mcq4
+    hash: 45e9501fd434
+  - id: 123308
+    kc: K12
+    type: order
+    hash: 48fe3d437344
+    flags:
+    - order_index
+  new:
+  - id: 118511
+    kc: K1
+    type: choose
+    hash: b4cc819d1de9
+  - id: 42158
+    kc: K2
+    type: fix
+    hash: 2a2c44facb8d
+  - id: 15785
+    kc: K3
+    type: choose
+    hash: 26da15e466dc
+  - id: 85435
+    kc: K4
+    type: choose
+    hash: 267efdc51129
+  - id: 7103
+    kc: K5
+    type: choose
+    hash: b4e8a6b7cbe1
+  - id: 120372
+    kc: K6
+    type: fix
+    hash: 9e94a35d7818
+  - id: 80866
+    kc: K7
+    type: fix
+    hash: 517a017f1de7
+  - id: 77711
+    kc: K8
+    type: choose
+    hash: 0cd1cf8b380b
+  - id: 30013
+    kc: K9
+    type: choose
+    hash: 96dbe7044d31
+  - id: 47843
+    kc: K10
+    type: choose
+    hash: 45302abead76
+  - id: 122887
+    kc: K11
+    type: fill
+    hash: 7137f660182c
+  - id: 123262
+    kc: K12
+    type: order
+    hash: da37e219a010
+    flags:
+    - order_index
+  - id: 89371
+    kc: K13
+    type: choose
+    hash: cb7a7e19d0e2
+  - id: 5491
+    kc: K14
+    type: choose
+    hash: fe11604d66df
+  - id: 122316
+    kc: K1
+    type: fix
+    hash: 9eb11d49852b
+  - id: 10450
+    kc: K2
+    type: fix
+    hash: eec692aab58b
+  - id: 87057
+    kc: K3
+    type: choose
+    hash: 2f8a7ab8ed1b
+  - id: 121485
+    kc: K4
+    type: choose
+    hash: ff39f30c399f
+  - id: 34512
+    kc: K5
+    type: fix
+    hash: 17b0bd03e842
+  - id: 7942
+    kc: K6
+    type: fix
+    hash: c0ffd78642e0
+  - id: 24503
+    kc: K7
+    type: choose
+    hash: c3a9ca906e15
+  - id: 116522
+    kc: K8
+    type: fix
+    hash: 0d2262f2a348
+  - id: 56070
+    kc: K9
+    type: fix
+    hash: 7b908346c6e8
+  - id: 9727
+    kc: K10
+    type: choose
+    hash: 7c8cb5bafaf1
+  - id: 47266
+    kc: K11
+    type: fix
+    hash: 7f23c192a6dd
+  - id: 123276
+    kc: K12
+    type: order
+    hash: 3064366199c5
+    flags:
+    - order_index
+  - id: 35237
+    kc: K13
+    type: choose
+    hash: 1ba7f4fd8736
+    flags:
+    - bad_key
+  - id: 15149
+    kc: K14
+    type: choose
+    hash: ac0a2086a0cb
+    flags:
+    - bad_key
+  - id: 83950
+    kc: K1
+    type: fix
+    hash: a0573165b92a
+  - id: 36956
+    kc: K2
+    type: fix
+    hash: bb39ce3c48b4
+  - id: 32135
+    kc: K3
+    type: choose
+    hash: 278abf6842b6
+    flags:
+    - bad_key
+  - id: 92220
+    kc: K4
+    type: fix
+    hash: 09a6a21631fe
+    flags:
+    - bad_key
+  - id: 11777
+    kc: K5
+    type: choose
+    hash: dd27ee6641fc
+  - id: 87268
+    kc: K6
+    type: fix
+    hash: dde1ca08e428
+  - id: 105373
+    kc: K7
+    type: choose
+    hash: d19391aacd17
+  - id: 76767
+    kc: K8
+    type: choose
+    hash: 90aa03820ee4
+  - id: 48297
+    kc: K9
+    type: choose
+    hash: 97e77105f0c4
+  - id: 72808
+    kc: K10
+    type: fix
+    hash: 3c991bf5bfc8
+  - id: 20185
+    kc: K11
+    type: choose
+    hash: 252dc27612f2
+  - id: 123060
+    kc: K12
+    type: order
+    hash: c7f988fa5743
+    flags:
+    - order_index
+essay:
+  source: 'W&I dev, chỉnh sửa vàng, ERRANT như ứng dụng; bộ mới: 150 bài seed 1'
+  old:
+  - id: 1-108702#28
+    kc: K1
+    hash: 5a95a292b5a8
+  - id: 1-57503#0
+    kc: K2
+    hash: fd22edacffad
+    flags:
+    - odd_context
+  - id: 1-112328#47
+    kc: K3
+    hash: 0de42772e6bc
+  - id: 1-49257#8
+    kc: K4
+    hash: 9872ec96f936
+  - id: 1-77672#5
+    kc: K5
+    hash: 3f4402ccd20c
+  - id: 1-234566#0
+    kc: K6
+    hash: 7dbad2dc3f8c
+  - id: 1-48996#4
+    kc: K7
+    hash: 40ebd23483ec
+  - id: 1-305261#24
+    kc: K8
+    hash: 102d464787a8
+  - id: 1-58916#33
+    kc: K9
+    hash: 5b9742d22ddd
+  - id: 1-95814#10
+    kc: K10
+    hash: a7444c48590b
+  - id: 1-257482#8
+    kc: K11
+    hash: bea2ebadab22
+  - id: 1-232450#10
+    kc: K13
+    hash: f05fdd145dce
+  - id: 1-276170#31
+    kc: K14
+    hash: b513863b9f18
+    flags:
+    - odd_context
+  - id: 7-5819211#10
+    kc: K1
+    hash: 2853d3fb7c81
+  - id: 1-41802#9
+    kc: K2
+    hash: 991bb0b5aec1
+  - id: 1-79070#7
+    kc: K3
+    hash: '702806288746'
+  - id: 1-61738#2
+    kc: K4
+    hash: 83a0898e35b5
+  - id: 1-187328#19
+    kc: K5
+    hash: b63c27b20967
+  - id: 1-262309#0
+    kc: K6
+    hash: 097d67f2fddd
+  - id: 1-305142#4
+    kc: K7
+    hash: cda741b81036
+    flags:
+    - odd_context
+  - id: 1-49257#1
+    kc: K8
+    hash: 574a59ae5a60
+  - id: 1-109525#51
+    kc: K9
+    hash: 0bd24852fe13
+  - id: 1-86659#15
+    kc: K10
+    hash: 9e3fac98bc0a
+    flags:
+    - odd_context
+  - id: 1-321475#15
+    kc: K11
+    hash: 5e4fbd5c1bd7
+  - id: 1-64896#2
+    kc: K13
+    hash: 20bdc5235350
+  - id: 1-321475#23
+    kc: K14
+    hash: 5552c6855294
+  - id: 1-309096#2
+    kc: K1
+    hash: 922e8e2adaf9
+    flags:
+    - odd_context
+  - id: 1-238568#19
+    kc: K2
+    hash: 4dcc0e9eaa17
+  - id: 1-195263#19
+    kc: K3
+    hash: 9a08ffafca49
+  - id: 1-232450#15
+    kc: K4
+    hash: d547d5843500
+  - id: 1-223307#27
+    kc: K5
+    hash: 647e98073d94
+  - id: 1-103750#9
+    kc: K6
+    hash: 2de865501218
+  - id: 1-192949#8
+    kc: K7
+    hash: 8212256c704f
+  - id: 1-48996#14
+    kc: K8
+    hash: 54567f807db8
+  - id: 1-76205#0
+    kc: K9
+    hash: aff0011451ff
+  - id: 1-90069#40
+    kc: K10
+    hash: f3ea7046e4d9
+  - id: 1-178486#7
+    kc: K11
+    hash: ded7571d1c8c
+  - id: 1-25038#1
+    kc: K13
+    hash: ca070d8078e9
+  - id: 1-250639#1
+    kc: K14
+    hash: 789baf846a16
+    flags:
+    - bad_key
+  - id: 1-103750#57
+    kc: K1
+    hash: efb7a0979094
+  new:
+  - id: 1-75397#9
+    kc: K1
+    hash: d4c6750e9b94
+  - id: 1-1690#14
+    kc: K2
+    hash: f1ac7feab3bf
+  - id: 1-137228#9
+    kc: K3
+    hash: 928a235ed449
+  - id: 7-5819217#5
+    kc: K4
+    hash: 721bf5495f2c
+  - id: 1-2037#46
+    kc: K5
+    hash: b8c6e1756019
+  - id: 1-237333#23
+    kc: K6
+    hash: 1b5e140af54e
+  - id: 1-146492#4
+    kc: K7
+    hash: 46840105e92f
+    flags:
+    - odd_context
+  - id: 1-131735#43
+    kc: K8
+    hash: c64fddefa2d8
+    flags:
+    - odd_context
+  - id: 1-161311#16
+    kc: K9
+    hash: f1ff8b0e0fdd
+  - id: 1-163881#5
+    kc: K10
+    hash: db980b98a8ea
+  - id: 7-5819191#20
+    kc: K11
+    hash: 0f344bff5696
+  - id: 1-59585#31
+    kc: K13
+    hash: 98792f468da9
+  - id: 1-99634#11
+    kc: K14
+    hash: 090406022f56
+    flags:
+    - odd_context
+  - id: 1-109583#25
+    kc: K1
+    hash: 365b3d74cdf9
+  - id: 1-75397#15
+    kc: K2
+    hash: 110061d9e5ad
+  - id: 1-30279#1
+    kc: K3
+    hash: cad2d983ca3b
+    flags:
+    - odd_context
+  - id: 1-1800#32
+    kc: K4
+    hash: fdc7919abe3c
+  - id: 1-340297#16
+    kc: K5
+    hash: 5d126f5d2942
+  - id: 1-305551#45
+    kc: K6
+    hash: 92a2b4d4dee6
+  - id: 1-101302#5
+    kc: K7
+    hash: 5217cc8647b8
+  - id: 1-3976#8
+    kc: K8
+    hash: ba0140a2df1b
+  - id: 1-81275#2
+    kc: K9
+    hash: ba4853f5673a
+  - id: 1-119216#21
+    kc: K10
+    hash: f5639f5b27c3
+  - id: 1-2438#1
+    kc: K11
+    hash: 7c7c7f6b8281
+    flags:
+    - odd_context
+  - id: 1-305551#14
+    kc: K13
+    hash: 1e7dabb5e87d
+  - id: 1-229693#9
+    kc: K14
+    hash: 687791d72dfe
+    flags:
+    - odd_context
+  - id: 1-2849#10
+    kc: K1
+    hash: 8849466146f9
+  - id: 1-92662#9
+    kc: K2
+    hash: 96ffea4ca730
+  - id: 1-334479#11
+    kc: K3
+    hash: 5d4eb3da6ced
+    flags:
+    - odd_context
+  - id: 1-57385#15
+    kc: K4
+    hash: 4b1b7ddcff9d
+  - id: 1-335078#1
+    kc: K5
+    hash: 03f0896185b5
+  - id: 1-33684#4
+    kc: K6
+    hash: ed0602881830
+  - id: 1-85760#9
+    kc: K7
+    hash: befb5477b481
+  - id: 1-81275#7
+    kc: K8
+    hash: 3c55603587f9
+  - id: 1-1690#5
+    kc: K9
+    hash: 2b1f6cea73d0
+  - id: 1-280644#6
+    kc: K10
+    hash: 50996740349d
+  - id: 1-91130#23
+    kc: K11
+    hash: 81c8f569ab57
+  - id: 1-51056#25
+    kc: K13
+    hash: b236aff3e288
+  - id: 1-311118#7
+    kc: K14
+    hash: fc7864fe5b51
+  - id: 1-237683#16
+    kc: K1
+    hash: f644f70cde93

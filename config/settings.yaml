@@ -240,6 +240,7 @@ chat:
   hint_weight: 0.5       # lần làm có xin gợi ý: p <- p + w·(p_BKT - p); w = 1 là BKT thường
   max_new_tokens: 320    # độ dài tối đa một câu trả lời của Qwen
   history_turns: 6       # số lượt hỏi–đáp gần nhất gửi kèm khi hỏi tự do
+  explain_version: 0      # MR7 (đã dừng, kết quả âm tính): 0 = prompt gốc, tốt nhất; 1 = thêm mô tả chỉnh sửa ERRANT (không tác dụng); 3 = thêm thẻ ngữ pháp P4 (kém đi). Giữ 0
   timeout: 120           # giây chờ máy phục vụ trả lời
   history_msg_chars: 1200  # mỗi tin nhắn cũ gửi kèm cắt tới chừng này ký tự
   summarize_after: 12    # quá chừng này lượt chưa tóm tắt thì Qwen tóm tắt các lượt cũ (lưu chat_memory)

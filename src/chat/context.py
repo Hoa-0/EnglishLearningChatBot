@@ -149,7 +149,7 @@ def exercise_context(ex: dict, answer=None, correct: bool | None = None, reason:
             changes, key_text = word_changes(wrong, key) if wrong and key else [], format_key(ex)
         ctx.update(key_text=key_text, answer_text=format_answer(ex, answer), correct=correct,
                    wrong_sentence=wrong, changes=changes,
-                   op_text=OP_VI.get(op.split(":")[0]) if op else None, example=example)
+                   op_text=OP_VI.get(op.split(":")[0]) if op else None, etype=op, example=example)
     return ctx
 
 
@@ -223,14 +223,14 @@ def normalize(s: str) -> str:
 
 # --- một lỗi trong bài viết ----------------------------------------------------------------
 def essay_edit_context(sentence: str, orig: str, correction: str, corrected_sentence: str, kc: str | None,
-                       kcs: dict | None = None) -> dict:
+                       kcs: dict | None = None, etype: str | None = None) -> dict:
     """Ngữ cảnh giải thích một chỉnh sửa trên bài viết: câu gốc, chỗ sửa, câu đã sửa, quy tắc và nguyên nhân của KC
     (kc None: chỉnh sửa không thuộc kỹ năng nào — chỉ có chỗ sửa)."""
     k = (kcs or kc_info()).get(kc) if kc else None
     return {"sentence": sentence, "orig": orig, "correction": correction, "corrected_sentence": corrected_sentence,
             "kc": kc if k else None, "kc_name": k["name"] if k else None, "label": (k.get("label_vi") or k["name"]) if k else None,
             "rule": k.get("rule", "") if k else "", "cause": k.get("cause_vi", "") if k else "",
-            "example": k.get("explain_example") if k else None}
+            "example": k.get("explain_example") if k else None, "etype": etype}
 
 
 def edit_context(text: str, edit: dict, kcs: dict) -> dict:
@@ -245,7 +245,7 @@ def edit_context(text: str, edit: dict, kcs: dict) -> dict:
     if not (0 <= local["char_start"] <= local["char_end"] <= len(sent)):
         sent, local = text, edit
     corrected = apply_edits(sent, [local], {0})
-    return essay_edit_context(sent, edit["orig"], edit["correction"], corrected, edit.get("kc"), kcs)
+    return essay_edit_context(sent, edit["orig"], edit["correction"], corrected, edit.get("kc"), kcs, edit.get("type"))
 
 
 def essay_edit_text(ctx: dict) -> str:
