@@ -27,6 +27,13 @@ def test_parse_reply_filters():
                                                                                      "avoid": "tránh"}
 
 
+def test_parse_reply_long_keeps_part_before_semicolon():
+    reply = ("noun: danh từ; từ chỉ con người, nơi chốn, vật thể, tính chất, ý tưởng hoặc hành động\n"
+             f"tree: {'cây ' * 20}; thực vật\n"
+             f"house: nhà; {'chỗ ở ' * 20}")
+    assert translate_vocab.parse_reply(reply, ["noun", "tree", "house"]) == {"noun": "danh từ", "house": "nhà"}
+
+
 def test_build_prompt_lists_all_words():
     batch = [{"word": "go", "pos": ["verb"], "definition_en": "to move"},
              {"word": "book", "pos": [], "definition_en": "thing with pages"}]

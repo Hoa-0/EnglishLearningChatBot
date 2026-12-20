@@ -286,6 +286,13 @@ kb:
   review_sample: 100          # số nghĩa tiếng Việt lấy ngẫu nhiên để kiểm tay
   review_seed: 42
   max_query_chars: 200        # cắt truy vấn dài hơn
+  # Cụm từ hỏi tiếng Việt bỏ khỏi câu hỏi trước khi tìm (so trên bản bỏ dấu): chúng khớp nghĩa tiếng Việt của mục
+  # từ (khác nhau → various, differ; nghĩa → mean) và đẩy mục đúng ra khỏi top. Thêm 2026-12-19 sau lần đo đầu
+  # (recall@3 0,760, data/processed/kb/search_eval_v1.json) — chọn sau khi xem câu trượt, nên lần đo sau không còn
+  # hoàn toàn độc lập với bộ câu hỏi.
+  query_stopwords: ["có nghĩa là gì", "nghĩa là gì", "có nghĩa gì", "nghĩa của từ", "nghĩa là", "là gì",
+                    "khác nhau", "thế nào", "chỗ nào", "nói sao", "tiếng anh", "tiếng việt", "dịch ra", "khi nào"]
+  exact_min_rank: 300         # câu hỏi có đúng một từ tiếng Anh thứ hạng NGSL >= ngưỡng → mục từ đó lên đầu
 # Cá nhân hóa quá trình học (bài kiểm tra đầu vào, bài từ lỗi cá nhân, ôn tập ngắt quãng)
 personal:
   placement:
