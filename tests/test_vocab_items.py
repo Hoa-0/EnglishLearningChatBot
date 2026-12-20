@@ -68,8 +68,8 @@ def test_meaning_item_deterministic_with_seed(tmp_path):
 def test_fill_item_blank_and_answer_form(tmp_path):
     con = _db(tmp_path)
     it = fill_item(con, "apple", random.Random(1))
-    assert it["type"] == "fill" and "___" in it["prompt"] and "apples" not in it["prompt"].lower()
-    assert it["answer"] == ["apples"] and it["hint"]["first_letter"] == "a"
+    assert it["type"] == "fill" and "___" in it["prompt"] and "apple" not in it["prompt"].lower()
+    assert it["answer"] == ["apple"] and it["hint"]["first_letter"] == "a"
     assert it["hint"]["meaning"] == {"text": "quả táo", "lang": "vi"}
 
 
@@ -84,7 +84,7 @@ def test_public_has_no_answer(tmp_path):
     f = fill_item(con, "apple", random.Random(1))
     m = meaning_item(con, "bank", random.Random(1), LEVELS)
     assert "answer" not in public(f) and "answer" not in public(m)
-    assert "apples" not in json.dumps(public(f)).lower()
+    assert "apple" not in json.dumps(public(f)).lower()
     assert public(m)["options"] == m["options"]
 
 
@@ -94,7 +94,7 @@ def test_grade_item(tmp_path):
     assert grade_item(m, m["options"].index(m["answer"])) is True
     assert grade_item(m, (m["options"].index(m["answer"]) + 1) % 4) is False
     f = fill_item(con, "apple", random.Random(1))
-    assert grade_item(f, "Apples") is True and grade_item(f, "apple") is False
+    assert grade_item(f, "Apple") is True and grade_item(f, "apples") is False
 
 
 def test_public_fill_hides_word_and_reading_title(tmp_path):
@@ -104,3 +104,12 @@ def test_public_fill_hides_word_and_reading_title(tmp_path):
     p = public(f)
     assert "word" not in p and "reading_title" not in p
     assert "accident" not in json.dumps({k: v for k, v in p.items() if k != "hint"}).lower()
+
+
+def test_fill_item_none_when_hint_contains_word(tmp_path):
+    from src.vocab.items import leaks_word
+    assert leaks_word("concerning or used in a trial", ["trial", "trials"])
+    assert not leaks_word("a test of something", ["trial"]) and not leaks_word("trialogue", ["trial"])
+    con = _db(tmp_path)
+    con.execute("UPDATE vocab SET meaning_vi = 'an apple a day', meaning_vi_reviewed = 1 WHERE word = 'apple'")
+    assert fill_item(con, "apple", random.Random(1)) is None

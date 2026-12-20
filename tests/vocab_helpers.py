@@ -51,7 +51,7 @@ def _sentence(form):
 
 
 READINGS = [
-    reading("reading:ose:t-ele", "A2", " ".join(_sentence(f) for f in ["accident", "apples", "bank", "car", "birds"])
+    reading("reading:ose:t-ele", "A2", " ".join(_sentence(f) for f in ["accident", "apple", "bank", "car", "bird"])
             + " We will arrive at the small school before the long lesson starts today."),
     reading("reading:ose:t-int", "B1", "My teacher gave me some useful advice about the long exam last week."),
     reading("reading:ose:t-adv", "B2", "The people decided to abandon the old plan after a very long meeting."),

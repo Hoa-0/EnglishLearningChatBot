@@ -75,16 +75,25 @@ def meaning_item(con: sqlite3.Connection, word: str, rng: random.Random, levels:
             "answer": m["text"], "lang": m["lang"]}
 
 
+def leaks_word(text: str, forms: list[str]) -> bool:
+    """Văn bản có chứa (nguyên từ, không phân biệt hoa thường) một dạng của từ không."""
+    toks = set(re.findall(r"[a-z]+(?:'[a-z]+)?", (text or "").casefold()))
+    return any(f.casefold() in toks for f in forms if f)
+
+
 def fill_item(con: sqlite3.Connection, word: str, rng: random.Random) -> dict | None:
     exs = examples_for(con, word)
     if not exs:
         return None
+    w = get_word(con, word)
+    meaning = graded_meaning(w)
+    if leaks_word(meaning["text"], [word, *(w.get("forms") or [])]):
+        return None                    # gợi ý chứa chính từ cần điền (trial: "…used in a trial") → dùng bài chọn nghĩa
     e = rng.choice(exs)
     s, cs, form = e["sentence"], e["char_start"], e["form"]
-    w = get_word(con, word)
     return {"kind": "fill", "type": "fill", "word": word, "prompt": s[:cs] + BLANK + s[cs + len(form):],
             "options": None, "answer": [form], "pos": w["pos"],
-            "hint": {"first_letter": form[0].lower(), "meaning": graded_meaning(w)},
+            "hint": {"first_letter": form[0].lower(), "meaning": meaning},
             "reading_id": e["reading_id"], "reading_title": e.get("reading_title")}
 
 
