@@ -15,7 +15,7 @@ from src.vocab import cards
 from src.vocab.examples import examples_for
 from src.vocab.groups import build_groups, default_level, get_group
 from src.vocab.items import card_meaning
-from src.vocab.session import VocabSession, get_group_mastery
+from src.vocab.session import VocabSession, correct_words, get_group_mastery, group_status
 
 router = APIRouter(prefix="/api/words")
 
@@ -59,10 +59,11 @@ def _card(con, w: dict, box: int | None) -> dict:
 def levels(user: str = Depends(get_user), con: sqlite3.Connection = Depends(get_con),
            settings: dict = Depends(get_settings)):
     size, lvls = _cfg(settings)
-    groups, m, theta = build_groups(con, size, lvls), get_group_mastery(con, user), settings["mastery"]["theta"]
+    groups, m, ok = build_groups(con, size, lvls), get_group_mastery(con, user), correct_words(con, user)
+    done = {g["id"] for g in groups if group_status(con, user, g, settings, m, ok)["mastered"]}
     return {"default": default_level(con, user, settings["vocab"]),
             "levels": [{"level": lv, "groups": sum(1 for g in groups if g["level"] == lv),
-                        "mastered": sum(1 for g in groups if g["level"] == lv and m.get(g["id"], 0) >= theta),
+                        "mastered": sum(1 for g in groups if g["level"] == lv and g["id"] in done),
                         "words": sum(len(g["words"]) for g in groups if g["level"] == lv)} for lv in lvls]}
 
 
@@ -72,12 +73,14 @@ def groups(level: str, user: str = Depends(get_user), con: sqlite3.Connection = 
     size, lvls = _cfg(settings)
     if level not in lvls:
         raise HTTPException(400, f"Cấp phải là một trong {', '.join(lvls)}.")
-    m, theta = get_group_mastery(con, user), settings["mastery"]["theta"]
+    m, ok = get_group_mastery(con, user), correct_words(con, user)
     out = []
     for g in build_groups(con, size, [level]):
-        p = m.get(g["id"])
+        st = group_status(con, user, g, settings, m, ok)
+        p = st["mastery"]
         out.append({"id": g["id"], "label": g["label"], "level": g["level"], "size": len(g["words"]),
-                    "mastery": p, "mastered": p is not None and p >= theta,
+                    "mastery": p, "mastered": st["mastered"], "correct_words": st["correct_words"],
+                    "need_words": st["need_words"],
                     "level_label": mastery_level(p, settings["ui"]) if p is not None else None,
                     "new_words": len(cards.new_words(con, user, g["words"])),
                     "cards": len(cards.card_boxes(con, user, g["words"]))})
@@ -91,14 +94,15 @@ def group(group_id: str, user: str = Depends(get_user), con: sqlite3.Connection 
     boxes = cards.card_boxes(con, user, g["words"])
     with_ex = {r[0] for r in con.execute(
         f"SELECT DISTINCT word FROM vocab_example WHERE word IN ({','.join('?' * len(g['words']))})", g["words"])}
-    p = get_group_mastery(con, user).get(g["id"])
+    st = group_status(con, user, g, settings)
+    p = st["mastery"]
     words = []
     for w in g["words"]:
         row = get_word(con, w)
         words.append({"word": w, "pos": row["pos"], "meaning": card_meaning(row), "box": boxes.get(w),
                       "has_example": w in with_ex})
     return {"id": g["id"], "label": g["label"], "level": g["level"], "mastery": p,
-            "mastered": p is not None and p >= settings["mastery"]["theta"],
+            "mastered": st["mastered"], "correct_words": st["correct_words"], "need_words": st["need_words"],
             "level_label": mastery_level(p, settings["ui"]) if p is not None else None, "words": words}
 
 

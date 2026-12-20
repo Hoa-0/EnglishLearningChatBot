@@ -13,6 +13,7 @@ import uuid
 from src import clock
 from src.bkt.model import bkt_update
 from src.vocab import cards
+from src.vocab.groups import get_group
 from src.vocab.items import fill_item, grade_item, meaning_item, public
 
 
@@ -23,6 +24,25 @@ def get_group_mastery(con: sqlite3.Connection, user_id: str) -> dict[str, float]
 def group_mastery(con: sqlite3.Connection, user_id: str, group_id: str, init: float) -> float:
     r = con.execute("SELECT p FROM vocab_mastery WHERE user_id = ? AND group_id = ?", (user_id, group_id)).fetchone()
     return r[0] if r else init
+
+
+def correct_words(con: sqlite3.Connection, user_id: str) -> set[str]:
+    """Các từ người học đã làm đúng ít nhất một lần (bất kể nhóm lúc làm)."""
+    return {r[0] for r in con.execute("SELECT DISTINCT word FROM vocab_attempt WHERE user_id = ? AND correct = 1",
+                                      (user_id,))}
+
+
+def group_status(con: sqlite3.Connection, user_id: str, group: dict, settings: dict,
+                 mastery: dict[str, float] | None = None, correct: set[str] | None = None) -> dict:
+    """Nhóm "vững" khi mastery BKT của nhóm >= θ VÀ đã làm đúng ít nhất vocab.mastered_min_words từ khác nhau
+    (nhóm ít từ hơn: đúng hết). BKT theo nhóm tăng rất nhanh sau vài câu đúng, nên cần điều kiện thứ hai."""
+    m = get_group_mastery(con, user_id) if mastery is None else mastery
+    ok = correct_words(con, user_id) if correct is None else correct
+    p = m.get(group["id"])
+    n = sum(1 for w in group["words"] if w in ok)
+    need = min(int(settings["vocab"]["mastered_min_words"]), len(group["words"]))
+    return {"mastery": p, "mastered": p is not None and p >= settings["mastery"]["theta"] and n >= need,
+            "correct_words": n, "need_words": need}
 
 
 def _plan(con, user_id: str, group: dict, k: int) -> list[list[str]]:
@@ -152,5 +172,8 @@ class VocabSession:
                                 "WHERE session_id = ? ORDER BY id", (self.id,)).fetchall()
         before = rows[0][1] if rows else None
         after = rows[-1][2] if rows else None
+        g = get_group(self.con, self.group_id, int(self.cfg["group_size"]), self.cfg["levels"])
+        st = group_status(self.con, self.user_id, g, self.settings) if g else None
         return {"group_id": self.group_id, "n": len(rows), "correct": sum(r[0] for r in rows), "before": before,
-                "after": after, "mastered": after is not None and after >= self.settings["mastery"]["theta"]}
+                "after": after, "mastered": bool(st and st["mastered"]),
+                "correct_words": st["correct_words"] if st else None, "need_words": st["need_words"] if st else None}
