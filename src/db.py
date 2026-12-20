@@ -280,6 +280,16 @@ CREATE TABLE IF NOT EXISTS talk_goal_result (
 );
 CREATE INDEX IF NOT EXISTS idx_talk_goal_result_user ON talk_goal_result(user_id, created_at);
 CREATE UNIQUE INDEX IF NOT EXISTS uq_talk_goal_result ON talk_goal_result(session_id, goal_id);
+-- nhật ký thời gian phản hồi của API (server/timing.py): đường dẫn MẪU (không chứa id), mili giây.
+CREATE TABLE IF NOT EXISTS api_timing (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    route      TEXT NOT NULL,
+    method     TEXT NOT NULL,
+    status     INTEGER NOT NULL,
+    ms         REAL NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_api_timing_route ON api_timing(route, created_at);
 CREATE TABLE IF NOT EXISTS talk_mastery (
     user_id    TEXT NOT NULL,
     level      TEXT NOT NULL,
