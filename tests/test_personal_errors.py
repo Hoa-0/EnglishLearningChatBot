@@ -67,7 +67,7 @@ def test_conversation_source_accepted(tmp_path):
     con = make_db(tmp_path)
     with con:
         log_error(con, "u", "K4", "R:VERB:SVA", "He go.", "He goes.", "conversation", "talk:1:2")
-    assert list_errors(con, "u", source="conversation")[0]["link"] is None
+    assert list_errors(con, "u", source="conversation")[0]["link"] == "/talk/talk"
 
 
 def test_error_counts_last_7_days(tmp_path):

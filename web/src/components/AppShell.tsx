@@ -11,6 +11,7 @@ const NAV = [
   { to: "/journey", ico: "🧭", label: "Hành trình viết" },
   { to: "/skills", ico: "🎯", label: "Kỹ năng" },
   { to: "/tutor", ico: "💡", label: "Trợ lý", extra: true },
+  { to: "/talk", ico: "💬", label: "Giao tiếp", extra: true },
   { to: "/history", ico: "🗂️", label: "Bài đã viết", extra: true },
   { to: "/grammar", ico: "📘", label: "Ngữ pháp", extra: true },
   { to: "/words", ico: "🃏", label: "Học từ", extra: true },
@@ -19,9 +20,7 @@ const NAV = [
   { to: "/mistakes", ico: "📝", label: "Sổ lỗi", extra: true },
   { to: "/progress", ico: "📈", label: "Tiến bộ", extra: true },
 ];
-const SOON = [
-  { to: "/talk", ico: "💬", label: "Giao tiếp" },
-];
+const SOON: { to: string; ico: string; label: string }[] = [];   // kỹ năng sắp có (hiện chưa có)
 
 export function Logo() {
   return (
@@ -73,7 +72,7 @@ export function SideNav() {
           <span className="ico" aria-hidden>{n.ico}</span>{n.label}
         </NavLink>
       ))}
-      <div className="nav-group">Sắp có</div>
+      {SOON.length > 0 && <div className="nav-group">Sắp có</div>}
       {SOON.map((n) => (
         <NavLink key={n.to} to={n.to} className={({ isActive }) => `nav-item extra ${isActive ? "active" : ""}`}>
           <span className="ico" aria-hidden>{n.ico}</span>{n.label}<span className="soon">sắp có</span>

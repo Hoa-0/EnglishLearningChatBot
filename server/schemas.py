@@ -48,3 +48,11 @@ class ChatIn(BaseModel):
     question: str
     intent: str | None = None
     focus_index: int | None = None    # số lỗi người học vừa bấm "Hỏi thêm trợ lý" (1-based, như trên màn hình)
+
+
+class RoleplayStartIn(BaseModel):
+    situation: str
+
+
+class RoleplayTurnIn(BaseModel):
+    text: str

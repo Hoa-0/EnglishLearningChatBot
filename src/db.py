@@ -241,6 +241,30 @@ CREATE TABLE IF NOT EXISTS error_log (
 );
 CREATE INDEX IF NOT EXISTS idx_error_log_user ON error_log(user_id, created_at);
 
+-- Thực hành hội thoại đóng vai (P3 phần B). summary: JSON tóm tắt khi kết thúc phiên.
+CREATE TABLE IF NOT EXISTS roleplay_session (
+    id         TEXT PRIMARY KEY,
+    user_id    TEXT NOT NULL,
+    situation  TEXT NOT NULL,
+    status     TEXT NOT NULL CHECK (status IN ('active','done')),
+    summary    TEXT,
+    created_at TEXT NOT NULL,
+    ended_at   TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_roleplay_session_user ON roleplay_session(user_id, created_at);
+-- Lượt: role user (lượt người học; errors = JSON chỉnh sửa có KC), bot (câu đóng vai), side (trả lời câu hỏi phụ).
+CREATE TABLE IF NOT EXISTS roleplay_turn (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id TEXT NOT NULL REFERENCES roleplay_session(id),
+    role       TEXT NOT NULL CHECK (role IN ('user','bot','side')),
+    text       TEXT NOT NULL,
+    side       INTEGER NOT NULL DEFAULT 0,         -- lượt người học là câu hỏi phụ (không tìm lỗi)
+    errors     TEXT,
+    source     TEXT CHECK (source IN ('llm','template')),
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_roleplay_turn_session ON roleplay_turn(session_id, id);
+
 -- Lịch ôn Leitner theo KC; due_on là ngày lịch 'YYYY-MM-DD'.
 CREATE TABLE IF NOT EXISTS review_box (
     user_id    TEXT NOT NULL,

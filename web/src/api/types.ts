@@ -212,6 +212,20 @@ export interface ProgressResponse {
   vocab: VocabProgress;
   reading: ReadingProgress;
 }
+// Thực hành hội thoại đóng vai (/talk, P3 phần B)
+export interface RoleplaySituation { id: string; cefr: "A2" | "B1" | "B2"; title_vi: string; learner_goal_vi: string; bot_role: string; role_vi: string; vocab: string[] }
+export interface RoleplayError { kc: string; kc_name: string; orig: string; correction: string; sentence: string; sentence_fixed: string }
+export interface RoleplayTurn { id: number; role: "user" | "bot" | "side"; text: string; side: boolean; source: string | null; errors: RoleplayError[] }
+export interface RoleplaySummary {
+  turns: number; total_errors: number;
+  errors: { kc: string; name: string; count: number; examples: { original: string; correction: string }[] }[];
+  vocab: { word: string; meaning: string | null; used: boolean }[];
+}
+export interface RoleplaySession { id: string; status: "active" | "done"; situation: RoleplaySituation | null; turns: RoleplayTurn[]; summary: RoleplaySummary | null }
+export interface RoleplayHome {
+  available: boolean; message: string | null; situations: RoleplaySituation[];
+  sessions: { id: string; situation: string; title_vi: string | null; status: "active" | "done"; created_at: string }[];
+}
 // Học từ vựng (/words): nhóm NGSL theo cấp, thẻ Leitner theo từ, lượt học chọn nghĩa / điền từ
 export interface WordMeaning { vi: string | null; vi_label: string | null; en: string }
 export interface WordLevel { level: string; groups: number; mastered: number; words: number }

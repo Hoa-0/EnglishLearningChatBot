@@ -79,7 +79,8 @@ def list_errors(con: sqlite3.Connection, user_id: str, kc: str | None = None, so
     out = []
     for r in con.execute(sql, [*args, limit]):
         d = dict(r)
-        d["link"] = f"/essays/{d['ref'].split(':')[0]}" if d["source"] == "essay" else None
+        head = d["ref"].split(":")[0]
+        d["link"] = {"essay": f"/essays/{head}", "conversation": f"/talk/{head}"}.get(d["source"])
         out.append(d)
     return out
 
