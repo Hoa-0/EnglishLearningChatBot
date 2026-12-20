@@ -1,7 +1,9 @@
 """Sinh câu hỏi đọc hiểu bằng Qwen (POST /chat của máy phục vụ) và lọc bằng kiểm tra tự trả lời.
 
-Mỗi bài 3 lượt gọi: (1) sinh câu hỏi dạng JSON; (2) trả lời cả bộ khi CÓ bài đọc; (3) trả lời cả bộ khi KHÔNG có bài
-(được trả "X" = không biết). Câu đạt khi cấu trúc hợp lệ, (2) đúng đáp án và (3) khác đáp án.
+Mỗi bài 4 lượt gọi: (1) sinh câu hỏi dạng JSON; (2) trả lời cả bộ khi CÓ bài đọc; (3) trả lời cả bộ khi KHÔNG có bài
+(được trả "X" = không biết); (4) có bài đọc, liệt kê MỌI phương án đúng của từng câu. Câu đạt khi cấu trúc hợp lệ,
+(2) đúng đáp án, (3) khác đáp án, (4) chỉ có đúng đáp án (thêm sau lần kiểm tay đầu: 5/49 câu có hai phương án đúng),
+và câu hỏi từ vựng trích từ có trong bài (`vocab_term_ok`; câu hỏi nghĩa của 'discreetly' khi bài chỉ có 'discretion').
 Kết quả mỗi bài là một dòng JSONL, ghi ngay khi xong, nên chạy lại thì tiếp từ bài chưa có.
 Lỗi máy phục vụ: còn sống (/health) thì thử lại rồi ghi bài đó status "error"; không còn sống `max_failures` lần
 liên tiếp thì dừng gọn (không ghi bài dở).
@@ -10,6 +12,7 @@ import json
 import random
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from src import clock
@@ -17,6 +20,8 @@ from src.reading.text import trim_passage
 
 _FENCE = re.compile(r"```(?:json)?\s*(.*?)```", re.S)
 _ANS = re.compile(r"(\d+)\s*[:.)\-]\s*([A-DX])(?![A-Za-z])")
+_ALL = re.compile(r"(\d+)\s*[:.)\-]\s*([A-D](?:\s*[,+&/]?\s*[A-D])*|X)(?![A-Za-z])")
+_TERM = re.compile(r"[\"“‘']([^\"“”‘’']{2,40})[\"”’']")
 _QUOTES = str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'"})
 KIND_HELP = {
     "main": "the main idea of the whole passage",
@@ -65,6 +70,37 @@ def answer_messages(text: str | None, questions: list[dict]) -> list[dict]:
         head = f"Passage:\n{text}\n\n"
     return [{"role": "user", "content": head + "Answer each question. Reply with one line only, like "
                                                "'1:B 2:D 3:A', using X when you cannot know.\n\n" + qs}]
+
+
+def all_correct_messages(text: str, questions: list[dict]) -> list[dict]:
+    qs = "\n".join(f"{i}. {x['question']}\n" + "\n".join(f"   {'ABCD'[j]}) {o}" for j, o in enumerate(x["options"]))
+                   for i, x in enumerate(questions, start=1))
+    return [{"role": "user", "content": f"Passage:\n{text}\n\nFor each question, check EVERY option against the "
+             "passage and list ALL options that are correct or acceptable answers (there may be more than one). Reply "
+             "with one line only, like '1:B 2:AC 3:D'.\n\n" + qs}]
+
+
+def parse_all_correct(reply: str, n: int) -> list[set[int] | None]:
+    lines = [ln for ln in reply.splitlines() if _ALL.search(ln)]
+    got: dict[int, set[int] | None] = {}
+    for num, letters in (_ALL.findall(lines[-1]) if lines else []):
+        k = int(num)
+        if 1 <= k <= n and k not in got:
+            ls = {c for c in letters.upper() if c in "ABCD"}
+            got[k] = {"ABCD".index(c) for c in ls} if ls else None
+    return [got.get(i) for i in range(1, n + 1)]
+
+
+def vocab_term_ok(q: dict, text: str) -> bool:
+    """Câu hỏi từ vựng: từ/cụm được trích trong câu hỏi phải có trong bài (không có trích dẫn thì bỏ qua)."""
+    if q.get("kind") != "vocab":
+        return True
+    terms = _TERM.findall(str(q.get("question", "")).translate(_QUOTES))
+    words = [t for t in terms if len(t.split()) <= 4]
+    if not words:
+        return True
+    body = f" {_loose(text)} "
+    return f" {_loose(words[0])} " in body
 
 
 def _extract(reply: str):
@@ -150,10 +186,35 @@ def process_passage(chat, reading: dict, cfg: dict) -> dict:
     closed = parse_answers(chat(answer_messages(None, qs), max_new_tokens=int(cfg["answer_max_new_tokens"])), n)
     if n >= 3 and closed[0] is not None and len(set(closed)) == 1:
         closed = [None] * n            # đoán cùng một chữ cho mọi câu: không cho thông tin gì (coi như không biết)
-    for x, o, c in zip(qs, opened, closed):
+    multi = parse_all_correct(chat(all_correct_messages(text, qs), max_new_tokens=int(cfg["answer_max_new_tokens"])), n)
+    for x, o, c, m in zip(qs, opened, closed, multi):
         x["open_answer"], x["closed_answer"] = o, c
-        x["passed"] = bool(x["valid"] and o == x["answer"] and c != x["answer"])
+        apply_checks(x, text, m)
+        x["passed"] = bool(x["passed"] and o == x["answer"] and c != x["answer"])
     return {**base, "status": "ok", "questions": qs}
+
+
+def apply_checks(x: dict, text: str, all_correct: set[int] | None) -> dict:
+    """Kiểm (4) + từ vựng có trong bài; đặt x["passed"] theo hai kiểm này cộng `valid` (gọi lại được cho câu cũ)."""
+    x["all_correct"] = sorted(all_correct) if all_correct is not None else None
+    x["unique"] = all_correct == {x["answer"]}
+    x["term_ok"] = vocab_term_ok(x, text)
+    x["passed"] = bool(x["valid"] and x["unique"] and x["term_ok"])
+    return x
+
+
+def recheck_row(chat, row: dict, text: str, cfg: dict) -> dict:
+    """Bài đã sinh trước khi có kiểm (4): chạy kiểm (4) + từ vựng cho các câu đã đạt (2)/(3); giữ nguyên câu chữ."""
+    if row.get("status") != "ok" or not row.get("questions") or all("unique" in q for q in row["questions"]):
+        return row
+    qs = row["questions"]
+    multi = parse_all_correct(chat(all_correct_messages(text, qs), max_new_tokens=int(cfg["answer_max_new_tokens"])),
+                              len(qs))
+    for x, m in zip(qs, multi):
+        old = bool(x.get("passed"))
+        apply_checks(x, text, m)
+        x["passed"] = old and x["passed"]
+    return row
 
 
 def _order(readings: list[dict]) -> list[dict]:
@@ -182,15 +243,23 @@ def _safe(msg: str) -> str:
     return msg.split(" tại ")[0][:200]          # bỏ địa chỉ máy phục vụ khỏi thông báo lỗi
 
 
+def pick_workers(requested: int | None, health: dict) -> int:
+    """Số bài chạy song song: theo --workers nếu có, không thì theo số bản Qwen máy phục vụ báo (/health)."""
+    n = requested if requested is not None else health.get("qwen_replicas", 1)
+    return max(1, int(n or 1))
+
+
 def run(chat, readings: list[dict], out_path, cfg: dict, max_passages: int | None = None, retry_failed: bool = False,
-        sleep=time.sleep, log=print, health=None) -> dict:
+        sleep=time.sleep, log=print, health=None, workers: int = 1) -> dict:
+    """Sinh lần lượt theo đợt `workers` bài chạy song song (máy phục vụ có nhiều bản Qwen); ghi theo thứ tự đợt."""
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     have = read_rows(out_path)
     todo = [r for r in _order(readings) if r["id"] not in have
             or (retry_failed and have[r["id"]].get("status") in ("invalid", "error"))]
-    done = passed = fails = err_rows = 0
+    done = passed = err_rows = 0
     stopped = None
+    workers = max(1, int(workers))
 
     def alive() -> bool:
         try:
@@ -198,52 +267,61 @@ def run(chat, readings: list[dict], out_path, cfg: dict, max_passages: int | Non
         except Exception:                                   # noqa: BLE001 — máy phục vụ không trả lời
             return False
 
+    def attempt(r: dict) -> dict | None:
+        """Một bài: dòng để ghi, hoặc None khi máy phục vụ đã ngừng trả lời."""
+        tries = fails = 0
+        while True:
+            try:
+                return process_passage(chat, r, cfg)
+            except KeyboardInterrupt:
+                raise
+            except Exception as e:                           # noqa: BLE001 — trả lời lạ: ghi bài lỗi, sang bài sau
+                if not isinstance(e, RuntimeError):
+                    return {"reading_id": r["id"], "cefr": r["cefr"], "title": r["title"], "status": "invalid",
+                            "error": f"{type(e).__name__}: {_safe(str(e))}", "questions": [],
+                            "created_at": clock.now()}
+                tries += 1
+                healthy = alive()
+                fails = 0 if healthy else fails + 1
+                if fails >= int(cfg["max_failures"]):
+                    return None
+                if healthy and tries >= int(cfg["passage_tries"]):
+                    return {"reading_id": r["id"], "cefr": r["cefr"], "title": r["title"], "status": "error",
+                            "error": _safe(str(e)), "questions": [], "created_at": clock.now()}
+                log(f"  lỗi ({_safe(str(e))}); thử lại sau {cfg['retry_wait']} giây")
+                sleep(float(cfg["retry_wait"]))
+
+    pool = ThreadPoolExecutor(workers) if workers > 1 else None
     try:
         with open(out_path, "a", encoding="utf-8") as f:
-            for r in todo:
+            i = 0
+            while i < len(todo):
                 if max_passages is not None and done >= max_passages:
                     stopped = "limit"
                     break
-                tries = 0
-                while True:
-                    try:
-                        row = process_passage(chat, r, cfg)
-                        fails = 0
-                        break
-                    except KeyboardInterrupt:
-                        raise
-                    except Exception as e:                       # noqa: BLE001 — trả lời lạ: ghi bài lỗi, sang bài sau
-                        if not isinstance(e, RuntimeError):
-                            row = {"reading_id": r["id"], "cefr": r["cefr"], "title": r["title"], "status": "invalid",
-                                   "error": f"{type(e).__name__}: {_safe(str(e))}", "questions": [],
-                                   "created_at": clock.now()}
-                            break
-                        tries += 1
-                        healthy = alive()
-                        if healthy:
-                            fails = 0
-                        else:
-                            fails += 1
-                            if fails >= int(cfg["max_failures"]):
-                                log(f"Máy phục vụ ngừng trả lời sau {done} bài; chạy lại để tiếp tục.")
-                                return {"done": done, "passed": passed, "stopped": "server"}
-                        if healthy and tries >= int(cfg["passage_tries"]):
-                            row = {"reading_id": r["id"], "cefr": r["cefr"], "title": r["title"], "status": "error",
-                                   "error": _safe(str(e)), "questions": [], "created_at": clock.now()}
-                            break
-                        log(f"  lỗi ({_safe(str(e))}); thử lại sau {cfg['retry_wait']} giây")
-                        sleep(float(cfg["retry_wait"]))
-                err_rows = err_rows + 1 if row["status"] == "error" else 0
-                f.write(json.dumps(row, ensure_ascii=False) + "\n")
-                f.flush()
-                done += 1
-                k = sum(1 for q in row.get("questions", []) if q.get("passed"))
-                passed += k
-                log(f"[{done}/{len(todo)}] {r['cefr']} {r['id']}: {row['status']}, {k} câu đạt")
+                n = workers if max_passages is None else min(workers, max_passages - done)
+                batch, i = todo[i:i + n], i + n
+                rows = list(pool.map(attempt, batch)) if pool else [attempt(r) for r in batch]
+                for r, row in zip(batch, rows):
+                    if row is None:
+                        continue
+                    err_rows = err_rows + 1 if row["status"] == "error" else 0
+                    f.write(json.dumps(row, ensure_ascii=False) + "\n")
+                    f.flush()
+                    done += 1
+                    k = sum(1 for q in row.get("questions", []) if q.get("passed"))
+                    passed += k
+                    log(f"[{done}/{len(todo)}] {r['cefr']} {r['id']}: {row['status']}, {k} câu đạt")
+                if any(row is None for row in rows):
+                    log(f"Máy phục vụ ngừng trả lời sau {done} bài; chạy lại để tiếp tục.")
+                    return {"done": done, "passed": passed, "stopped": "server"}
                 if err_rows >= int(cfg["max_failures"]):      # /health còn sống nhưng bài nào cũng lỗi: coi như đã dừng
                     log(f"{err_rows} bài liên tiếp lỗi; dừng. Chạy lại (--retry-failed) khi máy phục vụ ổn định.")
                     return {"done": done, "passed": passed, "stopped": "server"}
     except KeyboardInterrupt:
         stopped = "interrupt"
         log("Đã dừng theo yêu cầu; chạy lại để tiếp tục.")
+    finally:
+        if pool:
+            pool.shutdown(wait=False, cancel_futures=True)
     return {"done": done, "passed": passed, "stopped": stopped}
