@@ -1,0 +1,45 @@
+# Chấm chất lượng phản hồi: kế hoạch chốt TRƯỚC khi sinh và chấm (người dùng duyệt 2026-12-20).
+# Không chứa dữ liệu W&I/FCE hay British Council (người chấm thứ hai là người ngoài): bài tập chỉ lấy sách
+# Bissonnette (CC BY-NC 4.0), bài viết lấy ELLIPSE (CC BY 4.0), câu hỏi kiến thức và hội thoại là nội dung tự soạn.
+# Không sửa sau khi đã sinh / chấm; muốn đổi thì giữ kết quả cũ và ghi rõ lý do.
+confirmed: true
+seed: 20261220
+
+counts:                      # tổng 100, mỗi loại 25
+  explain_exercise: 13       # giải thích lỗi: bài Bissonnette, người học giả trả lời sai (như đánh giá lời giải thích bài luyện trước đây)
+  explain_essay: 12          # giải thích lỗi: chỉnh sửa Qwen + ERRANT trên bài viết ELLIPSE (như trang phân tích)
+  followup: 25               # hỏi lại: sau lời giải thích một lỗi ELLIPSE, người học hỏi thêm một câu dưới đây
+  knowledge: 25              # hỏi kiến thức: chọn ngẫu nhiên từ 50 câu của data/curated/kb_eval_questions.yaml
+  roleplay: 20               # thực hành: câu đóng vai, sau một lượt người học của bộ talk_goal_eval (v1 + v2)
+  side: 5                    # thực hành: trả lời câu hỏi phụ tiếng Việt dưới đây
+
+ellipse_essays: 12           # số bài ELLIPSE (train, ≤ 350 từ, chọn ngẫu nhiên theo seed) đưa qua Qwen + ERRANT
+ellipse_max_words: 350
+
+second_grader:               # người chấm thứ hai: 30 phản hồi, chia đều theo loại, không thấy điểm người chấm 1
+  n: 30
+  per_type: {explain: 8, followup: 7, knowledge: 8, practice: 7}
+
+thresholds:                  # chốt trước
+  mean_min: 3.5              # điểm trung bình mỗi tiêu chí (đúng, liên quan, rõ ràng, hữu ích) trên 100 phản hồi
+  false_rate_max: 0.20       # tỉ lệ phản hồi có thông tin sai
+  kappa_target: 0.40         # mục tiêu đồng thuận (báo cáo đúng số đo được dù đạt hay không)
+
+followup_questions:          # câu hỏi thêm của người học (soạn trước, chọn vòng theo thứ tự)
+  - "Sao chỗ này lại sai vậy?"
+  - "Cho mình thêm một ví dụ khác được không?"
+  - "Nói đơn giản hơn giúp mình với."
+  - "Vậy khi nào thì viết như mình mới đúng?"
+  - "Có mẹo nào để nhớ quy tắc này không?"
+  - "Lỗi này có nghiêm trọng không?"
+  - "Mình sửa theo cách khác được không, hay chỉ có một cách?"
+  - "Quy tắc này có áp dụng cho câu hỏi không?"
+  - "Tại sao từ đó phải đứng ở chỗ đó?"
+  - "Mình hay sai lỗi này, nên luyện thế nào?"
+
+side_questions:              # câu hỏi phụ tiếng Việt trong lúc đóng vai (tình huống, câu hỏi)
+  - {situation: cafe_order, question: "“Hóa đơn” tiếng Anh nói thế nào?"}
+  - {situation: hotel_checkin, question: "Muốn nói phòng bị ồn thì nói sao cho lịch sự?"}
+  - {situation: clinic_booking, question: "“Đau họng” tiếng Anh là gì?"}
+  - {situation: job_interview, question: "Nếu được hỏi điểm yếu của mình thì nên trả lời thế nào?"}
+  - {situation: campus_plastic, question: "Muốn nói “mình đồng ý một phần” thì nói sao?"}
