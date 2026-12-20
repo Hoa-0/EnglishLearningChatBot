@@ -33,7 +33,7 @@ class _Client:
         data = None if payload is None else json.dumps(payload).encode("utf-8")
         req = urllib.request.Request(self.base + path, data=data, headers=self.headers,
                                      method="GET" if payload is None else "POST")
-        url = self.base + path
+        url = path            # chỉ đường dẫn API, KHÔNG tên máy: thông báo lỗi được chép cho người học (đóng vai, nộp bài)
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as r:
                 raw = r.read()
