@@ -12,6 +12,7 @@ import { ExerciseCard, QuizProgress } from "../components/QuizRunner";
 import { ErrorState, Loading } from "../components/States";
 import { TechPanel, f2 } from "../components/TechPanel";
 import { useAppData } from "../state/app";
+import { fixStart } from "../components/ExercisePrompt";
 
 type Kind = "placement" | "review";
 const TITLE: Record<Kind, string> = { placement: "Kiểm tra đầu vào", review: "Ôn tập hôm nay" };
@@ -43,7 +44,7 @@ function Runner({ kind, d, reload }: { kind: Kind; d: QuizCurrent; reload: () =>
     if (!q || submitting.current || !isComplete(q.type, q.options, answer, q.prompt)) return;
     submitting.current = true; setBusy(true); setErr(null);
     try {
-      await post(`/${kind}/submit`, { exercise_id: q.exercise_id, answer: q.type === "fix" ? ((answer as string) ?? q.prompt) : answer });
+      await post(`/${kind}/submit`, { exercise_id: q.exercise_id, answer: q.type === "fix" ? ((answer as string) ?? fixStart(q.type, q.prompt)) : answer });
       await reload();
     } catch (e) { if (e instanceof ApiError && e.status === 409) await reload(); else setErr((e as Error).message); }
     finally { submitting.current = false; setBusy(false); }

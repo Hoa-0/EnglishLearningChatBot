@@ -3,12 +3,17 @@ import json
 import sqlite3
 
 from server.labels import card, kcs_by_code
-from src.chat.context import example_for_kc, exercise_context, format_answer, format_key, planner_reason
+from src.bank.focus import has_focus
+from src.chat.context import FOCUS_VI, example_for_kc, exercise_context, format_answer, format_key, planner_reason
 from src.chat.templates import exercise_suggestions
 from src.ui_labels import mastery_change, mastery_level
 
 TYPE_VI = {"choose": "Chọn câu viết đúng", "mcq4": "Chọn đáp án đúng", "fill": "Điền vào chỗ trống (___)",
            "fix": "Sửa lại câu cho đúng", "order": "Sắp xếp các câu thành đoạn văn"}
+
+
+def type_label(ex: dict) -> str:
+    return FOCUS_VI[ex["type"]] if has_focus(ex) else TYPE_VI[ex["type"]]
 
 
 def source_label(src: dict) -> str:
@@ -40,7 +45,7 @@ def _tech(session, kc, agent, difficulty, m) -> dict:
 
 def question_view(session, cur: dict, mastery: dict[str, float], ui: dict) -> dict:
     ex, kc = cur["exercise"], cur["kc"]
-    return {"exercise_id": ex["id"], "step": cur["step"], "type": ex["type"], "type_label": TYPE_VI[ex["type"]],
+    return {"exercise_id": ex["id"], "step": cur["step"], "type": ex["type"], "type_label": type_label(ex),
             "prompt": ex["prompt"], "options": ex["options"], "skill": card(kc, mastery.get(kc), ui),
             "hinted": session.hinted, "source_label": source_label(json.loads(ex["source"] or "{}")),
             "tech": _tech(session, kc, cur["agent"], ex["difficulty"], mastery.get(kc, 0.0))}
@@ -59,7 +64,7 @@ def review_base(fb: dict, ui: dict, settings: dict, is_last: bool) -> dict:
     before, after = fb["before"], fb["after"]
     delta = after - before
     return {"exercise_id": fb["exercise_id"], "step": fb["step"], "correct": fb["correct"], "type": ex["type"],
-            "type_label": TYPE_VI[ex["type"]], "prompt": ex["prompt"], "options": ex["options"],
+            "type_label": type_label(ex), "prompt": ex["prompt"], "options": ex["options"],
             "your_answer": format_answer(ex, fb["answer"]), "key": format_key(ex),
             "skill": card(fb["kc"], after, ui),
             "mastery": {"before": before, "after": after, "delta": delta,

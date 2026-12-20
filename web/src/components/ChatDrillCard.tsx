@@ -4,6 +4,7 @@ import { ApiError, api, post } from "../api/client";
 import type { DrillCurrent } from "../api/types";
 import { AnswerInput, isComplete, type Answer } from "./AnswerInput";
 import { Markdown } from "./Markdown";
+import { ExercisePrompt, fixStart } from "./ExercisePrompt";
 
 // Thẻ lượt luyện thêm mở từ khung trợ lý. Thẻ mới nhất của mạch là khung "sống": làm, nộp, gợi ý, câu tiếp theo
 // ngay trong chat (cùng lượt với trang /drill). Thẻ cũ hoặc lượt đã đổi: chỉ hiện dòng dẫn sang trang Luyện thêm.
@@ -39,16 +40,15 @@ export function ChatDrillCard({ drillId, label, live }: { drillId: string; label
       <div className="spread small"><b>Luyện “{d.skill?.label ?? label}”</b><span className="muted xs">bài {Math.min(d.progress.step + (r ? 0 : 1), d.progress.k)}/{d.progress.k}</span></div>
       {d.mode === "question" && q && (
         <>
-          {q.type !== "choose" && q.type !== "order" && <p className="ex-prompt sm" lang="en">{q.prompt}</p>}
-          {q.type === "choose" && <p className="small">Câu nào viết đúng?</p>}
+          <ExercisePrompt type={q.type} prompt={q.prompt} small />
           <AnswerInput type={q.type} prompt={q.prompt} options={q.options} value={answer} onChange={setAnswer} disabled={busy}
-            onSubmit={() => void act(() => post("/drills/submit", { exercise_id: q.exercise_id, answer: q.type === "fix" ? ((answer as string) ?? q.prompt) : answer }))} />
+            onSubmit={() => void act(() => post("/drills/submit", { exercise_id: q.exercise_id, answer: q.type === "fix" ? ((answer as string) ?? fixStart(q.type, q.prompt)) : answer }))} />
           {hint && <div className="hint-box"><b>💡 Gợi ý</b><Markdown text={hint} /></div>}
           <div className="row">
             <button className="btn sm ghost" disabled={busy || (q.hinted && !!hint)}
               onClick={() => void act(async () => { const h = await post<{ text: string }>("/drills/hint", { exercise_id: q.exercise_id }); setHint(h.text); })}>💡 Gợi ý</button>
             <button className="btn sm" disabled={busy || !isComplete(q.type, q.options, answer, q.prompt)}
-              onClick={() => void act(() => post("/drills/submit", { exercise_id: q.exercise_id, answer: q.type === "fix" ? ((answer as string) ?? q.prompt) : answer }))}>
+              onClick={() => void act(() => post("/drills/submit", { exercise_id: q.exercise_id, answer: q.type === "fix" ? ((answer as string) ?? fixStart(q.type, q.prompt)) : answer }))}>
               {busy ? "Đang chấm…" : "Nộp đáp án"}</button>
           </div>
         </>

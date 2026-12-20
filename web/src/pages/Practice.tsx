@@ -14,6 +14,7 @@ import { ErrorState, Loading } from "../components/States";
 import { TechPanel, f2 } from "../components/TechPanel";
 import { useAppData } from "../state/app";
 import { StageSummary } from "./StageSummary";
+import { ExercisePrompt, fixStart } from "../components/ExercisePrompt";
 
 export function Practice() {
   const { meta, reloadMe } = useAppData();
@@ -50,7 +51,7 @@ export function Practice() {
     if (!q || submitting.current || !isComplete(q.type, q.options, answer, q.prompt)) return;
     submitting.current = true; setBusy(true); setErr(null);
     try {
-      const a = q.type === "fix" ? ((answer as string) ?? q.prompt) : answer;
+      const a = q.type === "fix" ? ((answer as string) ?? fixStart(q.type, q.prompt)) : answer;
       await post<Review>("/journey/submit", { exercise_id: q.exercise_id, answer: a });
       await refresh();
     } catch (e) {
@@ -81,8 +82,7 @@ export function Practice() {
           <Pill>{ex.skill.label}</Pill>
           <span className="muted small">{ex.type_label}</span>
         </div>
-        {ex.type !== "choose" && ex.type !== "order" && <p className="ex-prompt" lang="en">{ex.prompt}</p>}
-        {ex.type === "choose" && <p className="ex-prompt small-q">Câu nào viết đúng?</p>}
+        <ExercisePrompt type={ex.type} prompt={ex.prompt} />
         {q && !review && (
           <>
             <AnswerInput type={q.type} prompt={q.prompt} options={q.options} value={answer} onChange={setAnswer} onSubmit={() => void submit()} disabled={busy} />

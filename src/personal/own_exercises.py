@@ -1,14 +1,17 @@
 """Bài tập từ lỗi trong bài viết của chính người học (không dùng mô hình ngôn ngữ).
 
 Như kho ERRANT ngày 3: câu "sai" = câu gốc đã sửa mọi lỗi khác (chỉ còn lỗi đích), câu "đúng" = sửa hết; mỗi chỉnh sửa
-thành một bài `choose` và một bài `fix`. Chỉ lấy KC có độ chính xác phát hiện ≥ personal.own_errors.min_precision.
+thành một bài `choose` và một bài `fix` — nhưng dạng "phần in đậm" (src/bank/focus.py): đề là câu sai với chỗ lỗi in
+đậm, đáp án chỉ là phần đó (câu có thể còn lỗi bộ sửa không phát hiện; kiểm tay 50 bài 2026-12-20: hỏi cả câu chỉ 72%
+hợp lệ với chỉnh sửa Qwen). Chỉ lấy KC có độ chính xác phát hiện ≥ personal.own_errors.min_precision.
 Bài lưu trong bảng exercise với owner_user_id; không vào ExerciseBank chung.
 """
 import json
 import random
 import sqlite3
 
-from src.bank.errant_bank import _NORM, is_clean, make_exercises
+from src.bank.errant_bank import _NORM, is_clean
+from src.bank.focus import mark_change
 from src.bank.grade import normalize
 from src.bank.m2 import Variant
 from src.diagnosis.service import kc_precision
@@ -41,6 +44,21 @@ def variants_from_essay(text: str, diag: dict, precision: dict[str, float], min_
     return out
 
 
+def focus_exercises(v: Variant, meta: dict, difficulty: float, rng: random.Random) -> list[dict]:
+    """Một bài `choose` (chọn cách viết đúng cho phần in đậm) và một bài `fix` (sửa phần in đậm)."""
+    marked = mark_change(v.wrong, v.correct)
+    if marked is None:
+        return []
+    prompt, wrong, right = marked
+    source = {"corpus": meta["corpus"], "file": meta["file"], "essay_id": meta["essay_id"],
+              "sentence": v.sentence_index, "errant": v.etype}
+    common = {"kc": v.kc, "difficulty": difficulty, "cefr": meta.get("cefr"), "source": source, "prompt": prompt,
+              "answer": right}
+    options = [wrong, right]
+    rng.shuffle(options)
+    return [{"type": "choose", "options": options, **common}, {"type": "fix", "options": None, **common}]
+
+
 def build_own_exercises(con: sqlite3.Connection, user_id: str, essay_id: int, text: str, diag: dict | None,
                         mastery: dict[str, float], precision: dict[str, float], min_precision: float,
                         clean_cfg: dict) -> int:
@@ -54,7 +72,7 @@ def build_own_exercises(con: sqlite3.Connection, user_id: str, essay_id: int, te
     n = 0
     for idx, v in variants_from_essay(text, diag, precision, min_precision, clean_cfg):
         meta = {"corpus": "own", "file": None, "essay_id": essay_id}
-        for ex in make_exercises(v, meta, float(mastery.get(v.kc, 0.5)), random.Random(f"own:{essay_id}:{idx}")):
+        for ex in focus_exercises(v, meta, float(mastery.get(v.kc, 0.5)), random.Random(f"own:{essay_id}:{idx}")):
             if (idx, ex["type"]) in have:
                 continue
             source = {"corpus": "own", "essay_id": essay_id, "edit_index": idx, "errant": v.etype}

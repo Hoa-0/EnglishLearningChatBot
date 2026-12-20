@@ -9,12 +9,14 @@ import random
 import re
 import sqlite3
 
+from src.bank.focus import fill, has_focus, plain, split_focus
 from src.config import load_kcs
 from src.diagnosis.spans import apply_edits, split_sentences_with_offsets
 from src.kc.graph import SkillGraph
 
 TYPE_VI = {"choose": "Chọn câu viết đúng", "mcq4": "Chọn đáp án đúng", "fill": "Điền vào chỗ trống",
            "fix": "Sửa lại câu cho đúng", "order": "Sắp xếp các câu thành đoạn văn"}
+FOCUS_VI = {"choose": "Chọn cách viết đúng cho phần in đậm", "fix": "Sửa phần in đậm cho đúng"}
 CRIT_VI = {"cohesion": "Liên kết", "syntax": "Cấu trúc câu", "vocabulary": "Từ vựng",
            "phraseology": "Cụm từ", "grammar": "Ngữ pháp", "conventions": "Chính tả, dấu câu"}
 OP_VI = {"M": "thiếu từ", "U": "thừa từ", "R": "dùng sai từ hoặc dạng từ"}
@@ -46,7 +48,10 @@ def format_answer(ex: dict, answer) -> str | None:
 
 
 def wrong_sentence(ex: dict) -> str | None:
-    """Câu sai gốc của bài (fix: đề; choose: phương án không phải đáp án); None với dạng khác."""
+    """Câu sai gốc của bài (fix: đề; choose: phương án không phải đáp án; bài phần in đậm: đề bỏ dấu in đậm);
+    None với dạng khác."""
+    if has_focus(ex):
+        return plain(ex["prompt"])
     if ex["type"] == "fix":
         return ex["prompt"]
     if ex["type"] == "choose" and ex.get("options"):
@@ -130,15 +135,20 @@ def exercise_context(ex: dict, answer=None, correct: bool | None = None, reason:
     kcs = kcs or kc_info()
     k = kcs[ex["kc"]]
     ctx = {"kc": ex["kc"], "kc_name": k["name"], "rule": k.get("rule", ""), "hint": k.get("hint", ""),
-           "description": k.get("description", ""), "type": ex["type"], "type_vi": TYPE_VI.get(ex["type"], ex["type"]),
+           "description": k.get("description", ""), "type": ex["type"],
+           "type_vi": FOCUS_VI[ex["type"]] if has_focus(ex) else TYPE_VI.get(ex["type"], ex["type"]),
            "prompt": ex["prompt"], "options": ex.get("options"), "reason": reason, "reveal": reveal,
            "key_values": _key_values(ex)}
     if reveal:
         wrong = wrong_sentence(ex)
         key = ex["answer"] if isinstance(ex["answer"], str) else None
         op = errant_op(ex)
-        ctx.update(key_text=format_key(ex), answer_text=format_answer(ex, answer), correct=correct,
-                   wrong_sentence=wrong, changes=word_changes(wrong, key) if wrong and key else [],
+        if has_focus(ex) and key is not None:             # đáp án chỉ là phần in đậm: chỗ sửa là chính phần đó
+            changes, key_text = [(split_focus(ex["prompt"])[1], key)], f"{key} (cả câu: {fill(ex['prompt'], key)})"
+        else:
+            changes, key_text = word_changes(wrong, key) if wrong and key else [], format_key(ex)
+        ctx.update(key_text=key_text, answer_text=format_answer(ex, answer), correct=correct,
+                   wrong_sentence=wrong, changes=changes,
                    op_text=OP_VI.get(op.split(":")[0]) if op else None, example=example)
     return ctx
 

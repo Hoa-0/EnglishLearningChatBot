@@ -7,6 +7,7 @@ import sqlite3
 from datetime import timedelta
 
 from src import clock
+from src.bank.focus import fill, has_focus
 from src.personal.sentences import apply_in_sentence, sentence_edits
 
 
@@ -59,6 +60,8 @@ def log_attempt(con: sqlite3.Connection, user_id: str, attempt_id: int, ex: dict
         answer = [options[a] if isinstance(a, int) and not isinstance(a, bool) and 0 <= a < len(options) else a
                   for a in answer]
     correct = ex["answer"][0] if isinstance(ex["answer"], list) and ex["type"] != "order" else ex["answer"]
+    if has_focus(ex):                                 # bài phần in đậm: ghi cả câu cho dễ đọc trong sổ lỗi
+        answer, correct = fill(ex["prompt"], _as_text(answer)), fill(ex["prompt"], _as_text(correct))
     log_error(con, user_id, ex["kc"], ex["type"], _as_text(answer), _as_text(correct), "exercise", str(attempt_id), at)
 
 
