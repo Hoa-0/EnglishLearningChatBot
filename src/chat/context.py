@@ -130,15 +130,19 @@ def example_for_kc(con: sqlite3.Connection, kc: str, exclude_id: int | None = No
 
 # --- ngữ cảnh bài tập ----------------------------------------------------------------------
 def exercise_context(ex: dict, answer=None, correct: bool | None = None, reason: str | None = None,
-                     example: tuple[str, str] | None = None, reveal: bool = True, kcs: dict | None = None) -> dict:
-    """reveal=False: ngữ cảnh cho gợi ý trước khi trả lời — không có đáp án, câu trả lời, chỗ sửa."""
+                     example: tuple[str, str] | None = None, reveal: bool = True, kcs: dict | None = None,
+                     point: dict | None = None) -> dict:
+    """reveal=False: ngữ cảnh cho gợi ý trước khi trả lời — không có đáp án, câu trả lời, chỗ sửa.
+    point: điểm ngữ pháp của bài (grammar_points.yaml); đã kiểm thì quy tắc hiện là quy tắc của điểm, hẹp hơn KC."""
     kcs = kcs or kc_info()
     k = kcs[ex["kc"]]
     ctx = {"kc": ex["kc"], "kc_name": k["name"], "rule": k.get("rule", ""), "hint": k.get("hint", ""),
            "description": k.get("description", ""), "type": ex["type"],
            "type_vi": FOCUS_VI[ex["type"]] if has_focus(ex) else TYPE_VI.get(ex["type"], ex["type"]),
            "prompt": ex["prompt"], "options": ex.get("options"), "reason": reason, "reveal": reveal,
-           "key_values": _key_values(ex)}
+           "key_values": _key_values(ex), "rule_label": f"{ex['kc']} {k['name']}"}
+    if point and point.get("reviewed") and point.get("rule_vi"):
+        ctx.update(rule=point["rule_vi"], rule_label=point["name_vi"])
     if reveal:
         wrong = wrong_sentence(ex)
         key = ex["answer"] if isinstance(ex["answer"], str) else None

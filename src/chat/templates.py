@@ -21,8 +21,23 @@ def explain(ctx: dict) -> str:
         lines.append(f"Đáp án đúng: {_q(ctx['key_text'])}")
     if ctx.get("changes"):
         lines.append("Chỗ cần sửa trong câu: " + "; ".join(_change(a, b) for a, b in ctx["changes"]))
-    lines.append(f"Quy tắc — {ctx['kc']} {ctx['kc_name']}: {ctx['rule']}")
+    label = ctx.get("rule_label") or f"{ctx['kc']} {ctx['kc_name']}"
+    lines.append(f"Quy tắc — {label}: {ctx['rule']}")
     return "\n\n".join(lines)
+
+
+def why_wrong(ctx: dict) -> str:
+    """Câu mẫu cho "Vì sao…?" khi không có Qwen: khối giải thích (đáp án, quy tắc) đã hiện ngay khi mở trợ lý, nên ở
+    đây chỉ chỉ ra chỗ sai, cách nhận ra và một ví dụ khác — không lặp lại khối đó."""
+    lines = []
+    if ctx.get("changes"):
+        lines.append("Chỗ khác nhau giữa câu của bạn và đáp án: " + "; ".join(_change(a, b) for a, b in ctx["changes"]))
+    if ctx.get("hint"):
+        lines.append(f"Cách nhận ra: {ctx['hint']}")
+    if ctx.get("example"):
+        wrong, right = ctx["example"]
+        lines.append(f"Một câu tương tự: {_q(wrong)} → {_q(right)}")
+    return "\n\n".join(lines) or explain(ctx)
 
 
 def explain_essay(ctx: dict) -> str:
@@ -67,9 +82,10 @@ def exercise_suggestions(ctx: dict) -> list[tuple[str, str]]:
 
 def answer_exercise(intent: str, ctx: dict) -> str:
     if intent == "why":
-        return explain(ctx)
+        return why_wrong(ctx)
     if intent == "rule":
-        return f"{ctx['kc']} {ctx['kc_name']}: {ctx['rule']}\n\nMô tả kỹ năng: {ctx['description']}"
+        label = ctx.get("rule_label") or f"{ctx['kc']} {ctx['kc_name']}"
+        return f"{label}: {ctx['rule']}\n\nMô tả kỹ năng ({ctx['kc']} {ctx['kc_name']}): {ctx['description']}"
     if intent == "example":
         if ctx.get("example"):
             wrong, right = ctx["example"]

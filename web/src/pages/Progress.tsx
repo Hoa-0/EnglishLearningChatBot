@@ -148,7 +148,7 @@ export function Progress() {
         <p className="muted small">Đã xong {d.talk.sessions} phiên; làm được {d.talk.goals_done}/{d.talk.goals_total} việc trong các mục tiêu đã chấm.</p>
         <table className="compare">
           <thead><tr><th>Trình độ</th><th>Mức Giao tiếp</th></tr></thead>
-          <tbody>{d.talk.levels.map((m) => <tr key={m.level}><td>{m.level}</td><td className="num">{Math.round(m.p * 100)}% ({m.label})</td></tr>)}</tbody>
+          <tbody>{d.talk.levels.map((m) => <tr key={m.level}><td>{m.level}</td><td className="num">{m.practiced ? `${Math.round(m.p * 100)}% (${m.label})` : "chưa luyện"}</td></tr>)}</tbody>
         </table>
       </Card>
     </div>

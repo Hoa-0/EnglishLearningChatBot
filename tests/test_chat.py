@@ -294,3 +294,27 @@ def test_leaks_curly_quote_and_boundary():
     assert leaks("Write don’t here", ["don't"])
     assert not leaks("cats are cute", ["cat"])
     assert leaks("the big red car is here", ["big red car"])
+
+
+# --- câu mẫu không lặp lại khối giải thích đã hiện; quy tắc theo điểm ngữ pháp khi có -------------------------
+def test_why_template_differs_from_opening_explanation(con):
+    ctx = exercise_context(ex(con, 1), answer="He go to school every day.", correct=False,
+                           example=example_for_kc(con, "K4", 1))
+    why = templates.answer_exercise("why", ctx)
+    assert why != templates.explain(ctx) and "Quy tắc —" not in why
+    assert "“go” → “goes”" in why and load_kcs()[3]["hint"] in why
+
+
+def test_reviewed_point_rule_replaces_kc_rule(con):
+    point = {"id": "sva_verb_s", "name_vi": "Động từ thêm -s", "rule_vi": "Chủ ngữ số ít thì động từ thêm -s.",
+             "reviewed": True}
+    ctx = exercise_context(ex(con, 1), answer="x", correct=False, point=point)
+    text = templates.explain(ctx)
+    assert "Quy tắc — Động từ thêm -s: Chủ ngữ số ít thì động từ thêm -s." in text
+    assert load_kcs()[3]["rule"] not in text
+
+
+def test_unreviewed_point_keeps_kc_rule(con):
+    point = {"id": "x", "name_vi": "Chưa kiểm", "rule_vi": "Quy tắc chưa kiểm.", "reviewed": False}
+    ctx = exercise_context(ex(con, 1), answer="x", correct=False, point=point)
+    assert load_kcs()[3]["rule"] in templates.explain(ctx)

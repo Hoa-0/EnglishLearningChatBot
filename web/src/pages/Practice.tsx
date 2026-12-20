@@ -105,7 +105,7 @@ export function Practice() {
           <div className={`options ${ex.type}`}>{(ex.options ?? []).map((o, i) => <div key={i} className={`option static ${o === review.key ? "is-key" : ""}`}><span className="option-key">{String.fromCharCode(65 + i)}</span><span lang="en">{o}</span></div>)}</div>
         )}
         {review && err && <div className="error-box" role="alert">{err}</div>}
-        <p className="muted xs">Nguồn: {shown?.source_label ?? "kho bài tập"}</p>
+        <p className="muted xs">Nguồn: {(review ?? shown)?.source_label ?? "kho bài tập"}</p>
       </section>
       {q && !review && (
         <TechPanel title="Vì sao bài này">

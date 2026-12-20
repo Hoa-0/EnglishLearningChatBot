@@ -107,7 +107,7 @@ export interface Review {
   options: string[] | null; your_answer: string | null; key: string; skill: SkillCard;
   mastery: { before: number; after: number; delta: number; change: "up" | "down" | "same";
              level_before: Level; level_after: Level };
-  hinted: boolean; hint_weight: number; bkt_note: string | null;
+  hinted: boolean; hint_weight: number; bkt_note: string | null; source_label: string;
   suggestions: Suggestion[]; is_last: boolean;
   tech: PlannerTech & { before: number; after: number; hint_weight: number;
                         bkt: { learn: number; slip: number; guess: Record<string, number> } };
@@ -116,7 +116,7 @@ export interface Review {
 export interface ReviewCore {
   exercise_id: number; step: number; correct: boolean; type: ExerciseType; type_label: string; prompt: string;
   options: string[] | null; your_answer: string | null; key: string; skill: SkillCard;
-  mastery: Review["mastery"]; hinted: boolean; hint_weight: number; bkt_note: string | null; is_last: boolean;
+  mastery: Review["mastery"]; hinted: boolean; hint_weight: number; bkt_note: string | null; is_last: boolean; source_label: string;
   suggestions?: Suggestion[];
   tech: { kc: string; before: number; after: number; hint_weight: number; bkt: Review["tech"]["bkt"] };
 }
@@ -216,7 +216,7 @@ export interface ProgressResponse {
 // Thực hành hội thoại đóng vai (/talk, P3 phần B)
 export interface RoleplayGoal { id: string; vi: string; phrases: string[] }
 export interface RoleplaySituation { id: string; cefr: "A2" | "B1" | "B2"; title_vi: string; learner_goal_vi: string; bot_role: string; role_vi: string; vocab: string[]; goals: RoleplayGoal[] }
-export interface TalkLevel { level: string; p: number; label: string }
+export interface TalkLevel { level: string; p: number; label: string; practiced: boolean }
 export interface TalkProgress { sessions: number; goals_total: number; goals_done: number; levels: TalkLevel[] }
 export interface RoleplayError { kc: string; kc_name: string; orig: string; correction: string; sentence: string; sentence_fixed: string }
 export interface RoleplayTurn { id: number; role: "user" | "bot" | "side"; text: string; side: boolean; source: string | null; errors: RoleplayError[] }

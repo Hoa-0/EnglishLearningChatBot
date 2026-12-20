@@ -69,7 +69,9 @@ def _situation_view(s: dict) -> dict:
 
 
 def _mastery_view(con, user: str, settings: dict) -> list[dict]:
-    return [{"level": lv, "p": p, "label": mastery_level(p, settings["ui"])["label"]}
+    """practiced = False: cấp chưa có phiên nào được chấm, p chỉ là giá trị khởi đầu của BKT (giao diện ghi "chưa luyện")."""
+    seen = {r[0] for r in con.execute("SELECT level FROM talk_mastery WHERE user_id = ?", (user,))}
+    return [{"level": lv, "p": p, "label": mastery_level(p, settings["ui"])["label"], "practiced": lv in seen}
             for lv, p in talk_goals.talk_mastery(con, user, settings).items()]
 
 
