@@ -569,3 +569,13 @@ del.faded { color: var(--ink-3); text-decoration: line-through; }
 .word-result-head { font-weight: 800; font-size: 18px; }
 .word-table td { vertical-align: top; }
 @media (max-width: 640px) { .word-card { padding: var(--s5); } .word-big { font-size: 28px; } }
+
+/* Điểm ngữ pháp (/grammar) và "Hôm nay nên làm" (trang chủ) */
+.point-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.point-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: 10px 0; border-bottom: 1px solid var(--line-2); flex-wrap: wrap; }
+.point-row:last-child { border-bottom: 0; }
+.today-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.today-item { display: flex; gap: var(--s3); align-items: center; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; color: var(--ink); text-decoration: none; }
+.today-item:hover { border-color: var(--teal-100); background: var(--teal-50); }
+.today-item > span:last-child { display: grid; gap: 2px; }
+.today-ico { font-size: 22px; flex: none; }

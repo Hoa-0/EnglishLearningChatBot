@@ -50,6 +50,8 @@ def load_exercises(con: sqlite3.Connection, items: list[dict]) -> int:
              json.dumps(e["answer"], ensure_ascii=False), float(e["difficulty"]), e.get("cefr"),
              json.dumps(e["source"], ensure_ascii=False)) for e in items]
     with con:
+        if con.execute("SELECT 1 FROM sqlite_master WHERE name = 'exercise_point'").fetchone():
+            con.execute("DELETE FROM exercise_point")          # nhãn điểm ngữ pháp trỏ vào id cũ; phân loại lại sau
         con.execute("DELETE FROM exercise")
         con.execute("DELETE FROM sqlite_sequence WHERE name = 'exercise'")
         con.executemany("INSERT INTO exercise(kc, type, prompt, options, answer, difficulty, cefr, source) "

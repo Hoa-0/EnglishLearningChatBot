@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT))
 from src.bank.store import check_bank, count_rows, load_exercises  # noqa: E402
 from src.config import db_path, load_kcs, load_settings  # noqa: E402
 from src.db import connect, create_schema  # noqa: E402
+from scripts.classify_grammar_points import classify_all  # noqa: E402
 
 PROCESSED = ROOT / "data" / "processed"
 SOURCES = ["exercises_errant.jsonl", "exercises_textbook.jsonl"]
@@ -47,6 +48,8 @@ def main() -> int:
     nulls = con.execute("SELECT COUNT(*) FROM exercise WHERE answer IS NULL OR answer IN ('\"\"', '[]') "
                         "OR difficulty IS NULL OR source IS NULL OR source = '{}'").fetchone()[0]
     print(f"Nạp {n} bài vào {db_path()} (đọc lại: {in_db}; thiếu đáp án/độ khó/nguồn: {nulls})")
+    cov = classify_all(con)                       # id bài đổi khi nạp lại: gán lại điểm ngữ pháp
+    print("Điểm ngữ pháp (bài có điểm cụ thể / tổng): " + ", ".join(f"{k} {a}/{b}" for k, (a, b) in cov.items()))
 
     rows = count_rows(items)
     with open(COUNTS, "w", encoding="utf-8", newline="") as f:

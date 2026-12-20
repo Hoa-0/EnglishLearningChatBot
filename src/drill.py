@@ -14,6 +14,7 @@ from src.bank.grade import single_correct_option
 from src.bkt.store import get_mastery, load_exercise, submit_attempt
 from src.config import load_settings
 from src.personal.own_exercises import pick_own
+from src.grammar.points import points_of
 from src.planner.path import ExerciseBank
 from src.planner.session import _reserved, _seen
 
@@ -27,6 +28,13 @@ def _feedback(con: sqlite3.Connection, row) -> dict:
             "difficulty": row["difficulty"], "before": row["mastery_before"], "after": row["mastery_after"],
             "answer": json.loads(row["answer"]) if row["answer"] is not None else None,
             "hinted": bool(row["hinted"]), "exercise": load_exercise(con, row["exercise_id"])}
+
+
+def point_bank(con: sqlite3.Connection, point: str) -> ExerciseBank:
+    """Kho con: bài trong kho chung đã được gán vào điểm ngữ pháp `point` (không gồm bài cá nhân)."""
+    return ExerciseBank([dict(r) for r in con.execute(
+        "SELECT e.id, e.kc, e.difficulty, e.type FROM exercise e JOIN exercise_point p ON p.exercise_id = e.id "
+        "WHERE p.point = ? AND e.owner_user_id IS NULL ORDER BY e.id", (point,))])
 
 
 def ambiguous_ids(con: sqlite3.Connection, kc: str) -> set[int]:
@@ -50,12 +58,15 @@ class DrillSession:
         self.pending = row["pending_exercise_id"]
         self.reviewing, self.hinted = bool(row["reviewing"]), bool(row["hinted"])
         self.exclude_ambiguous = bool(row["exclude_ambiguous"])
+        self.point = row["point"] if "point" in row.keys() else None   # luyện theo điểm ngữ pháp (P6 phần 2)
+        if self.point:
+            self._bank = None                    # kho con chỉ gồm bài của điểm, dựng khi cần
         self.resumed = False                     # start() trả lượt cũ đang mở (có thể khác KC được yêu cầu)
 
     @property
     def bank(self) -> ExerciseBank:
         if self._bank is None:
-            self._bank = ExerciseBank.from_db(self.con)
+            self._bank = point_bank(self.con, self.point) if self.point else ExerciseBank.from_db(self.con)
         return self._bank
 
     # --- tạo / nạp ----------------------------------------------------------
@@ -65,12 +76,19 @@ class DrillSession:
         return cls(con, row, bank, settings) if row else None
 
     @classmethod
-    def start(cls, con, user_id, kc, bank=None, settings=None, exclude_ambiguous: bool = False) -> "DrillSession":
+    def start(cls, con, user_id, kc, bank=None, settings=None, exclude_ambiguous: bool = False,
+              point: str | None = None) -> "DrillSession":
         existing = cls.load(con, user_id, bank, settings)
         if existing and existing.status == "active":
             existing.resumed = True
             return existing
         cfg = settings or load_settings()
+        if point:
+            if point not in {p["id"] for p in points_of(kc)}:
+                raise ValueError("Điểm ngữ pháp này không thuộc kỹ năng đã chọn.")
+            bank = point_bank(con, point)
+            if not bank.candidates(kc):
+                raise ValueError("Điểm ngữ pháp này chưa có bài trong kho.")
         bank = bank or ExerciseBank.from_db(con)
         if not bank.candidates(kc):
             raise ValueError("Kỹ năng này chưa có bài luyện trong kho.")
@@ -79,10 +97,10 @@ class DrillSession:
         n = con.execute("SELECT COUNT(*) FROM drill WHERE user_id = ?", (user_id,)).fetchone()[0]
         drill_id = f"{user_id}-d{n + 1}"
         with con:
-            con.execute("INSERT INTO drill(id, user_id, kc, status, step, k, seed, exclude_ambiguous) "
-                        "VALUES (?,?,?,?,?,?,?,?)",
+            con.execute("INSERT INTO drill(id, user_id, kc, status, step, k, seed, exclude_ambiguous, point) "
+                        "VALUES (?,?,?,?,?,?,?,?,?)",
                         (drill_id, user_id, kc, "active", 0, int(cfg["analysis"]["drill_length"]), 0,
-                         int(exclude_ambiguous)))
+                         int(exclude_ambiguous), point))
         s = cls(con, con.execute("SELECT * FROM drill WHERE id = ?", (drill_id,)).fetchone(), bank, cfg)
         s._advance()
         return s
@@ -139,8 +157,8 @@ class DrillSession:
         seen = {**_seen(self.con, self.user_id), **_reserved(self.con, self.user_id)}
         if self.exclude_ambiguous:                       # coi như đã làm rất lâu: chỉ chọn khi không còn bài nào khác
             seen.update({i: 10**12 for i in ambiguous_ids(self.con, self.kc)})
-        ex = (pick_own(self.con, self.user_id, self.kc, mastery.get(self.kc, 0.5), seen, rng)   # lỗi của chính mình trước
-              or self.bank.pick(self.kc, mastery.get(self.kc, 0.5), seen, rng))
+        own = None if self.point else pick_own(self.con, self.user_id, self.kc, mastery.get(self.kc, 0.5), seen, rng)
+        ex = own or self.bank.pick(self.kc, mastery.get(self.kc, 0.5), seen, rng)   # lỗi của chính mình trước
         if ex is None:
             self.status, self.pending = "done", None
         else:

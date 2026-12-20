@@ -50,6 +50,7 @@ src/
                            đầu vào và lượt ôn (quiz.py), cấp theo kỹ năng
   clock.py                 đồng hồ dùng chung (đặt được giờ giả cho test và hồ sơ mẫu nhiều ngày)
   kb/                      kho tri thức: đọc nguồn (xlsx bằng thư viện chuẩn), thẻ ngữ pháp, bảng kb_item/vocab, BM25
+  grammar/                 điểm ngữ pháp: định nghĩa, phân loại bài theo luật, thống kê, việc nên làm hôm nay
   vocab/                   học từ vựng: nhóm theo cấp, câu ví dụ từ bài đọc, bài chọn nghĩa/điền từ, thẻ Leitner theo từ
   sim/                     người học giả lập và bộ chạy mô phỏng
   rl/                      môi trường Gymnasium cho PPO
@@ -302,6 +303,19 @@ Câu ví dụ lấy từ bài đọc OneStopEnglish cùng cấp (8–25 từ, t�
 python scripts/build_vocab_examples.py [--db data/demo.db]
 python scripts/check_vocab_examples.py           # -> .local/vocab_example_check/sample.csv, chấm cột valid (1/0)
 python scripts/check_vocab_examples.py --summarize
+```
+
+### Luyện theo điểm ngữ pháp
+
+- **Điểm ngữ pháp** (`/grammar`): 9 kỹ năng ngữ pháp (thì, hòa hợp chủ–vị, mạo từ, dạng từ, giới từ, trật tự từ, câu phức, số ít/số nhiều, cụm động từ) chia thành 30 điểm nhỏ (`data/curated/grammar_points.yaml`), ví dụ hiện tại hoàn thành, a/an hay the, giới từ sau tính từ. Quy tắc và ví dụ của điểm chỉ hiện khi đã kiểm tay (`reviewed: true`); tên điểm, kết quả và nút luyện luôn có.
+- **Gán bài vào điểm** bằng luật trên phần câu bị sửa, mã ERRANT và nhãn spaCy (bảng `exercise_point`; `load_bank.py` tự gán lại khi nạp kho). Bài giáo trình gán theo tên mục. Độ phủ trên kho hiện tại: 97% bài của 9 kỹ năng có điểm cụ thể.
+- **Luyện 5 câu theo điểm** (lượt luyện thêm chỉ chọn bài của điểm, không gồm bài cá nhân); mức nắm vững vẫn tính theo kỹ năng nên planner và mô phỏng không đổi. Mỗi điểm hiện tỉ lệ đúng 10 lần gần nhất.
+- **Trang chủ**: khối "Hôm nay nên làm" (tối đa 4 việc: kiểm tra đầu vào, ôn kỹ năng, ôn từ, điểm ngữ pháp yếu nhất, nhóm từ đang học dở) và lưới các kỹ năng. Tham số ở khối `grammar_points` của `config/settings.yaml`.
+
+```powershell
+python scripts/classify_grammar_points.py [--db data/demo.db]   # gán lại điểm cho toàn kho, in độ phủ (~2 phút)
+python scripts/classify_grammar_points.py --sample 100          # -> .local/grammar_point_check/sample.csv, chấm cột valid (1/0)
+python scripts/classify_grammar_points.py --summarize           # mục tiêu ≥ 90% đúng điểm
 ```
 
 ### Hồ sơ mẫu cho demo

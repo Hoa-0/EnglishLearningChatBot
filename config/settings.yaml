@@ -314,3 +314,12 @@ vocab:
   example_min_words: 8
   example_max_words: 25
   reading_level: {A1: A2, A2: A2, B1: B1, B2: B2}   # cấp từ -> cấp bài đọc ưu tiên lấy câu ví dụ
+
+# Điểm ngữ pháp (P6 phần 2): 9 KC ngữ pháp chia thành điểm nhỏ (file points_file); mastery vẫn theo KC.
+grammar_points:
+  points_file: data/curated/grammar_points.yaml
+  kcs: [K3, K4, K5, K6, K8, K9, K10, K13, K14]
+  min_attempts: 5             # điểm cần ít nhất chừng này lần làm mới được coi là "yếu nhất" theo tỉ lệ đúng
+  recent: 10                  # tỉ lệ đúng gần đây tính trên chừng này lần làm gần nhất
+  today_max: 4                # số việc tối đa trong "Hôm nay nên làm"
+  check_sample: 100           # số bài lấy mẫu để kiểm tay độ chính xác phân loại

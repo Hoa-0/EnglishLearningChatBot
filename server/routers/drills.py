@@ -14,13 +14,16 @@ from src.bkt.store import get_mastery
 from src.chat import templates
 from src.chat.context import example_for_kc, exercise_context
 from src.drill import DrillSession
+from src.grammar.points import points_by_id
 from src.ui_labels import mastery_level
 
 router = APIRouter(prefix="/api/drills")
 
 
 def _drill(d: DrillSession) -> dict:
-    return {"id": d.id, "kc": d.kc, "status": d.status, "step": d.step, "k": d.k}
+    point = points_by_id().get(d.point) if d.point else None          # luyện theo điểm ngữ pháp
+    return {"id": d.id, "kc": d.kc, "status": d.status, "step": d.step, "k": d.k, "point": d.point,
+            "point_name": point["name_vi"] if point else None}
 
 
 def _mode(d: DrillSession | None) -> str:
@@ -86,6 +89,7 @@ def get_current(user: str = Depends(get_user), con: sqlite3.Connection = Depends
         return out
     mastery = get_mastery(con, user)
     out["skill"] = card(d.kc, mastery.get(d.kc), ui)
+    out.update({k: v for k, v in _drill(d).items() if k in ("point", "point_name")})
     if mode == "question":
         out["question"] = _question(d, d.current(), mastery, ui)
     elif mode == "review":
