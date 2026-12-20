@@ -53,6 +53,8 @@ _WH = {"what", "where", "when", "why", "how", "who", "which", "whether", "if", "
 _AUX = {"is", "are", "was", "were", "do", "does", "did", "can", "could", "will", "would", "has", "have", "had",
         "should", "shall", "may", "might", "must", "am"}
 _REL = {"who", "which", "that", "whose", "whom"}
+_PARTICLES = {"up", "out", "off", "on", "down", "in", "away", "back", "over", "around", "round", "about", "through",
+              "along", "across", "by", "forward", "ahead", "apart", "into", "onto", "after", "together"}
 _IN_ON_AT = {"in", "on", "at"}
 _COMPARE = {"more", "most", "less", "least", "better", "best", "worse", "worst", "further", "furthest", "farther",
             "farthest", "fewer"}
@@ -139,10 +141,22 @@ def _tags(right_raw: list[str], lo: int, hi: int) -> list:
     return [t for t in _doc(text) if t.idx < b and t.idx + len(t.text) > a]
 
 
+_PRESENT_BE = {"is", "are", "am", "'s", "'re", "'m"}
+_PAST_BE = {"was", "were"}
+
+
 def _k3(s) -> str | None:
     words = set(s["orig"]) | set(s["cor"])
     if words & _MODAL:
         return "tense_future_modal"
+    o, c = s["orig"], s["cor"]
+    after = s["right"][s["end"]] if s["end"] < len(s["right"]) else ""
+    if c and set(c) <= _HAVE | {"had"} and after == "to":          # have to / had to: không phải thì hoàn thành
+        return "tense_past_simple" if "had" in c else "tense_present_simple"
+    if o and c and len(c) == 1 and c[0] in _PRESENT_BE | _PAST_BE and set(o) <= _BE | _HAVE | {"had"}:
+        # chỉ đổi dạng của be (were lost → are lost, is going → was going, has been → was): lỗi thì, không phải
+        # lỗi bị động/tiếp diễn
+        return "tense_past_simple" if c[0] in _PAST_BE else "tense_present_simple"
     seg = s["right"][max(0, s["start"] - 2): s["end"] + 1]
     toks = _tags(s["right_raw"], s["start"] - 1, max(s["end"], s["start"] + 1) + 1)
     tags = [t.tag_ for t in toks]
@@ -208,13 +222,25 @@ _TIME_PLACE = {"morning", "afternoon", "evening", "night", "weekend", "weekends"
 def _time_place(prep) -> bool:
     for c in prep.children:
         if c.dep_ in ("pobj", "pcomp"):
-            if c.ent_type_ in ("DATE", "TIME", "GPE", "LOC", "FAC") or c.like_num or c.lower_ in _TIME_PLACE:
+            if (c.ent_type_ in ("DATE", "TIME", "GPE", "LOC", "FAC") or c.like_num or c.lower_ in _TIME_PLACE
+                    or c.pos_ == "PROPN"):
                 return True
     return False
 
 
+_NOT_COLLOC = {"than", "as", "like", "that"}       # so sánh / liên từ: không phải giới từ đi kèm cố định
+
+
+def _attached(head, prep) -> bool:
+    """Giới từ đứng ngay sau từ chính, hoặc chỉ cách một trạng từ / tiểu từ / đại từ (looking forward to,
+    thank you for): dấu hiệu giới từ do từ chính chọn, không phải trạng ngữ (by asking, during my stay)."""
+    gap = [t for t in head.doc[head.i + 1: prep.i]]
+    return prep.i > head.i and len(gap) <= 1 and all(t.pos_ in ("ADV", "PART", "PRON") for t in gap)
+
+
+# Đại từ (everyone, everything) không chọn giới từ cố định: giới từ sau nó là in/on/at chỉ nơi chốn hoặc "khác".
 _HEAD = {"VERB": "prep_after_verb", "AUX": "prep_after_verb", "ADJ": "prep_after_adj", "NOUN": "prep_after_noun",
-         "PROPN": "prep_after_noun", "PRON": "prep_after_noun"}
+         "PROPN": "prep_after_noun"}
 
 
 def _tp_word(tok) -> bool:
@@ -223,8 +249,8 @@ def _tp_word(tok) -> bool:
 
 def _k8(s) -> str | None:
     o, c = set(s["orig"]), set(s["cor"])
-    if (o | c) <= {"that"}:
-        return None                                   # "that" liên từ (ERRANT gắn PREP): không phải giới từ
+    if (o | c) <= _NOT_COLLOC:
+        return None                                   # "that" liên từ, than/as/like so sánh: không phải giới từ cố định
     swap = bool(o) and bool(c) and (o | c) <= _IN_ON_AT
     one_side = (not o or not c) and bool(o | c) and (o | c) <= _IN_ON_AT
     if s["cor"]:
@@ -232,18 +258,25 @@ def _k8(s) -> str | None:
         prep = toks[0] if toks else None
         head = prep.head if prep is not None else None
         tp = prep is not None and _time_place(prep)
+        attached = prep is not None and head is not None and _attached(head, prep)
     else:                                             # bỏ giới từ thừa: xét từ đứng trước và từ đứng sau chỗ bỏ
         before = _tags(s["right_raw"], s["start"] - 1, s["start"])
         after = _tags(s["right_raw"], s["start"], s["start"] + 1)
         prep, head = None, (before[-1] if before else None)
         tp = bool(after) and _tp_word(after[0])
+        if after and after[0].lower_ == "to":
+            return None                               # bỏ giới từ trước to V (for to see): không phải giới từ cố định
+        attached = True                               # từ đứng ngay trước chỗ bỏ
     if (swap or one_side) and tp:
         return "prep_in_on_at"
-    if head is not None and head.pos_ in ("ADJ", "NOUN", "PROPN"):
-        return _HEAD[head.pos_]
-    if swap:
+    if head is not None and attached:
+        if head.pos_ == "ADJ" and head.tag_ in ("JJR", "JJS"):
+            return None                               # most of, more … than: lượng từ / so sánh
+        if head.pos_ in _HEAD:
+            return _HEAD[head.pos_]
+    if swap or one_side:
         return "prep_in_on_at"
-    return _HEAD.get(head.pos_) if head is not None else None
+    return None
 
 
 def _wh_aux(ws: list[str]) -> int:
@@ -253,13 +286,17 @@ def _wh_aux(ws: list[str]) -> int:
 def _k9(s, errant: str) -> str | None:
     if _wh_aux(s["wrong"]) > _wh_aux(s["right"]):
         return "wo_indirect_question"
+    moved = set(s["orig"]) | set(s["cor"])
+    if s["right_raw"] and s["right_raw"][-1].endswith("?") and moved & (_AUX | _MODAL):
+        return None                                   # đảo trợ động từ trong câu hỏi trực tiếp: không có điểm riêng
     return "wo_position" if "WO" in errant else None
 
 
 def _k10(s, errant: str) -> str | None:
-    if "VERB:FORM" in errant:
-        return "vform_to_ing"
     words = set(s["orig"]) | set(s["cor"])
+    if "VERB:FORM" in errant:
+        # chỉ khi có V-ing hoặc to; turn → turned sau has là phân từ, không phải to V / V-ing
+        return "vform_to_ing" if "to" in words or any(w.endswith("ing") for w in words) else None
     if words & (_REL - {"that"}):
         return "pron_relative"
     if "that" in s["cor"]:
@@ -305,6 +342,10 @@ def classify(ex: dict, nlp=None) -> str | None:
             if any(t.casefold() in section for t in p["textbook_sections"]):
                 return p["id"]
     if kc == "K14":
+        w, r = wrong_sentence(ex), _text(ex["answer"])
+        sp = _span(w, r) if w and isinstance(r, str) else None
+        if sp is not None and not ((set(sp["orig"]) | set(sp["cor"])) & _PARTICLES):
+            return f"{kc}_other"                      # for renew → to renew: không có tiểu từ nào bị sửa
         return "phrasal_particle"
     wrong, right = wrong_sentence(ex), _text(ex["answer"])
     s = _span(wrong, right) if wrong and isinstance(right, str) else None
