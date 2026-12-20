@@ -10,7 +10,7 @@ import { useAppData } from "../state/app";
 
 const SOON = [
   { to: "/grammar", ico: "📘", t: "Ngữ pháp", d: "Thẻ quy tắc và bài luyện" },
-  { to: "/vocab", ico: "🔤", t: "Từ vựng", d: "Học từ theo chủ đề, ôn đúng lúc" },
+  { to: "/words", ico: "🃏", t: "Học từ", d: "Thẻ ghi nhớ theo cấp, ôn đúng lúc" },
   { to: "/reading", ico: "📖", t: "Đọc hiểu", d: "Bài đọc theo trình độ" },
   { to: "/talk", ico: "💬", t: "Giao tiếp", d: "Trò chuyện theo tình huống" },
 ];
@@ -32,11 +32,16 @@ export function Home() {
     <div className="stack-lg">
       <div className="page-head"><h1>{hello}, {me.user}</h1></div>
       <ContinueCard me={me} onChanged={reloadMe} />
-      {(me.review_due > 0 || (me.essay_count > 0 && me.placement !== "done")) && (
+      {(me.review_due > 0 || me.words_due > 0 || (me.essay_count > 0 && me.placement !== "done")) && (
         <div className="grid-2" style={{ alignItems: "start" }}>
           {me.review_due > 0 && (
             <Card title="Ôn tập hôm nay" aside={<Link to="/review" className="small">Bắt đầu</Link>}>
               <p>{me.review_due} kỹ năng đến hạn ôn{review.data ? `: ${review.data.due.map((d) => d.label).join(", ")}` : ""}.</p>
+            </Card>
+          )}
+          {me.words_due > 0 && (
+            <Card title="Ôn từ hôm nay" aside={<Link to="/words/review" className="small">Bắt đầu</Link>}>
+              <p>{me.words_due} từ vựng đến hạn ôn.</p>
             </Card>
           )}
           {me.essay_count > 0 && me.placement !== "done" && (

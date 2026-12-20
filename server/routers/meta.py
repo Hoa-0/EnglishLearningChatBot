@@ -12,6 +12,7 @@ from src.personal import profile, review
 from src.config import ROOT, load_analysis, load_criteria, load_kcs
 from src.prompts import INSTRUCTION
 from src.ui_labels import mastery_level
+from src.vocab import cards as vocab_cards
 
 router = APIRouter(prefix="/api")
 
@@ -55,7 +56,7 @@ def me(user: str = Depends(get_user), con: sqlite3.Connection = Depends(get_con)
     due = review.due_kcs(con, user, int(settings["personal"]["review"]["max_kcs"]))
     return {"user": user, "phase": journey.phase(con, user), "mastery": mastery, "stage": stage,
             "essay_count": n, "demo": _is_demo(con, user), "placement": profile.placement_state(con, user),
-            "review_due": len(due)}
+            "review_due": len(due), "words_due": vocab_cards.count_due(con, user)}
 
 
 @router.get("/users")

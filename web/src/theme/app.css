@@ -543,3 +543,29 @@ del.faded { color: var(--ink-3); text-decoration: line-through; }
 .prog-stats > div { display: grid; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s4); }
 .prog-stats b { font-size: 28px; font-weight: 800; color: var(--ink); }
 @media (max-width: 600px) { .prog-stats { grid-template-columns: repeat(2, 1fr); } }
+
+/* Học từ vựng (/words) */
+.level-tabs { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.level-tab { display: grid; gap: 2px; min-width: 96px; text-align: left; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; cursor: pointer; }
+.level-tab b { font-size: 18px; }
+.level-tab.active { border-color: var(--teal); background: var(--teal-50); }
+.word-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--s3); }
+.word-group { display: grid; gap: 8px; padding: var(--s4); background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); color: var(--ink); text-decoration: none; }
+.word-group:hover { border-color: var(--teal-100); background: var(--teal-50); }
+.word-group.mastered { border-color: var(--fix); }
+.word-group-title { font-weight: 700; }
+.word-group .meter { display: block; height: 6px; border-radius: 3px; background: var(--line-2); overflow: hidden; }
+.word-group .meter > span { display: block; height: 100%; background: var(--teal); border-radius: 3px; }
+.word-group.mastered .meter > span { background: var(--fix); }
+.word-card { background: var(--card); border-radius: 24px; padding: var(--s8); box-shadow: var(--shadow-card); display: grid; gap: var(--s5); max-width: 640px; }
+.word-big { font-size: 34px; font-weight: 800; letter-spacing: -0.01em; margin: 0; overflow-wrap: anywhere; }
+.word-vi { font-size: 20px; font-weight: 600; margin: 0; }
+.word-en { margin: 0; color: var(--ink-2); }
+.word-example { margin: 0; padding: var(--s3) var(--s4); border-left: 3px solid var(--teal-100); background: var(--teal-50); border-radius: 0 10px 10px 0; }
+.word-result { display: grid; gap: 6px; padding: var(--s4); border-radius: 14px; border: 2px solid var(--line); }
+.word-result p { margin: 0; }
+.word-result.ok { border-color: var(--fix); background: var(--fix-50); }
+.word-result.bad { border-color: var(--red); background: var(--red-50); }
+.word-result-head { font-weight: 800; font-size: 18px; }
+.word-table td { vertical-align: top; }
+@media (max-width: 640px) { .word-card { padding: var(--s5); } .word-big { font-size: 28px; } }

@@ -13,6 +13,7 @@ const NAV = [
   { to: "/tutor", ico: "💡", label: "Trợ lý", extra: true },
   { to: "/history", ico: "🗂️", label: "Bài đã viết", extra: true },
   { to: "/grammar", ico: "📘", label: "Ngữ pháp", extra: true },
+  { to: "/words", ico: "🃏", label: "Học từ", extra: true },
   { to: "/vocab", ico: "🔤", label: "Từ vựng", extra: true },
   { to: "/mistakes", ico: "📝", label: "Sổ lỗi", extra: true },
   { to: "/progress", ico: "📈", label: "Tiến bộ", extra: true },

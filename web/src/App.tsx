@@ -8,6 +8,8 @@ import { Mistakes } from "./pages/Mistakes";
 import { Placement, Review } from "./pages/Quiz";
 import { Grammar, GrammarCardPage } from "./pages/Grammar";
 import { Vocab, VocabEntryPage } from "./pages/Vocab";
+import { WordGroup, Words } from "./pages/Words";
+import { WordsReview } from "./pages/WordsReview";
 import { Tutor } from "./pages/Tutor";
 import { Landing } from "./pages/Landing";
 import { WriteEssay } from "./pages/WriteEssay";
@@ -47,6 +49,9 @@ export default function App() {
         <Route path="/grammar/:kc" element={<Private><GrammarCardPage /></Private>} />
         <Route path="/vocab" element={<Private><Vocab /></Private>} />
         <Route path="/vocab/:word" element={<Private><VocabEntryPage /></Private>} />
+        <Route path="/words" element={<Private><Words /></Private>} />
+        <Route path="/words/review" element={<Private><WordsReview /></Private>} />
+        <Route path="/words/:group" element={<Private><WordGroup /></Private>} />
         <Route path="/reading" element={<Private><Reading /></Private>} />
         <Route path="/talk" element={<Private><Talk /></Private>} />
         <Route path="/mistakes" element={<Private><Mistakes /></Private>} />

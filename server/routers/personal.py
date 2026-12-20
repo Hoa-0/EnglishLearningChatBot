@@ -21,6 +21,7 @@ from src.personal import profile, review
 from src.personal.errors import error_counts, list_errors
 from src.personal.history import history
 from src.personal.quiz import QuizSession
+from src.vocab.progress import vocab_progress
 
 router = APIRouter(prefix="/api")
 
@@ -210,4 +211,5 @@ def progress(user: str = Depends(get_user), con: sqlite3.Connection = Depends(ge
             "labels": {kc: _label(kc, ui) for kc in current},
             "summary": {"attempts": attempts, "days_active": len(days),
                         "mastered": sorted((k for k, p in current.items() if p >= theta), key=lambda k: int(k[1:])),
-                        "reviewing": reviewing}}
+                        "reviewing": reviewing},
+            "vocab": vocab_progress(con, user, settings)}

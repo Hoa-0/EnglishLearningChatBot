@@ -32,7 +32,7 @@ export interface Analysis {
 }
 
 export interface Me {
-  user: string; phase: Phase; essay_count: number; demo: boolean; placement: PlacementState; review_due: number;
+  user: string; phase: Phase; essay_count: number; demo: boolean; placement: PlacementState; review_due: number; words_due: number;
   mastery: Record<string, { p: number; level: number; label: string }>;
   stage: { index: number; done_steps: number; k: number; status: "active" | "done" } | null;
 }
@@ -208,4 +208,34 @@ export interface ProgressResponse {
   essays: ProgressEssay[]; mastery: Record<string, { p: number; at: string; source: string }[]>;
   profile: Record<string, ProfileRow>; labels: Record<string, string>;
   summary: { attempts: number; days_active: number; mastered: string[]; reviewing: string[] };
+  vocab: VocabProgress;
 }
+// Học từ vựng (/words): nhóm NGSL theo cấp, thẻ Leitner theo từ, lượt học chọn nghĩa / điền từ
+export interface WordMeaning { vi: string | null; vi_label: string | null; en: string }
+export interface WordLevel { level: string; groups: number; mastered: number; words: number }
+export interface WordGroupRow {
+  id: string; label: string; level: string; size: number; mastery: number | null; mastered: boolean;
+  level_label: Level | null; new_words: number; cards: number;
+}
+export interface WordGroupDetail {
+  id: string; label: string; level: string; mastery: number | null; mastered: boolean; level_label: Level | null;
+  words: { word: string; pos: string[]; meaning: WordMeaning; box: number | null; has_example: boolean }[];
+}
+export interface WordCardData { word: string; pos: string[]; meaning: WordMeaning; box: number | null; example: { sentence: string; reading_title: string | null } | null }
+export interface GradedMeaning { text: string; lang: "vi" | "en" }
+export interface WordQuestionData {
+  kind: "meaning" | "fill"; type: "mcq4" | "fill"; word?: string; prompt: string; pos: string[]; options: string[] | null;
+  lang?: "vi" | "en"; hint?: { first_letter: string; meaning: GradedMeaning }; reading_title?: string | null; step: number;
+}
+export interface WordReview {
+  step: number; correct: boolean; word: string; kind: "meaning" | "fill"; your_answer: string | null; key: string;
+  item: Omit<WordQuestionData, "step">; is_last: boolean;
+  mastery: { before: number; after: number; level_before: Level; level_after: Level };
+}
+export interface WordSessionState {
+  mode: "question" | "review" | "done" | "none"; session_id: string | null; group: { id: string; label: string } | null;
+  question: WordQuestionData | null; review: WordReview | null; progress: { step: number; k: number } | null;
+  summary: null | { group_id: string; n: number; correct: number; before: number | null; after: number | null; mastered: boolean;
+                    level_before: Level | null; level_after: Level | null };
+}
+export interface VocabProgress { levels: { level: string; groups: number; mastered: number }[]; boxes: Record<string, number>; cards: number }

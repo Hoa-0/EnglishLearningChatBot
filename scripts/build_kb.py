@@ -20,6 +20,7 @@ from src.db import connect, create_schema  # noqa: E402
 from src.kb.grammar import load_cards_from_config, render_preview  # noqa: E402
 from src.kb.sources import attach_levels, load_cefr_levels, load_ngsl, load_onestop  # noqa: E402
 from src.kb.store import read_vi_csv, write_kb  # noqa: E402
+from src.vocab.examples import build_examples  # noqa: E402
 
 PREVIEW = ROOT / ".local" / "grammar_cards_preview.md"
 MIN_READINGS = 100
@@ -58,12 +59,14 @@ def main(argv: list[str] | None = None) -> int:
     con = connect(db)
     create_schema(con)
     counts = write_kb(con, cards, vocab, readings, vi)
+    coverage = build_examples(con, config.load_settings())   # câu ví dụ trỏ vào bài đọc: dựng lại cùng kho
     con.close()
     levels = Counter(r["cefr"] for r in readings)
     print(f"DB {db}: thẻ ngữ pháp {counts['grammar']} ({sum(c['reviewed'] for c in cards)} đã kiểm, phần còn lại "
           f"đang ẩn), từ vựng {counts['vocab']} ({sum(1 for v in vocab if v['cefr'])} có cấp, "
           f"{sum(1 for w in vocab if w['word'] in vi)} có nghĩa tiếng Việt), bài đọc {counts['reading']} "
           f"({dict(sorted(levels.items()))}).")
+    print("Câu ví dụ từ vựng (từ có câu / tổng): " + ", ".join(f"{lv} {a}/{b}" for lv, (a, b) in coverage.items()))
     if counts["reading"] < MIN_READINGS or not {"A2", "B1", "B2"} <= set(levels):
         print(f"CẢNH BÁO: bài đọc dưới {MIN_READINGS} hoặc thiếu cấp A2/B1/B2.")
     return 0
