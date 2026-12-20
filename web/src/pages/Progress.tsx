@@ -137,6 +137,13 @@ export function Progress() {
         <p className="muted xs">Cấp viết là khoảng ước lượng từ điểm bài viết; cấp ngữ pháp là ước lượng thô từ 16 câu.</p>
       </Card>
       <VocabCard v={d.vocab} />
+      <Card title="Đọc hiểu" aside={<Link to="/reading" className="small">Đọc bài</Link>}>
+        <p className="muted small">Đã đọc {d.reading.read} bài{Object.keys(d.reading.by_level).length ? ` (${Object.entries(d.reading.by_level).map(([k, v]) => `${k}: ${v}`).join(", ")})` : ""}.</p>
+        <table className="compare">
+          <thead><tr><th>Kỹ năng đọc</th><th>Mức nắm vững</th></tr></thead>
+          <tbody>{d.reading.skills.map((s) => <tr key={s.skill}><td>{s.label}</td><td className="num">{Math.round(s.p * 100)}% ({s.level.label})</td></tr>)}</tbody>
+        </table>
+      </Card>
     </div>
   );
 }

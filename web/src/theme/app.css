@@ -579,3 +579,17 @@ del.faded { color: var(--ink-3); text-decoration: line-through; }
 .today-item:hover { border-color: var(--teal-100); background: var(--teal-50); }
 .today-item > span:last-child { display: grid; gap: 2px; }
 .today-ico { font-size: 22px; flex: none; }
+
+/* Đọc hiểu (/reading) */
+.reading-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.reading-item { display: grid; gap: 2px; padding: var(--s3) var(--s4); background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); color: var(--ink); text-decoration: none; }
+.reading-item:hover { border-color: var(--teal-100); background: var(--teal-50); }
+.reading-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s4); align-items: start; }
+@media (max-width: 900px) { .reading-layout { grid-template-columns: 1fr; } }
+.reading-text p { line-height: 1.75; margin: 0 0 var(--s3); font-size: 17px; }
+.hard-word { all: unset; cursor: pointer; background: var(--teal-50); border-bottom: 2px solid var(--teal-100); border-radius: 3px; padding: 0 2px; }
+.hard-word:hover, .hard-word:focus-visible { border-color: var(--teal); outline: none; }
+.reading-questions { display: grid; gap: var(--s5); padding-left: 20px; margin: 0 0 var(--s4); }
+.reading-questions p { margin: 0 0 var(--s2); }
+.ok-text { color: var(--fix); }
+.bad-text { color: var(--red); }

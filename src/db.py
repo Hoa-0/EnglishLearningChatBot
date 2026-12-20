@@ -332,6 +332,44 @@ CREATE TABLE IF NOT EXISTS exercise_point (
 );
 CREATE INDEX IF NOT EXISTS idx_exercise_point ON exercise_point(point);
 
+-- Đọc hiểu (P6 phần 3): phần bài đã dùng để sinh câu hỏi, câu hỏi do Qwen sinh đã qua kiểm tra tự trả lời
+-- (nạp từ data/processed/reading/questions.jsonl), lượt trả lời và mức nắm vững 4 kỹ năng đọc (không vào bảng kc).
+CREATE TABLE IF NOT EXISTS reading_text (
+    reading_id TEXT PRIMARY KEY,
+    text       TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS reading_question (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    reading_id TEXT NOT NULL,
+    position   INTEGER NOT NULL,
+    kind       TEXT NOT NULL CHECK (kind IN ('main','detail','vocab','inference')),
+    question   TEXT NOT NULL,
+    options    TEXT NOT NULL,
+    answer     INTEGER NOT NULL,
+    evidence   TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_reading_question ON reading_question(reading_id);
+CREATE TABLE IF NOT EXISTS reading_attempt (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id        TEXT NOT NULL,
+    reading_id     TEXT NOT NULL,
+    question_id    INTEGER NOT NULL,
+    answer         INTEGER,
+    correct        INTEGER NOT NULL CHECK (correct IN (0,1)),
+    skill          TEXT NOT NULL,
+    mastery_before REAL,
+    mastery_after  REAL,
+    created_at     TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_reading_attempt ON reading_attempt(user_id, reading_id);
+CREATE TABLE IF NOT EXISTS reading_mastery (
+    user_id    TEXT NOT NULL,
+    skill      TEXT NOT NULL,
+    p          REAL NOT NULL,
+    updated_at TEXT,
+    PRIMARY KEY (user_id, skill)
+);
+
 -- Bài kiểm tra đầu vào và lượt ôn: trạng thái (JSON) và bài đang chờ; bài đã làm nằm ở attempt (kind).
 CREATE TABLE IF NOT EXISTS quiz (
     id                  TEXT PRIMARY KEY,

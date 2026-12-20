@@ -50,6 +50,7 @@ src/
                            đầu vào và lượt ôn (quiz.py), cấp theo kỹ năng
   clock.py                 đồng hồ dùng chung (đặt được giờ giả cho test và hồ sơ mẫu nhiều ngày)
   kb/                      kho tri thức: đọc nguồn (xlsx bằng thư viện chuẩn), thẻ ngữ pháp, bảng kb_item/vocab, BM25
+  reading/                 đọc hiểu: cắt bài, sinh + kiểm câu hỏi bằng Qwen, nạp câu hỏi, BKT kỹ năng đọc, từ khó
   grammar/                 điểm ngữ pháp: định nghĩa, phân loại bài theo luật, thống kê, việc nên làm hôm nay
   vocab/                   học từ vựng: nhóm theo cấp, câu ví dụ từ bài đọc, bài chọn nghĩa/điền từ, thẻ Leitner theo từ
   sim/                     người học giả lập và bộ chạy mô phỏng
@@ -316,6 +317,18 @@ python scripts/check_vocab_examples.py --summarize
 python scripts/classify_grammar_points.py [--db data/demo.db]   # gán lại điểm cho toàn kho, in độ phủ (~2 phút)
 python scripts/classify_grammar_points.py --sample 100          # -> .local/grammar_point_check/sample.csv, chấm cột valid (1/0)
 python scripts/classify_grammar_points.py --summarize           # mục tiêu ≥ 90% đúng điểm
+```
+
+### Đọc hiểu
+
+- **Bài đọc** (`/reading`): 567 bài OneStopEnglish (A2/B1/B2), chọn cấp (mặc định theo cấp viết). Bài dài hơn 900 từ được cắt ở ranh giới đoạn. Từ khó (từ NGSL có cấp ≥ cấp bài) được tô màu, bấm xem nghĩa, link sang mục từ.
+- **Câu hỏi** do Qwen sinh trên máy phục vụ (5 câu mỗi bài: ý chính, 2 chi tiết, nghĩa của từ, suy luận), chỉ giữ câu qua **kiểm tra tự trả lời**: một lượt gọi có bài đọc phải chọn đúng, một lượt không có bài đọc phải không chọn đúng; câu trích làm bằng chứng phải có trong bài. Trang luôn ghi rõ câu hỏi do mô hình sinh. Thứ tự phương án được trộn khi nạp.
+- **Nộp bài**: mỗi câu cập nhật mức nắm vững BKT của 4 kỹ năng đọc (ý chính, chi tiết, từ trong ngữ cảnh, suy luận); kết quả kèm câu trích trong bài. Trang Tiến bộ có mục Đọc hiểu. Tham số ở khối `reading` của `config/settings.yaml`.
+
+```powershell
+python scripts/generate_reading_questions.py --serve      # chạy đến khi hết bài hoặc máy phục vụ ngừng; chạy lại thì tiếp tục
+python scripts/load_reading_questions.py [--db data/demo.db]   # nạp câu đạt vào DB (build_kb.py cũng tự nạp)
+python scripts/check_reading_questions.py                 # 50 câu -> .local/reading_check/sample.csv; --summarize (mục tiêu ≥ 90%)
 ```
 
 ### Hồ sơ mẫu cho demo
