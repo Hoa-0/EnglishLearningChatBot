@@ -28,7 +28,7 @@ K1:
   sources:
     - "Bissonnette, ESL Grammar The Way You Like It, 2.10 Often Misspelled Vocabulary (CC BY-NC 4.0)"
     - "CEFR Companion Volume: Orthographic control"
-  reviewed: false
+  reviewed: true
 
 K2:
   points:
@@ -48,7 +48,7 @@ K2:
   see_also: [K9]
   sources:
     - "Bissonnette, ESL Grammar The Way You Like It, 1.11 Capitalization Rules; 2.13, 3.11, 4.11 Punctuation Rules (CC BY-NC 4.0)"
-  reviewed: false
+  reviewed: true
 
 K3:
   points:
@@ -69,7 +69,7 @@ K3:
   sources:
     - "Bissonnette, ESL Grammar The Way You Like It, 1.07 Simple Present, 1.09 Simple Past, 3.04 Simple versus Perfect Tenses (CC BY-NC 4.0)"
     - "CEFR-J Grammar Profile"
-  reviewed: false
+  reviewed: true
 
 K4:
   points:
@@ -91,7 +91,7 @@ K4:
   sources:
     - "Bissonnette, ESL Grammar The Way You Like It, 1.07 Simple Present Tense, 2.03 Special Present Tense Grammar Rules (CC BY-NC 4.0)"
     - "CEFR-J Grammar Profile"
-  reviewed: false
+  reviewed: true
 
 K5:
   points:
@@ -112,7 +112,7 @@ K5:
   sources:
     - "CEFR-J Grammar Profile"
     - "CEFR Companion Volume: Grammatical accuracy"
-  reviewed: false
+  reviewed: true
 
 K6:
   points:
@@ -125,14 +125,14 @@ K6:
       right: "I was very interested in the lesson."
       explanation: "Tả cảm xúc của người nói nên dùng tính từ đuôi -ed."
     - wrong: "We need to find a solve for this problem."
-      right: "We need to find a solution for this problem."
+      right: "We need to find a solution to this problem."
       explanation: "Sau a cần danh từ; solve là động từ, danh từ là solution."
   keywords_vi: ["dạng từ", "loại từ", "từ loại", "danh từ tính từ trạng từ", "đuôi từ", "dang tu", "good hay well", "interested hay interesting"]
   keywords_en: ["word form", "parts of speech", "suffix", "adjective adverb"]
   see_also: []
   sources:
     - "Bissonnette, ESL Grammar The Way You Like It, 1.05 Parts of Speech, 4.04 Active and Passive Adjectives (CC BY-NC 4.0)"
-  reviewed: false
+  reviewed: true
 
 K7:
   points:
@@ -144,16 +144,16 @@ K7:
     - wrong: "He said me that he was tired."
       right: "He told me that he was tired."
       explanation: "tell cần người nghe đứng ngay sau (tell me); say không đi thẳng với người nghe."
-    - wrong: "I watched a strange man outside my window."
-      right: "I saw a strange man outside my window."
-      explanation: "Chỉ việc nhìn thấy, không chủ ý theo dõi, nên dùng see."
+    - wrong: "The party was very funny, so we stayed until midnight."
+      right: "The party was very fun, so we stayed until midnight."
+      explanation: "fun là vui, thú vị (bữa tiệc vui); funny là buồn cười, gây cười (câu chuyện buồn cười)."
   keywords_vi: ["chọn từ", "dùng từ", "từ gần nghĩa", "nhầm nghĩa", "say tell", "lend borrow", "chon tu", "dùng sai từ", "từ đồng nghĩa"]
   keywords_en: ["word choice", "vocabulary", "confusing words", "synonyms"]
   see_also: []
   sources:
     - "Bissonnette, ESL Grammar The Way You Like It, 5.02 Homonyms (CC BY-NC 4.0)"
     - "CEFR Companion Volume: Vocabulary control"
-  reviewed: false
+  reviewed: true
 
 K8:
   points:
@@ -173,7 +173,7 @@ K8:
   see_also: []
   sources:
     - "Bissonnette, ESL Grammar The Way You Like It, 4.01 Prepositions (CC BY-NC 4.0)"
-  reviewed: false
+  reviewed: true
 
 K9:
   points:
@@ -193,7 +193,7 @@ K9:
   see_also: [K2]
   sources:
     - "Bissonnette, ESL Grammar The Way You Like It, 1.04 Parts of an English Sentence, 3.14 Conjunctions (CC BY-NC 4.0)"
-  reviewed: false
+  reviewed: true
 
 K10:
   points:
@@ -214,7 +214,7 @@ K10:
   sources:
     - "Bissonnette, ESL Grammar The Way You Like It, 3.08 Gerunds and Infinitives, 4.07 Relative Adjective Clauses, 4.08 Conditional Clauses (CC BY-NC 4.0)"
     - "CEFR-J Grammar Profile"
-  reviewed: false
+  reviewed: true
 
 K11:
   points:
@@ -234,7 +234,7 @@ K11:
   see_also: [K12]
   sources:
     - "Bissonnette, ESL Grammar The Way You Like It, 4.09 Transition Words by Group, 4.13 Transition Words Used as Conjunctive Adverbs (CC BY-NC 4.0)"
-  reviewed: false
+  reviewed: true
 
 K12:
   points:
@@ -251,7 +251,7 @@ K12:
   see_also: [K11]
   sources:
     - "Bissonnette, ESL Grammar The Way You Like It, 1.12 Writing Passages, 2.07 Model Paragraphs (CC BY-NC 4.0)"
-  reviewed: false
+  reviewed: true
 
 K13:
   points:
@@ -271,7 +271,7 @@ K13:
   see_also: []
   sources:
     - "CEFR-J Grammar Profile"
-  reviewed: false
+  reviewed: true
 
 K14:
   points:
@@ -291,4 +291,4 @@ K14:
   see_also: [K8]
   sources:
     - "Bissonnette, ESL Grammar The Way You Like It, 2.01 Two-word Verbs (CC BY-NC 4.0)"
-  reviewed: false
+  reviewed: true

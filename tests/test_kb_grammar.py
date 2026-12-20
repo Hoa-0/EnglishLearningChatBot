@@ -51,9 +51,11 @@ def test_missing_kc_in_cards_yaml_raises():
 
 
 def test_preview_marks_unreviewed():
-    cards = load_cards_from_config()
+    cards = load_cards_from_config()                     # không phụ thuộc thẻ thật đã kiểm hay chưa
+    cards = [{**c, "reviewed": i != 0} for i, c in enumerate(cards)]
     text = render_preview(cards)
-    assert "chưa kiểm" in text and text.count("## ") == 14
+    assert text.count("chưa kiểm (đang ẩn)") == 1 and text.count("**Trạng thái:** đã kiểm") == 13
+    assert text.count("## ") == 14
 
 
 def test_search_text_has_title_and_body():
