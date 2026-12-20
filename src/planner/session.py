@@ -20,6 +20,7 @@ from src.kc.graph import SkillGraph
 from src.planner.goals import select_goals
 from src.planner.greedy import next_step_g
 from src.planner.path import ExerciseBank, PathState, next_step
+from src.personal.own_exercises import pick_own
 
 
 def _latest_scores(con: sqlite3.Connection, user_id: str) -> dict[str, float]:
@@ -37,11 +38,14 @@ def _seen(con: sqlite3.Connection, user_id: str) -> dict[int, int]:
 
 
 def _reserved(con: sqlite3.Connection, user_id: str) -> dict[int, int]:
-    """Bài đang chờ trả lời ở chặng và ở lượt luyện thêm: không được chọn lại ở nơi kia (lộ đáp án). Giá trị rất lớn
+    """Bài đang chờ trả lời ở chặng, lượt luyện thêm, bài kiểm tra đầu vào và lượt ôn: không được chọn lại ở nơi kia (lộ đáp án). Giá trị rất lớn
     để D-Agent coi như vừa làm (khi đã làm hết thì bài này xếp sau cùng)."""
     rows = list(con.execute("SELECT pending_exercise_id FROM path WHERE user_id = ? AND status = 'active'", (user_id,)))
     if con.execute("SELECT 1 FROM sqlite_master WHERE name = 'drill'").fetchone():
         rows += list(con.execute("SELECT pending_exercise_id FROM drill WHERE user_id = ? AND status = 'active'",
+                                 (user_id,)))
+    if con.execute("SELECT 1 FROM sqlite_master WHERE name = 'quiz'").fetchone():    # bài kiểm tra đầu vào / lượt ôn
+        rows += list(con.execute("SELECT pending_exercise_id FROM quiz WHERE user_id = ? AND status = 'active'",
                                  (user_id,)))
     return {r[0]: 10 ** 12 for r in rows if r[0] is not None}
 
@@ -188,6 +192,9 @@ class PathSession:
             self.status, self.pending = "done", (None, None, None)
         else:
             kc, ex, agent = nxt
+            own = pick_own(self.con, self.user_id, kc, mastery.get(kc, 0.5), self.state.seen, rng)
+            if own is not None:                        # planner giữ quyết định KC; bài: ưu tiên lỗi của chính người học
+                ex = own
             self.pending = (ex["id"], kc, agent)
         self._save()
 

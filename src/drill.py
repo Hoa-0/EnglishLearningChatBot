@@ -13,6 +13,7 @@ import sqlite3
 from src.bank.grade import single_correct_option
 from src.bkt.store import get_mastery, load_exercise, submit_attempt
 from src.config import load_settings
+from src.personal.own_exercises import pick_own
 from src.planner.path import ExerciseBank
 from src.planner.session import _reserved, _seen
 
@@ -138,7 +139,8 @@ class DrillSession:
         seen = {**_seen(self.con, self.user_id), **_reserved(self.con, self.user_id)}
         if self.exclude_ambiguous:                       # coi như đã làm rất lâu: chỉ chọn khi không còn bài nào khác
             seen.update({i: 10**12 for i in ambiguous_ids(self.con, self.kc)})
-        ex = self.bank.pick(self.kc, mastery.get(self.kc, 0.5), seen, rng)
+        ex = (pick_own(self.con, self.user_id, self.kc, mastery.get(self.kc, 0.5), seen, rng)   # lỗi của chính mình trước
+              or self.bank.pick(self.kc, mastery.get(self.kc, 0.5), seen, rng))
         if ex is None:
             self.status, self.pending = "done", None
         else:

@@ -32,7 +32,10 @@ class ExerciseBank:
 
     @classmethod
     def from_db(cls, con: sqlite3.Connection) -> "ExerciseBank":
-        return cls([dict(r) for r in con.execute("SELECT id, kc, difficulty, type FROM exercise ORDER BY id")])
+        """Chỉ bài trong kho (bài từ lỗi cá nhân của từng người không vào kho chung hay bộ mô phỏng)."""
+        owned = "owner_user_id" in {r[1] for r in con.execute("PRAGMA table_info(exercise)")}   # DB chưa migrate (script)
+        where = "WHERE +owner_user_id IS NULL " if owned else ""   # "+": quét theo id, không qua idx_exercise_owner
+        return cls([dict(r) for r in con.execute(f"SELECT id, kc, difficulty, type FROM exercise {where}ORDER BY id")])
 
     def candidates(self, kc: str) -> list[dict]:
         return self.by_kc.get(kc, [])

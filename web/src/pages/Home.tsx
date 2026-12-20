@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { useApi } from "../api/useApi";
-import type { EssayListItem, JourneyResponse, SkillsResponse } from "../api/types";
+import type { EssayListItem, JourneyResponse, ReviewStatus, SkillsResponse } from "../api/types";
 import { Card } from "../components/Card";
 import { ContinueCard } from "../components/ContinueCard";
 import { ScoreTrend } from "../components/ScoreTrend";
@@ -20,6 +20,7 @@ export function Home() {
   const skills = useApi<SkillsResponse>("/skills");
   const essays = useApi<EssayListItem[]>("/essays");
   const journey = useApi<JourneyResponse>("/journey");
+  const review = useApi<ReviewStatus>("/review/status");
   if (!me || !meta) return <Loading />;
   const weakest = (skills.data?.groups.flatMap((g) => g.skills) ?? []).filter((s) => s.p != null).sort((a, b) => (a.p ?? 0) - (b.p ?? 0)).slice(0, 3);
   const last = journey.data?.stages.at(-1);
@@ -31,6 +32,23 @@ export function Home() {
     <div className="stack-lg">
       <div className="page-head"><h1>{hello}, {me.user}</h1></div>
       <ContinueCard me={me} onChanged={reloadMe} />
+      {(me.review_due > 0 || (me.essay_count > 0 && me.placement !== "done")) && (
+        <div className="grid-2" style={{ alignItems: "start" }}>
+          {me.review_due > 0 && (
+            <Card title="Ôn tập hôm nay" aside={<Link to="/review" className="small">Bắt đầu</Link>}>
+              <p>{me.review_due} kỹ năng đến hạn ôn{review.data ? `: ${review.data.due.map((d) => d.label).join(", ")}` : ""}.</p>
+            </Card>
+          )}
+          {me.essay_count > 0 && me.placement !== "done" && (
+            <Card title="Kiểm tra đầu vào" aside={<Link to="/placement" className="small">Làm bài</Link>}>
+              <p>16 câu ngắn giúp biết kỹ năng nào cần luyện trước. Kết quả cập nhật mức nắm vững của bạn.</p>
+            </Card>
+          )}
+        </div>
+      )}
+      {me.review_due === 0 && review.data?.next_on && (
+        <p className="muted small">Lần ôn tập gần nhất: {new Date(review.data.next_on).toLocaleDateString("vi-VN")}.</p>
+      )}
       <div className="grid-2" style={{ alignItems: "start" }}>
         <Card title="Kỹ năng cần chú ý nhất" aside={<Link to="/skills" className="small">Tất cả kỹ năng</Link>}>
           {weakest.length === 0 ? <p className="muted">Viết bài đầu tiên để biết kỹ năng của bạn.</p> : (

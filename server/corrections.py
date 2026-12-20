@@ -14,6 +14,7 @@ from src.bank.m2 import build_connective_rule, build_errant_map
 from src.config import load_kcs
 from src.diagnosis.kc import rebuild_edits
 from src.diagnosis.service import _annotator, kc_precision
+from src.personal.errors import log_essay
 from src.diagnosis.spans import GROUPS, OTHER_GROUP, apply_edits, group_of, severity
 
 MODES = ("accepted", "errors", "all")
@@ -44,6 +45,7 @@ def ensure_spans(con: sqlite3.Connection, essay_row, diag: dict | None) -> dict 
     with con:
         con.execute("UPDATE essay_diag SET data = ? WHERE essay_id = ?",
                     (json.dumps(new, ensure_ascii=False), essay_row["id"]))
+        log_essay(con, essay_row["user_id"], essay_row["id"], essay_row["text"], new)   # sổ lỗi theo chỉ số mới
     return new
 
 

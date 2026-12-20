@@ -12,6 +12,8 @@ TYPE_VI = {"choose": "Chọn câu viết đúng", "mcq4": "Chọn đáp án đú
 
 
 def source_label(src: dict) -> str:
+    if src.get("corpus") == "own":
+        return f"Từ bài viết của bạn (bài {src.get('essay_id', '?')})"
     if src.get("corpus"):
         names = {"wi": "Write & Improve (BEA-2019)", "fce": "FCE (BEA-2019)"}
         return f"Câu lỗi thật của người học — {names.get(src['corpus'], src['corpus'])}, bài {src.get('essay_id', '?')}"

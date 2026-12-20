@@ -13,22 +13,3 @@ export const Talk = () => (
     items={["Chọn chủ đề và tình huống (đặt bàn, xin việc, hỏi đường…)", "Trợ lý đóng vai ở đúng trình độ của bạn",
       "Cuối phiên: tóm tắt lỗi theo kỹ năng và từ mới", "Trợ lý nhớ ngữ cảnh nhiều lượt"]} />
 );
-
-export const Mistakes = () => (
-  <ComingSoon icon="📝" title="Sổ lỗi"
-    intro="Mọi lỗi của bạn ở một chỗ: trong bài viết, bài luyện và hội thoại, xem lại theo kỹ năng và theo thời gian."
-    items={["Gộp lỗi từ bài viết, bài luyện làm sai và hội thoại", "Lọc theo kỹ năng, xem câu gốc và bản sửa", "Luyện lại đúng lỗi mình hay mắc"]} />
-);
-
-export const Progress = () => (
-  <ComingSoon icon="📈" title="Tiến bộ"
-    intro="Theo dõi điểm qua các bài viết, số lỗi trên 100 từ và mức nắm vững từng kỹ năng theo thời gian."
-    items={["Biểu đồ điểm có dải sai số để không nhầm dao động ngẫu nhiên là tiến bộ", "Số lỗi trên 100 từ qua từng bài",
-      "Lịch sử mức nắm vững từng kỹ năng"]} />
-);
-
-export const Placement = () => (
-  <ComingSoon icon="🧩" title="Kiểm tra đầu vào"
-    intro="Một bài kiểm tra ngắn 15–20 câu, tự điều chỉnh độ khó, để biết trình độ từng kỹ năng ngay từ đầu."
-    items={["Ngữ pháp, từ vựng và đọc hiểu", "Đúng thì khó hơn, sai thì dễ hơn", "Kết quả dùng để chọn bài phù hợp"]} />
-);

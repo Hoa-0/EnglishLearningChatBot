@@ -44,6 +44,24 @@ function NextAction() {
   return null;
 }
 
+// Sau bài viết đầu: mời làm bài kiểm tra đầu vào (bỏ qua được; vẫn vào lại từ trang chủ).
+function PlacementInvite() {
+  const nav = useNavigate();
+  const { reloadMe } = useAppData();
+  const [hidden, setHidden] = useState(false);
+  if (hidden) return null;
+  return (
+    <div className="invite-box" role="region" aria-label="Bài kiểm tra đầu vào">
+      <div><b>Làm thêm bài kiểm tra ngắn?</b>
+        <p>16 câu, khoảng 10 phút, giúp xác định kỹ năng nào cần luyện trước để chặng đầu chọn bài đúng chỗ.</p></div>
+      <div className="row">
+        <Button variant="primary" onClick={() => nav("/placement")}>Làm bài kiểm tra</Button>
+        <Button variant="ghost" onClick={async () => { setHidden(true); try { await post("/placement/skip"); await reloadMe(); } catch { /* vẫn ẩn */ } }}>Để sau</Button>
+      </div>
+    </div>
+  );
+}
+
 export function EssayResult() {
   const { id } = useParams();
   const loc = useLocation();
@@ -75,6 +93,7 @@ export function EssayResult() {
         </div>
       </section>
       {serveError && <div className="note-box">{serveError}</div>}
+      {e.placement_invite && <PlacementInvite />}
 
       {e.compare && (
         <Card title="So với bài viết đầu chặng" aside={<span className="muted small">Tiêu chí mục tiêu được tô đậm</span>}>

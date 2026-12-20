@@ -113,7 +113,8 @@ def _ancestors(graph: SkillGraph, kc: str) -> set[str]:
 def example_for_kc(con: sqlite3.Connection, kc: str, exclude_id: int | None = None,
                    seed: str | int = 0) -> tuple[str, str] | None:
     """Một cặp (câu sai, câu đúng) khác cùng KC lấy từ kho bài sửa lỗi; None nếu KC không có bài dạng fix."""
-    ids = [r[0] for r in con.execute("SELECT id FROM exercise WHERE kc = ? AND type = 'fix' AND id != ?",
+    ids = [r[0] for r in con.execute("SELECT id FROM exercise WHERE kc = ? AND type = 'fix' AND id != ? "
+                                     "AND owner_user_id IS NULL",           # không lộ câu trong bài viết người khác
                                      (kc, exclude_id or -1))]
     if not ids:
         return None

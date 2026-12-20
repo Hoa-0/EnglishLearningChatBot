@@ -14,12 +14,12 @@ const NAV = [
   { to: "/history", ico: "🗂️", label: "Bài đã viết", extra: true },
   { to: "/grammar", ico: "📘", label: "Ngữ pháp", extra: true },
   { to: "/vocab", ico: "🔤", label: "Từ vựng", extra: true },
+  { to: "/mistakes", ico: "📝", label: "Sổ lỗi", extra: true },
+  { to: "/progress", ico: "📈", label: "Tiến bộ", extra: true },
 ];
 const SOON = [
   { to: "/reading", ico: "📖", label: "Đọc hiểu" },
   { to: "/talk", ico: "💬", label: "Giao tiếp" },
-  { to: "/mistakes", ico: "📝", label: "Sổ lỗi" },
-  { to: "/progress", ico: "📈", label: "Tiến bộ" },
 ];
 
 export function Logo() {

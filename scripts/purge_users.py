@@ -1,4 +1,5 @@
-"""Xóa mọi dữ liệu của một số hồ sơ (bài viết, chẩn đoán, lần làm, mastery, lộ trình, luyện thêm, chat, hồ sơ). Không đụng kho bài.
+"""Xóa mọi dữ liệu của một số hồ sơ (bài viết, chẩn đoán, lần làm, mastery, lộ trình, luyện thêm, chat, cá nhân hóa,
+bài từ lỗi cá nhân, hồ sơ). Không đụng kho bài chung.
 
     python scripts/purge_users.py --db data/app.db --users Thành Trung          # chỉ in số dòng sẽ xóa
     python scripts/purge_users.py --db data/app.db --users Thành Trung --yes    # xóa (một giao dịch)
@@ -19,6 +20,12 @@ _SQL = {
     "chat_session": "FROM chat_session WHERE user_id IN ({q})",
     "chat_memory": "FROM chat_memory WHERE user_id IN ({q})",
     "attempt": "FROM attempt WHERE user_id IN ({q})",
+    "quiz": "FROM quiz WHERE user_id IN ({q})",
+    "learner_profile": "FROM learner_profile WHERE user_id IN ({q})",
+    "error_log": "FROM error_log WHERE user_id IN ({q})",
+    "review_box": "FROM review_box WHERE user_id IN ({q})",
+    "mastery_history": "FROM mastery_history WHERE user_id IN ({q})",
+    "exercise": "FROM exercise WHERE owner_user_id IN ({q})",              # bài từ lỗi cá nhân (sau attempt, quiz)
     "drill": "FROM drill WHERE user_id IN ({q})",
     "edit_decision": "FROM edit_decision WHERE essay_id IN (SELECT id FROM essay WHERE user_id IN ({q}))",
     "essay_diag": "FROM essay_diag WHERE essay_id IN (SELECT id FROM essay WHERE user_id IN ({q}))",
