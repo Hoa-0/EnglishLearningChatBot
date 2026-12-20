@@ -83,6 +83,18 @@ bkt:
     fix: 0.1
     order: 0.1
 
+# Tham số BKT ước lượng từ dữ liệu làm bài thật (thay cho thử nghiệm với người học thật, vì không có người học): Duolingo SLAM 2018 en_es
+# (CC BY-NC 4.0; 2.074 người học train, 519 kiểm), chỉ 5 KC map được từ từ loại; cực đại hợp lý BKT chuẩn
+# (scripts/fit_bkt_slam.py, chi tiết + AUC: data/processed/bkt_slam/fit.json). Người dùng chọn 2026-12-20: CHỈ người
+# học giả của mô phỏng dùng learn/slip này (run_improve.py --learner-bkt estimated); ứng dụng và planner giữ tham số
+# đặt tay ở khối bkt (dữ liệu Duolingo khác dạng bài; guess chạm cận 0,5 ở 4 KC vì tỉ lệ đúng 82–92%).
+bkt_estimated:
+  K3: {prior: 0.903, learn: 0.0258, guess: 0.499, slip: 0.122, n_attempts: 37153}
+  K4: {prior: 0.4906, learn: 0.0582, guess: 0.2343, slip: 0.1142, n_attempts: 364995}
+  K5: {prior: 0.9515, learn: 0.0219, guess: 0.4967, slip: 0.0756, n_attempts: 205047}
+  K8: {prior: 0.8955, learn: 0.0095, guess: 0.499, slip: 0.1573, n_attempts: 63610}
+  K13: {prior: 0.9507, learn: 0.0048, guess: 0.499, slip: 0.1563, n_attempts: 102804}
+
 planner:
   path_length: 10
   # P-Agent của ứng dụng: knowlp (luật, ngày 6) hoặc knowlp_g (lợi ích kỳ vọng, khối improve; không dừng ở θ).

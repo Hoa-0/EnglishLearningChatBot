@@ -179,3 +179,28 @@ def test_budget_mode_matches_day9_before_first_review():
 def test_budget_mode_handles_learners_without_goal_kcs():
     rows = run_budget("knowlp", scores=[{c: 4.9 for c in CRIT}] * 5, steps=(10,), sigma={c: 0.0 for c in CRIT})
     assert all(r["n_goal_kc"] == 0 and r["n_done"] == 10 and r["n_review"] == 10 for r in rows)
+
+
+# --- người học giả dùng tham số ước lượng từ dữ liệu thật (sim.learner_bkt) -------------------------
+def _with_kc_bkt(kc_params):
+    cfg = dict(CFG["sim"], init_kc_noise=0.0, learner_bkt=kc_params)
+    return SimLearner({c: 3.0 for c in CRIT}, random.Random(0), G, CFG, sim_cfg=cfg)
+
+
+def test_learner_uses_per_kc_learn_and_slip_when_given():
+    base, est = learner(noise=0.0), _with_kc_bkt({"K5": {"learn": 0.4, "slip": 0.3}})
+    est.confusion = dict.fromkeys(est.confusion, 0.0)
+    base.confusion = dict.fromkeys(base.confusion, 0.0)
+    h = est.h["K5"]
+    assert est.p_correct("K5", "fix") == pytest.approx(h * 0.7 + (1 - h) * CFG["bkt"]["guess"]["fix"])
+    assert est.p_correct("K4", "fix") == pytest.approx(base.p_correct("K4", "fix"))   # KC không có: tham số chung
+    before = est.h["K5"]
+    est.practice("K5")
+    factor = CFG["sim"]["prereq_learn_factor"] if any(est.h[p] < THETA for p in G.prereqs("K5")) else 1.0
+    assert est.h["K5"] == pytest.approx(before + (1 - before) * 0.4 * factor)
+
+
+def test_learner_bkt_from_settings_block():
+    from src.sim.learner import learner_bkt_from
+    block = {"K5": {"prior": 0.6, "learn": 0.02, "guess": 0.3, "slip": 0.05, "n_attempts": 10}}
+    assert learner_bkt_from(block) == {"K5": {"learn": 0.02, "slip": 0.05}}

@@ -1,0 +1,83 @@
+{
+  "source": "Duolingo SLAM 2018 en_es train (CC BY-NC 4.0)",
+  "seed": 20261220,
+  "test_fraction": 0.2,
+  "n_users": 2593,
+  "n_train_users": 2074,
+  "n_test_users": 519,
+  "hand_set": {
+    "prior": 0.3,
+    "learn": 0.15,
+    "guess(fill)": 0.1,
+    "slip": 0.1
+  },
+  "method": "cực đại hợp lý BKT chuẩn (Nelder–Mead trên không gian sigmoid, 4 điểm khởi đầu; guess, slip < 0,5)",
+  "kcs": {
+    "K3": {
+      "prior": 0.903,
+      "learn": 0.0258,
+      "guess": 0.499,
+      "slip": 0.122,
+      "log_likelihood": -15247.7891,
+      "n_attempts_train": 37153,
+      "n_attempts_test": 9178,
+      "correct_rate_train": 0.8527,
+      "auc_test_fitted": 0.5765991542356853,
+      "auc_test_hand_set": 0.5429713953967237,
+      "auc_test_hand_set_fitted_prior": 0.5451296578048259
+    },
+    "K4": {
+      "prior": 0.4906,
+      "learn": 0.0582,
+      "guess": 0.2343,
+      "slip": 0.1142,
+      "log_likelihood": -132916.0249,
+      "n_attempts_train": 364995,
+      "n_attempts_test": 91543,
+      "correct_rate_train": 0.8813,
+      "auc_test_fitted": 0.5677592969820947,
+      "auc_test_hand_set": 0.4428196775520837,
+      "auc_test_hand_set_fitted_prior": 0.4432431841708248
+    },
+    "K5": {
+      "prior": 0.9515,
+      "learn": 0.0219,
+      "guess": 0.4967,
+      "slip": 0.0756,
+      "log_likelihood": -58305.524,
+      "n_attempts_train": 205047,
+      "n_attempts_test": 51534,
+      "correct_rate_train": 0.9152,
+      "auc_test_fitted": 0.59206603557039,
+      "auc_test_hand_set": 0.47106952206521263,
+      "auc_test_hand_set_fitted_prior": 0.4670003860997451
+    },
+    "K8": {
+      "prior": 0.8955,
+      "learn": 0.0095,
+      "guess": 0.499,
+      "slip": 0.1573,
+      "log_likelihood": -29821.9174,
+      "n_attempts_train": 63610,
+      "n_attempts_test": 16202,
+      "correct_rate_train": 0.8154,
+      "auc_test_fitted": 0.5652987293552181,
+      "auc_test_hand_set": 0.5061751802423685,
+      "auc_test_hand_set_fitted_prior": 0.5067890141637266
+    },
+    "K13": {
+      "prior": 0.9507,
+      "learn": 0.0048,
+      "guess": 0.499,
+      "slip": 0.1563,
+      "log_likelihood": -46429.573,
+      "n_attempts_train": 102804,
+      "n_attempts_test": 25687,
+      "correct_rate_train": 0.8296,
+      "auc_test_fitted": 0.5593039700124731,
+      "auc_test_hand_set": 0.4697007495710278,
+      "auc_test_hand_set_fitted_prior": 0.46539937981519647
+    }
+  },
+  "seconds": 479
+}

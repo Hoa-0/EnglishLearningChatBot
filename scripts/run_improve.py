@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.train_ppo import load_bank, split_learners  # noqa: E402
 from src.config import load_criteria, load_settings  # noqa: E402
+from src.sim.learner import learner_bkt_from  # noqa: E402
 from src.kc.graph import SkillGraph  # noqa: E402
 from src.sim.runner import POLICIES_IMPROVE, simulate  # noqa: E402
 
@@ -85,7 +86,21 @@ def train_one(seed: int, timesteps: int, model_dir: str) -> list[dict]:
     return cb.rows
 
 
-def eval_task(seed: int, model_dir: str, quick: bool, policies=POLICIES_IMPROVE) -> list[dict]:
+def sim_config(cfg: dict, pf: float | None, learner_bkt: dict | None) -> dict:
+    """Cấu hình bộ mô phỏng cho một kịch bản: prereq_learn_factor riêng (độ bền) và/hoặc tham số người học giả theo
+    KC (ước lượng từ dữ liệu thật). Planner không đổi."""
+    if pf is None and not learner_bkt:
+        return cfg["sim"]
+    s = dict(cfg["sim"])
+    if pf is not None:
+        s["prereq_learn_factor"] = pf
+    if learner_bkt:
+        s["learner_bkt"] = learner_bkt
+    return s
+
+
+def eval_task(seed: int, model_dir: str, quick: bool, policies=POLICIES_IMPROVE,
+              learner_bkt: dict | None = None) -> list[dict]:
     from src.rl.env import load_model
     cfg = load_settings()
     crit = load_criteria()
@@ -96,9 +111,7 @@ def eval_task(seed: int, model_dir: str, quick: bool, policies=POLICIES_IMPROVE)
     model = load_model(str(Path(model_dir) / f"seed{seed}.zip")) if "ppo_v3" in policies else None
     rows = []
     for scen, (sname, pf) in SCENARIOS.items():
-        c = dict(cfg, ppo_v3_model=model)
-        if pf is not None:                                 # chỉ bộ mô phỏng đổi; planner đọc improve.greedy
-            c["sim"] = dict(cfg["sim"], prereq_learn_factor=pf)
+        c = dict(cfg, ppo_v3_model=model, sim=sim_config(cfg, pf, learner_bkt))   # chỉ bộ mô phỏng đổi
         for pol in policies:
             for r in simulate(pol, test, bank, graph, c, sig[sname], cfg["budget"]["steps"], seed, budget=True):
                 r.pop("start_obs")
@@ -166,6 +179,9 @@ def main() -> int:
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--no-ppo", action="store_true", help="bỏ ppo_v3 (vd. mô hình cũ không khớp số KC sau MR3)")
     ap.add_argument("--out", help="thư mục ra (mặc định improve.out_dir)")
+    ap.add_argument("--learner-bkt", choices=["hand", "estimated"], default="hand",
+                    help="estimated: người học giả dùng learn/slip ước lượng từ SLAM (khối bkt_estimated) cho các KC "
+                         "có trong đó; planner giữ tham số đặt tay")
     a = ap.parse_args()
     cfg = load_settings()
     imp = cfg["improve"]
@@ -199,7 +215,10 @@ def main() -> int:
         plt.close(fig)
 
     with ProcessPoolExecutor(max_workers=a.jobs) as ex:
-        futs = [ex.submit(eval_task, s, model_dir, a.quick, policies) for s in seeds]
+        lb = learner_bkt_from(cfg.get("bkt_estimated")) if a.learner_bkt == "estimated" else None
+        if a.learner_bkt == "estimated" and not lb:
+            raise SystemExit("Chưa có khối bkt_estimated trong config/settings.yaml (chạy scripts/fit_bkt_slam.py).")
+        futs = [ex.submit(eval_task, s, model_dir, a.quick, policies, lb) for s in seeds]
         df = pd.DataFrame([r for f in futs for r in f.result()])
     assert (df["n_done"] == df["steps"]).all(), "có dòng số bài khác N"
     df.to_csv(out / "results.csv", index=False)
