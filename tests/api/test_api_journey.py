@@ -174,3 +174,17 @@ def test_new_user_endpoints_ok(client):
         r = client.get(path, headers=h("Người mới"))
         assert r.status_code == 200, path
     assert client.get("/api/journey/current", headers=h("Người mới")).json()["mode"] == "none"
+
+
+def test_review_keeps_source_and_uses_grammar_point_rule(client, con):
+    from src.grammar.points import points_of
+    setup_stage(client)
+    q = current(client)["question"]
+    kc = q["skill"]["code"]
+    point = next(p for p in points_of(kc) if p.get("reviewed"))
+    con.execute("INSERT INTO exercise_point(exercise_id, kc, point) VALUES (?,?,?)", (q["exercise_id"], kc, point["id"]))
+    con.commit()
+    rv = submit(client, q["exercise_id"], "nonsense").json()
+    assert "Write & Improve" in rv["source_label"]
+    explain = [m for m in current(client)["chat"] if m["kind"] == "explain"][0]["text"]
+    assert f"Quy tắc — {point['name_vi']}: {point['rule_vi']}" in explain

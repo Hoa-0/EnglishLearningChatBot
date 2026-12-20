@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from server.analysis import cefr_model, practice_kcs
 from server.deps import get_bank, get_con, get_settings, get_user
-from server.exercise_view import review_base, source_label, type_label
+from server.exercise_view import point_for, review_base, source_label, type_label
 from server.labels import card, kcs_by_code
 from server.locks import user_lock
 from server.schemas import SubmitIn
@@ -56,7 +56,7 @@ def _question(q: QuizSession, cur: dict, mastery: dict, ui: dict) -> dict:
 
 def _review(con, q: QuizSession, fb: dict, settings: dict) -> dict:
     ex = fb["exercise"]
-    ctx = exercise_context(ex, answer=fb["answer"], correct=fb["correct"], kcs=kcs_by_code(),
+    ctx = exercise_context(ex, answer=fb["answer"], correct=fb["correct"], kcs=kcs_by_code(), point=point_for(con, ex["id"]),
                            example=example_for_kc(con, ex["kc"], ex["id"], seed=f"{q.id}:{fb['step']}"))
     return {**review_base(fb, settings["ui"], settings, q.step >= q.k), "explain": templates.explain(ctx),
             "tech": {"kc": fb["kc"], "difficulty": fb["difficulty"], "before": fb["before"], "after": fb["after"],

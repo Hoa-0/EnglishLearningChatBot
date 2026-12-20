@@ -31,6 +31,13 @@ def source_label(src: dict) -> str:
     return f"{book}{level} — {detail}{extra}".strip(" —")
 
 
+def point_for(con: sqlite3.Connection, exercise_id: int) -> dict | None:
+    """Điểm ngữ pháp của bài (bảng exercise_point), None nếu bài chưa được phân loại."""
+    from src.grammar.points import points_by_id
+    row = con.execute("SELECT point FROM exercise_point WHERE exercise_id = ?", (exercise_id,)).fetchone()
+    return points_by_id().get(row[0]) if row else None
+
+
 def reason(session, kc: str, agent: str, difficulty: float, m: float) -> str:
     return planner_reason(kc, agent, difficulty, m, session.goal_criteria, session.state.goals,
                           session.cfg["planner"].get("policy", "knowlp"), kcs=kcs_by_code(),
@@ -54,6 +61,7 @@ def question_view(session, cur: dict, mastery: dict[str, float], ui: dict) -> di
 def feedback_context(con: sqlite3.Connection, session, fb: dict) -> dict:
     ex = fb["exercise"]
     return exercise_context(ex, answer=fb["answer"], correct=fb["correct"], kcs=kcs_by_code(),
+                            point=point_for(con, ex["id"]),
                             reason=reason(session, fb["kc"], fb["agent"], fb["difficulty"], fb["before"]),
                             example=example_for_kc(con, ex["kc"], ex["id"], seed=f"{session.path_id}:{fb['step']}"))
 
@@ -66,6 +74,7 @@ def review_base(fb: dict, ui: dict, settings: dict, is_last: bool) -> dict:
     return {"exercise_id": fb["exercise_id"], "step": fb["step"], "correct": fb["correct"], "type": ex["type"],
             "type_label": type_label(ex), "prompt": ex["prompt"], "options": ex["options"],
             "your_answer": format_answer(ex, fb["answer"]), "key": format_key(ex),
+            "source_label": source_label(json.loads(ex["source"] or "{}")),
             "skill": card(fb["kc"], after, ui),
             "mastery": {"before": before, "after": after, "delta": delta,
                         "change": mastery_change(before, after, ui),
