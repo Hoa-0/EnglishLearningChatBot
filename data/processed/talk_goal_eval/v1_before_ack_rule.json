@@ -1,0 +1,12 @@
+{
+  "n": 31,
+  "agree": 25,
+  "accuracy": 0.8064516129032258,
+  "false_pass": 4,
+  "false_fail": 2,
+  "thresholds": {
+    "min_accuracy": 0.85,
+    "max_false_pass": 1
+  },
+  "passed": false
+}

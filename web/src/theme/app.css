@@ -554,6 +554,9 @@ del.faded { color: var(--ink-3); text-decoration: line-through; }
 .rp-error { font-size: 12.5px; color: var(--ink-2); background: #fff; border: 1px dashed var(--line); border-radius: 8px; padding: 2px 8px; }
 .rp-error del { color: var(--red); } .rp-error ins { color: var(--fix); text-decoration: none; font-weight: 600; }
 .bubble.side { align-self: flex-start; background: var(--orange-50); border-bottom-left-radius: 4px; }
+.rp-goal-list { margin: 0; padding-left: 18px; display: grid; gap: 2px; }
+.rp-goals h3 { margin: 0; font-size: 17px; }
+.rp-goals .chips, .rp-goal-results .muted { margin-top: 6px; }
 
 /* Học từ vựng (/words) */
 .level-tabs { display: flex; flex-wrap: wrap; gap: var(--s2); }

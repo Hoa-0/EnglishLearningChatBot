@@ -1,0 +1,14 @@
+{
+  "n": 31,
+  "agree": 29,
+  "accuracy": 0.9354838709677419,
+  "false_pass": 1,
+  "false_fail": 1,
+  "thresholds": {
+    "min_accuracy": 0.85,
+    "max_false_pass": 1
+  },
+  "passed": true,
+  "set": "v1",
+  "note": "nhãn e06 sửa sau khi xem kết quả; chỉ để tham khảo"
+}

@@ -1,7 +1,8 @@
 # Tình huống thực hành hội thoại đóng vai (P3 phần B), soạn ngày 2026-12-19. Nội dung tự soạn; cấp độ ước theo mô
 # tả của CEFR Companion Volume (Spoken interaction / Goal-oriented co-operation, Transactions to obtain goods and
 # services, Informal discussion). Người dùng chốt 2026-12-19: chỉ dùng tình huống đóng vai (chưa làm trò chuyện theo
-# đề viết); lỗi trong hội thoại chỉ ghi vào lịch sử lỗi, KHÔNG cập nhật mastery.
+# đề viết); lỗi trong hội thoại chỉ ghi vào lịch sử lỗi, KHÔNG cập nhật mastery các KC viết. Từ 2026-12-20 (P6 phần 4):
+# cuối phiên chấm các việc trong `goals`, cập nhật mức Giao tiếp riêng theo cấp.
 #
 # Mỗi tình huống:
 #   id, cefr (A2 | B1 | B2), title_vi: tên hiện cho người học
@@ -10,6 +11,8 @@
 #   setting: bối cảnh cho prompt (tiếng Anh)
 #   learner_goal_vi: việc người học cần làm xong trong phiên (hiện cho người học)
 #   opening: câu mở đầu của chatbot (cố định, không do mô hình sinh)
+#   goals: 2–4 việc nhỏ của mục tiêu (P6 phần 4, soạn tay 2026-12-20, cần kiểm tay): id, vi (hiện cho người học),
+#          en (mô tả cho Qwen chấm cuối phiên), phrases (2–3 cụm từ gợi ý; … là chỗ người học tự điền)
 #   vocab: từ gợi ý cho người học; từ có trong NGSL hiện kèm nghĩa (nếu đã kiểm), từ ngoài NGSL (hobby, receipt,
 #          reservation, fever, refund, colour, disappointed, apologise) chỉ hiện từ
 
@@ -23,6 +26,19 @@ situations:
     learner_goal_vi: Gọi đồ uống và bánh, hỏi giá, thanh toán.
     opening: "Hi! Welcome to Green Leaf Café. What can I get for you today?"
     vocab: [order, menu, coffee, cake, price, pay, cash, card]
+    goals:
+      - id: order
+        vi: Gọi đồ uống và bánh
+        en: "Order a drink and a cake (names at least one drink and one cake/food item they want)."
+        phrases: ["Could I have a …, please?", "I'd like a … and a piece of …", "Can I get …?"]
+      - id: price
+        vi: Hỏi giá
+        en: "Ask how much something costs or what the total is."
+        phrases: ["How much is it?", "How much does … cost?", "What's the total?"]
+      - id: pay
+        vi: Thanh toán
+        en: "Say how they will pay (cash or card) or ask to pay."
+        phrases: ["Can I pay by card?", "I'll pay in cash.", "Here you are."]
 
   - id: directions
     cefr: A2
@@ -33,6 +49,19 @@ situations:
     learner_goal_vi: Hỏi đường tới nhà ga, hỏi xa hay gần, nhắc lại đường đi để xác nhận.
     opening: "Hello! You look a bit lost. Can I help you?"
     vocab: [street, station, turn, left, right, corner, far, walk]
+    goals:
+      - id: ask_way
+        vi: Hỏi đường tới nhà ga
+        en: "Ask how to get to the train station."
+        phrases: ["How do I get to the station?", "Excuse me, where is the train station?", "Could you tell me the way to …?"]
+      - id: distance
+        vi: Hỏi xa hay gần
+        en: "Ask how far it is or how long it takes to get there."
+        phrases: ["Is it far from here?", "How long does it take to walk?", "Is it near here?"]
+      - id: confirm
+        vi: Nhắc lại đường đi để xác nhận
+        en: "Repeat the directions back (at least one step, e.g. turn left / go straight) to check they understood."
+        phrases: ["So I go straight and turn left, right?", "Let me check: …", "So it's on the corner?"]
 
   - id: new_friend
     cefr: A2
@@ -43,6 +72,19 @@ situations:
     learner_goal_vi: Giới thiệu bản thân, hỏi và kể về sở thích, rủ đi chơi.
     opening: "Hi, I'm Alex. I just moved into the room next door. Are you a student here too?"
     vocab: [student, study, hobby, music, weekend, free, country, family]
+    goals:
+      - id: introduce
+        vi: Giới thiệu bản thân
+        en: "Introduce themselves (name, where they are from, or what they study)."
+        phrases: ["I'm … and I'm from …", "I study … here.", "Nice to meet you."]
+      - id: hobbies
+        vi: Hỏi và kể về sở thích
+        en: "Talk about their own hobby or interest, or ask Alex about his."
+        phrases: ["In my free time I like …", "What do you do at the weekend?", "Do you like …?"]
+      - id: invite
+        vi: Rủ đi chơi
+        en: "Invite Alex to do something together."
+        phrases: ["Would you like to … with me?", "Do you want to go to … this weekend?", "Let's … together!"]
 
   - id: clothes_shop
     cefr: A2
@@ -53,6 +95,19 @@ situations:
     learner_goal_vi: Hỏi cỡ và màu, mua một món quà, hỏi chính sách đổi hàng.
     opening: "Good afternoon! Are you looking for anything special today?"
     vocab: [shirt, size, colour, try, fit, exchange, receipt, gift]
+    goals:
+      - id: size_colour
+        vi: Hỏi cỡ và màu
+        en: "Ask about a size or a colour of an item."
+        phrases: ["Do you have this in size M?", "Have you got it in blue?", "What colours does it come in?"]
+      - id: buy_gift
+        vi: Mua một món quà
+        en: "Say they want to buy an item, for example as a gift, or decide to take it."
+        phrases: ["I'm looking for a gift for …", "I'll take it.", "I'd like to buy this shirt."]
+      - id: exchange
+        vi: Hỏi chính sách đổi hàng
+        en: "Ask whether they can exchange or return the item."
+        phrases: ["Can I exchange it if it doesn't fit?", "What's your return policy?", "Do I need the receipt to change it?"]
 
   - id: hotel_checkin
     cefr: B1
@@ -63,6 +118,19 @@ situations:
     learner_goal_vi: Xác nhận đặt phòng, hỏi về bữa sáng, báo một vấn đề với phòng và nhờ xử lý.
     opening: "Good evening and welcome to the Riverside Hotel. Do you have a reservation with us?"
     vocab: [reservation, room, key, floor, breakfast, problem, repair, available]
+    goals:
+      - id: reservation
+        vi: Xác nhận đặt phòng
+        en: "Confirm they have a reservation (e.g. give the name it is under)."
+        phrases: ["I have a reservation under the name …", "I booked a room for two nights.", "Yes, I booked online."]
+      - id: breakfast
+        vi: Hỏi về bữa sáng
+        en: "Ask about breakfast (time, place or whether it is included)."
+        phrases: ["Is breakfast included?", "What time is breakfast served?", "Where do you serve breakfast?"]
+      - id: problem
+        vi: Báo một vấn đề với phòng và nhờ xử lý
+        en: "Report a problem with the room and ask for it to be fixed or for another room."
+        phrases: ["There's a problem with my room: …", "The … doesn't work. Could someone fix it?", "Could I change to another room?"]
 
   - id: clinic_booking
     cefr: B1
@@ -73,6 +141,19 @@ situations:
     learner_goal_vi: Mô tả triệu chứng, đặt một lịch khám phù hợp, hỏi cần mang gì.
     opening: "Good morning, City Health Clinic. How can I help you?"
     vocab: [appointment, doctor, pain, fever, available, morning, bring, insurance]
+    goals:
+      - id: symptoms
+        vi: Mô tả triệu chứng
+        en: "Describe their symptoms or health problem."
+        phrases: ["I've had a … for two days.", "I have a pain in my …", "I feel …"]
+      - id: appointment
+        vi: Đặt lịch khám phù hợp
+        en: "Ask for an appointment, or choose a time by saying the day or time themselves (only yes or OK does not count)."
+        phrases: ["Can I make an appointment with a doctor?", "Is there anything available tomorrow morning?", "… o'clock is fine for me."]
+      - id: bring
+        vi: Hỏi cần mang gì
+        en: "Ask what they need to bring to the appointment."
+        phrases: ["What do I need to bring?", "Should I bring my insurance card?", "Do I need any documents?"]
 
   - id: weekend_plan
     cefr: B1
@@ -83,6 +164,19 @@ situations:
     learner_goal_vi: Đề xuất hoạt động, từ chối lịch sự một gợi ý, thống nhất giờ và địa điểm.
     opening: "Hey! Any plans for this weekend? I'm so bored."
     vocab: [plan, suggest, prefer, film, beach, weather, idea, meet]
+    goals:
+      - id: suggest
+        vi: Đề xuất hoạt động
+        en: "Suggest an activity for the weekend."
+        phrases: ["Why don't we …?", "How about going to …?", "We could …"]
+      - id: decline
+        vi: Từ chối lịch sự một gợi ý
+        en: "Politely say no to one of the friend's suggestions (with a reason or an alternative)."
+        phrases: ["That sounds fun, but …", "I'd rather not, because …", "Maybe another time."]
+      - id: agree_time
+        vi: Thống nhất giờ và địa điểm
+        en: "Say a time or a place to meet, or ask when or where to meet (only yes or OK does not count)."
+        phrases: ["Let's meet at … at …", "What time shall we meet?", "See you at … on Saturday."]
 
   - id: order_complaint
     cefr: B1
@@ -93,6 +187,19 @@ situations:
     learner_goal_vi: Trình bày vấn đề, cung cấp thông tin đơn hàng, yêu cầu hoàn tiền hoặc đổi hàng.
     opening: "Hello, thank you for contacting our customer service. How can I help you today?"
     vocab: [order, deliver, receive, damage, refund, replace, disappointed, apologise]
+    goals:
+      - id: problem
+        vi: Trình bày vấn đề
+        en: "Explain what is wrong with the item they received."
+        phrases: ["The item I received is damaged.", "I'm writing because …", "Unfortunately, the … was broken."]
+      - id: order_info
+        vi: Cung cấp thông tin đơn hàng
+        en: "Give order details (order number, date or item name)."
+        phrases: ["My order number is …", "I ordered it on …", "It was a … I bought last week."]
+      - id: refund
+        vi: Yêu cầu hoàn tiền hoặc đổi hàng
+        en: "Ask for a refund or a replacement."
+        phrases: ["I'd like a refund, please.", "Could you send me a replacement?", "Can I exchange it for a new one?"]
 
   - id: job_interview
     cefr: B2
@@ -103,6 +210,23 @@ situations:
     learner_goal_vi: Giới thiệu bản thân, kể kinh nghiệm, giải thích vì sao phù hợp, trao đổi về lịch làm.
     opening: "Thanks for coming in today. Could you start by telling me a little about yourself?"
     vocab: [experience, responsible, customer, skill, schedule, suitable, team, position]
+    goals:
+      - id: about_me
+        vi: Giới thiệu bản thân
+        en: "Introduce themselves (who they are, what they study or do)."
+        phrases: ["I'm a … student at …", "I'd describe myself as …", "Let me tell you a bit about myself."]
+      - id: experience
+        vi: Kể kinh nghiệm
+        en: "Describe some relevant experience (work, volunteering, projects)."
+        phrases: ["I've worked as … for …", "Last summer I …", "I have some experience in …"]
+      - id: fit
+        vi: Giải thích vì sao phù hợp
+        en: "Explain why they are suitable for the job (skills, qualities, interest in books)."
+        phrases: ["I think I'm suitable because …", "I'm good at …", "I really enjoy …, so …"]
+      - id: schedule
+        vi: Trao đổi về lịch làm
+        en: "Talk about when they can work or ask about the schedule."
+        phrases: ["I'm available on …", "How many hours a week would it be?", "I can work at weekends."]
 
   - id: campus_plastic
     cefr: B2
@@ -113,3 +237,16 @@ situations:
     learner_goal_vi: Nêu quan điểm, đưa lý do và ví dụ, phản hồi ý kiến trái chiều.
     opening: "Did you hear that our university might ban single-use plastic on campus? What do you think?"
     vocab: [environment, pollution, reduce, policy, argue, effective, waste, opinion]
+    goals:
+      - id: opinion
+        vi: Nêu quan điểm
+        en: "State their opinion on banning single-use plastic."
+        phrases: ["In my opinion, …", "I'm in favour of / against …", "I strongly believe that …"]
+      - id: reason
+        vi: Đưa lý do và ví dụ
+        en: "Give a reason or an example to support their view."
+        phrases: ["The main reason is that …", "For example, …", "This is because …"]
+      - id: respond
+        vi: Phản hồi ý kiến trái chiều
+        en: "Respond to the classmate's opposing argument (agree partly, disagree, or answer it)."
+        phrases: ["I see your point, but …", "That's true, however …", "I don't think that's right, because …"]

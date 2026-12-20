@@ -1,0 +1,115 @@
+# Bộ đánh giá chấm mục tiêu giao tiếp — bản v2 (kiểm lại độc lập), soạn 2026-12-20 SAU khi thêm luật "lời đáp suông"
+# nhưng TRƯỚC khi chạy bản này. Bản v1 (talk_goal_eval.yaml) đã được xem kết quả khi chọn luật, nên chỉ bản này đo
+# độc lập. Cùng quy ước và ngưỡng với v1: khớp >= 85% và không quá 1 việc "chưa làm mà chấm đạt".
+# Hạn chế (review cuối): người soạn v2 cũng là người chọn luật và đã biết luật khi gắn nhãn, nên v2 độc lập với KẾT QUẢ
+# chạy chứ không độc lập với LUẬT; tốt nhất nhờ người khác gắn nhãn lại.
+cases:
+  - id: v01
+    situation: cafe_order
+    turns:
+      - [bot, "Hi! Welcome to Green Leaf Café. What can I get for you today?"]
+      - [user, "Hello. How much is the orange juice?"]
+      - [bot, "It's 35,000 dong."]
+      - [user, "OK. One orange juice and one banana cake, please."]
+      - [bot, "Sure. Anything else?"]
+      - [user, "No, thanks."]
+    gold: {order: true, price: true, pay: false}
+
+  - id: v02
+    situation: directions
+    turns:
+      - [bot, "Hello! You look a bit lost. Can I help you?"]
+      - [user, "Excuse me, how can I go to the train station?"]
+      - [bot, "Walk to the end of this street and turn right. The station is opposite the park."]
+      - [user, "Turn right at the end, and it is opposite the park. Is it far?"]
+      - [bot, "Not really, about five minutes."]
+      - [user, "Great, thanks a lot!"]
+    gold: {ask_way: true, distance: true, confirm: true}
+
+  - id: v03
+    situation: new_friend
+    turns:
+      - [bot, "Hi, I'm Alex. I just moved into the room next door. Are you a student here too?"]
+      - [user, "Yes."]
+      - [bot, "Cool! What do you study?"]
+      - [user, "Computer science. And you?"]
+      - [bot, "History. Do you want to grab a coffee sometime?"]
+      - [user, "Sure, that sounds great."]
+    gold: {introduce: true, hobbies: false, invite: false}   # nói ngành học = giới thiệu; lời mời là của Alex
+
+  - id: v04
+    situation: clothes_shop
+    turns:
+      - [bot, "Good afternoon! Are you looking for anything special today?"]
+      - [user, "Just looking, thank you."]
+      - [bot, "No problem. Let me know if you need help."]
+      - [user, "Excuse me, do you have this jacket in black?"]
+      - [bot, "Yes, here you are. It's 500,000 dong."]
+      - [user, "If it is too small, can I change it next week?"]
+    gold: {size_colour: true, buy_gift: false, exchange: true}
+
+  - id: v05
+    situation: hotel_checkin
+    turns:
+      - [bot, "Good evening and welcome to the Riverside Hotel. Do you have a reservation with us?"]
+      - [user, "Good evening. Yes, my name is Linh Pham."]
+      - [bot, "Thank you, Ms Pham. Your room is 305. Breakfast is from 6 to 10."]
+      - [user, "Thank you. Also, the air conditioner in my room last time was very noisy. Can you check it?"]
+      - [bot, "Of course, I'll ask our technician to check room 305 now."]
+    gold: {reservation: true, breakfast: false, problem: true}
+
+  - id: v06
+    situation: clinic_booking
+    turns:
+      - [bot, "Good morning, City Health Clinic. How can I help you?"]
+      - [user, "I want to see a doctor tomorrow morning, please."]
+      - [bot, "Sure. What's the problem?"]
+      - [user, "My stomach hurt a lot after eating."]
+      - [bot, "We have 9 am or 11 am tomorrow."]
+      - [user, "9 am, please. Do I need bring anything?"]
+    gold: {symptoms: true, appointment: true, bring: true}
+
+  - id: v07
+    situation: weekend_plan
+    turns:
+      - [bot, "Hey! Any plans for this weekend? I'm so bored."]
+      - [user, "No plans. What do you want to do?"]
+      - [bot, "Let's go hiking on Saturday morning!"]
+      - [user, "OK!"]
+      - [bot, "Great, let's meet at the bus stop at 6."]
+      - [user, "Perfect, see you."]
+    gold: {suggest: false, decline: false, agree_time: false}   # chỉ đồng ý suông, mọi đề xuất do bạn
+
+  - id: v08
+    situation: order_complaint
+    turns:
+      - [bot, "Hello, thank you for contacting our customer service. How can I help you today?"]
+      - [user, "Hi. My order number is 48213. I want to return it and get my money back."]
+      - [bot, "I'm sorry. What's wrong with the item?"]
+      - [user, "The phone case has a big crack on the back."]
+      - [bot, "I'm sorry to hear that. We will refund you in 3 days."]
+    gold: {problem: true, order_info: true, refund: true}
+
+  - id: v09
+    situation: job_interview
+    turns:
+      - [bot, "Thanks for coming in today. Could you start by telling me a little about yourself?"]
+      - [user, "Sure. I'm Hoa and I'm a third-year English student."]
+      - [bot, "Do you have any work experience?"]
+      - [user, "No, not really."]
+      - [bot, "Why do you want to work here?"]
+      - [user, "Because I love books, and I want to improve my communication skills with customers."]
+      - [bot, "When can you work?"]
+      - [user, "I'm free on Tuesday and Thursday afternoons and all day Sunday."]
+    gold: {about_me: true, experience: false, fit: true, schedule: true}
+
+  - id: v10
+    situation: campus_plastic
+    turns:
+      - [bot, "Did you hear that our university might ban single-use plastic on campus? What do you think?"]
+      - [user, "I'm against it."]
+      - [bot, "Really? Why?"]
+      - [user, "Yes."]
+      - [bot, "But plastic waste is a huge problem on campus."]
+      - [user, "I understand, but students don't have time to wash cups, so the ban is not practical."]
+    gold: {opinion: true, reason: true, respond: true}

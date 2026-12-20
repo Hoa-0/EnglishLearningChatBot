@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { ApiError, api, post } from "../api/client";
-import type { RoleplayHome, RoleplaySession, RoleplaySituation, RoleplaySummary, RoleplayTurn } from "../api/types";
+import type { RoleplayGoal, RoleplayHome, RoleplaySession, RoleplaySituation, RoleplaySummary, RoleplayTurn } from "../api/types";
 import { Markdown } from "../components/Markdown";
 import { ErrorState, Loading } from "../components/States";
 
 const LEVELS = ["A2", "B1", "B2"] as const;
+const pct = (p: number) => `${Math.round(p * 100)}%`;
 const when = (s: string) => new Date(s.replace(" ", "T") + "Z").toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" });
 
 // Thực hành hội thoại đóng vai: /talk chọn tình huống, /talk/:sessionId là một phiên (tải lại vẫn đúng phiên).
@@ -31,24 +32,29 @@ function RoleplayPicker() {
 
   if (!home) return err ? <ErrorState message={err} /> : <Loading />;
   const titles = Object.fromEntries(home.situations.map((s) => [s.id, s.title_vi]));
+  const mastery = Object.fromEntries(home.mastery.map((m) => [m.level, m]));
   return (
     <div className="stack-lg">
       <div className="page-head">
         <h1>Giao tiếp</h1>
         <p>Chọn một tình huống, trợ lý đóng vai và trò chuyện với bạn bằng tiếng Anh. Lỗi hiện nhẹ bên dưới câu của bạn,
           không cắt ngang cuộc nói chuyện. Muốn hỏi nhanh (“từ này tiếng Anh là gì?”) thì gõ bằng tiếng Việt. Lỗi được
-          ghi vào Sổ lỗi, không làm thay đổi mức thành thạo.</p>
+          ghi vào Sổ lỗi. Khi bạn kết thúc, trợ lý xem bạn đã làm xong từng việc của tình huống chưa; kết quả tính vào
+          mức Giao tiếp của trình độ đó.</p>
       </div>
       {!home.available && <div className="error-box" role="alert">{home.message}</div>}
       {err && <div className="error-box" role="alert">{err}</div>}
       {LEVELS.map((lv) => (
         <section key={lv} className="stack">
-          <h2>Trình độ {lv}</h2>
+          <div className="card-title">
+            <h2>Trình độ {lv}</h2>
+            {mastery[lv] && <span className="muted small">Mức Giao tiếp: {pct(mastery[lv].p)} ({mastery[lv].label})</span>}
+          </div>
           <div className="rp-situations">
             {home.situations.filter((s) => s.cefr === lv).map((s) => (
               <div key={s.id} className="card tight rp-situation">
                 <h3>{s.title_vi}</h3>
-                <p className="small">{s.learner_goal_vi}</p>
+                <ul className="rp-goal-list small">{s.goals.map((g) => <li key={g.id}>{g.vi}</li>)}</ul>
                 <p className="muted xs">Trợ lý đóng vai: {s.role_vi}</p>
                 <button className="btn sm" disabled={!home.available || busy !== null} onClick={() => void start(s)}>
                   {busy === s.id ? "Đang mở…" : "Bắt đầu"}
@@ -95,10 +101,49 @@ function Turn({ t }: { t: RoleplayTurn }) {
   );
 }
 
+function Goals({ goals }: { goals: RoleplayGoal[] }) {
+  return (
+    <div className="card tight stack rp-goals">
+      <h3>Việc cần làm trong cuộc trò chuyện</h3>
+      <ul className="plain-list stack">
+        {goals.map((g) => (
+          <li key={g.id}>
+            <strong>{g.vi}</strong>
+            <div className="chips">{g.phrases.map((p) => <span key={p} className="pill gray">{p}</span>)}</div>
+          </li>
+        ))}
+      </ul>
+      <p className="muted xs">Cụm từ chỉ để gợi ý; dấu … là chỗ bạn tự điền. Nói theo cách của bạn cũng được.</p>
+    </div>
+  );
+}
+
+function GoalResults({ s }: { s: RoleplaySummary }) {
+  if (s.goals === undefined) return null;                       // phiên cũ, trước khi có chấm mục tiêu
+  if (s.goals === null) return <p className="muted small">Phiên chưa có câu tiếng Anh nào nên chưa chấm mục tiêu.</p>;
+  const m = s.talk_mastery;
+  return (
+    <div className="stack">
+      <h3>Mục tiêu giao tiếp: đạt {s.goals.filter((g) => g.achieved).length}/{s.goals.length} việc</h3>
+      <ul className="plain-list stack rp-goal-results">
+        {s.goals.map((g) => (
+          <li key={g.id}>
+            <span className={`pill ${g.achieved ? "" : "gray"}`}>{g.achieved ? "✓ Đã làm" : "Chưa làm"}</span> {g.vi}
+            {g.evidence && <div className="muted small">Bạn nói: “{g.evidence}”</div>}
+          </li>
+        ))}
+      </ul>
+      {m && <p className="small">Mức Giao tiếp {m.level}: {pct(m.before)} → <strong>{pct(m.after)}</strong></p>}
+      <p className="muted xs">Trợ lý (Qwen) chấm theo các câu bạn đã nói; có thể chưa chính xác.</p>
+    </div>
+  );
+}
+
 function Summary({ s }: { s: RoleplaySummary }) {
   return (
     <div className="card stack">
       <div className="card-title"><h2>Tóm tắt phiên</h2><span className="muted small">{s.turns} lượt · {s.total_errors} lỗi</span></div>
+      <GoalResults s={s} />
       {s.errors.length === 0 ? <p>Không thấy lỗi nào trong các lượt của bạn. Tốt lắm!</p> : (
         <div className="stack">
           {s.errors.map((e) => (
@@ -130,6 +175,7 @@ function RoleplayChat({ sid }: { sid: string }) {
   const [s, setS] = useState<RoleplaySession | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [ending, setEnding] = useState(false);
   const [text, setText] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -156,10 +202,10 @@ function RoleplayChat({ sid }: { sid: string }) {
     } finally { setBusy(false); }
   };
   const finish = async () => {
-    setBusy(true); setErr(null);
+    setBusy(true); setEnding(true); setErr(null);
     try { await post(`/roleplay/sessions/${sid}/end`); await load(); }
     catch (e) { setErr(e instanceof ApiError ? e.message : String(e)); }
-    finally { setBusy(false); }
+    finally { setBusy(false); setEnding(false); }
   };
 
   if (!s) return err ? <ErrorState message={err} /> : <Loading />;
@@ -173,10 +219,11 @@ function RoleplayChat({ sid }: { sid: string }) {
         {sit && <p>{sit.learner_goal_vi} <span className="muted small">Trợ lý đóng vai: {sit.role_vi}.</span></p>}
         {sit && !done && <div className="chips">{sit.vocab.map((w) => <span key={w} className="pill gray">{w}</span>)}</div>}
       </div>
+      {sit && !done && <Goals goals={sit.goals} />}
       <section className="tutor-chat" aria-label="Hội thoại đóng vai">
         <div className="tutor-msgs">
           {s.turns.map((t, i) => <Turn key={`${t.id}-${i}`} t={t} />)}
-          {busy && !done && <div className="bubble assistant typing" aria-label="Trợ lý đang trả lời"><span /><span /><span /></div>}
+          {busy && !done && !ending && <div className="bubble assistant typing" aria-label="Trợ lý đang trả lời"><span /><span /><span /></div>}
           {err && <div className="error-box" role="alert">{err}</div>}
           <div ref={endRef} />
         </div>
@@ -188,7 +235,7 @@ function RoleplayChat({ sid }: { sid: string }) {
                 placeholder="Trả lời bằng tiếng Anh… (hỏi nhanh thì gõ tiếng Việt)" disabled={busy} />
               <button className="btn sm" disabled={busy || !text.trim()}>Gửi</button>
             </form>
-            <div><button className="btn sm ghost" disabled={busy} onClick={() => void finish()}>Kết thúc và xem tóm tắt</button></div>
+            <div><button className="btn sm ghost" disabled={busy} onClick={() => void finish()}>{ending ? "Đang chấm mục tiêu…" : "Kết thúc và xem tóm tắt"}</button></div>
           </div>
         )}
       </section>
