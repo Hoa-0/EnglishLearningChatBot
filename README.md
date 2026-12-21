@@ -99,11 +99,12 @@ Repo đã có dữ liệu gốc, kho bài tập đã sinh (`data/processed/exerc
 
 ```powershell
 python scripts/init_db.py      # tạo data/app.db, nạp 14 KC và đồ thị
-python scripts/load_bank.py    # nạp kho bài tập vào bảng exercise
+python scripts/load_bank.py    # nạp kho bài tập vào bảng exercise (~3 phút)
+python scripts/build_kb.py     # thẻ ngữ pháp, từ vựng, bài đọc, câu ví dụ, câu hỏi đọc hiểu (~1 phút)
 pytest
 ```
 
-Sau đó chạy ứng dụng như mục dưới.
+Sau đó build giao diện và chạy ứng dụng như mục [Chạy ứng dụng](#chạy-ứng-dụng). Muốn có hồ sơ mẫu cho buổi demo, tạo thêm `data/demo.db` theo mục [Hồ sơ mẫu cho demo](#hồ-sơ-mẫu-cho-demo).
 
 ## Dựng lại dữ liệu và mô hình từ đầu
 
@@ -128,7 +129,7 @@ python scripts/init_db.py
 ```powershell
 python scripts/build_errant_bank.py          # bài sửa lỗi từ M2 của W&I và FCE
 python scripts/fetch_bissonnette.py          # tải trang giáo trình Bissonnette
-python scripts/extract_model_paragraphs.py   # đoạn văn mẫu -> data/curated/
+# extract_model_paragraphs.py: KHÔNG chạy lại (ghi đè data/curated/model_paragraphs.yaml đã sửa tay)
 python scripts/build_textbook_bank.py        # bài giáo trình từ data/curated/*.yaml
 python scripts/load_bank.py                  # nạp toàn bộ vào bảng exercise của data/app.db
 ```
@@ -168,6 +169,8 @@ Mô hình và đặc trưng dẫn xuất từ dữ liệu Cambridge nên không 
 python scripts/fetch_kb_sources.py   # data/raw/kb/ (bỏ qua file đã có)
 python scripts/build_kb.py           # ghi đè bảng kb_item, vocab; --db để nạp vào bản sao
 ```
+
+`build_kb.py` cũng dựng câu ví dụ cho bài từ vựng và nạp câu hỏi đọc hiểu đã sinh sẵn (`data/processed/reading/questions.jsonl`). Sinh câu hỏi mới cần máy phục vụ, xem mục [Đọc hiểu](#đọc-hiểu).
 
 ## Chạy ứng dụng
 
@@ -337,8 +340,10 @@ Hồ sơ mẫu chạy qua hệ thống thật: bài viết ELLIPSE thật, DeBER
 
 ```powershell
 Copy-Item data/app.db data/demo.db
-python scripts/seed_demo.py --db data/demo.db --stages 3     # --serve: chấm và chẩn đoán qua máy phục vụ
+python scripts/seed_demo.py --db data/demo.db --stages 3 --serve
 ```
+
+`--serve` chấm và chẩn đoán qua máy phục vụ, nên bài viết mẫu có tô lỗi và lỗi theo kỹ năng (cần máy phục vụ đang chạy, xem mục dưới). Bỏ `--serve` thì chỉ chấm DeBERTa trên máy: vẫn có điểm, lộ trình và bài luyện, nhưng không có tô lỗi. Lần nào nạp lại kho bài vào `data/app.db` thì cũng tạo lại `data/demo.db` theo hai lệnh trên.
 
 Hồ sơ mẫu học qua nhiều ngày (đồng hồ giả, `--days-per-stage`, mặc định 2): bài viết đầu và bài kiểm tra đầu vào, mỗi chặng một ngày, bài kiểm tra cuối chặng hôm sau, lượt ôn khi có kỹ năng đến hạn.
 
