@@ -34,6 +34,9 @@ export function AnswerInput({ type, prompt, options, value, onChange, onSubmit, 
         <span className="muted small">{focusParts(type, prompt) ? "Sửa phần in đậm rồi nộp" : "Sửa trực tiếp câu dưới đây rồi nộp"}</span>
         <textarea className="input answer-input fix" lang="en" autoFocus rows={focusParts(type, prompt) ? 1 : 2} value={(value as string) ?? fixStart(type, prompt)} disabled={disabled}
           onChange={(e) => onChange(e.target.value)} onKeyDown={enter} spellCheck={false} />
+        {isUnchangedFix(type, prompt, value) && (
+          <span className="small unchanged-note" role="status">Bạn chưa sửa gì trong câu. Nộp ngay thì bài được tính là chưa đúng.</span>
+        )}
       </label>
     );
   }
@@ -59,4 +62,11 @@ export function isComplete(type: ExerciseType, options: string[] | null, v: Answ
   if (type === "order") return Array.isArray(v) && v.length === (options?.length ?? 0);
   if (type === "fix") return ((v as string) ?? fixStart(type, prompt)).trim().length > 0;
   return typeof v === "string" && v.trim().length > 0;
+}
+
+// Ô sửa câu còn nguyên như đề: nộp là chắc chắn sai, nên nhắc trước khi người học bấm Nộp.
+export function isUnchangedFix(type: ExerciseType, prompt: string, v: Answer) {
+  if (type !== "fix") return false;
+  const norm = (x: string) => x.trim().replace(/\s+/g, " ");
+  return norm((v as string) ?? fixStart(type, prompt)) === norm(fixStart(type, prompt));
 }

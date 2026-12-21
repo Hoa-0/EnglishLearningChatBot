@@ -76,8 +76,9 @@ def test_full_session(client, served, con):
     rows = con.execute("SELECT source FROM error_log WHERE user_id = 'Lan'").fetchall()
     assert [r["source"] for r in rows] == ["conversation"]
     assert con.execute("SELECT COUNT(*) FROM mastery").fetchone()[0] == before
-    listed = client.get("/api/roleplay/situations", headers=h()).json()["sessions"]
-    assert listed[0]["id"] == s["id"] and listed[0]["status"] == "done"
+    d = client.get("/api/roleplay/situations", headers=h()).json()
+    assert d["sessions"][0]["id"] == s["id"] and d["sessions"][0]["status"] == "done"
+    assert [m["practiced"] for m in d["mastery"]] == [True, False, False]
 
 
 def test_other_user_gets_404(client, served):
@@ -99,6 +100,7 @@ def test_situations_show_goals_phrases_and_talk_mastery(client):
     assert cafe["goals"][0]["vi"] and len(cafe["goals"][0]["phrases"]) >= 2 and "en" not in cafe["goals"][0]
     assert [m["level"] for m in d["mastery"]] == ["A2", "B1", "B2"]
     assert d["mastery"][0]["p"] == pytest.approx(0.3) and d["mastery"][0]["label"]
+    assert [m["practiced"] for m in d["mastery"]] == [False, False, False]      # chưa luyện: không hiện 30%
 
 
 def test_end_needs_serve_while_active(client, served, app):

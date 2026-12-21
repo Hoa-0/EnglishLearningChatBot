@@ -1,4 +1,5 @@
 import type { Meta, Scores } from "../api/types";
+import { dec2 } from "./format";
 import { critLabel } from "../state/app";
 
 // Bảng điểm trước → sau theo tiêu chí (bài viết đầu chặng → bài kiểm tra).
@@ -14,9 +15,9 @@ export function CompareScores({ before, after, goals, meta, margin }: { before: 
           return (
             <tr key={c} className={goals.includes(c) ? "goal" : ""}>
               <td>{critLabel(meta, c)}{goals.includes(c) && <> <span className="pill orange">mục tiêu</span></>}</td>
-              <td>{before[c].toFixed(2)}</td>
-              <td>{after[c].toFixed(2)}</td>
-              <td className={`delta ${cls}`}>{cls === "flat" ? "giữ nguyên" : `${d > 0 ? "▲" : "▼"} ${Math.abs(d).toFixed(2)}`}
+              <td>{dec2(before[c])}</td>
+              <td>{dec2(after[c])}</td>
+              <td className={`delta ${cls}`}>{cls === "flat" ? "giữ nguyên" : `${d > 0 ? "▲" : "▼"} ${dec2(Math.abs(d))}`}
                 {cls !== "flat" && Math.abs(d) < margin && <span className="muted xs"> (nhỏ hơn sai số)</span>}</td>
             </tr>
           );

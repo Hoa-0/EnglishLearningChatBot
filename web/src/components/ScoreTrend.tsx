@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { dec2 } from "./format";
 import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { EssayListItem, Meta } from "../api/types";
 import { critLabel } from "../state/app";
@@ -16,8 +17,8 @@ function Tip({ active, payload, goalLabel }: { active?: boolean; payload?: { pay
   return (
     <div className="chart-tip">
       <b>{r.name}</b>
-      <div><i style={{ background: C_AVG }} />Trung bình 6 tiêu chí <span className="num">{r.avg.toFixed(2)}</span></div>
-      {goalLabel && r.goal !== null && <div><i style={{ background: C_GOAL }} />{goalLabel} <span className="num">{r.goal.toFixed(2)}</span></div>}
+      <div><i style={{ background: C_AVG }} />Trung bình 6 tiêu chí <span className="num">{dec2(r.avg)}</span></div>
+      {goalLabel && r.goal !== null && <div><i style={{ background: C_GOAL }} />{goalLabel} <span className="num">{dec2(r.goal)}</span></div>}
       <div className="muted xs">Dải mờ: ± sai số của mô hình</div>
     </div>
   );
@@ -45,7 +46,7 @@ export function ScoreTrend({ essays, goal, meta, margin, height = 240 }: { essay
       {table ? (
         <table className="compare">
           <thead><tr><th>Bài</th><th>Trung bình</th>{goalLabel && <th>{goalLabel}</th>}</tr></thead>
-          <tbody>{rows.map((r, i) => <tr key={i}><td>{r.name}</td><td>{r.avg.toFixed(2)}</td>{goalLabel && <td>{r.goal?.toFixed(2)}</td>}</tr>)}</tbody>
+          <tbody>{rows.map((r, i) => <tr key={i}><td>{r.name}</td><td>{dec2(r.avg)}</td>{goalLabel && <td>{r.goal != null ? dec2(r.goal) : ""}</td>}</tr>)}</tbody>
         </table>
       ) : (
         <div style={{ width: "100%", height }}>
@@ -62,7 +63,7 @@ export function ScoreTrend({ essays, goal, meta, margin, height = 240 }: { essay
           </ResponsiveContainer>
         </div>
       )}
-      <p className="muted xs">Thang 1–5. Mỗi điểm có sai số khoảng ±{margin.toFixed(2).replace(".", ",")}: chỉ xu hướng qua nhiều bài mới đáng tin.</p>
+      <p className="muted xs">Thang 1–5. Mỗi điểm có sai số khoảng ±{dec2(margin)}: chỉ xu hướng qua nhiều bài mới đáng tin.</p>
     </div>
   );
 }

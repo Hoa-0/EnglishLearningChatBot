@@ -48,7 +48,7 @@ function RoleplayPicker() {
         <section key={lv} className="stack">
           <div className="card-title">
             <h2>Trình độ {lv}</h2>
-            {mastery[lv] && <span className="muted small">Mức Giao tiếp: {pct(mastery[lv].p)} ({mastery[lv].label})</span>}
+            {mastery[lv] && <span className="muted small">Mức Giao tiếp: {mastery[lv].practiced ? `${pct(mastery[lv].p)} (${mastery[lv].label})` : "chưa luyện"}</span>}
           </div>
           <div className="rp-situations">
             {home.situations.filter((s) => s.cefr === lv).map((s) => (
@@ -56,7 +56,7 @@ function RoleplayPicker() {
                 <h3>{s.title_vi}</h3>
                 <ul className="rp-goal-list small">{s.goals.map((g) => <li key={g.id}>{g.vi}</li>)}</ul>
                 <p className="muted xs">Trợ lý đóng vai: {s.role_vi}</p>
-                <button className="btn sm" disabled={!home.available || busy !== null} onClick={() => void start(s)}>
+                <button className="btn sm" aria-label={`Bắt đầu: ${s.title_vi}`} disabled={!home.available || busy !== null} onClick={() => void start(s)}>
                   {busy === s.id ? "Đang mở…" : "Bắt đầu"}
                 </button>
               </div>

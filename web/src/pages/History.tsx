@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { dec2 } from "../components/format";
 import { useApi } from "../api/useApi";
 import type { EssayListItem, JourneyResponse } from "../api/types";
 import { Card } from "../components/Card";
@@ -31,7 +32,7 @@ export function History() {
               <Link key={e.id} to={`/essays/${e.id}`} className="essay-row">
                 <Pill tone={e.kind === "checkpoint" ? "orange" : "teal"}>{KIND[e.kind]}</Pill>
                 <span className="essay-row-main"><b>{e.prompt ?? "—"}</b><span className="muted xs">{e.word_count} từ, {new Date(e.created_at.replace(" ", "T") + "Z").toLocaleDateString("vi-VN")}</span></span>
-                <span className="num"><span className="muted xs">trung bình </span><b>{avg.toFixed(2)}</b></span>
+                <span className="num"><span className="muted xs">trung bình </span><b>{dec2(avg)}</b></span>
               </Link>
             );
           })}

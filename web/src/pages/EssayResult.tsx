@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { dec2 } from "../components/format";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { post } from "../api/client";
 import { useApi } from "../api/useApi";
@@ -99,7 +100,7 @@ export function EssayResult() {
         <Card title="So với bài viết đầu chặng" aside={<span className="muted small">Tiêu chí mục tiêu được tô đậm</span>}>
           <CompareScores before={e.compare.before} after={e.compare.after} goals={e.compare.goal_criteria} meta={meta} margin={margin} />
           <p className="muted small" style={{ marginTop: 12 }}>
-            Điểm là ước lượng của mô hình, sai số khoảng ±{margin.toFixed(2).replace(".", ",")} mỗi tiêu chí: thay đổi nhỏ hơn mức này có thể chỉ là dao động.
+            Điểm là ước lượng của mô hình, sai số khoảng ±{dec2(margin)} mỗi tiêu chí: thay đổi nhỏ hơn mức này có thể chỉ là dao động.
           </p>
         </Card>
       )}

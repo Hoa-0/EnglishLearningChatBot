@@ -609,3 +609,4 @@ del.faded { color: var(--ink-3); text-decoration: line-through; }
 .reading-questions p { margin: 0 0 var(--s2); }
 .ok-text { color: var(--fix); }
 .bad-text { color: var(--red); }
+.unchanged-note { color: #7a3f0c; font-weight: 600; }
