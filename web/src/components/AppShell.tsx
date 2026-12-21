@@ -16,7 +16,7 @@ const NAV = [
   { to: "/grammar", ico: "📘", label: "Ngữ pháp", extra: true },
   { to: "/words", ico: "🃏", label: "Học từ", extra: true },
   { to: "/reading", ico: "📖", label: "Đọc hiểu", extra: true },
-  { to: "/vocab", ico: "🔤", label: "Từ vựng", extra: true },
+  { to: "/vocab", ico: "🔤", label: "Từ điển", extra: true },
   { to: "/mistakes", ico: "📝", label: "Sổ lỗi", extra: true },
   { to: "/progress", ico: "📈", label: "Tiến bộ", extra: true },
 ];
@@ -37,7 +37,7 @@ export function TechSwitch() {
   const [on, setOn] = useTechMode();
   return (
     <label className="switch">
-      <input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} />
+      <input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} aria-label="Chi tiết kỹ thuật" />
       <span className="switch-track" aria-hidden />
       <span className="switch-label">Chi tiết kỹ thuật</span>
     </label>

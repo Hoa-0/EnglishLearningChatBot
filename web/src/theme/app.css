@@ -57,9 +57,10 @@ button { font: inherit; color: inherit; }
 .main { padding: var(--s8) var(--s8) 96px; max-width: 1120px; width: 100%; }
 @media (max-width: 900px) {
   .body { grid-template-columns: 1fr; }
-  .sidenav { position: fixed; top: auto; bottom: 0; left: 0; right: 0; height: auto; z-index: 40; flex-direction: row; justify-content: space-around; background: var(--card); border-right: 0; border-top: 1px solid var(--line); padding: 6px; }
-  .nav-group, .nav-foot, .nav-item .soon, .nav-item.extra { display: none; }
-  .nav-item { flex-direction: column; gap: 2px; font-size: 11px; padding: 6px; }
+  /* thanh dưới cuộn ngang: đủ mọi mục, không ẩn mục nào trên điện thoại */
+  .sidenav { position: fixed; top: auto; bottom: 0; left: 0; right: 0; height: auto; z-index: 40; flex-direction: row; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; background: var(--card); border-right: 0; border-top: 1px solid var(--line); padding: 6px; }
+  .nav-group, .nav-foot, .nav-item .soon { display: none; }
+  .nav-item { flex: 0 0 auto; min-width: 76px; flex-direction: column; gap: 2px; font-size: 11px; padding: 6px; white-space: nowrap; }
   .nav-item.active { box-shadow: none; background: var(--teal-50); }
   .main { padding: var(--s5) var(--s4) 96px; }
   .switch-label { display: none; }

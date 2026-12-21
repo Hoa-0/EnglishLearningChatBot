@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import { useEffect, type ReactNode } from "react";
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from "react-router";
 import { AppShell } from "./components/AppShell";
 import { useProfile } from "./state/profile";
 import { Reading, ReadingPassage } from "./pages/Reading";
@@ -30,9 +30,32 @@ function Private({ children }: { children: ReactNode }) {
   return name ? <AppShell>{children}</AppShell> : <Navigate to="/" replace />;
 }
 
+// Sang trang khác thì về đầu trang (React Router không tự làm).
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [pathname]);
+  return null;
+}
+
+// Địa chỉ không có: báo rõ thay vì lặng lẽ về trang đầu.
+function NotFound() {
+  const { name } = useProfile();
+  const body = (
+    <div className="stack-lg">
+      <div className="page-head">
+        <h1>Không có trang này</h1>
+        <p>Địa chỉ bạn mở không tồn tại hoặc đã đổi.</p>
+      </div>
+      <p><Link className="btn" to={name ? "/home" : "/"}>{name ? "Về trang Hôm nay" : "Về trang đầu"}</Link></p>
+    </div>
+  );
+  return name ? <AppShell>{body}</AppShell> : <main className="main">{body}</main>;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/about" element={<About />} />
@@ -63,7 +86,7 @@ export default function App() {
         <Route path="/progress" element={<Private><Progress /></Private>} />
         <Route path="/placement" element={<Private><Placement /></Private>} />
         <Route path="/review" element={<Private><Review /></Private>} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );

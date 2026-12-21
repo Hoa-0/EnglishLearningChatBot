@@ -64,6 +64,8 @@ def respond(question: str, *, mode: str, user_id: str, context_text: str, object
         return Reply(templates.out_of_range(len(numbered), res.requested), "template", meta, focus)
 
     intent, method = classify(question, res.mentioned, bot, rules)
+    if intent in ("about_error", "explain_more") and target is None and not numbered:
+        intent = "knowledge"                 # chưa có lỗi nào trên màn hình: "chưa hiểu cách dùng the" là hỏi kiến thức
     meta.update(intent=intent, method=method)
     llm_text, base, source = None, "", "template"
 
@@ -80,6 +82,8 @@ def respond(question: str, *, mode: str, user_id: str, context_text: str, object
             ask = ASK_EXPLAIN_MORE if intent == "explain_more" else ASK_ABOUT_ERROR
             llm_text = bot.answer(f"{context_text}\n\nLỗi đang bàn:\n{_object_text(target)}",
                                   f"{ask}\nCâu hỏi của người học: {question}", history, summary, g.context)
+            if llm_text and history and target.n is not None and target.n == focus and target.kind == "edit":
+                base = templates.followup_head(target.ctx)   # lỗi vừa bàn ở lượt trước: không in lại quy tắc
 
     elif intent == "example":
         kc = target.kc if target is not None else _kc_from_question(con, index_all, question, settings)

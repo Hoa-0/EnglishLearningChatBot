@@ -24,7 +24,7 @@ export function Vocab() {
   return (
     <div className="stack-lg">
       <div className="page-head">
-        <h1>Từ vựng</h1>
+        <h1>Từ điển</h1>
         <p>2.800 từ thông dụng nhất của tiếng Anh (NGSL), kèm cấp độ, định nghĩa tiếng Anh dễ và nghĩa tiếng Việt.</p>
       </div>
       <KbSearch placeholder="Tìm từ: avoid, tránh, went…" />
@@ -65,13 +65,13 @@ export function VocabEntryPage() {
   const { word = "" } = useParams();
   const { data: w, error } = useApi<VocabEntry>(`/kb/vocab/${encodeURIComponent(word)}`);
   if (error) return (
-    <ErrorState message={error.message} action={<Link className="btn ghost sm" to="/vocab">Về danh sách từ vựng</Link>} />
+    <ErrorState message={error.message} action={<Link className="btn ghost sm" to="/vocab">Về từ điển</Link>} />
   );
   if (!w) return <Loading />;
   return (
     <div className="stack-lg kb-detail">
       <div className="page-head">
-        <Link to="/vocab" className="muted small">← Từ vựng</Link>
+        <Link to="/vocab" className="muted small">← Từ điển</Link>
         <h1 lang="en">{w.word}</h1>
         <div className="row">
           {w.cefr_by_pos.length > 0 ? w.cefr_by_pos.map(([p, l]) => <Pill key={p + l} tone="gray">{p} · {l}</Pill>)

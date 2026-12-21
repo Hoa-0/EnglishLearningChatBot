@@ -199,6 +199,20 @@ def detokenize(tokens: list[str]) -> str:
 
 
 # --- gán KC cho một chỉnh sửa ------------------------------------------------
+def _part_to(edit: Edit, tokens: list[str], errant_map: dict[str, str],
+             kc: str | None) -> tuple[str | None, str | None]:
+    """ERRANT gắn PART cho "to" đứng trước động từ, nên lỗi to-V và giới từ đi kèm (capable to → of)
+    rơi vào KC cụm động từ. Nếu kc.yaml khai báo `PART:to_inf` / `PART:to_prep` thì gán lại:
+    phía sửa là một giới từ khác "to" → giới từ đi kèm; còn lại → to-V. Tiểu từ thật (up, out…) giữ nguyên."""
+    src = " ".join(tokens[edit.start:edit.end]).lower()
+    dst = edit.correction.lower()
+    if "to" not in (src, dst):
+        return kc, None
+    if src == "to" and dst and dst != "to" and " " not in dst:
+        target, reason = errant_map.get("PART:to_prep"), "dependent_preposition"
+    else:
+        target, reason = errant_map.get("PART:to_inf"), "to_infinitive"
+    return (target, reason) if target else (kc, None)
 def kc_of_edit(edit: Edit, tokens: list[str], errant_map: dict[str, str],
                connective_rule: ConnectiveRule | None = None) -> tuple[str, str | None] | None:
     """(KC, lý do gán lại) cho một chỉnh sửa ERRANT, hoặc None nếu không thuộc KC nào / là đổi từ đồng nghĩa.
@@ -207,6 +221,8 @@ def kc_of_edit(edit: Edit, tokens: list[str], errant_map: dict[str, str],
     if op is None:
         return None
     kc, relabel = errant_map.get(label), None
+    if label == "PART":
+        kc, relabel = _part_to(edit, tokens, errant_map, kc)
     rule = connective_rule
     if rule is not None and label in rule.labels and _is_connective_edit(edit, tokens, rule.words):
         src = " ".join(tokens[edit.start:edit.end])

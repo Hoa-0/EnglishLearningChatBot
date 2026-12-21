@@ -167,3 +167,38 @@ def test_example_never_shows_pending_answer(con):
     wrong, right = example_for_kc(con, "K5", seed=q)
     r = _respond(con, q, None, answer_keys=[right])
     assert right not in r.text
+
+
+@pytest.mark.parametrize("q,label", [("the với a khác chỗ nào", "about_error"),
+                                     ("mình chưa hiểu cách dùng mạo từ a an the", "knowledge")])
+def test_no_error_on_screen_answers_as_knowledge(con, q, label):
+    """Chưa có bài viết / bài luyện: câu bị xếp là hỏi về lỗi (luật hoặc Qwen) được trả lời như câu hỏi kiến thức."""
+    r = _respond(con, q, LLM(label=label), objects=[], mode="tutor")
+    assert r.meta["intent"] == "knowledge"
+    assert "lỗi nào" not in r.text and r.meta["sources"]
+
+
+def _respond_after(con, q, llm, focus):
+    bot = ChatBot(llm=llm, cfg=SETTINGS["chat"])
+    hist = [{"role": "user", "text": "lỗi thứ nhất sai gì"}, {"role": "assistant", "text": "Chỗ sửa: “go” → “goes”…"}]
+    return respond(q, mode="essay", user_id="Lan", context_text="Ngữ cảnh bài viết.",
+                   objects=edit_objects(TEXT, EDITS, KCS), focus=focus, history=hist, summary=None, answer_keys=[],
+                   con=con, index_all=build_index(con, SETTINGS, include_unreviewed=True), bot=bot,
+                   settings=SETTINGS, rules=RULES)
+
+
+def test_followup_on_same_error_does_not_repeat_rule(con):
+    r = _respond_after(con, "mình chưa hiểu lỗi đó", LLM(), focus=1)
+    assert r.meta["refs"] == {"n": 1} and LLM_LABEL in r.text
+    assert "Quy tắc —" not in r.text and "Nguyên nhân thường gặp" not in r.text
+    assert "“go” → “goes”" in r.text
+
+
+def test_followup_without_model_keeps_full_template(con):
+    r = _respond_after(con, "mình chưa hiểu lỗi đó", None, focus=1)
+    assert "Quy tắc —" in r.text
+
+
+def test_first_question_on_new_error_keeps_rule(con):
+    r = _respond_after(con, "lỗi thứ hai sai gì", LLM(), focus=1)
+    assert r.meta["refs"] == {"n": 2} and "Quy tắc —" in r.text

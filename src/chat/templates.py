@@ -36,6 +36,11 @@ def explain_essay(ctx: dict) -> str:
     return "\n\n".join(lines)
 
 
+def followup_head(ctx: dict) -> str:
+    """Mở đầu câu trả lời khi người học hỏi tiếp về lỗi vừa giải thích: chỉ nhắc chỗ sửa, quy tắc đã có ở lượt trước."""
+    return f"Về chỗ sửa {_change(ctx['orig'], ctx['correction'])}:"
+
+
 def _change(a: str, b: str) -> str:
     if not a:
         return f"thêm {_q(b)}"

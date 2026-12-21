@@ -80,7 +80,9 @@ def main() -> int:
     kept = dedupe(items)
     stats["bị bỏ vì trùng"] = len(items) - len(kept)
     stats["giữ lại"] = len(kept)
-    stats["trong đó gán lại sang KC từ nối"] = sum(1 for v, _ in kept if v.relabel)
+    stats["trong đó gán lại sang KC từ nối"] = sum(1 for v, _ in kept if v.relabel == "connective")
+    stats["trong đó \"to\" trước động từ gán lại sang to-V"] = sum(1 for v, _ in kept if v.relabel == "to_infinitive")
+    stats["trong đó \"to\" trước động từ gán lại sang giới từ"] = sum(1 for v, _ in kept if v.relabel == "dependent_preposition")
 
     rng = random.Random(cfg["seed"])
     OUT.mkdir(parents=True, exist_ok=True)
@@ -105,7 +107,7 @@ def main() -> int:
     # Mẫu ngẫu nhiên để kiểm tay: toàn kho, và riêng nhóm được gán lại sang KC từ nối
     write_sample(OUT / "exercises_errant_sample30.md", "30 câu ngẫu nhiên", kept, cfg["seed"])
     write_sample(OUT / "exercises_errant_relabel_sample30.md", "30 câu gán lại sang KC từ nối",
-                 [(v, m) for v, m in kept if v.relabel], cfg["seed"])
+                 [(v, m) for v, m in kept if v.relabel == "connective"], cfg["seed"])
 
     print("\nThống kê:")
     for k, n in stats.items():
