@@ -223,3 +223,50 @@ def test_error_log_gets_all_three_sources(con, settings, situations):
     talk = by_source["conversation"]
     assert (talk["kc"], talk["original"], talk["correction"]) == ("K5", text, "I want an iced coffee.")
     assert talk["link"] == f"/talk/{sid}"
+
+
+# --- lời đóng vai không hỏi ngược lại đúng câu người học vừa hỏi ----------------------------------
+def test_drop_echo_removes_returned_question(settings):
+    th = float(settings["roleplay"]["echo_similarity"])
+    learner = "Yes, I heard. What do you think about it?"
+    reply = "I think it's a good step, but maybe too strict. What do you think about that?"
+    assert rp.drop_echo(reply, learner, th) == "I think it's a good step, but maybe too strict."
+
+
+def test_drop_echo_keeps_different_question_and_confirmation(settings):
+    th = float(settings["roleplay"]["echo_similarity"])
+    learner = "I want one ice coffee and a chocolate cake please."
+    reply = "One ice coffee and one chocolate cake? Hot or iced?"
+    assert rp.drop_echo(reply, learner, th) == reply
+    assert rp.drop_echo("Great! What time would you like?", "Do you want to go to the cafe?", th) == \
+        "Great! What time would you like?"
+
+
+def test_drop_echo_never_empties_reply(settings):
+    th = float(settings["roleplay"]["echo_similarity"])
+    assert rp.drop_echo("What do you think?", "What do you think?", th) == "What do you think?"
+
+
+def test_take_turn_drops_echoed_question(con, settings, situations):
+    sid = rp.start(con, "Lan", "campus_plastic", settings, situations)
+    llm = FakeLLM(["I like it. What do you think about it?"])
+    new = rp.take_turn(con, "Lan", sid, "What do you think about it?", find_errors=lambda t: [], llm=llm,
+                       side_answer=None, settings=settings, situations=situations)
+    assert new[1]["text"] == "I like it."
+
+
+def test_role_prompt_forbids_echo_and_answering_for_learner(situations, settings):
+    system = rp.role_messages(situations["cafe_order"], [], settings)[0]["content"]
+    assert "do not ask the same question back" in system and "Never answer for the learner" in system
+
+
+def test_drop_self_answer_removes_bare_reply_after_own_question():
+    assert rp.drop_self_answer("One ice coffee and one chocolate cake? Yes, please. Is that right?") == \
+        "One ice coffee and one chocolate cake? Is that right?"
+    assert rp.drop_self_answer("Anything else? No, thanks.") == "Anything else?"
+
+
+def test_drop_self_answer_keeps_answer_to_learner():
+    assert rp.drop_self_answer("Yes, please. Here is your coffee.") == "Yes, please. Here is your coffee."
+    assert rp.drop_self_answer("Is it far? Yes, about ten minutes on foot.") == \
+        "Is it far? Yes, about ten minutes on foot."

@@ -39,8 +39,11 @@ SYSTEM = (
     "- Stay in character at all times and speak only English.\n"
     "- Never correct the learner's grammar, spelling or word choice, never explain English, and never mention "
     "mistakes. Respond naturally to what the learner means.\n"
-    "- Keep each reply short and end it with a question or a prompt that keeps the conversation going.\n"
-    "- Write only your own line: no role name in front, no lines for the learner, no narration.\n"
+    "- Keep each reply short and end it with a question or a prompt that keeps the conversation going. Vary it; "
+    "do not end every reply with the same question.\n"
+    "- When the learner asks you something, answer it in character; do not ask the same question back.\n"
+    "- Write only your own line: no role name in front, no lines for the learner, no narration. Never answer for "
+    "the learner (no \"Yes, please\" or choices that the learner should make).\n"
     "- If you cannot understand the learner, politely ask them to say it again in another way.")
 SIDE_ASK = ("Người học đang luyện hội thoại đóng vai ({title}; vai của trợ lý: {role}) thì hỏi phụ bằng tiếng Việt. "
             "Trả lời ngắn gọn bằng tiếng Việt (tối đa 60 từ). Nếu người học hỏi cách nói, đưa 1–2 câu tiếng Anh mẫu hợp "
@@ -87,6 +90,42 @@ def clean_reply(text: str, max_chars: int) -> str:
         end = max(cut.rfind(". "), cut.rfind("? "), cut.rfind("! "))
         t = cut[: end + 1] if end > 0 else cut.rstrip()
     return t
+
+
+_WORD = re.compile(r"[a-z']+")
+_SENT = re.compile(r"(?<=[.!?])\s+")
+_FILLER = {"it", "that", "this", "the", "a", "an"}      # "about it" / "about that" vẫn là cùng một câu hỏi
+
+
+def _words(sentence: str) -> set[str]:
+    return set(_WORD.findall(sentence.lower())) - _FILLER
+
+
+def drop_echo(reply: str, learner: str, threshold: float) -> str:
+    """Bỏ câu hỏi trong lời đóng vai gần như trùng câu hỏi người học vừa gửi ("What do you think about it?" →
+    "... What do you think about that?"). Độ giống = Jaccard trên tập từ (bỏ it/that/the/a); không bỏ nếu thành rỗng."""
+    asked = [_words(q) for q in _SENT.split(learner or "") if q.strip().endswith("?")]
+    if not asked:
+        return reply
+    keep = []
+    for sent in _SENT.split(reply):
+        w = _words(sent)
+        echo = sent.strip().endswith("?") and w and any(len(w & a) / len(w | a) >= threshold for a in asked if a)
+        if not echo:
+            keep.append(sent)
+    return " ".join(keep) if keep else reply
+
+
+_BARE_ANSWER = re.compile(r"^(yes|no)(,?\s*(please|thanks|thank you))?\s*[.!]?$", re.I)
+
+
+def drop_self_answer(reply: str) -> str:
+    """Bỏ câu trả lời suông ngay sau câu hỏi của chính vai ("…cake? Yes, please. Is that right?"): mô hình nói thay
+    người học. Câu trả lời có nội dung ("Yes, about ten minutes") giữ nguyên."""
+    sents = _SENT.split(reply)
+    keep = [s for i, s in enumerate(sents)
+            if not (i > 0 and sents[i - 1].strip().endswith("?") and _BARE_ANSWER.match(s.strip()))]
+    return " ".join(keep) if keep else reply
 
 
 def role_messages(situation: dict, turns: list[dict], settings: dict) -> list[dict]:
@@ -200,7 +239,8 @@ def take_turn(con: sqlite3.Connection, user: str, sid: str, text: str, *, find_e
         raw = llm(msgs, max_new_tokens=int(cfg["max_new_tokens"]))
     except (RuntimeError, ValueError, OSError) as e:
         raise RoleplayError(f"Máy phục vụ không trả lời ({e}); hãy gửi lại.") from e
-    reply = clean_reply(raw, int(cfg["max_reply_chars"]))
+    reply = drop_self_answer(drop_echo(clean_reply(raw, int(cfg["max_reply_chars"])), text,
+                                       float(cfg["echo_similarity"])))
     if not reply:
         raise RoleplayError("Mô hình không trả lời được lượt này; hãy gửi lại.")
     errors = _error_entries(text, edits)
