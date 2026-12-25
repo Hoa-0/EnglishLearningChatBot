@@ -1,0 +1,50 @@
+{
+  "n_rows": 100,
+  "n_graded": 100,
+  "kc_accuracy": 0.46,
+  "correction_valid_rate": 0.83,
+  "correction_unsure": 1,
+  "by_kc": {
+    "K7": {
+      "n": 50,
+      "kc_ok": 18,
+      "correction_ok": 40
+    },
+    "K10": {
+      "n": 50,
+      "kc_ok": 28,
+      "correction_ok": 43
+    }
+  },
+  "confusions": {
+    "K7→K9": 9,
+    "K7→none": 8,
+    "K10→K9": 8,
+    "K10→none": 6,
+    "K7→K8": 6,
+    "K7→K6": 4,
+    "K10→K6": 2,
+    "K10→K7": 2,
+    "K7→K10": 2,
+    "K10→K8": 2,
+    "K7→K1": 1,
+    "K10→K3": 1,
+    "K7→K5": 1,
+    "K10→K1": 1,
+    "K7→K3": 1
+  },
+  "decision": {
+    "K7": {
+      "n": 50,
+      "ok": 18,
+      "wilson_lower": 0.24138562967182875,
+      "keep": false
+    },
+    "K10": {
+      "n": 50,
+      "ok": 28,
+      "wilson_lower": 0.4230578680014353,
+      "keep": false
+    }
+  }
+}

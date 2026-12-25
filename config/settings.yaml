@@ -246,7 +246,9 @@ diagnosis:
   # (chỉnh sửa hợp lệ + đúng nhãn trên 50 câu, cận dưới Wilson < 0,5 — scripts/check_kc_labels.py --kcs).
   wilson_z: 1.96
   min_wilson_lower: 0.5
-  exclude_kcs: []
+  # K7, K10 loại 2026-12-25: kiểm tay 50 + 50 chỉnh sửa, vừa sửa đúng vừa đúng nhãn K7 18/50, K10 28/50 (cận dưới 0,24 /
+  # 0,42; chỗ sửa hợp lệ 40/50, 43/50 — sai chủ yếu ở nhãn) — data/processed/system_eval/kc_check_k7_k10.json
+  exclude_kcs: [K7, K10]
   precision_file: data/processed/gec/kc_precision_detection.json
   max_seconds: 60              # chẩn đoán một bài 250 từ
 

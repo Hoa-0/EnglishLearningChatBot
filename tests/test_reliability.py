@@ -14,7 +14,7 @@ CFG = load_settings()
 def test_settings_use_wilson_lower_bound():
     d = CFG["diagnosis"]
     assert d["wilson_z"] == 1.96 and d["min_wilson_lower"] == 0.5 and d["min_support"] == 30
-    assert d["exclude_kcs"] == []
+    assert d["exclude_kcs"] == ["K7", "K10"]                  # loại sau kiểm tay 50 + 50 chỉnh sửa
 
 
 def test_wilson_lower_known_values():

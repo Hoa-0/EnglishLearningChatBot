@@ -3,7 +3,8 @@
     python scripts/check_kc_labels.py --build        # tạo .local/kc_check/kiem_tay_100.html
     python scripts/check_kc_labels.py --summarize    # sau khi tải kết quả về .local/kc_check/ket_qua.csv
     python scripts/check_kc_labels.py --build --kcs K7 K10 --per-kc 50
-        # đợt thêm cho vài KC: .local/kc_check/kiem_tay_k7_k10.html, bỏ các chỉnh sửa đã chấm ở đợt đầu
+        # đợt thêm cho vài KC, bỏ các chỉnh sửa đã chấm ở đợt đầu: bảng chấm .local/kc_check/ket_qua_k7_k10.csv
+        # (Excel) + huong_dan_cham_k7_k10.md, hoặc trang kiem_tay_k7_k10.html (tải kết quả ra cùng tên CSV)
     python scripts/check_kc_labels.py --summarize --kcs K7 K10   # đọc ket_qua_k7_k10.csv
 
 Đợt thêm quyết định KC còn được dùng trong chẩn đoán không (chốt trước khi chấm, 2026-12-25): một mục "đúng" khi chỗ
@@ -187,6 +188,59 @@ def render_html(items: list[dict], kcs: list[dict], title: str = "Kiểm tay 100
     return page.replace("__DATA__", data)
 
 
+SHEET_FIELDS = ["id", "kc", "ky_nang", "cau", "cho_sua", "sua_thanh", "cau_sau_sua",
+                "sua_dung", "kc_dung", "kc_dung_la", "ghi_chu"]
+
+GUIDE = """# Hướng dẫn chấm: chỉnh sửa và nhãn kỹ năng ({kcs})
+
+File `{sheet}` có {n} dòng, mỗi dòng là một chỗ hệ thống (Qwen đã tinh chỉnh) sửa trong một câu tiếng Anh của người
+học, kèm kỹ năng (KC) hệ thống gán cho lỗi đó. Mở bằng Excel, điền 4 cột cuối, lưu lại **đúng tên file, dạng CSV
+UTF-8**. Đừng sửa các cột khác, đừng đổi thứ tự cột.
+
+## Các cột để đọc
+
+- `cau`: câu gốc của người học; chỗ bị sửa nằm trong ngoặc vuông, `[^]` là chỗ hệ thống chèn thêm từ.
+- `cho_sua` → `sua_thanh`: hệ thống đổi chữ nào thành chữ nào (`(thêm)`: chèn từ mới, `(bỏ)`: xóa từ).
+- `cau_sau_sua`: cả câu sau khi hệ thống sửa mọi chỗ (để xem ngữ cảnh).
+- `kc`, `ky_nang`: kỹ năng hệ thống gán cho chỗ sửa này.
+
+## Các cột cần điền
+
+| Cột | Giá trị | Ý nghĩa |
+|---|---|---|
+| `sua_dung` | `dung` | Câu gốc sai ở đúng chỗ này và cách sửa hợp lý |
+| | `sai` | Câu gốc vốn đúng ở chỗ này, hoặc sửa sai, hoặc sửa thành câu khác nghĩa |
+| | `khong_chac` | Không quyết được (tính là chưa đúng) |
+| `kc_dung` | `dung` / `sai` | Kỹ năng gán có đúng loại lỗi của chỗ sửa này không (xét cả khi chỗ sửa sai: lỗi định sửa thuộc kỹ năng nào) |
+| `kc_dung_la` | mã KC, hoặc `none` | Chỉ điền khi `kc_dung` = `sai`: kỹ năng đúng là gì; `none` nếu không thuộc kỹ năng nào |
+| `ghi_chu` | tự do | Không bắt buộc |
+
+Viết đúng các giá trị trên, chữ thường, không dấu. Một chỗ sửa vừa thay từ vừa đổi dạng: chấm theo lỗi chính.
+
+## Danh sách kỹ năng
+
+{kc_list}
+
+## Kết quả dùng để làm gì (chốt trước khi chấm)
+
+Một dòng tính là **đúng** khi `sua_dung` = `dung` VÀ `kc_dung` = `dung`. Kỹ năng được giữ trong chẩn đoán (điều chỉnh
+mức thành thạo, tô "lỗi") nếu cận dưới khoảng tin cậy Wilson 95% của tỉ lệ đúng ≥ 0,5 — với 50 dòng là **≥ 32 dòng
+đúng**; không đạt thì kỹ năng đó chỉ hiện là "gợi ý". Ngưỡng không đổi sau khi xem kết quả.
+"""
+
+
+def sheet_rows(items: list[dict], labels: dict[str, str]) -> list[dict]:
+    """Bảng chấm CSV: câu gốc có ngoặc vuông quanh chỗ sửa, các cột chấm để trống."""
+    rows = []
+    for it in items:
+        s, a, b = it["sentence"], it["char_start"], it["char_end"]
+        marked = s[:a] + ("[" + s[a:b] + "]" if b > a else "[^]") + s[b:]
+        rows.append({"id": it["id"], "kc": it["kc"], "ky_nang": labels.get(it["kc"], ""), "cau": marked,
+                     "cho_sua": it["orig"] or "(thêm)", "sua_thanh": it["correction"] or "(bỏ)",
+                     "cau_sau_sua": it["corrected"], "sua_dung": "", "kc_dung": "", "kc_dung_la": "", "ghi_chu": ""})
+    return rows
+
+
 def decide(rows: list[dict], cfg: dict) -> dict:
     """Đợt thêm: theo KC, số mục đã chấm, số mục đúng (chỗ sửa đúng VÀ nhãn đúng), cận dưới Wilson, giữ hay loại."""
     from src.diagnosis.reliability import wilson_lower
@@ -247,7 +301,18 @@ def extra_round(kcs: list[str], per_kc: int, build: bool, summarize_: bool) -> i
         OUT.mkdir(parents=True, exist_ok=True)
         html.write_text(render_html(items, labels, title=f"Kiểm tay {', '.join(kcs)}", key=f"kc_check_{tag}",
                                     result=result.name), encoding="utf-8")
-        print(f"Đã tạo {html.relative_to(ROOT)} ({len(items)} chỉnh sửa; theo KC {dict(Counter(e['kc'] for e in items))};"
+        if result.exists():
+            print(f"Giữ nguyên {result.relative_to(ROOT)} (đã có, có thể đã chấm).")
+        else:                                           # bảng chấm CSV (Excel) thay cho trang HTML, cùng định dạng kết quả
+            with open(result, "w", encoding="utf-8-sig", newline="") as f:
+                w = csv.DictWriter(f, SHEET_FIELDS)
+                w.writeheader()
+                w.writerows(sheet_rows(items, {k["code"]: k["label"] for k in labels}))
+        guide = OUT / f"huong_dan_cham_{tag}.md"
+        guide.write_text(GUIDE.format(kcs=", ".join(kcs), sheet=result.name, n=len(items),
+                                      kc_list="\n".join(f"- {k['code']} · {k['label']}: {k['desc']}" for k in labels)),
+                         encoding="utf-8")
+        print(f"Đã tạo {html.relative_to(ROOT)}, {result.relative_to(ROOT)}, {guide.relative_to(ROOT)} ({len(items)} chỉnh sửa; theo KC {dict(Counter(e['kc'] for e in items))};"
               f" bỏ {len(exclude)} chỉnh sửa đã chấm ở đợt đầu).")
         return 0
     if summarize_:
@@ -257,6 +322,10 @@ def extra_round(kcs: list[str], per_kc: int, build: bool, summarize_: bool) -> i
         with open(result, encoding="utf-8-sig", newline="") as f:
             rows = list(csv.DictReader(f))
         res = {**summarize(rows), "decision": decide(rows, load_settings())}
+        if res["n_graded"] < len(rows):
+            print(f"Mới chấm xong {res['n_graded']}/{len(rows)} dòng (cần điền cả sua_dung và kc_dung).")
+            if res["n_graded"] == 0:
+                return 1
         summary.parent.mkdir(parents=True, exist_ok=True)
         summary.write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(res["decision"], ensure_ascii=False, indent=2))
