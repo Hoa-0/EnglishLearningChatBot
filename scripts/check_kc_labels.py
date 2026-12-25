@@ -2,6 +2,13 @@
 
     python scripts/check_kc_labels.py --build        # tạo .local/kc_check/kiem_tay_100.html
     python scripts/check_kc_labels.py --summarize    # sau khi tải kết quả về .local/kc_check/ket_qua.csv
+    python scripts/check_kc_labels.py --build --kcs K7 K10 --per-kc 50
+        # đợt thêm cho vài KC: .local/kc_check/kiem_tay_k7_k10.html, bỏ các chỉnh sửa đã chấm ở đợt đầu
+    python scripts/check_kc_labels.py --summarize --kcs K7 K10   # đọc ket_qua_k7_k10.csv
+
+Đợt thêm quyết định KC còn được dùng trong chẩn đoán không (chốt trước khi chấm, 2026-12-25): một mục "đúng" khi chỗ
+sửa đúng VÀ nhãn KC đúng ("không chắc" tính là chưa đúng); KC giữ lại nếu cận dưới Wilson 95% của tỉ lệ đúng
+>= diagnosis.min_wilson_lower (50 mục: cần >= 32 đúng), không thì thêm vào diagnosis.exclude_kcs.
 
 Chỉnh sửa lấy như ứng dụng: câu W&I dev (data/processed/gec/dev.jsonl) và câu Qwen + LoRA đã sửa
 (dev_pred.jsonl), ERRANT tách chỉnh sửa, gán KC bằng đúng hàm của ứng dụng (src.diagnosis.kc.sentence_edits). Chọn
@@ -50,15 +57,28 @@ def sample(edits: list[dict], n: int, seed: int) -> list[dict]:
     return out
 
 
-def candidates(per_kc: int = 20, seed: int = SEED) -> list[dict]:
-    """Chỉnh sửa có KC từ các câu dev (xáo theo seed), dừng khi mỗi KC đủ per_kc hoặc hết câu."""
+def pick_for_kcs(pool: list[dict], kcs: list[str], per_kc: int, exclude: set[str], seed: int) -> list[dict]:
+    """Đợt thêm: per_kc chỉnh sửa cho mỗi KC trong kcs, bỏ id đã chấm (exclude); thứ tự trình bày xáo theo seed."""
+    rng = random.Random(seed)
+    out = []
+    for kc in kcs:
+        items = [e for e in pool if e["kc"] == kc and e["id"] not in exclude]
+        rng.shuffle(items)
+        out += items[:per_kc]
+    rng.shuffle(out)
+    return out
+
+
+def candidates(per_kc: int = 20, seed: int = SEED, kcs: list[str] | None = None) -> list[dict]:
+    """Chỉnh sửa có KC từ các câu dev (xáo theo seed), dừng khi mỗi KC (hoặc mỗi KC trong `kcs`) đủ per_kc hoặc hết câu."""
     from src.bank.m2 import build_connective_rule, build_errant_map
     from src.config import load_kcs
     from src.diagnosis.kc import sentence_edits
     from src.diagnosis.service import _annotator
     from src.diagnosis.spans import split_sentences_with_offsets
-    kcs = load_kcs()
-    ann, emap, rule = _annotator(), build_errant_map(kcs), build_connective_rule(kcs)
+    all_kcs = load_kcs()
+    wanted = set(kcs) if kcs else {k["code"] for k in all_kcs}
+    ann, emap, rule = _annotator(), build_errant_map(all_kcs), build_connective_rule(all_kcs)
     read = lambda p: {d["id"]: d for d in map(json.loads, open(p, encoding="utf-8"))}   # noqa: E731
     src, pred = read(ROOT / "data/processed/gec/dev.jsonl"), read(ROOT / "data/processed/gec/dev_pred.jsonl")
     ids = sorted(set(src) & set(pred))
@@ -70,19 +90,19 @@ def candidates(per_kc: int = 20, seed: int = SEED) -> list[dict]:
         if len(sents) != 1 or text == fixed:
             continue
         for j, e in enumerate(sentence_edits(text, sents, [fixed], ann, emap, rule)):
-            if e["kc"] and count[e["kc"]] < per_kc:
+            if e["kc"] in wanted and count[e["kc"]] < per_kc:
                 count[e["kc"]] += 1
                 out.append({"id": f"{lid}#{j}", "kc": e["kc"], "type": e["type"], "sentence": text, "orig": e["orig"],
                             "correction": e["correction"], "char_start": e["char_start"], "char_end": e["char_end"],
                             "corrected": fixed})
-        if len(count) == len(kcs) and min(count.values()) >= per_kc:
+        if len(count) == len(wanted) and min(count.values()) >= per_kc:
             break
     return out
 
 
 PAGE = """<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kiểm tay 100 chỉnh sửa</title>
+<title>__TITLE__</title>
 <style>
 :root{--ink:#1f2a2e;--muted:#5f6b70;--line:#d9e0e2;--ok:#1f7a4d;--bad:#b3261e;--warn:#9a6700;--bg:#f6f8f8;--accent:#0f5e66}
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
@@ -103,10 +123,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .nav{display:flex;justify-content:space-between;margin-top:16px}.done{color:var(--ok);font-weight:600}
 details{margin-top:12px}summary{cursor:pointer;color:var(--accent)}
 </style></head><body><main>
-<h1>Kiểm tay 100 chỉnh sửa</h1>
+<h1>__TITLE__</h1>
 <p class="muted small">Mỗi mục là một chỗ hệ thống sửa trong câu của người học, kèm kỹ năng (KC) hệ thống gán cho lỗi đó.
 Trả lời hai câu hỏi. Tiến độ tự lưu trong trình duyệt này; xong thì bấm <b>Tải kết quả</b> và chép file vào
-<code>.local/kc_check/ket_qua.csv</code>. Phím tắt: 1 Đúng · 2 Sai · 3 Không chắc (chỉnh sửa), Q Đúng · W Sai (kỹ năng), ←/→ chuyển mục.</p>
+<code>.local/kc_check/__RESULT__</code>. Phím tắt: 1 Đúng · 2 Sai · 3 Không chắc (chỉnh sửa), Q Đúng · W Sai (kỹ năng), ←/→ chuyển mục.</p>
 <div class="bar"><span id="pos"></span><div class="prog"><i id="progbar"></i></div><span id="cnt" class="small muted"></span>
 <button id="dl">Tải kết quả</button></div>
 <div id="card" class="card"></div>
@@ -115,7 +135,7 @@ Trả lời hai câu hỏi. Tiến độ tự lưu trong trình duyệt này; xo
 </main>
 <script id="data" type="application/json">__DATA__</script>
 <script>
-const D=JSON.parse(document.getElementById('data').textContent),KEY='kc_check_v1';
+const D=JSON.parse(document.getElementById('data').textContent),KEY='__KEY__';
 const S=JSON.parse(localStorage.getItem(KEY)||'{}');let i=+(localStorage.getItem(KEY+':i')||0);
 const kcName=c=>{const k=D.kcs.find(x=>x.code===c);return k?k.code+' · '+k.label:c};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -154,15 +174,34 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'||e.targ
 document.getElementById('dl').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
  const rows=[['id','kc','sua_dung','kc_dung','kc_dung_la','ghi_chu']].concat(D.items.map(it=>{const r=S[it.id]||{};return[it.id,it.kc,r.sua||'',r.kc||'',r.kc_la||'',r.note||'']}));
  const blob=new Blob(['\\ufeff'+rows.map(r=>r.map(q).join(',')).join('\\r\\n')],{type:'text/csv;charset=utf-8'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ket_qua.csv';a.click()};
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='__RESULT__';a.click()};
 count();show();
 </script></body></html>
 """
 
 
-def render_html(items: list[dict], kcs: list[dict]) -> str:
+def render_html(items: list[dict], kcs: list[dict], title: str = "Kiểm tay 100 chỉnh sửa", key: str = "kc_check_v1",
+                result: str = "ket_qua.csv") -> str:
     data = json.dumps({"items": items, "kcs": kcs}, ensure_ascii=False).replace("</", "<\\/")
-    return PAGE.replace("__DATA__", data)
+    page = PAGE.replace("__TITLE__", title).replace("__KEY__", key).replace("__RESULT__", result)
+    return page.replace("__DATA__", data)
+
+
+def decide(rows: list[dict], cfg: dict) -> dict:
+    """Đợt thêm: theo KC, số mục đã chấm, số mục đúng (chỗ sửa đúng VÀ nhãn đúng), cận dưới Wilson, giữ hay loại."""
+    from src.diagnosis.reliability import wilson_lower
+    d = cfg["diagnosis"]
+    out = {}
+    for r in rows:
+        if not (r.get("sua_dung") and r.get("kc_dung")):
+            continue
+        b = out.setdefault(r["kc"], {"n": 0, "ok": 0})
+        b["n"] += 1
+        b["ok"] += r["sua_dung"] == "dung" and r["kc_dung"] == "dung"
+    for b in out.values():
+        b["wilson_lower"] = wilson_lower(b["ok"], b["n"], float(d["wilson_z"]))
+        b["keep"] = b["wilson_lower"] >= d["min_wilson_lower"]
+    return dict(sorted(out.items(), key=lambda t: _kc_key(t[0])))
 
 
 def summarize(rows: list[dict]) -> dict:
@@ -184,11 +223,58 @@ def summarize(rows: list[dict]) -> dict:
             "by_kc": dict(sorted(by.items(), key=lambda t: _kc_key(t[0]))), "confusions": dict(conf.most_common())}
 
 
+def first_round_ids() -> set[str]:
+    """id các chỉnh sửa đã chấm ở đợt đầu (đọc từ trang đợt đầu, có cả khi chưa tải kết quả)."""
+    if RESULT.exists():
+        with open(RESULT, encoding="utf-8-sig", newline="") as f:
+            return {r["id"] for r in csv.DictReader(f)}
+    if HTML.exists():
+        raw = HTML.read_text(encoding="utf-8").split('<script id="data" type="application/json">', 1)[1]
+        return {e["id"] for e in json.loads(raw.split("</script>", 1)[0].replace("<\\/", "</"))["items"]}
+    return set()
+
+
+def extra_round(kcs: list[str], per_kc: int, build: bool, summarize_: bool) -> int:
+    from src.config import load_kcs, load_settings
+    tag = "_".join(k.lower() for k in kcs)
+    html, result = OUT / f"kiem_tay_{tag}.html", OUT / f"ket_qua_{tag}.csv"
+    summary = SUMMARY.with_name(f"kc_check_{tag}.json")
+    if build:
+        exclude = first_round_ids()
+        items = pick_for_kcs(candidates(per_kc + len(exclude), SEED, kcs), kcs, per_kc, exclude, SEED + 1)
+        labels = [{"code": k["code"], "label": k.get("label_vi") or k["name"], "desc": k.get("description", "")}
+                  for k in load_kcs()]
+        OUT.mkdir(parents=True, exist_ok=True)
+        html.write_text(render_html(items, labels, title=f"Kiểm tay {', '.join(kcs)}", key=f"kc_check_{tag}",
+                                    result=result.name), encoding="utf-8")
+        print(f"Đã tạo {html.relative_to(ROOT)} ({len(items)} chỉnh sửa; theo KC {dict(Counter(e['kc'] for e in items))};"
+              f" bỏ {len(exclude)} chỉnh sửa đã chấm ở đợt đầu).")
+        return 0
+    if summarize_:
+        if not result.exists():
+            print(f"Chưa có {result.relative_to(ROOT)}: bấm 'Tải kết quả' trên trang rồi chép file vào đó.")
+            return 1
+        with open(result, encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.DictReader(f))
+        res = {**summarize(rows), "decision": decide(rows, load_settings())}
+        summary.parent.mkdir(parents=True, exist_ok=True)
+        summary.write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(res["decision"], ensure_ascii=False, indent=2))
+        drop = [k for k, b in res["decision"].items() if not b["keep"]]
+        print(f"KC cần thêm vào diagnosis.exclude_kcs: {drop or 'không có'}")
+        return 0
+    return 1
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--summarize", action="store_true")
+    ap.add_argument("--kcs", nargs="+", help="đợt thêm chỉ cho các KC này (vd. K7 K10)")
+    ap.add_argument("--per-kc", type=int, default=50, help="số chỉnh sửa mỗi KC của đợt thêm")
     a = ap.parse_args(argv)
+    if a.kcs:
+        return extra_round(a.kcs, a.per_kc, a.build, a.summarize)
     if a.build:
         from src.config import load_kcs
         items = sample(candidates(), N, SEED)

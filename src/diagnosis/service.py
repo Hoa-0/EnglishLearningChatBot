@@ -61,9 +61,13 @@ def _annotator():
 
 
 def kc_precision(cfg: dict | None = None) -> dict[str, float]:
-    """Precision chẩn đoán theo KC (W&I dev) từ diagnosis.precision_file; rỗng nếu chưa chạy eval_gec."""
-    path = ROOT / (cfg or load_settings())["diagnosis"]["precision_file"]
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    """Precision chẩn đoán theo KC (W&I dev) từ diagnosis.precision_file, bỏ KC trong diagnosis.exclude_kcs (loại sau
+    kiểm tay); rỗng nếu chưa chạy eval_gec. File chỉ chứa KC đạt điều kiện Wilson (src/diagnosis/reliability.py)."""
+    d = (cfg or load_settings())["diagnosis"]
+    path = ROOT / d["precision_file"]
+    prec = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    drop = set(d.get("exclude_kcs") or [])
+    return {k: v for k, v in prec.items() if k not in drop}
 
 
 def diagnose_essay(text: str, scores: dict[str, float], corrector, cfg: dict | None = None) -> dict:

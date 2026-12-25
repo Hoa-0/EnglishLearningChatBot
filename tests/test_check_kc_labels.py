@@ -38,3 +38,33 @@ def test_summarize_accuracy_and_confusion():
     assert s["correction_valid_rate"] == 1 / 3 and s["correction_unsure"] == 1
     assert s["by_kc"]["K1"] == {"n": 2, "kc_ok": 1, "correction_ok": 1}
     assert s["confusions"] == {"K1→K7": 1}
+
+
+def test_pick_for_kcs_takes_only_requested_kcs_and_skips_checked_items():
+    pool = edits(60, ("K7", "K10", "K3"))
+    got = ck.pick_for_kcs(pool, ["K7", "K10"], per_kc=50, exclude={"K7-0", "K7-1"}, seed=3)
+    assert len(got) == 100 and {e["kc"] for e in got} == {"K7", "K10"}
+    assert not {"K7-0", "K7-1"} & {e["id"] for e in got}
+    assert sum(e["kc"] == "K7" for e in got) == 50
+    assert ck.pick_for_kcs(pool, ["K7", "K10"], per_kc=50, exclude={"K7-0", "K7-1"}, seed=3) == got
+
+
+def test_decide_counts_valid_and_correctly_labelled_with_wilson_rule():
+    def rows(kc, ok, n):              # ok mục vừa sửa đúng vừa đúng nhãn; còn lại: một nửa sai nhãn, một nửa không chắc
+        out = [{"id": f"{kc}{i}", "kc": kc, "sua_dung": "dung", "kc_dung": "dung", "kc_dung_la": ""} for i in range(ok)]
+        out += [{"id": f"{kc}x{i}", "kc": kc, "sua_dung": "khong_chac" if i % 2 else "dung", "kc_dung": "dung" if i % 2 else "sai",
+                 "kc_dung_la": "" if i % 2 else "K8"} for i in range(n - ok)]
+        return out
+    cfg = {"diagnosis": {"wilson_z": 1.96, "min_wilson_lower": 0.5}}
+    d = ck.decide(rows("K7", 32, 50) + rows("K10", 31, 50), cfg)
+    assert d["K7"]["n"] == 50 and d["K7"]["ok"] == 32 and d["K7"]["keep"] is True      # cận dưới ≈ 0,502
+    assert d["K10"]["ok"] == 31 and d["K10"]["keep"] is False                         # cận dưới ≈ 0,482
+    assert d["K7"]["wilson_lower"] > 0.5 > d["K10"]["wilson_lower"]
+
+
+def test_html_title_and_storage_key_can_differ_from_the_first_round():
+    html = ck.render_html(edits(1, ("K7",)), [{"code": "K7", "label": "Từ"}], title="Kiểm tay K7, K10",
+                          key="kc_check_k7_k10", result="ket_qua_k7_k10.csv")
+    assert "<title>Kiểm tay K7, K10</title>" in html and "KEY='kc_check_k7_k10'" in html
+    assert "a.download='ket_qua_k7_k10.csv'" in html and "kc_check_v1" not in html
+    assert "<title>Kiểm tay 100 chỉnh sửa</title>" in ck.render_html([], [])          # trang đợt đầu giữ nguyên
