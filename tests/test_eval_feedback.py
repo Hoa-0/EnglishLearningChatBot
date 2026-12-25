@@ -174,3 +174,16 @@ def test_rebuild_edit_places_the_old_edit_back_into_the_essay():
     e2 = ev.rebuild_edit(text, ins)
     assert (e2["orig"], e2["correction"], e2["char_start"], e2["char_end"]) == ("", ".", len(text), len(text))
     assert edit_context(text, e2, kcs)["corrected_sentence"] == "We go home."
+
+
+def test_merge_scores_fills_display_columns_from_the_blank_sheet():
+    blank = [{"ma": "R1", "loai": "Hỏi lại", "ngu_canh": "c1", "nguoi_hoc": "q1", "phan_hoi": "r1", "dung": "", "lien_quan": "",
+              "ro_rang": "", "huu_ich": "", "co_thong_tin_sai": "", "ghi_chu": ""},
+             {"ma": "R2", "loai": "Hỏi kiến thức", "ngu_canh": "c2", "nguoi_hoc": "q2", "phan_hoi": "r2", "dung": "",
+              "lien_quan": "", "ro_rang": "", "huu_ich": "", "co_thong_tin_sai": "", "ghi_chu": ""}]
+    scores = [{"ma": "R2", "dung": "4", "lien_quan": "5", "ro_rang": "4", "huu_ich": "3", "co_thong_tin_sai": "k", "ghi_chu": "x"}]
+    out = ev.merge_scores(blank, scores)
+    assert [r["ma"] for r in out] == ["R1", "R2"] and out[1]["loai"] == "Hỏi kiến thức" and out[1]["dung"] == "4"
+    assert out[0]["dung"] == "" and out[1]["phan_hoi"] == "r2"
+    with pytest.raises(ValueError):
+        ev.merge_scores(blank, [{"ma": "R9", "dung": "1"}])                         # mã không có trong bảng gốc
