@@ -64,8 +64,8 @@ def verified_answer(kind: str, target, objects: list) -> tuple[str, list[tuple[s
                 f"này ảnh hưởng tới điểm {CRIT_VI.get(k['criterion'], k['criterion']).lower()} của bài viết.{n}", [])
     if kind == "alternative":
         after = f" (câu sau khi sửa: {_q(ctx['corrected_sentence'])})" if ctx.get("corrected_sentence") else ""
-        return (f"Hệ thống chỉ đề xuất một cách sửa: {_change(ctx)}{after}. Bạn có thể viết khác, miễn là vẫn đúng "
-                f"quy tắc: {k['rule']}", _pairs(k)[:1])
+        return (f"Hệ thống chỉ đề xuất một cách sửa: {_change(ctx)}{after}. Bạn có thể viết khác, miễn là theo "
+                f"đúng quy tắc: {k['rule']}", _pairs(k)[:1])
     if kind == "scope":
         pts = _card_points().get(target.kc, [])
         extra = "\n" + "\n".join(f"- {p}" for p in pts) if pts else ""
