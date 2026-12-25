@@ -8,7 +8,9 @@
 chính sách random, fixed, knowlp, knowlp_g, ppo_v3; seed mô phỏng n dùng models/ppo_v3/seed{n}.zip.
 Kịch bản: rmse200 (chính), sigma0.2, và độ bền rmse200 với bộ mô phỏng prereq_learn_factor 0.3 / 1.0
 (planner không đổi, PPO không huấn luyện lại). Ghi vào data/processed/improve/:
-    learning_curve.{csv,png}  results.csv  summary.csv  ttest.csv  ep_by_budget.png
+    learning_curve.{csv,png}  results.csv  summary.csv  ttest.csv  ci_learner.csv  ep_by_budget.png
+ci_learner.csv: KnowLP-G trừ từng chính sách khác, E_p thật trung bình qua các seed cho MỖI người học, khoảng tin cậy
+95% (t) theo người học.
 """
 import argparse
 import hashlib
@@ -35,9 +37,11 @@ from src.kc.graph import SkillGraph  # noqa: E402
 from src.sim.runner import POLICIES_IMPROVE, simulate  # noqa: E402
 
 LABEL = {"random": "Ngẫu nhiên", "fixed": "Thứ tự cố định", "knowlp": "KnowLP (luật, ngày 9)",
-         "knowlp_g": "KnowLP-G (lợi ích kỳ vọng)", "ppo_v3": "PPO v3"}
+         "knowlp_g": "KnowLP-G (lợi ích kỳ vọng)", "greedy_nograph": "Tham lam không dùng đồ thị",
+         "ppo_v3": "PPO v3"}
 STYLE = {"random": ("#9e9e9e", "o", ":"), "fixed": ("#f0a030", "s", "--"), "knowlp": ("#d9534f", "D", "-."),
-         "knowlp_g": ("#1f6fd1", "^", "-"), "ppo_v3": ("#2e9e5b", "v", "-")}
+         "knowlp_g": ("#1f6fd1", "^", "-"), "greedy_nograph": ("#7b4fb8", "P", "--"),
+         "ppo_v3": ("#2e9e5b", "v", "-")}
 SCENARIOS = {"rmse200": ("rmse200", None), "sigma0.2": ("sigma0.2", None),
              "robust_pf0.3": ("rmse200", 0.3), "robust_pf1.0": ("rmse200", 1.0)}
 QUICK = {"timesteps": 8192, "seeds": 2, "n_test": 50}
@@ -148,6 +152,26 @@ def ttests(df):
     return pd.DataFrame(rows)
 
 
+def ci_by_learner(df, main: str = "knowlp_g", level: float = 0.95):
+    """Chênh lệch E_p thật main − chính sách khác: lấy trung bình qua seed cho mỗi người học trước, rồi t-test ghép
+    cặp một mẫu trên n người học (không coi các seed là quan sát độc lập)."""
+    rows = []
+    for (scen, steps), g in df.groupby(["scenario", "steps"]):
+        wide = g.groupby(["learner", "policy"])["e_p_true"].mean().unstack()
+        if main not in wide.columns:
+            continue
+        for other in [p for p in POLICIES_IMPROVE if p in wide.columns and p != main]:
+            d = (wide[main] - wide[other]).dropna().to_numpy()
+            n, mean = len(d), float(d.mean())
+            se = float(d.std(ddof=1) / np.sqrt(n)) if n > 1 else float("nan")
+            h = float(stats.t.ppf(0.5 + level / 2, n - 1) * se) if n > 1 else float("nan")
+            p = float(stats.ttest_1samp(d, 0.0).pvalue) if n > 1 else float("nan")
+            rows.append({"scenario": scen, "steps": steps, "policy": main, "vs": other, "n_learners": n,
+                         "mean_diff": round(mean, 5), "ci_low": round(mean - h, 5), "ci_high": round(mean + h, 5),
+                         "p": float(f"{p:.3g}")})
+    return pd.DataFrame(rows)
+
+
 def plot(summary, path):
     scens = list(SCENARIOS)
     fig, axes = plt.subplots(2, 2, figsize=(13, 9))
@@ -166,7 +190,7 @@ def plot(summary, path):
         ax.set_xticks(sorted(s["steps"].unique()))
         ax.grid(alpha=0.3)
         ax.legend(fontsize=8)
-    fig.suptitle("Cải tiến planner — tập kiểm tra MR2, mọi chính sách làm đúng N bài", fontsize=11)
+    fig.suptitle("Cải tiến planner — tập kiểm tra người học giả, mọi chính sách làm đúng N bài", fontsize=11)
     fig.tight_layout()
     fig.savefig(path, dpi=130)
     plt.close(fig)
@@ -226,6 +250,8 @@ def main() -> int:
     summary.to_csv(out / "summary.csv", index=False)
     tt = ttests(df)
     tt.to_csv(out / "ttest.csv", index=False)
+    ci = ci_by_learner(df)
+    ci.to_csv(out / "ci_learner.csv", index=False)
     plot(summary, out / "ep_by_budget.png")
     digest = hashlib.sha256((out / "results.csv").read_bytes()).hexdigest()[:16]
     pd.set_option("display.width", 200)
@@ -234,6 +260,10 @@ def main() -> int:
         s = summary[summary["scenario"] == scen]
         print(f"\n== {scen}: E_p thật ==")
         print(s.pivot(index="policy", columns="steps", values="e_p_true_mean").to_string())
+        c = ci[(ci["scenario"] == scen) & (ci["vs"] == "greedy_nograph")]
+        if len(c):
+            print("KnowLP-G − tham lam không đồ thị (KTC 95% theo người học):")
+            print(c[["steps", "n_learners", "mean_diff", "ci_low", "ci_high", "p"]].to_string(index=False))
     print(f"\nĐã ghi vào {out}")
     return 0
 

@@ -72,6 +72,28 @@ def test_knowlp_g_in_simulate_is_deterministic_and_never_reviews(policy):
     assert all(r["n_done"] == r["steps"] and r["n_review"] == 0 for r in rows)
 
 
+def test_greedy_without_graph_never_leaves_goal_criteria():
+    from src.sim.runner import make_policy
+    kcs = load_kcs()
+    in_goal = {k["code"] for k in kcs if k["criterion"] == "cohesion"}
+    m = {k: 0.9 for k in KCS}
+    m.update(K10=0.6, K11=0.3, K12=0.9)               # như trên: KnowLP-G chọn tiên quyết K10 (ngoài tiêu chí)
+    rng = __import__("random").Random(0)
+    with_graph = make_policy("knowlp_g", [], G, bank(), CFG, crit=["cohesion"])
+    assert with_graph.next(dict(m), rng)[0] == "K10"
+    pol = make_policy("greedy_nograph", [], G, bank(), CFG, crit=["cohesion"])
+    for _ in range(30):
+        kc, ex, _agent = pol.next(m, rng)
+        assert kc in in_goal
+        pol.observe(kc, ex, 0.0, 0)
+        m[kc] = min(0.99, m[kc] + 0.05)
+
+
+def test_greedy_without_graph_in_simulate_runs_full_budget():
+    rows = simulate("greedy_nograph", SCORES, bank(), G, CFG, SIG, (5, 20), 0, budget=True)
+    assert all(r["n_done"] == r["steps"] and r["n_review"] == 0 for r in rows)
+
+
 # --- PPO v3 --------------------------------------------------------------------
 def test_v3_mask_contains_goal_criteria_and_weak_prereqs_only():
     in_crit = set(criterion_weights(["cohesion"]))    # K11, K12
@@ -113,3 +135,21 @@ def test_sim_config_carries_estimated_learner_params_into_every_scenario():
     s = sim_config(cfg, 0.3, est)
     assert s["prereq_learn_factor"] == 0.3 and s["learner_bkt"] == est
     assert sim_config(cfg, None, est)["learner_bkt"] == est and "learner_bkt" not in cfg["sim"]
+
+
+def test_ci_by_learner_averages_seeds_before_testing():
+    import pandas as pd
+    from scripts.run_improve import ci_by_learner
+    rows = []
+    for learner, gap in enumerate([0.01, 0.03, 0.02, 0.04]):
+        for seed in range(5):
+            noise = 0.1 * (seed - 2)                   # cùng nhiễu cho cả hai chính sách -> triệt tiêu khi trừ
+            rows += [{"scenario": "s", "steps": 10, "seed": seed, "learner": learner, "policy": "knowlp_g",
+                      "e_p_true": 0.5 + gap + noise},
+                     {"scenario": "s", "steps": 10, "seed": seed, "learner": learner, "policy": "greedy_nograph",
+                      "e_p_true": 0.5 + noise}]
+    ci = ci_by_learner(pd.DataFrame(rows))
+    r = ci[ci["vs"] == "greedy_nograph"].iloc[0]
+    assert r["n_learners"] == 4
+    assert r["mean_diff"] == pytest.approx(0.025)
+    assert r["ci_low"] < 0.025 < r["ci_high"] and r["ci_low"] > 0

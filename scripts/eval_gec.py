@@ -6,6 +6,9 @@ Chạy từ thư mục project:
     python scripts/eval_gec.py --baseline gold        # câu đáp án: F0.5 gần 1 (ERRANT tự gióng lại chỉnh sửa)
 File dự đoán: mỗi dòng {"id": "A-0", "pred": "<câu đã sửa>"} theo id của data/processed/gec/dev.jsonl.
 Ghi data/processed/gec/eval_<tên>.json; với --pred ghi thêm kc_precision.json (dùng cho adjust_mastery).
+    python scripts/eval_gec.py --pred data/processed/gec/dev_pred_base.jsonl --reference-only
+        # mốc so sánh (vd. Qwen gốc chưa tinh chỉnh, notebooks/qwen-gec-base.ipynb): chỉ ghi eval_<tên>.json,
+        # KHÔNG ghi đè kc_precision*.json mà ứng dụng đang dùng
 """
 import argparse
 import json
@@ -25,6 +28,13 @@ DEV = {"A": "wi+locness/m2/A.dev.gold.bea19.m2", "B": "wi+locness/m2/B.dev.gold.
        "C": "wi+locness/m2/C.dev.gold.bea19.m2"}
 
 
+def precision_file(detection: bool, reference_only: bool) -> Path | None:
+    """File precision theo KC mà ứng dụng đọc; None khi chỉ chấm mốc so sánh."""
+    if reference_only:
+        return None
+    return OUT / ("kc_precision_detection.json" if detection else "kc_precision.json")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
@@ -32,6 +42,8 @@ def main() -> int:
     g.add_argument("--baseline", choices=["identity", "gold"])
     ap.add_argument("--detection", action="store_true",
                     help="chấm mức phát hiện (chỉ so vị trí chỉnh sửa, errant_compare -ds); mặc định: mức sửa")
+    ap.add_argument("--reference-only", action="store_true",
+                    help="mốc so sánh: không ghi kc_precision*.json (ứng dụng giữ precision của mô hình đang dùng)")
     a = ap.parse_args()
 
     import errant
@@ -72,11 +84,11 @@ def main() -> int:
         c = res["per_kc"][k]
         print(f"{k:4} {c['tp']:5} {c['fp']:5} {c['fn']:5} {c['precision']:6.3f} {c['recall']:6.3f} {c['f05']:6.3f}  "
               f"{'có' if c['precision'] >= min_p and c['tp'] + c['fp'] > 0 else 'không'}")
-    if a.pred:
+    target = precision_file(a.detection, a.reference_only)
+    if a.pred and target is not None:
         # chỉ KC có đủ chỉnh sửa dự đoán (diagnosis.min_support) mới có precision đáng tin để lọc
         support = load_settings()["diagnosis"].get("min_support", 1)
         prec = {k: c["precision"] for k, c in res["per_kc"].items() if c["tp"] + c["fp"] >= max(1, support)}
-        target = OUT / ("kc_precision_detection.json" if a.detection else "kc_precision.json")
         target.write_text(json.dumps(prec, indent=1), encoding="utf-8")
         print(f"\nĐã ghi {target}")
     return 0
