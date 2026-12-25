@@ -240,6 +240,13 @@ diagnosis:
   # chỗ người chấm cũng đánh lỗi nhưng chọn từ khác. min_support: số chỉnh sửa dự đoán tối thiểu của KC trên dev.
   precision_mode: detection
   min_support: 30
+  # KC dùng được (điều chỉnh mastery, tô "lỗi" thay vì "gợi ý", sinh bài từ lỗi cá nhân): >= min_support dự đoán VÀ
+  # cận dưới Wilson 95% của precision phát hiện >= min_wilson_lower (người dùng chốt 2026-12-25; eval_gec.py áp khi
+  # ghi precision_file, nên mọi KC trong file đều có precision >= min_precision). exclude_kcs: KC loại sau kiểm tay
+  # (chỉnh sửa hợp lệ + đúng nhãn trên 50 câu, cận dưới Wilson < 0,5 — scripts/check_kc_labels.py --kcs).
+  wilson_z: 1.96
+  min_wilson_lower: 0.5
+  exclude_kcs: []
   precision_file: data/processed/gec/kc_precision_detection.json
   max_seconds: 60              # chẩn đoán một bài 250 từ
 

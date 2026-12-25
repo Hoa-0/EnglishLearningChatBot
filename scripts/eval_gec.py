@@ -5,7 +5,8 @@ Chạy từ thư mục project:
     python scripts/eval_gec.py --baseline identity    # không sửa gì: F0.5 phải = 0 (kiểm tra quy trình chấm)
     python scripts/eval_gec.py --baseline gold        # câu đáp án: F0.5 gần 1 (ERRANT tự gióng lại chỉnh sửa)
 File dự đoán: mỗi dòng {"id": "A-0", "pred": "<câu đã sửa>"} theo id của data/processed/gec/dev.jsonl.
-Ghi data/processed/gec/eval_<tên>.json; với --pred ghi thêm kc_precision.json (dùng cho adjust_mastery).
+Ghi data/processed/gec/eval_<tên>.json; với --pred ghi thêm kc_precision[_detection].json. File ứng dụng dùng
+(diagnosis.precision_file) chỉ chứa KC đạt điều kiện Wilson (src/diagnosis/reliability.py).
     python scripts/eval_gec.py --pred data/processed/gec/dev_pred_base.jsonl --reference-only
         # mốc so sánh (vd. Qwen gốc chưa tinh chỉnh, notebooks/qwen-gec-base.ipynb): chỉ ghi eval_<tên>.json,
         # KHÔNG ghi đè kc_precision*.json mà ứng dụng đang dùng
@@ -21,6 +22,7 @@ sys.path.insert(0, str(ROOT))
 from src.bank.m2 import apply_edits, build_connective_rule, build_errant_map, detokenize, read_m2  # noqa: E402
 from src.config import load_kcs, load_settings  # noqa: E402
 from src.diagnosis.evaluate import errant_edits, score_corpus  # noqa: E402
+from src.diagnosis.reliability import reliable_precision, wilson_lower  # noqa: E402
 
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data" / "processed" / "gec"
@@ -33,6 +35,15 @@ def precision_file(detection: bool, reference_only: bool) -> Path | None:
     if reference_only:
         return None
     return OUT / ("kc_precision_detection.json" if detection else "kc_precision.json")
+
+
+def precision_to_write(per_kc: dict[str, dict], for_app: bool, cfg: dict) -> dict[str, float]:
+    """File ứng dụng dùng (diagnosis.precision_file): chỉ KC đạt điều kiện Wilson. File còn lại (bảng độ chính xác):
+    mọi KC có >= diagnosis.min_support dự đoán."""
+    if for_app:
+        return reliable_precision(per_kc, cfg)
+    support = max(1, int(cfg["diagnosis"]["min_support"]))
+    return {k: c["precision"] for k, c in per_kc.items() if c["tp"] + c["fp"] >= support}
 
 
 def main() -> int:
@@ -78,17 +89,19 @@ def main() -> int:
     o = res["overall"]
     print(f"{name}: {len(items)} câu (thiếu dự đoán {missing}) | TP {o['tp']} FP {o['fp']} FN {o['fn']} | "
           f"P {o['precision']:.3f} R {o['recall']:.3f} F0.5 {o['f05']:.3f}")
-    min_p = load_settings()["diagnosis"]["min_precision"]
-    print(f"\n{'KC':4} {'TP':>5} {'FP':>5} {'FN':>5} {'P':>6} {'R':>6} {'F0.5':>6}  dùng điều chỉnh mastery (P >= {min_p})")
+    cfg = load_settings()
+    d = cfg["diagnosis"]
+    usable = reliable_precision(res["per_kc"], cfg)
+    print(f"\n{'KC':4} {'TP':>5} {'FP':>5} {'FN':>5} {'P':>6} {'Wilson':>6} {'R':>6} {'F0.5':>6}  dùng được "
+          f"(>= {d['min_support']} dự đoán, cận dưới Wilson >= {d['min_wilson_lower']})")
     for k in sorted(res["per_kc"], key=lambda k: int(k[1:])):
         c = res["per_kc"][k]
-        print(f"{k:4} {c['tp']:5} {c['fp']:5} {c['fn']:5} {c['precision']:6.3f} {c['recall']:6.3f} {c['f05']:6.3f}  "
-              f"{'có' if c['precision'] >= min_p and c['tp'] + c['fp'] > 0 else 'không'}")
+        lo = wilson_lower(c["tp"], c["tp"] + c["fp"], float(d["wilson_z"]))
+        print(f"{k:4} {c['tp']:5} {c['fp']:5} {c['fn']:5} {c['precision']:6.3f} {lo:6.3f} {c['recall']:6.3f} "
+              f"{c['f05']:6.3f}  {'có' if k in usable else 'không'}")
     target = precision_file(a.detection, a.reference_only)
     if a.pred and target is not None:
-        # chỉ KC có đủ chỉnh sửa dự đoán (diagnosis.min_support) mới có precision đáng tin để lọc
-        support = load_settings()["diagnosis"].get("min_support", 1)
-        prec = {k: c["precision"] for k, c in res["per_kc"].items() if c["tp"] + c["fp"] >= max(1, support)}
+        prec = precision_to_write(res["per_kc"], target == ROOT / d["precision_file"], cfg)
         target.write_text(json.dumps(prec, indent=1), encoding="utf-8")
         print(f"\nĐã ghi {target}")
     return 0
