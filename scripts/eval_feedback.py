@@ -73,6 +73,45 @@ def match_old(new: list[dict], old: list[dict], kinds: list[str] | None = None) 
             and (o["id"] not in by_id or pair_key(by_id[o["id"]]) != pair_key(o))]
 
 
+def _meta(item: dict) -> dict:
+    import ast
+    m = item.get("meta") or {}
+    return m if isinstance(m, dict) else ast.literal_eval(m)
+
+
+def rebuild_edit(text: str, old: dict) -> dict:
+    """Dựng lại chỉnh sửa của một mục cũ (giải thích lỗi bài viết / hỏi lại) trong bài `text` từ dữ liệu đã lưu: câu,
+    chỗ sửa, câu sau khi sửa (trong lời giải thích cũ) và KC. Vị trí ký tự lấy theo khác biệt giữa câu và câu đã sửa.
+    Không dựng được → ValueError."""
+    import difflib
+    import re
+    lines = old["context"].splitlines()
+    sentence = lines[0].removeprefix("Câu của người học: ")
+    m = re.match(r"Chỗ sửa: (.*) → (.*)$", lines[1])
+    if not m:
+        raise ValueError(f"không đọc được chỗ sửa: {lines[1]!r}")
+    orig = "" if m.group(1) == "(thêm)" else m.group(1)
+    corr = "" if m.group(2) == "(bỏ)" else m.group(2)
+    src = old["response"] if old["kind"] == "explain_essay" else old["context"]
+    cm = re.search(r"Câu sau khi sửa: “(.*?)”", src, re.S)
+    s0 = text.find(sentence)
+    if not cm or s0 < 0:
+        raise ValueError("không tìm thấy câu hoặc câu sau khi sửa")
+    ops = [o for o in difflib.SequenceMatcher(None, sentence, cm.group(1), autojunk=False).get_opcodes() if o[0] != "equal"]
+    if not ops:
+        raise ValueError("câu và câu sau khi sửa giống nhau")
+    i1, i2 = ops[0][1], ops[-1][2]
+    if orig:
+        starts = [k for k in range(len(sentence)) if sentence.startswith(orig, k) and k <= i2 and k + len(orig) >= i1]
+        if not starts:
+            raise ValueError(f"không thấy {orig!r} ở chỗ khác biệt")
+        pos = min(starts, key=lambda k: abs(k - i1))
+    else:
+        pos = i1
+    return {"orig": orig, "correction": corr, "kc": _meta(old).get("kc"), "type": None,
+            "char_start": s0 + pos, "char_end": s0 + pos + len(orig)}
+
+
 def shareable_exercise(source: str | None) -> bool:
     """Chỉ bài từ sách chia sẻ được (Bissonnette); loại W&I, FCE, British Council."""
     try:
@@ -297,6 +336,51 @@ def _essay_items(plan, serve, con, kcs, bot, rules, index_all, settings, add) ->
                 {"essay": es["id"], "kc": p["kc"], "intent": reply.meta.get("intent"), "source": reply.source})
 
 
+def _essay_items_from_old(old: list[dict], plan, serve, con, kcs, bot, rules, index_all, settings, add) -> None:
+    """Như _essay_items nhưng giữ đúng các chỉnh sửa của lần đầu: Qwen sửa cùng bài có thể ra chỉnh sửa khác, nên mỗi
+    chỉnh sửa cũ được dựng lại từ dữ liệu đã lưu (rebuild_edit) và kiểm khớp câu, chỗ sửa, câu sau khi sửa. Danh sách
+    lỗi khác của bài (số thứ tự, số chỗ cùng kỹ năng) lấy từ lần chẩn đoán mới; chỉnh sửa cũ không còn thì chèn vào."""
+    from server.routers.roleplay import error_finder
+    from src.chat.context import edit_context
+    from src.chat.refs import edit_objects
+    from src.chat.tutor import respond
+    import re
+    texts = {e["id"]: e["text"] for e in _ellipse_essays(plan)}
+    find, fresh = error_finder(serve), {}
+    for o in old:
+        if o["kind"] not in ("explain_essay", "followup"):
+            continue
+        meta, text = _meta(o), texts[_meta(o)["essay"]]
+        edit = rebuild_edit(text, o)
+        ctx = edit_context(text, edit, kcs)
+        shown = f"Câu của người học: {ctx['sentence']}\nChỗ sửa: {ctx['orig'] or '(thêm)'} → {ctx['correction'] or '(bỏ)'}"
+        corr = re.search(r"Câu sau khi sửa: “(.*?)”", o["response"] if o["kind"] == "explain_essay" else o["context"],
+                         re.S).group(1)
+        if shown != "\n".join(o["context"].splitlines()[:2]) or ctx["corrected_sentence"] != corr:
+            raise ValueError(f"dựng lại {o['id']} không khớp")
+        explanation, src = bot.explain_essay(ctx)
+        if o["kind"] == "explain_essay":
+            add("explain_essay", shown, o["learner"], explanation, {"essay": meta["essay"], "kc": meta["kc"], "source": src})
+            continue
+        if meta["essay"] not in fresh:
+            fresh[meta["essay"]] = find(text)
+            print(f"  chẩn đoán lại bài {meta['essay']}", flush=True)
+        edits = list(fresh[meta["essay"]])
+        same = lambda e: (e["char_start"], e["char_end"], e["orig"], e["correction"]) == \
+            (edit["char_start"], edit["char_end"], edit["orig"], edit["correction"])   # noqa: E731
+        if not any(same(e) for e in edits):
+            edits = sorted(edits + [edit], key=lambda e: (e["char_start"], e["char_end"]))
+        n = next(i for i, e in enumerate(edits, 1) if same(e))
+        history = [{"role": "user", "text": f"Giải thích lỗi số {n}"}, {"role": "assistant", "text": explanation}]
+        reply = respond(o["learner"], mode="essay", user_id="feedback-eval",
+                        context_text="Bài viết của người học (đánh giá).", objects=edit_objects(text, edits, kcs),
+                        focus=n, history=history, summary=None, answer_keys=[], con=con, index_all=index_all, bot=bot,
+                        settings=settings, rules=rules, focus_explicit=True)
+        add("followup", f"{shown}\nTrợ lý vừa giải thích: {_strip(explanation)}", o["learner"], reply.text,
+            {"essay": meta["essay"], "kc": meta["kc"], "intent": reply.meta.get("intent"), "source": reply.source,
+             "followup": reply.meta.get("followup"), "llm_role": reply.meta.get("llm_role")})
+
+
 def _knowledge_items(plan, con, bot, rules, index_all, settings, add) -> None:
     """Câu hỏi kiến thức ở trang Trợ lý: counts.knowledge câu chọn theo seed từ kb_eval_questions.yaml."""
     from src.chat.tutor import respond
@@ -409,7 +493,7 @@ def generate(plan: dict) -> int:
 
 def rerun(plan: dict, rplan: dict) -> int:
     """Sinh lại các loại trong rplan.kinds bằng code hiện tại, đúng các mục của lần đầu (cùng seed, bài, chỉnh sửa, câu
-    hỏi); dừng nếu không khớp. Ghi rerun/items.jsonl và bảng chấm .local/feedback_eval/rerun/."""
+    hỏi; chỉnh sửa bài viết dựng lại từ mục cũ vì Qwen sửa lại có thể khác); dừng nếu không khớp. Ghi rerun/items.jsonl và bảng chấm .local/feedback_eval/rerun/."""
     if not rplan.get("confirmed"):
         print(f"Kế hoạch chấm lại chưa chốt ({RERUN_PLAN.relative_to(ROOT)}: confirmed: true).")
         return 2
@@ -424,10 +508,10 @@ def rerun(plan: dict, rplan: dict) -> int:
                     "context": context, "learner": learner, "response": _strip(response), "meta": meta})
         print(f"  {len(out)}/{total} {kind}", flush=True)
 
-    _essay_items(plan, serve, con, kcs, bot, rules, index_all, settings, add)
+    old = [json.loads(line) for line in ITEMS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    _essay_items_from_old(old, plan, serve, con, kcs, bot, rules, index_all, settings, add)
     _knowledge_items(plan, con, bot, rules, index_all, settings, add)
     con.close()
-    old = [json.loads(line) for line in ITEMS.read_text(encoding="utf-8").splitlines() if line.strip()]
     bad = match_old(out, old, rplan["kinds"])
     RERUN_DIR.mkdir(parents=True, exist_ok=True)
     if bad:

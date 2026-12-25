@@ -54,3 +54,15 @@ def test_render_appends_examples_verbatim():
     out = render("Ý chính.", [("He go.", "He goes.")])
     assert out == "Ý chính.\n\nVí dụ:\n- ✗ He go. → ✓ He goes."
     assert render("Ý chính.", []) == "Ý chính."
+
+
+def test_verified_answers_never_contain_a_denial_phrase():
+    from src.chat.vet import _norm, load_vet_rules
+    denials = load_vet_rules()["denials"]
+    from src.chat.refs import ChatObject
+    objs = [ChatObject(n=1, kind="edit", kc=k, label="a → b", ctx={"orig": "a", "correction": "b",
+                                                                  "corrected_sentence": "b."}) for k in KCS]
+    for kind in (*KINDS, "why"):
+        for o in objs:                                    # mọi KC: câu mẫu không được tự kích hoạt bộ chặn phủ nhận
+            prose, _ = verified_answer(kind, o, objs)
+            assert not [d for d in denials if _norm(d) in _norm(prose)], (kind, o.kc)

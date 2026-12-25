@@ -154,3 +154,23 @@ def test_scores_by_item_maps_sheet_codes_back_to_item_ids():
     got = ev.scores_by_item(graded, its, lambda x: ev.grader_sheets(x, plan)[0])
     first = next(i for i in its if i["context"] == rows[0]["ngu_canh"])
     assert len(got) == 3 and got[first["id"]]["dung"] == 4 and got[first["id"]]["co_thong_tin_sai"] == "k"
+
+
+def test_rebuild_edit_places_the_old_edit_back_into_the_essay():
+    from src.chat.context import edit_context
+    from src.config import load_kcs
+    kcs = {k["code"]: k for k in load_kcs()}
+    text = "I like it. Students have plans for there future. We go home"
+    old = {"kind": "followup", "context": "Câu của người học: Students have plans for there future.\nChỗ sửa: there → their\n"
+                                          "Trợ lý vừa giải thích: Chỗ sửa: “there” → “their”\n\nCâu sau khi sửa: "
+                                          "“Students have plans for their future.”", "meta": {"essay": "E1", "kc": "K1"}}
+    e = ev.rebuild_edit(text, old)
+    assert (e["orig"], e["correction"], e["kc"]) == ("there", "their", "K1")
+    assert text[e["char_start"]:e["char_end"]] == "there"
+    ctx = edit_context(text, e, kcs)
+    assert ctx["corrected_sentence"] == "Students have plans for their future."
+    ins = {"kind": "explain_essay", "context": "Câu của người học: We go home\nChỗ sửa: (thêm) → .",
+           "response": "Chỗ sửa: thêm “.”\n\nCâu sau khi sửa: “We go home.”", "meta": "{'essay': 'E1', 'kc': 'K2'}"}
+    e2 = ev.rebuild_edit(text, ins)
+    assert (e2["orig"], e2["correction"], e2["char_start"], e2["char_end"]) == ("", ".", len(text), len(text))
+    assert edit_context(text, e2, kcs)["corrected_sentence"] == "We go home."

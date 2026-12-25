@@ -335,3 +335,8 @@ def test_unreviewed_point_keeps_kc_rule(con):
     point = {"id": "x", "name_vi": "Chưa kiểm", "rule_vi": "Quy tắc chưa kiểm.", "reviewed": False}
     ctx = exercise_context(ex(con, 1), answer="x", correct=False, point=point)
     assert load_kcs()[3]["rule"] in templates.explain(ctx)
+
+
+def test_chatbot_accepts_full_settings_or_the_chat_block():
+    assert ChatBot(llm=None, cfg=CFG).cfg["llm_explain_kcs"] == CFG["chat"]["llm_explain_kcs"]
+    assert ChatBot(llm=None, cfg=CFG["chat"]).cfg["llm_explain_kcs"] == CFG["chat"]["llm_explain_kcs"]

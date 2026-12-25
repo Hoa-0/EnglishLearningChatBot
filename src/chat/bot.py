@@ -127,7 +127,8 @@ class ChatBot:
     def __init__(self, llm=None, cfg: dict | None = None, cards: dict[str, dict] | None = None):
         self.llm = llm
         self.cards = cards
-        self.cfg = (cfg or load_settings()).get("chat") or {}
+        c = cfg or load_settings()
+        self.cfg = (c.get("chat") or {}) if "chat" in c else c     # nhận cả settings đầy đủ lẫn riêng khối chat
         self.last_error: str | None = None
         self.explain_version = int(self.cfg.get("explain_version", 0))
 

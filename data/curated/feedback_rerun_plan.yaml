@@ -2,11 +2,12 @@
 # hoặc giải thích với vài KC) và sau khi sửa định tuyến câu hỏi kiến thức. Soạn 2026-12-25, chốt TRƯỚC khi sinh và chấm.
 # Dùng lại đúng các mục của lần chấm đầu (data/curated/feedback_eval_plan.yaml: cùng seed, cùng bài viết ELLIPSE, cùng
 # chỉnh sửa, cùng câu hỏi): scripts/eval_feedback.py --rerun dừng nếu mục mới không khớp mục cũ (câu, chỗ sửa, câu
-# hỏi). Cùng thang chấm (data/curated/feedback_rubric.md) và ngưỡng; bảng chấm không ghi trước/sau, mã mục mới.
+# hỏi). Qwen sửa lại cùng bài có thể ra chỉnh sửa khác (lần sinh đầu: 36/37 mục lệch), nên chỉnh sửa của mục cũ
+# được dựng lại từ dữ liệu đã lưu (câu, chỗ sửa, câu sau khi sửa) — cách làm, không đổi bộ mục. Cùng thang chấm (data/curated/feedback_rubric.md) và ngưỡng; bảng chấm không ghi trước/sau, mã mục mới.
 # Báo cáo: hỏi lại + giải thích lỗi bài viết (37 mục) so trước/sau theo cặp — chỉ đạt ngưỡng mới đổi kết luận cũ;
 # câu hỏi kiến thức (25 mục) báo riêng là lần đo sau khi sửa định tuyến. Lần đo lại không hoàn toàn độc lập: các dạng
 # câu hỏi để định tuyến được đặt sau khi đã xem kết quả của chính 10 câu hỏi thêm này.
-confirmed: false
+confirmed: true               # người dùng duyệt 2026-12-25
 kinds: [explain_essay, followup, knowledge]
 second_grader:               # người chấm thứ hai: 20 mục, không thấy điểm người chấm 1
   n: 20
