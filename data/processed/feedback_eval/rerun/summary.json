@@ -1,0 +1,154 @@
+{
+  "n_graded": 62,
+  "n_rows": 62,
+  "invalid": [],
+  "invalid_second": [],
+  "mean": {
+    "dung": 3.870967741935484,
+    "lien_quan": 4.161290322580645,
+    "ro_rang": 4.274193548387097,
+    "huu_ich": 3.161290322580645
+  },
+  "false_rate": 0.16129032258064516,
+  "by_group": {
+    "Giải thích lỗi": {
+      "n": 12,
+      "dung": 3.6666666666666665,
+      "lien_quan": 4.0,
+      "ro_rang": 3.8333333333333335,
+      "huu_ich": 2.1666666666666665,
+      "false_rate": 0.16666666666666666
+    },
+    "Hỏi lại": {
+      "n": 25,
+      "dung": 3.4,
+      "lien_quan": 3.96,
+      "ro_rang": 4.0,
+      "huu_ich": 2.84,
+      "false_rate": 0.28
+    },
+    "Hỏi kiến thức": {
+      "n": 25,
+      "dung": 4.44,
+      "lien_quan": 4.44,
+      "ro_rang": 4.76,
+      "huu_ich": 3.96,
+      "false_rate": 0.04
+    },
+    "Thực hành": {
+      "n": 0,
+      "dung": null,
+      "lien_quan": null,
+      "ro_rang": null,
+      "huu_ich": null,
+      "false_rate": null
+    }
+  },
+  "n_overlap": 20,
+  "kappa": {
+    "dung": 0.6180555555555556,
+    "lien_quan": 0.7347480106100795,
+    "ro_rang": 0.5,
+    "huu_ich": 0.6456692913385826,
+    "co_thong_tin_sai": 0.29999999999999993
+  },
+  "thresholds": {
+    "mean_min": 3.5,
+    "false_rate_max": 0.2,
+    "kappa_target": 0.4
+  },
+  "passed": {
+    "mean": {
+      "dung": true,
+      "lien_quan": true,
+      "ro_rang": true,
+      "huu_ich": false
+    },
+    "false_rate": true,
+    "kappa_target": {
+      "dung": true,
+      "lien_quan": true,
+      "ro_rang": true,
+      "huu_ich": true,
+      "co_thong_tin_sai": false
+    }
+  },
+  "essay_errors": {
+    "n": 37,
+    "mean": {
+      "dung": 3.4864864864864864,
+      "lien_quan": 3.972972972972973,
+      "ro_rang": 3.945945945945946,
+      "huu_ich": 2.6216216216216215
+    },
+    "false_rate": 0.24324324324324326,
+    "passed": {
+      "mean": {
+        "dung": false,
+        "lien_quan": true,
+        "ro_rang": true,
+        "huu_ich": false
+      },
+      "false_rate": false
+    }
+  },
+  "paired": {
+    "Hỏi lại": {
+      "n": 25,
+      "before": {
+        "dung": 3.08,
+        "lien_quan": 3.76,
+        "ro_rang": 3.72,
+        "huu_ich": 3.0,
+        "false_rate": 0.6
+      },
+      "after": {
+        "dung": 3.4,
+        "lien_quan": 3.96,
+        "ro_rang": 4.0,
+        "huu_ich": 2.84,
+        "false_rate": 0.28
+      },
+      "false_fixed": 10,
+      "false_new": 2
+    },
+    "Hỏi kiến thức": {
+      "n": 25,
+      "before": {
+        "dung": 4.32,
+        "lien_quan": 3.44,
+        "ro_rang": 4.36,
+        "huu_ich": 2.72,
+        "false_rate": 0.28
+      },
+      "after": {
+        "dung": 4.44,
+        "lien_quan": 4.44,
+        "ro_rang": 4.76,
+        "huu_ich": 3.96,
+        "false_rate": 0.04
+      },
+      "false_fixed": 7,
+      "false_new": 1
+    },
+    "Giải thích lỗi": {
+      "n": 12,
+      "before": {
+        "dung": 2.8333333333333335,
+        "lien_quan": 3.8333333333333335,
+        "ro_rang": 3.5833333333333335,
+        "huu_ich": 3.0,
+        "false_rate": 0.5833333333333334
+      },
+      "after": {
+        "dung": 3.6666666666666665,
+        "lien_quan": 4.0,
+        "ro_rang": 3.8333333333333335,
+        "huu_ich": 2.1666666666666665,
+        "false_rate": 0.16666666666666666
+      },
+      "false_fixed": 5,
+      "false_new": 0
+    }
+  }
+}

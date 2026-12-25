@@ -530,13 +530,31 @@ def rerun(plan: dict, rplan: dict) -> int:
     return 0
 
 
-def summarize_rerun(plan: dict, rplan: dict) -> dict:
+def merge_scores(blank: list[dict], scores: list[dict]) -> list[dict]:
+    """Bảng chấm chỉ gồm mã + cột điểm → ghép vào bảng gốc theo mã (giữ loại, ngữ cảnh, phản hồi). Mã lạ → ValueError."""
+    by = {r["ma"]: r for r in scores}
+    unknown = set(by) - {r["ma"] for r in blank}
+    if unknown:
+        raise ValueError(f"mã không có trong bảng gốc: {sorted(unknown)}")
+    return [{**r, **{f: by[r["ma"]].get(f, "") for f in SCORE_FIELDS}} if r["ma"] in by else dict(r) for r in blank]
+
+
+def _load_graded(path: Path, blank_path: Path) -> list[dict]:
+    rows = read_sheet(path)
+    if rows and "phan_hoi" not in rows[0]:                       # chỉ có cột kết quả: ghép với bảng gốc
+        rows = merge_scores(read_sheet(blank_path), rows)
+    return rows
+
+
+def summarize_rerun(plan: dict, rplan: dict, sheet_a_path: Path | None = None,
+                    sheet_b_path: Path | None = None) -> dict:
     """Tổng hợp lần chấm lại: điểm, kappa (như summarize), riêng nhóm lỗi bài viết (giải thích lỗi + hỏi lại) so ngưỡng,
     và so trước/sau theo cặp với người chấm 1 của lần đầu."""
     new_items = [json.loads(x) for x in (RERUN_DIR / "items.jsonl").read_text(encoding="utf-8").splitlines() if x]
     old_items = [json.loads(x) for x in ITEMS.read_text(encoding="utf-8").splitlines() if x]
-    sheet_a = read_sheet(RERUN_SHEETS / "nguoi_cham_1.csv")
-    sheet_b = read_sheet(RERUN_SHEETS / "nguoi_cham_2.csv") if (RERUN_SHEETS / "nguoi_cham_2.csv").exists() else []
+    pa, pb = sheet_a_path or RERUN_SHEETS / "nguoi_cham_1.csv", sheet_b_path or RERUN_SHEETS / "nguoi_cham_2.csv"
+    sheet_a = _load_graded(pa, RERUN_SHEETS / "nguoi_cham_1.csv")
+    sheet_b = _load_graded(pb, RERUN_SHEETS / "nguoi_cham_2.csv") if pb.exists() else []
     res = summarize(sheet_a, sheet_b, rplan)
     new = scores_by_item(sheet_a, new_items, lambda its: rerun_sheets(its, rplan, plan["seed"])[0])
     old = scores_by_item(read_sheet(SHEET_A), old_items, lambda its: grader_sheets(its, plan)[0])
@@ -558,6 +576,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--summarize", action="store_true")
     ap.add_argument("--rerun", action="store_true")
     ap.add_argument("--summarize-rerun", action="store_true")
+    ap.add_argument("--sheet-a", help="bảng người chấm 1 đã chấm (đủ cột, hoặc chỉ mã + cột điểm)")
+    ap.add_argument("--sheet-b", help="bảng người chấm 2 đã chấm")
     a = ap.parse_args(argv)
     plan = load_plan()
     if a.generate:
@@ -565,7 +585,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.rerun:
         return rerun(plan, load_rerun_plan())
     if a.summarize_rerun:
-        res = summarize_rerun(plan, load_rerun_plan())
+        res = summarize_rerun(plan, load_rerun_plan(), Path(a.sheet_a) if a.sheet_a else None,
+                              Path(a.sheet_b) if a.sheet_b else None)
         (RERUN_DIR / "summary.json").write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({k: res.get(k) for k in ("n_graded", "essay_errors", "by_group", "kappa", "paired")},
                          ensure_ascii=False, indent=2))
