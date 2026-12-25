@@ -97,3 +97,60 @@ def test_summarize_skips_ungraded_and_flags_bad_values():
     ga[1] = {**ga[1], "ro_rang": "7"}                                                # ngoài thang
     s = ev.summarize(ga, [], plan)
     assert s["n_graded"] == 98 and s["invalid"] == [ga[1]["ma"]] and s["kappa"] is None
+
+
+# --- chấm lại sau khi sửa (lượt hỏi lại, giải thích lỗi bài viết, câu hỏi kiến thức) ---------------------------------
+def _essay_item(i, kind, explained="Giải thích cũ."):
+    ctx = f"Câu của người học: câu {i}\nChỗ sửa: a{i} → b{i}"
+    if kind == "followup":
+        ctx += f"\nTrợ lý vừa giải thích: {explained}"
+    return {"id": f"{kind}-{i}", "kind": kind, "context": ctx, "learner": f"hỏi {i}", "response": "đáp", "meta": {}}
+
+
+def test_rerun_plan_reuses_the_base_plan_and_waits_for_confirmation():
+    rp = ev.load_rerun_plan()
+    assert rp["kinds"] == ["explain_essay", "followup", "knowledge"]
+    assert sum(rp["second_grader"]["per_type"].values()) == rp["second_grader"]["n"] == 20
+    assert rp["thresholds"] == ev.load_plan()["thresholds"]
+
+
+def test_match_old_ignores_the_new_explanation_but_not_the_edit_or_question():
+    old = [_essay_item(1, "followup"), _essay_item(2, "explain_essay"),
+           {"id": "knowledge-1", "kind": "knowledge", "context": "x", "learner": "Khi nào dùng the?", "response": "", "meta": {}}]
+    new = [_essay_item(1, "followup", explained="Giải thích MỚI."), _essay_item(2, "explain_essay"),
+           {**old[2], "response": "đáp mới"}]
+    assert ev.match_old(new, old) == []
+    moved = [{**new[0], "learner": "câu hỏi khác"}, {**new[1], "context": new[1]["context"].replace("a2", "z2")}, new[2]]
+    assert ev.match_old(moved, old) == ["followup-1", "explain_essay-2"]
+    assert ev.match_old(new[:2], old, ["explain_essay", "followup", "knowledge"]) == ["knowledge-1"]   # thiếu mục
+
+
+def test_rerun_sheets_second_grader_by_group_and_codes_differ_from_round_one():
+    its = [_essay_item(i, "explain_essay") for i in range(12)] + [_essay_item(i, "followup") for i in range(25)] + \
+          [{"id": f"knowledge-{i}", "kind": "knowledge", "context": "c", "learner": f"q{i}", "response": "r", "meta": {}}
+           for i in range(25)]
+    a, b = ev.rerun_sheets(its, ev.load_rerun_plan(), seed=1)
+    assert len(a) == 62 and len(b) == 20 and all(r["ma"].startswith("R") for r in a)
+    loai = [r["loai"] for r in b]
+    assert loai.count("Giải thích lỗi") == 5 and loai.count("Hỏi lại") == 8 and loai.count("Hỏi kiến thức") == 7
+
+
+def test_compare_rerun_reports_before_after_by_group_and_flips():
+    old = {"followup-1": {"dung": 2, "lien_quan": 3, "ro_rang": 3, "huu_ich": 2, "co_thong_tin_sai": "c", "loai": "Hỏi lại"},
+           "followup-2": {"dung": 4, "lien_quan": 4, "ro_rang": 4, "huu_ich": 4, "co_thong_tin_sai": "k", "loai": "Hỏi lại"}}
+    new = {"followup-1": {"dung": 4, "lien_quan": 4, "ro_rang": 5, "huu_ich": 4, "co_thong_tin_sai": "k", "loai": "Hỏi lại"},
+           "followup-2": {"dung": 4, "lien_quan": 3, "ro_rang": 4, "huu_ich": 3, "co_thong_tin_sai": "c", "loai": "Hỏi lại"}}
+    g = ev.compare_rerun(new, old)["Hỏi lại"]
+    assert g["n"] == 2 and g["before"]["dung"] == 3.0 and g["after"]["dung"] == 4.0
+    assert g["before"]["false_rate"] == g["after"]["false_rate"] == 0.5
+    assert g["false_fixed"] == 1 and g["false_new"] == 1
+
+
+def test_scores_by_item_maps_sheet_codes_back_to_item_ids():
+    its = items()
+    plan = ev.load_plan()
+    rows, _ = ev.grader_sheets(its, plan)
+    graded = [dict(r, dung="4", lien_quan="4", ro_rang="5", huu_ich="3", co_thong_tin_sai="k") for r in rows[:3]]
+    got = ev.scores_by_item(graded, its, lambda x: ev.grader_sheets(x, plan)[0])
+    first = next(i for i in its if i["context"] == rows[0]["ngu_canh"])
+    assert len(got) == 3 and got[first["id"]]["dung"] == 4 and got[first["id"]]["co_thong_tin_sai"] == "k"

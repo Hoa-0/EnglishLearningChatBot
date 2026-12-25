@@ -4,7 +4,11 @@
 
 1. giải tham chiếu bằng luật (src/chat/refs.py) — số ngoài khoảng trả câu mẫu, không gọi mô hình;
 2. nhận ý định (src/chat/intent.py);
-3. xử lý theo ý định — lỗi: câu mẫu trước, lời Qwen sau (có nhãn); kiến thức: căn cứ từ kho tri thức (nguồn trong
+3. xử lý theo ý định — lỗi: câu mẫu trước, lời Qwen sau (có nhãn). Câu hỏi thêm về một lỗi (src/chat/followup.py):
+   dạng trả lời được bằng nội dung đã kiểm (mẹo, cách luyện, mức nghiêm trọng, cách sửa khác, phạm vi) dựng từ nội dung
+   đó, Qwen chỉ diễn đạt lại; câu "vì sao" / tự do: Qwen tự giải thích chỉ với KC trong chat.llm_explain_kcs (lời nhắc
+   hẹp), KC khác Qwen diễn đạt lại quy tắc + nguyên nhân; chỉnh sửa không có KC (hoặc loại OTHER): chỉ câu mẫu. Mọi lời
+   Qwen qua src/chat/vet.py, trượt thì chỉ hiện nội dung đã kiểm; kiến thức: căn cứ từ kho tri thức (nguồn trong
    meta), không có căn cứ thì ghi rõ do mô hình sinh; ví dụ: lấy từ dữ liệu; xin bài: trả action "drill" để server mở
    lượt luyện thêm; ngoài phạm vi / trò chuyện: câu mẫu;
 4. hậu kiểm: lời Qwen chứa đáp án bài đang chờ thì thay bằng câu mẫu; cắt độ dài.
@@ -15,11 +19,14 @@ from dataclasses import dataclass, field
 
 from src.bkt.store import get_mastery
 from src.chat import store, templates
-from src.chat.bot import ASK_ABOUT_ERROR, ASK_EXPLAIN_MORE, ASK_FREE, ASK_KNOWLEDGE, LLM_LABEL, leaks
+from src.chat.bot import (ASK_FREE, ASK_KNOWLEDGE, ASK_WHY_NARROW, ASK_WHY_SIMPLER, LLM_LABEL, PARAPHRASE_LABEL,
+                          leaks)
 from src.chat.context import context_text, essay_edit_text, example_for_kc, kc_info
+from src.chat.followup import followup_kind, render, verified_answer
 from src.chat.grounding import Grounding, ground_kc, ground_question, template_answer
 from src.chat.intent import classify
 from src.chat.refs import ChatObject, Resolution, resolve
+from src.chat.vet import load_vet_rules, verified_text, vet, vet_paraphrase
 
 
 @dataclass
@@ -32,6 +39,18 @@ class Reply:
 
 def _object_text(o: ChatObject) -> str:
     return essay_edit_text(o.ctx) if o.kind == "edit" else context_text(o.ctx)
+
+
+def _has_kc(o: ChatObject | None) -> bool:
+    """Lỗi / bài có KC trong kc.yaml và không phải chỉnh sửa loại OTHER của ERRANT."""
+    return o is not None and o.kc in kc_info() and "OTHER" not in (o.ctx.get("etype") or "")
+
+
+def _edited_words(o: ChatObject) -> tuple[str, str]:
+    if o.kind == "edit":
+        return o.ctx.get("orig") or "", o.ctx.get("correction") or ""
+    ch = o.ctx.get("changes") or []
+    return (ch[0][0] or "", ch[0][1] or "") if ch else ("", "")
 
 
 def _kc_from_question(con, index_all, question: str, settings: dict) -> str | None:
@@ -66,8 +85,13 @@ def respond(question: str, *, mode: str, user_id: str, context_text: str, object
     intent, method = classify(question, res.mentioned, bot, rules)
     if intent in ("about_error", "explain_more") and target is None and not numbered:
         intent = "knowledge"                 # chưa có lỗi nào trên màn hình: "chưa hiểu cách dùng the" là hỏi kiến thức
+    kind = followup_kind(question, rules) \
+        if _has_kc(target) and intent not in ("example", "similar_exercise", "off_topic", "conversation") else None
+    if kind:
+        intent = "about_error"
+        meta["followup"] = kind
     meta.update(intent=intent, method=method)
-    llm_text, base, source = None, "", "template"
+    llm_text, base, source, label = None, "", "template", LLM_LABEL
 
     if intent in ("off_topic", "conversation"):
         base = templates.OFF_TOPIC if intent == "off_topic" else templates.CONVERSATION
@@ -78,12 +102,35 @@ def respond(question: str, *, mode: str, user_id: str, context_text: str, object
         else:
             g = ground_kc(con, target.kc) if target.kc else Grounding()
             meta["sources"] = g.sources
-            base = templates.explain_essay(target.ctx) if target.kind == "edit" else templates.explain(target.ctx)
-            ask = ASK_EXPLAIN_MORE if intent == "explain_more" else ASK_ABOUT_ERROR
-            llm_text = bot.answer(f"{context_text}\n\nLỗi đang bàn:\n{_object_text(target)}",
-                                  f"{ask}\nCâu hỏi của người học: {question}", history, summary, g.context)
-            if llm_text and history and target.n is not None and target.n == focus and target.kind == "edit":
-                base = templates.followup_head(target.ctx)   # lỗi vừa bàn ở lượt trước: không in lại quy tắc
+            full = templates.explain_essay(target.ctx) if target.kind == "edit" else templates.explain(target.ctx)
+            head = templates.followup_head(target.ctx) if target.kind == "edit" else ""
+            same = bool(history) and target.n is not None and target.n == focus and target.kind == "edit"
+            ctx_text, vr = f"{context_text}\n\nLỗi đang bàn:\n{_object_text(target)}", load_vet_rules()
+            base = full
+            if kind:                                   # trả lời bằng nội dung đã kiểm, Qwen chỉ diễn đạt lại
+                prose, pairs = verified_answer(kind, target, objects)
+                out = bot.paraphrase(ctx_text, prose, question, history, summary)
+                para, meta["vet"] = vet_paraphrase(out, prose, vr) if out else (None, [])
+                lead = f"{head}\n\n" if head else ""
+                if para:
+                    base, source, meta["llm_role"] = f"{lead}{PARAPHRASE_LABEL}\n\n{render(para, pairs)}", "llm", "paraphrase"
+                else:
+                    base = lead + render(prose, pairs)
+            elif _has_kc(target) and target.kc in (cfg.get("llm_explain_kcs") or []):
+                ask = ASK_WHY_SIMPLER if intent == "explain_more" else ASK_WHY_NARROW
+                out = bot.answer(ctx_text, f"{ask}\nCâu hỏi của người học: {question}", history, summary, g.context)
+                llm_text, meta["vet"] = vet(out, *_edited_words(target), verified_text(target.kc), vr,
+                                            check_terms=False) if out else (None, [])
+                if llm_text:
+                    meta["llm_role"] = "explain"
+            elif _has_kc(target):                      # KC khác: Qwen diễn đạt lại quy tắc + nguyên nhân đã kiểm
+                prose, _ = verified_answer("why", target, objects)
+                out = bot.paraphrase(ctx_text, prose, question, history, summary)
+                llm_text, meta["vet"] = vet_paraphrase(out, prose, vr) if out else (None, [])
+                if llm_text:
+                    label, meta["llm_role"] = PARAPHRASE_LABEL, "paraphrase"
+            if llm_text and same:
+                base = head                            # lỗi vừa bàn ở lượt trước: không in lại quy tắc
 
     elif intent == "example":
         kc = target.kc if target is not None else _kc_from_question(con, index_all, question, settings)
@@ -136,7 +183,7 @@ def respond(question: str, *, mode: str, user_id: str, context_text: str, object
             llm_text = templates.NO_LEAK
         else:
             source = "llm"
-    text = f"{base}\n\n{LLM_LABEL}\n\n{llm_text}" if llm_text else base
+    text = f"{base}\n\n{label}\n\n{llm_text}" if llm_text else base
     if getattr(bot, "llm", None) is None and intent in ("about_error", "explain_more", "knowledge") \
             and text != templates.NO_KB_NO_LLM:
         text += f"\n\n{templates.NO_LLM_NOTE}"

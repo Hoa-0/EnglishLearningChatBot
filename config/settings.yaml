@@ -265,6 +265,10 @@ chat:
   hint_weight: 0.5       # lần làm có xin gợi ý: p <- p + w·(p_BKT - p); w = 1 là BKT thường
   max_new_tokens: 320    # độ dài tối đa một câu trả lời của Qwen
   history_turns: 6       # số lượt hỏi–đáp gần nhất gửi kèm khi hỏi tự do
+  # KC mà Qwen được tự giải thích một lỗi (câu "vì sao", lời giải thích lỗi bài viết): lời giải thích lỗi bài viết đã
+  # chấm tay đúng với cận dưới Wilson 95% >= 0,5 (K3 16/19, K4 15/19, K13 15/19; K7 15/18 nhưng đã loại khỏi chẩn đoán;
+  # scripts/calibrate_chat_vet.py, người dùng chốt 2026-12-25). KC khác: Qwen chỉ diễn đạt lại nội dung đã kiểm.
+  llm_explain_kcs: [K3, K4, K13]
   explain_version: 0      # MR7 (đã dừng, kết quả âm tính): 0 = prompt gốc, tốt nhất; 1 = thêm mô tả chỉnh sửa ERRANT (không tác dụng); 3 = thêm thẻ ngữ pháp P4 (kém đi). Giữ 0
   timeout: 120           # giây chờ máy phục vụ trả lời
   history_msg_chars: 1200  # mỗi tin nhắn cũ gửi kèm cắt tới chừng này ký tự

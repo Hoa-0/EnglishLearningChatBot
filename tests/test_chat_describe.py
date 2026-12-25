@@ -44,7 +44,7 @@ def test_bot_version_switches_prompt():
     assert llm.msgs[-1]["content"] == ASK_EXPLAIN_V1 and "hòa hợp chủ ngữ" in llm.msgs[1]["content"]
     essay = {"sentence": "She go.", "orig": "go", "correction": "goes", "corrected_sentence": "She goes.", "kc": "K4",
              "kc_name": "Hòa hợp", "label": "x", "rule": "r", "cause": "c", "example": None, "etype": "R:VERB:SVA"}
-    ChatBot(llm, {"chat": {"explain_version": 1}}).explain_essay(essay)
+    ChatBot(llm, {"chat": {"explain_version": 1, "llm_explain_kcs": ["K4"]}}).explain_essay(essay)
     assert llm.msgs[-1]["content"] == ASK_EXPLAIN_ESSAY_V1 and "thay 'go' bằng 'goes'" in llm.msgs[1]["content"]
 
 
@@ -69,9 +69,10 @@ def test_bot_version3_adds_card_only_for_known_kc():
     assert "Loại lỗi (phân tích" not in llm.msgs[1]["content"]
     essay = {"sentence": "She go.", "orig": "go", "correction": "goes", "corrected_sentence": "She goes.", "kc": "K9",
              "kc_name": "x", "label": "x", "rule": "r", "cause": "c", "example": None, "etype": None}
-    ChatBot(llm, {"chat": {"explain_version": 3}}, cards=CARDS).explain_essay(essay)
+    ChatBot(llm, {"chat": {"explain_version": 3, "llm_explain_kcs": ["K4", "K9"]}}, cards=CARDS).explain_essay(essay)
     assert llm.msgs[-1]["content"] == ASK_EXPLAIN_ESSAY and "Kiến thức đã kiểm" not in llm.msgs[1]["content"]
-    ChatBot(llm, {"chat": {"explain_version": 3}}, cards=CARDS).explain_essay({**essay, "kc": "K4"})
+    ChatBot(llm, {"chat": {"explain_version": 3, "llm_explain_kcs": ["K4", "K9"]}}, cards=CARDS).explain_essay(
+        {**essay, "kc": "K4"})
     assert llm.msgs[-1]["content"] == ASK_EXPLAIN_ESSAY_V3
 
 

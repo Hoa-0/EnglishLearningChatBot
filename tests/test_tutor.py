@@ -72,7 +72,8 @@ def test_about_error_uses_ref_and_kc_grounding(con):
     r = _respond(con, "lỗi thứ hai sai gì", LLM())
     assert r.meta["refs"] == {"n": 2} and r.meta["intent"] == "about_error" and r.focus == 2
     assert r.text.startswith("Chỗ sửa: thêm") is False and r.text.startswith("Chỗ sửa:")
-    assert LLM_LABEL in r.text and r.source == "llm"
+    from src.chat.bot import PARAPHRASE_LABEL
+    assert PARAPHRASE_LABEL in r.text and r.source == "llm"           # K5 không trong llm_explain_kcs: chỉ diễn đạt lại
     assert any("Mạo từ" in s["label"] or "mạo từ" in s["label"] for s in r.meta["sources"])
 
 
@@ -188,7 +189,7 @@ def _respond_after(con, q, llm, focus):
 
 
 def test_followup_on_same_error_does_not_repeat_rule(con):
-    r = _respond_after(con, "mình chưa hiểu lỗi đó", LLM(), focus=1)
+    r = _respond_after(con, "mình chưa hiểu lỗi đó", LLM(reply="Chủ ngữ “She” số ít nên “go” thành “goes”."), focus=1)
     assert r.meta["refs"] == {"n": 1} and LLM_LABEL in r.text
     assert "Quy tắc —" not in r.text and "Nguyên nhân thường gặp" not in r.text
     assert "“go” → “goes”" in r.text
@@ -202,3 +203,53 @@ def test_followup_without_model_keeps_full_template(con):
 def test_first_question_on_new_error_keeps_rule(con):
     r = _respond_after(con, "lỗi thứ hai sai gì", LLM(), focus=1)
     assert r.meta["refs"] == {"n": 2} and "Quy tắc —" in r.text
+
+
+# --- câu hỏi thêm: nội dung đã kiểm, Qwen chỉ diễn đạt lại; giải thích tự do chỉ cho chat.llm_explain_kcs -----------
+def _asked(llm):
+    return [m[-1]["content"] for m in llm.calls if "ĐÚNG MỘT nhãn" not in m[-1]["content"]]
+
+
+def test_tip_question_is_paraphrased_from_verified_content(con):
+    from src.chat.bot import PARAPHRASE_LABEL
+    llm = LLM(reply="Bạn nhớ: danh từ đếm được số ít cần mạo từ nhé.")
+    r = _respond_after(con, "lỗi thứ hai có mẹo nào để nhớ không", llm, focus=1)
+    asked = _asked(llm)
+    assert len(asked) == 1 and "Nội dung đã kiểm" in llm.calls[-1][1]["content"] and KCS["K5"]["hint"] in llm.calls[-1][1]["content"]
+    assert r.meta["followup"] == "tip" and r.meta["llm_role"] == "paraphrase" and r.source == "llm"
+    assert PARAPHRASE_LABEL in r.text and "Bạn nhớ:" in r.text
+    assert f"✗ {KCS['K5']['example_wrong']} → ✓ {KCS['K5']['example_right']}" in r.text    # ví dụ đã kiểm, nguyên văn
+
+
+def test_failed_paraphrase_falls_back_to_verified_text(con):
+    r = _respond_after(con, "lỗi thứ hai có mẹo nào để nhớ không", LLM(reply="Câu của bạn vẫn đúng mà."), focus=1)
+    assert r.source == "template" and KCS["K5"]["hint"] in r.text and "vẫn đúng" not in r.text
+    assert r.meta["vet"] == ["denial:vẫn đúng"]
+
+
+def test_why_on_listed_kc_uses_narrow_explanation(con):
+    assert SETTINGS["chat"]["llm_explain_kcs"] == ["K3", "K4", "K13"]
+    llm = LLM(reply="Chủ ngữ “She” số ít nên “go” phải thành “goes”.")
+    r = _respond_after(con, "sao lỗi đó lại sai", llm, focus=1)
+    assert r.meta["llm_role"] == "explain" and LLM_LABEL in r.text and "“goes”" in r.text
+    assert "không đưa ví dụ mới" in _asked(llm)[0]
+
+
+def test_why_on_other_kc_paraphrases_rule_and_cause(con):
+    from src.chat.bot import PARAPHRASE_LABEL
+    llm = LLM(reply="Trước danh từ đếm được số ít cần có mạo từ.")
+    r = _respond_after(con, "lỗi thứ hai sai gì", llm, focus=1)
+    assert r.meta["llm_role"] == "paraphrase" and PARAPHRASE_LABEL in r.text and "Quy tắc —" in r.text
+    assert KCS["K5"]["rule"] in llm.calls[-1][1]["content"]
+
+
+def test_narrow_explanation_that_fails_vet_shows_template_only(con):
+    r = _respond_after(con, "sao lỗi đó lại sai", LLM(reply="Bạn cần chú ý thời gian."), focus=1)   # không nhắc chữ bị sửa
+    assert r.source == "template" and "Quy tắc —" in r.text and r.meta["vet"] == ["no_mention"]
+
+
+def test_edit_without_kc_never_calls_model(con):
+    edits = [{**EDITS[0], "kc": None, "type": "R:OTHER"}]
+    llm = LLM()
+    r = _respond(con, "lỗi thứ nhất sai gì", llm, objects=edit_objects(TEXT, edits, KCS))
+    assert _asked(llm) == [] and r.source == "template" and "không thuộc kỹ năng nào" in r.text

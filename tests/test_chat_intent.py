@@ -51,14 +51,15 @@ def test_no_llm_default():
 
 
 def test_rules_yaml_has_all_intents():
-    assert set(RULES) == set(INTENTS) | {"learning_cues"} and all(RULES[i] for i in INTENTS)
+    assert set(RULES) == set(INTENTS) | {"learning_cues", "followup_kinds"} and all(RULES[i] for i in INTENTS)
+    assert all(RULES["followup_kinds"].values())
 
 
 def test_load_rules_skips_non_intent_keys(tmp_path):
     p = tmp_path / "rules.yaml"
     p.write_text("example: [ví dụ]\nlearning_cues: [tiếng anh]\nquery_stopwords: [là, gì]\nfoo: [bar]\n",
                  encoding="utf-8")
-    assert load_rules(p) == {"example": ["vi du"], "learning_cues": ["tieng anh"]}
+    assert load_rules(p) == {"example": ["vi du"], "learning_cues": ["tieng anh"], "followup_kinds": {}}
 
 
 def test_chatbot_classify_intent_parses_label():
