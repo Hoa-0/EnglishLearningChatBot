@@ -95,6 +95,27 @@ def test_skills_grouped_by_criterion(client, con):
     assert k12["practice_available"] is False
 
 
+def test_skill_needs_three_correct_answers_to_show_mastered(client, con):
+    client.post("/api/essays", json={"text": ESSAY, "prompt": "p"}, headers=h())
+    con.execute("UPDATE mastery SET p = 0.9 WHERE user_id = 'Lan' AND kc = 'K12'")
+    ex = con.execute("SELECT id FROM exercise WHERE kc = 'K12' LIMIT 1").fetchone()[0]
+
+    def k12():
+        skills = client.get("/api/skills", headers=h()).json()["groups"]
+        me = client.get("/api/me", headers=h()).json()["mastery"]["K12"]
+        return next(s for g in skills for s in g["skills"] if s["code"] == "K12"), me
+
+    con.execute("INSERT INTO attempt(user_id, exercise_id, correct, hinted) VALUES ('Lan', ?, 1, 0)", (ex,))
+    con.execute("INSERT INTO attempt(user_id, exercise_id, correct, hinted) VALUES ('Lan', ?, 1, 1)", (ex,))  # có gợi ý
+    con.commit()
+    card, me = k12()
+    assert card["level_label"] == "Khá" and card["need_correct"] == 2 and me["label"] == "Khá"
+    con.executemany("INSERT INTO attempt(user_id, exercise_id, correct, hinted) VALUES ('Lan', ?, 1, 0)", [(ex,)] * 2)
+    con.commit()
+    card, me = k12()
+    assert card["level_label"] == "Vững" and "need_correct" not in card and me["label"] == "Vững"
+
+
 def test_skills_recent_errors_from_latest_diag(client, con):
     diag = {"counts": {"K4": 1}, "edits": [{"sentence": 0, "type": "R:VERB:SVA", "orig": "go",
                                             "correction": "goes", "kc": "K4"}]}

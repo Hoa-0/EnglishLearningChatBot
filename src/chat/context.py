@@ -270,7 +270,8 @@ def learner_context(con: sqlite3.Connection, user_id: str, settings: dict, edits
     from src.bkt.store import get_mastery
     from src.config import load_criteria
     from src.planner.session import PathSession
-    from src.ui_labels import mastery_level, score_label
+    from src.bkt.evidence import correct_counts
+    from src.ui_labels import kc_level, score_label
     ui, kcs = settings["ui"], kc_info()
     row = con.execute("SELECT * FROM essay WHERE user_id = ? ORDER BY id DESC LIMIT 1", (user_id,)).fetchone()
     ctx = {"has_essay": row is not None, "scores": {}, "errors": [], "error_counts": {}, "mastery": {},
@@ -287,7 +288,8 @@ def learner_context(con: sqlite3.Connection, user_id: str, settings: dict, edits
             ctx["errors"].append({"n": i, "kc": e.get("kc"), "label": (k.get("label_vi") or k["name"]) if k else None,
                                   "orig": e["orig"], "correction": e["correction"]})
     mastery = get_mastery(con, user_id)
-    ctx["mastery"] = {kc: mastery_level(p, ui)["label"] for kc, p in mastery.items()}
+    correct = correct_counts(con, user_id)
+    ctx["mastery"] = {kc: kc_level(p, correct.get(kc, 0), settings)["label"] for kc, p in mastery.items()}
     ctx["weakest"] = [(kc, kcs[kc].get("label_vi") or kcs[kc]["name"])
                       for kc, _ in sorted(mastery.items(), key=lambda t: t[1])[:5] if kc in kcs]
     s = PathSession.load(con, user_id, settings=settings)

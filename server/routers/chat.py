@@ -11,6 +11,7 @@ from server.exercise_view import chat_msg, feedback_context, feedback_for_step
 from server.labels import kcs_by_code
 from server.schemas import ChatIn
 from src import journey
+from src.bkt.evidence import correct_counts
 from src.bkt.store import get_mastery, load_diag
 from src.chat import store as chat_store
 from src.chat import templates
@@ -64,7 +65,8 @@ def _essay_thread(con, user, essay_id, settings) -> Thread:
         page, sugg = "rewrite", templates.rewrite_suggestions(ctx)
     else:
         scores = scores_of(row)
-        crit, goals = select_goals(scores, mastery, settings=settings) if mastery else ([], [])
+        crit, goals = select_goals(scores, mastery, settings=settings,
+                                   correct=correct_counts(con, user)) if mastery else ([], [])
         ctx = essay_context(dict(row), scores, mastery, crit, goals, diag=load_diag(con, row["id"]),
                             threshold=threshold, kcs=kcs)
         page, sugg = "diagnose", templates.diagnose_suggestions(ctx)

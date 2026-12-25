@@ -19,7 +19,7 @@ export function SkillCard({ skill, errors, children, practice, grammarCard }:
         <span className="w">{skill.example_wrong}</span>
         <span className="r">{skill.example_right}</span>
       </div>
-      <SkillMeter level={skill.level} label={skill.level_label} />
+      <SkillMeter level={skill.level} label={skill.level_label} need={skill.need_correct} />
       {children}
       {(practice || grammarCard) && (
         <div className="row">
