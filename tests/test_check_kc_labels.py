@@ -68,3 +68,15 @@ def test_html_title_and_storage_key_can_differ_from_the_first_round():
     assert "<title>Kiểm tay K7, K10</title>" in html and "KEY='kc_check_k7_k10'" in html
     assert "a.download='ket_qua_k7_k10.csv'" in html and "kc_check_v1" not in html
     assert "<title>Kiểm tay 100 chỉnh sửa</title>" in ck.render_html([], [])          # trang đợt đầu giữ nguyên
+
+
+def test_sheet_rows_mark_the_edit_and_leave_grading_columns_empty():
+    items = [{"id": "A-1#0", "kc": "K7", "sentence": "I have many informations.", "orig": "informations",
+              "correction": "information", "corrected": "I have much information.", "char_start": 12, "char_end": 24},
+             {"id": "A-2#0", "kc": "K10", "sentence": "I want go home.", "orig": "", "correction": "to",
+              "corrected": "I want to go home.", "char_start": 7, "char_end": 7}]
+    rows = ck.sheet_rows(items, {"K7": "Chọn từ", "K10": "Câu phức"})
+    assert list(rows[0])[:2] == ["id", "kc"] and {"sua_dung", "kc_dung", "kc_dung_la", "ghi_chu"} <= set(rows[0])
+    assert rows[0]["cau"] == "I have many [informations]." and rows[0]["sua_thanh"] == "information"
+    assert rows[1]["cau"] == "I want [^]go home." and rows[1]["cho_sua"] == "(thêm)" and rows[1]["ky_nang"] == "Câu phức"
+    assert all(r["sua_dung"] == r["kc_dung"] == r["kc_dung_la"] == r["ghi_chu"] == "" for r in rows)
