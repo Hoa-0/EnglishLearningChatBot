@@ -510,7 +510,8 @@ def _backfill_personal(con: sqlite3.Connection) -> None:
         from src.config import load_settings
         from src.personal.review import backfill_review
         cfg = load_settings()
-        backfill_review(con, cfg["mastery"]["theta"], cfg["personal"]["review"]["intervals_days"])
+        backfill_review(con, cfg["mastery"]["theta"], int(cfg["mastery"].get("min_correct", 0)),
+                        cfg["personal"]["review"]["intervals_days"])
 
 
 def _rebuild_chat(con: sqlite3.Connection) -> None:

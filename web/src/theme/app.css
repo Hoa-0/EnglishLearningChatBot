@@ -106,6 +106,7 @@ button { font: inherit; color: inherit; }
 .meter-bars span { height: 9px; border-radius: 5px; background: var(--line-2); overflow: hidden; position: relative; }
 .meter-bars span i { position: absolute; inset: 0; background: var(--teal); transform-origin: left; }
 .meter-label { display: flex; justify-content: space-between; font-size: var(--t-xs); font-weight: 700; color: var(--teal-d); }
+.meter-need { font-weight: 400; color: var(--ink-2); }
 
 /* thanh điểm 1–5 */
 .score { display: grid; grid-template-columns: 150px minmax(0, 1fr) 96px; align-items: center; gap: var(--s3); }

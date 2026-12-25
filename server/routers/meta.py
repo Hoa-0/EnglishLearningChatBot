@@ -7,11 +7,12 @@ from server.analysis import cefr_model
 from server.deps import get_con, get_serve, get_settings, get_user, prompts
 from server.labels import CRIT_VI, card
 from src import journey
+from src.bkt.evidence import correct_counts
 from src.bkt.store import get_mastery
 from src.personal import profile, review
 from src.config import ROOT, load_analysis, load_criteria, load_kcs
 from src.prompts import INSTRUCTION
-from src.ui_labels import mastery_level
+from src.ui_labels import kc_level
 from src.vocab import cards as vocab_cards
 
 router = APIRouter(prefix="/api")
@@ -45,8 +46,8 @@ def _is_demo(con: sqlite3.Connection, user: str) -> bool:
 @router.get("/me")
 def me(user: str = Depends(get_user), con: sqlite3.Connection = Depends(get_con),
        settings: dict = Depends(get_settings)):
-    ui = settings["ui"]
-    mastery = {k: {"p": p, **mastery_level(p, ui)} for k, p in get_mastery(con, user).items()}
+    correct = correct_counts(con, user)
+    mastery = {k: {"p": p, **kc_level(p, correct.get(k, 0), settings)} for k, p in get_mastery(con, user).items()}
     st = journey.stages(con, user, settings=settings)
     stage = None
     if st:

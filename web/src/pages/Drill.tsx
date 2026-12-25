@@ -28,7 +28,7 @@ function Summary({ d, onAgain, busy }: { d: DrillCurrent; onAgain: () => void; b
       </div>
       <Card title="Mức nắm vững">
         <div className="stack">
-          <SkillMeter level={la?.level ?? null} from={lb?.level} label={la?.label ?? null} />
+          <SkillMeter level={la?.level ?? null} from={lb?.level} label={la?.label ?? null} need={la?.need_correct} />
           <p className="small">{lb && la ? (moved === "same" ? `Giữ nguyên nấc ${la.label}.`
             : `${moved === "up" ? "Lên" : "Xuống"} từ ${lb.label} thành ${la.label}.`) : null}</p>
         </div>

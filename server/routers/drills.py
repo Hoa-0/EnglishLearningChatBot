@@ -7,15 +7,16 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from server.deps import get_bank, get_bot, get_con, get_settings, get_user
 from server.exercise_view import point_for, review_base, source_label, type_label
-from server.labels import card, kcs_by_code
+from server.labels import kc_card, kcs_by_code
 from server.locks import user_lock
 from server.schemas import DrillIn, ExerciseRef, SubmitIn
+from src.bkt.evidence import correct_counts
 from src.bkt.store import get_mastery
 from src.chat import templates
 from src.chat.context import example_for_kc, exercise_context
 from src.drill import DrillSession
 from src.grammar.points import points_by_id
-from src.ui_labels import mastery_level
+from src.ui_labels import kc_level
 
 router = APIRouter(prefix="/api/drills")
 
@@ -37,7 +38,8 @@ def _mode(d: DrillSession | None) -> str:
 def _question(d: DrillSession, cur: dict, mastery: dict, ui: dict) -> dict:
     ex = cur["exercise"]
     return {"exercise_id": ex["id"], "step": cur["step"], "type": ex["type"], "type_label": type_label(ex),
-            "prompt": ex["prompt"], "options": ex["options"], "skill": card(d.kc, mastery.get(d.kc), ui),
+            "prompt": ex["prompt"], "options": ex["options"],
+            "skill": kc_card(d.kc, mastery.get(d.kc), correct_counts(d.con, d.user_id).get(d.kc, 0), d.cfg),
             "hinted": d.hinted, "source_label": source_label(json.loads(ex["source"] or "{}")),
             "tech": {"kc": d.kc, "difficulty": ex["difficulty"], "mastery": mastery.get(d.kc)}}
 
@@ -46,16 +48,18 @@ def _review(con, d: DrillSession, fb: dict, settings: dict) -> dict:
     ex = fb["exercise"]
     ctx = exercise_context(ex, answer=fb["answer"], correct=fb["correct"], kcs=kcs_by_code(), point=point_for(con, ex["id"]),
                            example=example_for_kc(con, ex["kc"], ex["id"], seed=f"{d.id}:{fb['step']}"))
-    return {**review_base(fb, settings["ui"], settings, d.status == "done"), "explain": templates.explain(ctx),
+    return {**review_base(con, d.user_id, fb, settings["ui"], settings, d.status == "done"), "explain": templates.explain(ctx),
             "tech": {"kc": fb["kc"], "difficulty": fb["difficulty"], "before": fb["before"], "after": fb["after"],
                      "bkt": settings["bkt"], "hint_weight": settings["chat"]["hint_weight"]}}
 
 
 def _summary(d: DrillSession, ui: dict) -> dict:
     s = d.summary()
-    return {**s, "skill": card(d.kc, s["after"], ui),
-            "level_before": mastery_level(s["before"], ui) if s["before"] is not None else None,
-            "level_after": mastery_level(s["after"], ui) if s["after"] is not None else None}
+    n_after = correct_counts(d.con, d.user_id).get(d.kc, 0)
+    n_before = n_after - sum(1 for x in d.history() if x["correct"] and not x["hinted"])
+    return {**s, "skill": kc_card(d.kc, s["after"], n_after, d.cfg),
+            "level_before": kc_level(s["before"], n_before, d.cfg) if s["before"] is not None else None,
+            "level_after": kc_level(s["after"], n_after, d.cfg) if s["after"] is not None else None}
 
 
 def _load(con, user, bank, settings) -> DrillSession | None:
@@ -88,7 +92,7 @@ def get_current(user: str = Depends(get_user), con: sqlite3.Connection = Depends
     if d is None:
         return out
     mastery = get_mastery(con, user)
-    out["skill"] = card(d.kc, mastery.get(d.kc), ui)
+    out["skill"] = kc_card(d.kc, mastery.get(d.kc), correct_counts(con, user).get(d.kc, 0), settings)
     out.update({k: v for k, v in _drill(d).items() if k in ("point", "point_name")})
     if mode == "question":
         out["question"] = _question(d, d.current(), mastery, ui)

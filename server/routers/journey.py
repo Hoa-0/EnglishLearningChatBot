@@ -5,10 +5,11 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from server.deps import get_bank, get_bot, get_con, get_settings, get_user
 from server.exercise_view import chat_msg, feedback_context, question_view, review_view
-from server.labels import card, kcs_by_code
+from server.labels import card, kc_card, kcs_by_code
 from server.locks import user_lock
 from server.schemas import ExerciseRef, SubmitIn
 from src import journey
+from src.bkt.evidence import correct_counts
 from src.bkt.store import get_mastery
 from src.chat import store as chat_store
 from src.chat import templates
@@ -18,8 +19,9 @@ from src.planner.session import PathSession
 router = APIRouter(prefix="/api/journey")
 
 
-def stage_summary(con, user: str, st: dict, ui: dict) -> dict:
-    mastery = get_mastery(con, user)
+def stage_summary(con, user: str, st: dict, settings: dict) -> dict:
+    ui = settings["ui"]
+    mastery, correct = get_mastery(con, user), correct_counts(con, user)
     kcs = kcs_by_code()
     cp = None
     if st["checkpoint_essay_id"] is not None:
@@ -28,7 +30,7 @@ def stage_summary(con, user: str, st: dict, ui: dict) -> dict:
               "e_p": prog["e_p"]}
     return {"index": st["index"], "path_id": st["path_id"], "status": st["status"], "k": st["k"],
             "goal_criteria": st["goal_criteria"], "start_essay_id": st["start_essay_id"],
-            "goal_skills": [card(k, mastery.get(k), ui) for k in st["goal_kcs"]],
+            "goal_skills": [kc_card(k, mastery.get(k), correct.get(k, 0), settings) for k in st["goal_kcs"]],
             "steps": [{"step": s["step"], "correct": s["correct"], "hinted": s["hinted"], "kc": s["kc"],
                        "label": card(s["kc"], None, ui)["label"], "type": s["type"],
                        "before": s["before"], "after": s["after"],
@@ -60,14 +62,14 @@ def _start_stage_impl(user, con, bank, settings):
         journey.start_stage(con, user, bank=bank, settings=settings)
     except ValueError as e:
         raise HTTPException(409, str(e))
-    return {"stage": stage_summary(con, user, journey.stages(con, user, settings=settings)[-1], settings["ui"])}
+    return {"stage": stage_summary(con, user, journey.stages(con, user, settings=settings)[-1], settings)}
 
 
 @router.get("")
 def get_journey(user: str = Depends(get_user), con: sqlite3.Connection = Depends(get_con),
                 settings: dict = Depends(get_settings)):
     return {"phase": journey.phase(con, user),
-            "stages": [stage_summary(con, user, st, settings["ui"]) for st in journey.stages(con, user, settings)]}
+            "stages": [stage_summary(con, user, st, settings) for st in journey.stages(con, user, settings)]}
 
 
 @router.get("/current")

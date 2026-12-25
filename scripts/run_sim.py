@@ -139,11 +139,13 @@ def main() -> int:
     tt.to_csv(out / "ttest.csv", index=False)
     plot(summary, out / "ep_by_steps.png")
 
-    # Kiểm tra hợp lý: người học đã vững mọi KC (điểm 4,9) -> E_p gần 0
+    # Kiểm tra hợp lý: người học đã vững mọi KC (điểm 4,9) -> E_p gần 0. Chỉ xét θ (min_correct = 0): với điều kiện
+    # số câu đúng, điểm bài viết cao chưa đủ để vững nên người học này vẫn phải làm bài.
     mastered = [{c: 4.9 for c in crit}] * 100
+    cfg_theta = dict(cfg, mastery=dict(cfg["mastery"], min_correct=0))
     san = []
     for pol in POLICIES:
-        for r in simulate(pol, mastered, bank, graph, cfg, sigmas["rmse200"], [10], 0):
+        for r in simulate(pol, mastered, bank, graph, cfg_theta, sigmas["rmse200"], [10], 0):
             san.append({"policy": pol, "e_p_obs": r["e_p_obs"], "e_p_true": r["e_p_true"], "n_done": r["n_done"]})
     sanity = pd.DataFrame(san).groupby("policy").mean().reindex(POLICIES).round(4)
     sanity.to_csv(out / "sanity.csv")

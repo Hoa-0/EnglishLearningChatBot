@@ -52,7 +52,7 @@ export function FeedbackSheet({ review, explain, onNext, onAsk, busy, lastLabel 
           <div className="stack">
             <div className="sheet-skill">
               <b>{review.skill.label}</b>
-              <SkillMeter level={m.level_after.level} from={m.level_before.level} label={m.level_after.label} />
+              <SkillMeter level={m.level_after.level} from={m.level_before.level} label={m.level_after.label} need={m.level_after.need_correct} />
               <span className={`small change ${m.change}`}>{change}</span>
               {review.bkt_note && <span className="muted xs">{review.bkt_note}</span>}
             </div>

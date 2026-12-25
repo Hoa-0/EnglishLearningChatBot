@@ -1,6 +1,7 @@
 """Lịch ôn ngắt quãng theo hộp Leitner, mỗi KC một hộp (bảng review_box).
 
-KC vào lịch (hộp 1) khi một lượt làm bài đưa mastery từ dưới θ lên ≥ θ; mastery khởi tạo từ bài viết không tính.
+KC vào lịch (hộp 1) khi một lượt làm bài làm KC thành vững (mastery ≥ θ VÀ đủ mastery.min_correct câu đúng không
+gợi ý — src/bkt/evidence.py); mastery khởi tạo từ bài viết không tính.
 Ôn đúng hết các câu của KC → lên một hộp, sai câu nào → về hộp 1; hạn ôn = hôm nay + khoảng cách của hộp.
 """
 import sqlite3
@@ -13,9 +14,9 @@ def _due(box: int, intervals: list[int]) -> str:
     return (clock.today() + timedelta(days=intervals[box - 1])).isoformat()
 
 
-def maybe_enter(con: sqlite3.Connection, user_id: str, kc: str, before: float, after: float, theta: float,
+def maybe_enter(con: sqlite3.Connection, user_id: str, kc: str, was_mastered: bool, now_mastered: bool,
                 intervals: list[int]) -> bool:
-    if not (before < theta <= after):
+    if was_mastered or not now_mastered:
         return False
     cur = con.execute("INSERT OR IGNORE INTO review_box(user_id, kc, box, due_on, updated_at) VALUES (?,?,1,?,?)",
                       (user_id, kc, _due(1, intervals), clock.now()))
@@ -51,13 +52,17 @@ def next_review_on(con: sqlite3.Connection, user_id: str) -> date | None:
     return date.fromisoformat(row[0]) if row and row[0] else None
 
 
-def backfill_review(con: sqlite3.Connection, theta: float, intervals: list[int]) -> int:
-    """KC từng được một attempt đưa qua θ mà chưa có trong lịch → hộp 1, đến hạn sau intervals[0] ngày."""
+def backfill_review(con: sqlite3.Connection, theta: float, min_correct: int, intervals: list[int]) -> int:
+    """KC đang vững nhờ làm bài (mastery ≥ θ VÀ ≥ min_correct câu đúng không gợi ý) mà chưa có trong lịch → hộp 1,
+    đến hạn sau intervals[0] ngày."""
     rows = con.execute(
-        "SELECT DISTINCT a.user_id, e.kc FROM attempt a JOIN exercise e ON e.id = a.exercise_id "
-        "WHERE a.mastery_before < ? AND a.mastery_after >= ? "
-        "AND NOT EXISTS (SELECT 1 FROM review_box r WHERE r.user_id = a.user_id AND r.kc = e.kc)",
-        (theta, theta)).fetchall()
+        "SELECT m.user_id, m.kc FROM mastery m "
+        "JOIN (SELECT a.user_id, e.kc, SUM(a.correct = 1 AND a.hinted = 0) AS n FROM attempt a "
+        "      JOIN exercise e ON e.id = a.exercise_id GROUP BY a.user_id, e.kc) c "
+        "  ON c.user_id = m.user_id AND c.kc = m.kc "
+        "WHERE m.p >= ? AND c.n >= ? "
+        "AND NOT EXISTS (SELECT 1 FROM review_box r WHERE r.user_id = m.user_id AND r.kc = m.kc) "
+        "ORDER BY m.user_id, m.kc", (theta, min_correct)).fetchall()
     with con:
         for u, kc in rows:
             con.execute("INSERT OR IGNORE INTO review_box(user_id, kc, box, due_on, updated_at) VALUES (?,?,1,?,?)",

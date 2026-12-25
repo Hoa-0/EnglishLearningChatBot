@@ -9,6 +9,7 @@ Mọi chính sách: cùng người học, cùng nhiễu chẩn đoán và nhiễ
 (seed, người học, mốc)), cùng kho bài, cùng ước lượng BKT, cùng quy tắc dừng (mọi KC mục tiêu >= θ).
 """
 import random
+from collections import defaultdict
 
 from src.bkt.model import bkt_update
 from src.config import load_kcs
@@ -37,10 +38,12 @@ class _Base:
     def __init__(self, goals, graph, bank, cfg):
         self.goals, self.graph, self.bank, self.cfg = goals, graph, bank, cfg
         self.theta = cfg["mastery"]["theta"]
+        self.min_correct = int(cfg["mastery"].get("min_correct", 0))
         self.seen: dict[int, int] = {}
+        self.correct: dict[str, int] = defaultdict(int)     # câu đúng theo KC (người học giả không xin gợi ý)
 
     def open_goals(self, m):
-        return [g for g in self.goals if m[g] < self.theta]
+        return [g for g in self.goals if m[g] < self.theta or self.correct[g] < self.min_correct]
 
     def observe(self, kc, ex, gain, tick):
         self.seen[ex["id"]] = tick
@@ -73,8 +76,9 @@ class RandomPolicy(_Base):
 class KnowLPPolicy(_Base):
     def __init__(self, goals, graph, bank, cfg, use_s: bool):
         super().__init__(goals, graph, bank, cfg)
-        self.state = PathState(goals=list(goals))
+        self.state = PathState(goals=list(goals), min_correct=self.min_correct)
         self.state.seen = self.seen
+        self.state.correct = self.correct
         self.p = dict(cfg["planner"], use_s_agent=use_s)
 
     def next(self, m, rng):
@@ -152,7 +156,7 @@ def simulate(policy: str, score_list: list[dict], bank: ExerciseBank, graph: Ski
         true_start = sl.true_scores()
         obs_start = sl.observed(sigma, _rng(seed, i, "start"))
         m = init_mastery(obs_start, settings=cfg)
-        crit, goals = select_goals(obs_start, m, settings=cfg)
+        crit, goals = select_goals(obs_start, m, settings=cfg, correct={})   # chưa làm câu nào
         pol = make_policy(policy, goals, graph, bank, cfg, crit=crit)
         r_choice, r_answer = _rng(seed, i, "choice"), _rng(seed, i, "answer")
         if budget:     # nhóm KC cho bước ôn: KC mục tiêu; không có thì KC thuộc tiêu chí mục tiêu
@@ -172,6 +176,8 @@ def simulate(policy: str, score_list: list[dict], bank: ExerciseBank, graph: Ski
                 before = m[kc]
                 m[kc] = bkt_update(before, correct, ex["type"], cfg["bkt"])
                 sl.practice(kc)
+                if hasattr(pol, "correct"):        # chính sách PPO cũ không theo dõi câu đúng
+                    pol.correct[kc] += correct
                 n_done += 1
                 n_s += agent == "S"
                 pol.observe(kc, ex, m[kc] - before, n_done)

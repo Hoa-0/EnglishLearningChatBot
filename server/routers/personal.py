@@ -8,9 +8,10 @@ from fastapi import APIRouter, Depends, HTTPException
 from server.analysis import cefr_model, practice_kcs
 from server.deps import get_bank, get_con, get_settings, get_user
 from server.exercise_view import point_for, review_base, source_label, type_label
-from server.labels import card, kcs_by_code
+from server.labels import card, kc_card, kcs_by_code
 from server.locks import user_lock
 from server.schemas import SubmitIn
+from src.bkt.evidence import correct_counts, is_mastered
 from src.bkt.store import get_mastery, load_diag
 from src.chat import templates
 from src.chat.context import example_for_kc, exercise_context
@@ -48,7 +49,8 @@ def _mode(q: QuizSession | None) -> str:
 def _question(q: QuizSession, cur: dict, mastery: dict, ui: dict) -> dict:
     ex = cur["exercise"]
     return {"exercise_id": ex["id"], "step": cur["step"], "type": ex["type"], "type_label": type_label(ex),
-            "prompt": ex["prompt"], "options": ex["options"], "skill": card(cur["kc"], mastery.get(cur["kc"]), ui),
+            "prompt": ex["prompt"], "options": ex["options"],
+            "skill": kc_card(cur["kc"], mastery.get(cur["kc"]), correct_counts(q.con, q.user_id).get(cur["kc"], 0), q.cfg),
             "own": ex.get("owner_user_id") is not None, "source_label": source_label(json.loads(ex["source"] or "{}")),
             "tech": {"kc": cur["kc"], "difficulty": ex["difficulty"], "mastery": mastery.get(cur["kc"]),
                      "ladder": q.state.get("ladder")}}
@@ -58,7 +60,7 @@ def _review(con, q: QuizSession, fb: dict, settings: dict) -> dict:
     ex = fb["exercise"]
     ctx = exercise_context(ex, answer=fb["answer"], correct=fb["correct"], kcs=kcs_by_code(), point=point_for(con, ex["id"]),
                            example=example_for_kc(con, ex["kc"], ex["id"], seed=f"{q.id}:{fb['step']}"))
-    return {**review_base(fb, settings["ui"], settings, q.step >= q.k), "explain": templates.explain(ctx),
+    return {**review_base(con, q.user_id, fb, settings["ui"], settings, q.step >= q.k), "explain": templates.explain(ctx),
             "tech": {"kc": fb["kc"], "difficulty": fb["difficulty"], "before": fb["before"], "after": fb["after"],
                      "bkt": settings["bkt"]}}
 
@@ -206,13 +208,13 @@ def progress(user: str = Depends(get_user), con: sqlite3.Connection = Depends(ge
     days = {r[0] for r in con.execute(
         "SELECT substr(created_at, 1, 10) FROM attempt WHERE user_id = ? UNION "
         "SELECT substr(created_at, 1, 10) FROM essay WHERE user_id = ?", (user, user)) if r[0]}
-    theta = settings["mastery"]["theta"]
-    current = get_mastery(con, user)
+    current, correct = get_mastery(con, user), correct_counts(con, user)
     reviewing = [r[0] for r in con.execute("SELECT kc FROM review_box WHERE user_id = ? ORDER BY kc", (user,))]
     return {"essays": essays, "mastery": dict(mastery), "profile": profile.get_profile(con, user),
             "labels": {kc: _label(kc, ui) for kc in current},
             "summary": {"attempts": attempts, "days_active": len(days),
-                        "mastered": sorted((k for k, p in current.items() if p >= theta), key=lambda k: int(k[1:])),
+                        "mastered": sorted((k for k, p in current.items() if is_mastered(p, correct.get(k, 0), settings)),
+                                          key=lambda k: int(k[1:])),
                         "reviewing": reviewing},
             "vocab": vocab_progress(con, user, settings), "reading": reading_progress(con, user, settings),
             "talk": talk_progress(con, user, settings)}

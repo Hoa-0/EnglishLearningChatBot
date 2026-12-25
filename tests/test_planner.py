@@ -32,6 +32,7 @@ KCS = [k["code"] for k in load_kcs()]
 G = SkillGraph()
 THETA = 0.75
 THETA_PRE = 0.625
+DONE = {k: 3 for k in KCS}                    # đủ câu đúng: chỉ còn điều kiện θ
 
 
 def mastery(**kw):
@@ -43,21 +44,21 @@ def mastery(**kw):
 # --- chọn mục tiêu ----------------------------------------------------------
 def test_goals_are_criteria_below_3():
     scores = dict(zip(CRIT, [2.5, 3.5, 3.5, 2.9, 3.5, 3.5]))           # cohesion, phraseology < 3
-    crit, kcs = select_goals(scores, mastery(K8=0.4, K11=0.4, K12=0.8))
+    crit, kcs = select_goals(scores, mastery(K8=0.4, K11=0.4, K12=0.8), correct=DONE)
     assert crit == ["cohesion", "phraseology"]
     assert kcs == ["K8", "K11"]                                        # K12 đã vững (0.8 >= θ)
 
 
 def test_goals_fall_back_to_two_lowest_criteria():
     scores = dict(zip(CRIT, [3.6, 3.2, 3.9, 3.4, 3.1, 4.0]))           # syntax 3.2, grammar 3.1 thấp nhất
-    crit, kcs = select_goals(scores, mastery(K3=0.5, K9=0.5))
+    crit, kcs = select_goals(scores, mastery(K3=0.5, K9=0.5), correct=DONE)
     assert crit == ["syntax", "grammar"]
     assert kcs == ["K3", "K9"]
 
 
 def test_goals_empty_when_all_goal_kcs_mastered():
     scores = dict(zip(CRIT, [2.0] * 6))
-    assert select_goals(scores, mastery())[1] == []
+    assert select_goals(scores, mastery(), correct=DONE)[1] == []
 
 
 # --- P-Agent: lần ngược -------------------------------------------------------
@@ -194,10 +195,14 @@ def test_run_path_first_step_is_prerequisite_not_goal(con):
     assert trace[0]["kc"] == "K9" and trace[0]["kc"] != "K10" and trace[0]["agent"] == "P"
 
 
-def test_run_path_stops_immediately_when_goals_mastered(con):
-    diagnose(con, "u", {c: 4.9 for c in CRIT})                      # mastery 0.95 mọi KC
-    assert run_path(con, "u", always(True), seed=0) == []
-    assert con.execute("SELECT COUNT(*) FROM attempt").fetchone()[0] == 0
+def test_run_path_needs_three_correct_answers_even_when_essay_score_is_high(con):
+    diagnose(con, "u", {c: 4.9 for c in CRIT})                      # mastery 0.95 mọi KC, chưa làm câu nào
+    trace = run_path(con, "u", always(True), k=50, seed=0)
+    per_kc = {}
+    for t in trace:
+        per_kc[t["kc"]] = per_kc.get(t["kc"], 0) + 1
+    assert trace and set(per_kc.values()) == {3}                    # mỗi KC mục tiêu đúng 3 câu rồi dừng
+    assert run_path(con, "u", always(True), k=50, seed=1) == []     # lộ trình sau: đã vững hết, dừng ngay
 
 
 def test_run_path_logs_attempts_and_never_repeats_when_bank_is_large(con):

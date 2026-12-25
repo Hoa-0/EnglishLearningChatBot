@@ -1,10 +1,11 @@
 // Kiểu dữ liệu khớp phản hồi của FastAPI (server/routers/*). Giữ cùng tên trường.
 export type Phase = "no_essay" | "practice" | "reviewing" | "checkpoint_due" | "ready";
-export type Level = { label: string; level: number };
+// need_correct: KC viết có mastery đủ Vững nhưng còn thiếu chừng này câu đúng không gợi ý
+export type Level = { label: string; level: number; need_correct?: number };
 
 export interface SkillCard {
   code: string; label: string; description: string; example_wrong: string; example_right: string;
-  criterion: string; level: number | null; level_label: string | null;
+  criterion: string; level: number | null; level_label: string | null; need_correct?: number;
 }
 
 export interface UiConfig {

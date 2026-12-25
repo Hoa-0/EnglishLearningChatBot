@@ -14,6 +14,7 @@ import random
 import sqlite3
 from collections import defaultdict
 
+from src.bkt.evidence import correct_counts, min_correct
 from src.bkt.store import get_mastery, load_exercise, submit_attempt
 from src.config import load_criteria, load_settings
 from src.kc.graph import SkillGraph
@@ -72,6 +73,7 @@ class PathSession:
         self.path_id, self.user_id = row["id"], row["user_id"]
         self.status, self.step, self.k, self.seed = row["status"], row["step"], row["k"], row["seed"]
         self.state, self.goal_criteria, ui = _load_state(row["state"])
+        self.state.min_correct = min_correct(self.cfg)     # số câu đúng đọc lại từ attempt ở mỗi bước (không lưu JSON)
         self.reviewing, self.hinted = ui["reviewing"], ui["hinted"]
         self.pending = (row["pending_exercise_id"], row["pending_kc"], row["pending_agent"])
 
@@ -98,7 +100,8 @@ class PathSession:
         mastery = get_mastery(con, user_id)
         if not mastery:
             raise ValueError(f"Người dùng {user_id} chưa có mastery (chưa chẩn đoán)")
-        crit, goals = select_goals(_latest_scores(con, user_id), mastery, settings=cfg)
+        crit, goals = select_goals(_latest_scores(con, user_id), mastery, settings=cfg,
+                                   correct=correct_counts(con, user_id))
         n = con.execute("SELECT COUNT(*) FROM path WHERE user_id = ?", (user_id,)).fetchone()[0]
         path_id = f"{user_id}-{n + 1}"
         with con:
@@ -179,6 +182,7 @@ class PathSession:
         self.state.seen = {**_seen(self.con, self.user_id), **_reserved(self.con, self.user_id)}
         rng = random.Random(f"{self.seed}:{self.path_id}:{self.step + 1}")
         mastery = get_mastery(self.con, self.user_id)
+        self.state.correct = correct_counts(self.con, self.user_id)
         if p.get("policy", "knowlp") == "knowlp_g":    # cải tiến (khối improve): không dừng ở θ, chạy đủ k bài
             try:
                 nxt = next_step_g(mastery, self.goal_criteria, self.graph, self.bank, self.state.seen, self.cfg, rng)

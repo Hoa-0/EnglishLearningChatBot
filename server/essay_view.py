@@ -4,9 +4,10 @@ import sqlite3
 
 from server.analysis import analysis_block, practice_kcs
 from server.corrections import corrections_view
-from server.labels import CRIT_VI, card, kcs_by_code
+from server.labels import CRIT_VI, card, kc_card, kcs_by_code
 from src import journey
 from src.bank.textbook import split_sentences
+from src.bkt.evidence import correct_counts
 from src.bkt.store import get_mastery, load_diag
 from src.config import load_criteria
 from src.kb.store import lemma_of, reviewed_kcs
@@ -53,8 +54,8 @@ def sentences_view(text: str, diag: dict | None, ui: dict) -> list[dict] | None:
 def essay_result(con: sqlite3.Connection, row, settings: dict, serve_error: str | None = None) -> dict:
     ui, threshold = settings["ui"], settings["goals"]["score_threshold"]
     scores = scores_of(row)
-    mastery = get_mastery(con, row["user_id"])
-    goal_crit, goal_kcs = select_goals(scores, mastery, settings=settings) if mastery else ([], [])
+    mastery, correct = get_mastery(con, row["user_id"]), correct_counts(con, row["user_id"])
+    goal_crit, goal_kcs = select_goals(scores, mastery, settings=settings, correct=correct) if mastery else ([], [])
     diag = load_diag(con, row["id"])
     corrections = corrections_view(con, row, diag, settings)
     practice = practice_kcs(con)          # nút Luyện thêm chỉ hiện với KC có bài trong kho (không thì POST /drills 409)
@@ -90,7 +91,7 @@ def essay_result(con: sqlite3.Connection, row, settings: dict, serve_error: str 
             "scores": {c: {"value": v, **score_label(v, ui)} for c, v in scores.items()},
             "summary": summary_text(scores, goal_crit, threshold) if goal_crit else "",
             "goal_criteria": goal_crit,
-            "goal_kcs": [{**card(k, mastery.get(k), ui), "errors": int(counts.get(k, 0)),
+            "goal_kcs": [{**kc_card(k, mastery.get(k), correct.get(k, 0), settings), "errors": int(counts.get(k, 0)),
                           "practice_available": k in practice} for k in goal_kcs],
             "sentences": sentences_view(row["text"], diag, ui), "corrections": corrections,
             "compare": compare, "serve_error": serve_error, "analysis": analysis,

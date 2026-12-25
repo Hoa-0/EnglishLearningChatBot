@@ -61,9 +61,9 @@ def essays_csv(path, n=12):
     return path
 
 
-def run_seed(tmp_path, name, seed=0):
+def run_seed(tmp_path, name, seed=0, stages=2):
     con = make_db(tmp_path / f"{name}.db")
-    out = seed_demo.seed(con, "Hồ sơ mẫu", stages=2, seed=seed, scorer=fake_scorer(), graph=SkillGraph(),
+    out = seed_demo.seed(con, "Hồ sơ mẫu", stages=stages, seed=seed, scorer=fake_scorer(), graph=SkillGraph(),
                          cfg=load_settings(), essays_csv=essays_csv(tmp_path / f"{name}.csv"))
     return con, out
 
@@ -149,7 +149,7 @@ def test_seed_serve_requires_qwen_loaded(tmp_path, monkeypatch):
 
 
 def test_seed_multi_day_progress(tmp_path):
-    con, out = run_seed(tmp_path, "m")
+    con, out = run_seed(tmp_path, "m", stages=3)   # như README; 2 chặng chưa KC nào đủ 3 câu đúng để vào lịch ôn
     u = "Hồ sơ mẫu"
     g = con.execute("SELECT status, level_low FROM learner_profile WHERE user_id = ? AND skill = 'grammar'",
                     (u,)).fetchone()

@@ -135,7 +135,7 @@ class KnowLPEnv(gym.Env):
             sl = SimLearner(self.scores[idx], r["init"], self.graph, self.cfg)
             obs_start = sl.observed(self.sigma, r["start"])
             m = init_mastery(obs_start, settings=self.cfg)
-            crit, goals = select_goals(obs_start, m, settings=self.cfg)
+            crit, goals = select_goals(obs_start, m, settings=self.cfg, correct=None)   # môi trường cũ: chỉ xét θ
             if goals:
                 break
         else:
