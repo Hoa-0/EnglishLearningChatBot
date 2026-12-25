@@ -4,6 +4,7 @@ import sqlite3
 
 from src import clock
 from src.bank.grade import grade
+from src.bkt.evidence import is_mastered
 from src.bkt.model import bkt_update
 from src.config import load_criteria, load_settings
 from src.personal import errors, history, review
@@ -83,6 +84,11 @@ def submit_attempt(con: sqlite3.Connection, user_id: str, exercise_id: int, answ
         after = before + w * (after - before)
     kind = kind or ("path" if path_id else "drill" if drill_id else None)
     at = clock.now()
+    cfg = load_settings()
+    n_before = con.execute(
+        "SELECT COUNT(*) FROM attempt a JOIN exercise e ON e.id = a.exercise_id "
+        "WHERE a.user_id = ? AND e.kc = ? AND a.correct = 1 AND a.hinted = 0", (user_id, ex["kc"])).fetchone()[0]
+    n_after = n_before + int(correct and not hinted)
     with con:
         cur = con.execute(
             "INSERT INTO attempt(user_id, exercise_id, path_id, step, agent, answer, correct, "
@@ -95,8 +101,7 @@ def submit_attempt(con: sqlite3.Connection, user_id: str, exercise_id: int, answ
             history.record(con, user_id, {ex["kc"]: after}, kind, f"attempt:{cur.lastrowid}", at)
         if not correct:
             errors.log_attempt(con, user_id, cur.lastrowid, ex, answer, at)
-        cfg = load_settings()
-        review.maybe_enter(con, user_id, ex["kc"], before, after, cfg["mastery"]["theta"],
+        review.maybe_enter(con, user_id, ex["kc"], is_mastered(before, n_before, cfg), is_mastered(after, n_after, cfg),
                            cfg["personal"]["review"]["intervals_days"])
     return {"exercise_id": exercise_id, "kc": ex["kc"], "correct": correct, "before": before, "after": after,
-            "hinted": hinted, "attempt_id": cur.lastrowid}
+            "hinted": hinted, "attempt_id": cur.lastrowid, "correct_before": n_before, "correct_after": n_after}

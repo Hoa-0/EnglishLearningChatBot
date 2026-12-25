@@ -44,6 +44,10 @@ mastery:
   init_min: 0.05
   init_max: 0.95
   theta: 0.75          # ngưỡng thành thạo
+  # KC viết "vững" (nhãn Vững, rời mục tiêu, vào lịch ôn) khi mastery >= theta VÀ đã có ít nhất chừng này câu đúng
+  # không dùng gợi ý: với tham số BKT đặt tay, một câu fill/fix đúng đã đưa 0,5 lên 0,915. Mastery khởi tạo từ bài
+  # viết không tính là câu đúng (người dùng chốt 2026-12-25).
+  min_correct: 3
 
 goals:
   score_threshold: 3.0 # tiêu chí < 3.0 thành mục tiêu

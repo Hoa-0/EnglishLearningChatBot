@@ -111,13 +111,27 @@ def test_path_finishes_after_k_steps(con):
     assert con.execute("SELECT COUNT(*) FROM attempt WHERE path_id = ?", (s.path_id,)).fetchone()[0] == 3
 
 
+def practiced(con, name, n=3):
+    """Ghi sẵn n câu đúng không gợi ý cho mọi KC (đủ bằng chứng để KC có mastery >= θ được coi là vững)."""
+    for k in KCS:
+        ex = con.execute("SELECT id FROM exercise WHERE kc = ? LIMIT 1", (k,)).fetchone()[0]
+        con.executemany("INSERT INTO attempt(user_id, exercise_id, correct, hinted) VALUES (?,?,1,0)", [(name, ex)] * n)
+    con.commit()
+    return name
+
+
 def test_path_with_no_open_goal_is_done_immediately(con):
-    s = PathSession.start(con, user(con, scores={c: 4.9 for c in CRIT}), seed=0)
+    s = PathSession.start(con, practiced(con, user(con, scores={c: 4.9 for c in CRIT})), seed=0)
     assert s.status == "done" and s.current() is None
 
 
+def test_high_essay_score_without_correct_answers_still_gets_exercises(con):
+    s = PathSession.start(con, practiced(con, user(con, scores={c: 4.9 for c in CRIT}), n=2), seed=0)
+    assert s.status == "active" and s.current() is not None
+
+
 def test_submit_on_finished_path_raises(con):
-    s = PathSession.start(con, user(con, scores={c: 4.9 for c in CRIT}), seed=0)
+    s = PathSession.start(con, practiced(con, user(con, scores={c: 4.9 for c in CRIT})), seed=0)
     with pytest.raises(RuntimeError):
         s.submit("x")
 

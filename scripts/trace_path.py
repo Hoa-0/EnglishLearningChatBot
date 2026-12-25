@@ -85,7 +85,7 @@ def main() -> int:
             return 0
         scores = dict(zip(load_criteria(), a.scores)) if a.scores else ellipse_scores(1, a.seed)[0]
         save_diagnosis(con, "demo", "x " * 200, scores)
-        _, goals = select_goals(scores, init_mastery(scores), settings=cfg)
+        _, goals = select_goals(scores, init_mastery(scores), settings=cfg, correct={})
         print_trace(run_path(con, "demo", learner(a.accuracy, rng), seed=a.seed, bank=bank, settings=cfg),
                     scores, goals)
         return 0

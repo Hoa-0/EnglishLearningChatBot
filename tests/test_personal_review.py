@@ -14,22 +14,24 @@ def _box(con, kc, user="u"):
     return tuple(r) if r else None
 
 
-def test_enters_only_when_attempt_crosses_theta(tmp_path):
+def test_enters_only_when_kc_becomes_mastered(tmp_path):
     con = make_db(tmp_path)
     with clock.frozen(datetime(2026, 5, 1, 10)):
         diagnose(con, mastery={**{f"K{i}": 0.5 for i in range(1, 15)}, "K1": 0.8, "K4": 0.7})
         assert _box(con, "K1") is None                     # khởi tạo từ bài viết không tính
         ex = add_ex(con, "K4")
-        r = submit_attempt(con, "u", ex, "She goes to school every day.", kind="drill")
-        assert r["before"] < 0.75 <= r["after"]
+        for _ in range(3):                                 # câu đúng thứ 3 mới đủ điều kiện vững
+            r = submit_attempt(con, "u", ex, "She goes to school every day.", kind="drill")
+        assert r["after"] >= 0.75 and r["correct_after"] == 3
         assert _box(con, "K4") == (1, "2026-05-02")
-    assert maybe_enter(con, "u", "K4", 0.7, 0.8, 0.75, IV) is False   # đã có trong lịch
+    assert maybe_enter(con, "u", "K4", False, True, IV) is False      # đã có trong lịch
+    assert maybe_enter(con, "u", "K5", True, True, IV) is False       # đã vững từ trước: không vào lại
 
 
 def test_box_progression_with_fake_clock(tmp_path):
     con = make_db(tmp_path)
     with clock.frozen(datetime(2026, 5, 1)), con:
-        maybe_enter(con, "u", "K4", 0.7, 0.8, 0.75, IV)
+        maybe_enter(con, "u", "K4", False, True, IV)
     steps = [(datetime(2026, 5, 2), True, (2, "2026-05-05")), (datetime(2026, 5, 5), True, (3, "2026-05-12")),
              (datetime(2026, 5, 12), False, (1, "2026-05-13"))]
     for when, ok, want in steps:
@@ -56,10 +58,13 @@ def test_due_kcs_order_and_cap(tmp_path):
 def test_backfill_review_idempotent(tmp_path):
     con = make_db(tmp_path)
     diagnose(con, mastery={f"K{i}": 0.5 for i in range(1, 15)} | {"K4": 0.7})
-    submit_attempt(con, "u", add_ex(con, "K4"), "She goes to school every day.", kind="drill")
+    ex = add_ex(con, "K4")
+    for _ in range(3):
+        submit_attempt(con, "u", ex, "She goes to school every day.", kind="drill")
     con.execute("DELETE FROM review_box")
     con.commit()
     with clock.frozen(datetime(2026, 5, 10)):
-        assert backfill_review(con, 0.75, IV) == 1
-        assert backfill_review(con, 0.75, IV) == 0
+        assert backfill_review(con, 0.75, 4, IV) == 0      # chưa đủ 4 câu đúng
+        assert backfill_review(con, 0.75, 3, IV) == 1
+        assert backfill_review(con, 0.75, 3, IV) == 0
     assert _box(con, "K4") == (1, "2026-05-11")

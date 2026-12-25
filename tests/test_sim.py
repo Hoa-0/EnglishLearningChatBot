@@ -16,6 +16,9 @@ CRIT = load_criteria()
 KCS = [k["code"] for k in load_kcs()]
 G = SkillGraph()
 THETA = CFG["mastery"]["theta"]
+# Kiểm tra hợp lý theo θ của giao thức tự dừng: người học đã ở trần thì không cần bài. Điều kiện số câu đúng làm họ luôn phải làm
+# vài bài (kiểm riêng ở test_goal_kcs_need_min_correct_answers), nên các test này tắt điều kiện đó.
+CFG_THETA_ONLY = dict(CFG, mastery=dict(CFG["mastery"], min_correct=0))
 
 
 def bank():
@@ -96,8 +99,8 @@ SCORES = [dict(zip(CRIT, s)) for s in ([2.5, 3.0, 3.5, 3.0, 2.5, 3.0], [3.5, 2.5
 SIG = {c: 0.47 for c in CRIT}
 
 
-def run(policy, scores=SCORES, steps=(5, 10), seed=0, sigma=SIG):
-    return simulate(policy, scores, bank(), G, CFG, sigma, steps, seed)
+def run(policy, scores=SCORES, steps=(5, 10), seed=0, sigma=SIG, cfg=CFG):
+    return simulate(policy, scores, bank(), G, cfg, sigma, steps, seed)
 
 
 def test_policies_are_the_four_from_the_roadmap():
@@ -129,16 +132,26 @@ def test_knowlp_no_s_never_uses_s_agent_and_full_may():
 
 
 def test_mastered_learners_without_noise_get_no_exercise_and_e_p_zero():
-    rows = run("knowlp", scores=[{c: 4.9 for c in CRIT}] * 20, steps=(10,), sigma={c: 0.0 for c in CRIT})
+    rows = run("knowlp", scores=[{c: 4.9 for c in CRIT}] * 20, steps=(10,), sigma={c: 0.0 for c in CRIT},
+               cfg=CFG_THETA_ONLY)
     assert all(r["n_done"] == 0 for r in rows)                        # không có KC mục tiêu chưa vững
     assert all(abs(r["e_p_true"]) < 1e-9 for r in rows if r["e_p_true"] is not None)
 
 
 def test_mastered_learners_with_noise_have_true_e_p_near_zero():
     # nhiễu chẩn đoán có thể kéo điểm quan sát xuống dưới 4,0 nên vẫn có vài bài, nhưng mastery ẩn đã ở trần
-    rows = run("knowlp", scores=[{c: 4.9 for c in CRIT}] * 20, steps=(10,))
+    rows = run("knowlp", scores=[{c: 4.9 for c in CRIT}] * 20, steps=(10,), cfg=CFG_THETA_ONLY)
     vals = [r["e_p_true"] for r in rows if r["e_p_true"] is not None]
     assert abs(sum(vals) / len(vals)) < 0.05
+
+
+@pytest.mark.parametrize("policy", ["fixed", "knowlp"])
+def test_goal_kcs_need_min_correct_answers(policy):
+    # điểm quan sát 4,9 (mastery 0,95) nhưng chưa có câu đúng nào: mọi KC thuộc 2 tiêu chí thấp nhất vẫn là mục tiêu
+    rows = run(policy, scores=[{c: 4.9 for c in CRIT}] * 5, steps=(60,), sigma={c: 0.0 for c in CRIT})
+    for r in rows:
+        assert r["n_goal_kc"] > 0
+        assert r["n_done"] >= 3 * r["n_goal_kc"]                      # ít nhất 3 câu (đúng) mỗi KC trước khi dừng
 
 
 def test_practice_improves_true_scores_on_average():
@@ -148,8 +161,8 @@ def test_practice_improves_true_scores_on_average():
 
 
 # --- MR5: ngân sách cố định ------------------------------------------------------
-def run_budget(policy, scores=SCORES, steps=(5, 30), seed=0, sigma=SIG):
-    return simulate(policy, scores, bank(), G, CFG, sigma, steps, seed, budget=True)
+def run_budget(policy, scores=SCORES, steps=(5, 30), seed=0, sigma=SIG, cfg=CFG):
+    return simulate(policy, scores, bank(), G, cfg, sigma, steps, seed, budget=True)
 
 
 @pytest.mark.parametrize("policy", ["random", "fixed", "knowlp_no_s", "knowlp"])
@@ -177,7 +190,8 @@ def test_budget_mode_matches_day9_before_first_review():
 
 
 def test_budget_mode_handles_learners_without_goal_kcs():
-    rows = run_budget("knowlp", scores=[{c: 4.9 for c in CRIT}] * 5, steps=(10,), sigma={c: 0.0 for c in CRIT})
+    rows = run_budget("knowlp", scores=[{c: 4.9 for c in CRIT}] * 5, steps=(10,), sigma={c: 0.0 for c in CRIT},
+                      cfg=CFG_THETA_ONLY)
     assert all(r["n_goal_kc"] == 0 and r["n_done"] == 10 and r["n_review"] == 10 for r in rows)
 
 

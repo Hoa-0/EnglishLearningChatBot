@@ -85,7 +85,7 @@ class KnowLPEnvV3(gym.Env):
         sl = SimLearner(self.scores[idx], r["init"], self.graph, self.cfg)
         obs_start = sl.observed(self.sigma, r["start"])
         m = init_mastery(obs_start, settings=self.cfg)
-        crit, _ = select_goals(obs_start, m, settings=self.cfg)
+        crit, _ = select_goals(obs_start, m, settings=self.cfg, correct=None)       # chỉ cần tiêu chí
         self.rngs, self.sl, self.obs_start, self.true_start = r, sl, obs_start, sl.true_scores()
         self.crit, self.m = crit, m
         self.in_crit = set(criterion_weights(crit))

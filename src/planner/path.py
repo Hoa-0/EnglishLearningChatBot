@@ -69,9 +69,18 @@ class PathState:
     gains: dict[str, list[float]] = field(default_factory=lambda: defaultdict(list))  # mức tăng theo KC
     detour: list[str] = field(default_factory=list)        # các bước S còn lại của nhánh đang chạy
     s_used: set[str] = field(default_factory=set)          # KC đã có nhánh S trong lộ trình này
+    correct: dict[str, int] = field(default_factory=dict)  # số câu đúng không gợi ý theo KC
+    min_correct: int = 0                                   # KC mục tiêu xong khi >= θ VÀ đủ chừng này câu đúng
+
+    def goal_done(self, kc: str, mastery: dict[str, float], theta: float) -> bool:
+        return mastery[kc] >= theta and self.correct.get(kc, 0) >= self.min_correct
 
     def open_goals(self, mastery: dict[str, float], theta: float) -> list[str]:
-        return [g for g in self.goals if mastery[g] < theta]
+        return [g for g in self.goals if not self.goal_done(g, mastery, theta)]
+
+    def kc_done(self, kc: str, mastery: dict[str, float], theta: float, theta_pre: float) -> bool:
+        """KC hiện tại đủ để rời: KC mục tiêu cần vững (θ + đủ câu đúng), KC tiên quyết cần θ_pre."""
+        return self.goal_done(kc, mastery, theta) if kc in self.goals else mastery[kc] >= theta_pre
 
     def record(self, kc: str, gain: float) -> None:
         self.gains[kc].append(gain)
@@ -85,19 +94,19 @@ class PathState:
 def next_step(state: PathState, mastery: dict[str, float], graph: SkillGraph, bank: ExerciseBank,
               theta: float, theta_pre: float, rng: random.Random,
               s_cfg: dict | None = None) -> tuple[str, dict, str] | None:
-    """(KC, bài, tác tử) cho bước kế tiếp, hoặc None khi mọi KC mục tiêu đã vững (>= θ).
+    """(KC, bài, tác tử) cho bước kế tiếp, hoặc None khi mọi KC mục tiêu đã vững (>= θ và đủ
+    state.min_correct câu đúng không gợi ý).
     S-Agent (khi s_cfg có use_s_agent): KC hiện tại tắc (stuck_window lần tăng < τ) -> chèn detour_len bài
     của KC tương đồng có mastery thấp nhất rồi quay lại; không lồng nhánh, tối đa 1 nhánh mỗi KC/lộ trình.
-    P-Agent: giữ KC hiện tại cho đến khi đủ — KC mục tiêu cần θ, KC tiên quyết cần θ_pre; sau đó chọn
+    P-Agent: giữ KC hiện tại cho đến khi đủ — KC mục tiêu cần vững, KC tiên quyết cần θ_pre; sau đó chọn
     mục tiêu có mastery thấp nhất và lần ngược qua các tiên quyết < θ_pre."""
     open_goals = state.open_goals(mastery, theta)
     if not open_goals:
         return None
     k = state.current
-    done_at = theta if k in state.goals else theta_pre
 
     if (not state.detour and s_cfg and s_cfg.get("use_s_agent") and k is not None
-            and mastery[k] < done_at and k not in state.s_used
+            and not state.kc_done(k, mastery, theta, theta_pre) and k not in state.s_used
             and state.stuck(k, s_cfg["tau"], s_cfg["stuck_window"])):
         sims = sorted(graph.similar(k), key=lambda j: (mastery[j], j))
         if sims:
@@ -106,7 +115,7 @@ def next_step(state: PathState, mastery: dict[str, float], graph: SkillGraph, ba
     if state.detour:
         kc, agent = state.detour.pop(0), "S"
     else:
-        if k is None or mastery[k] >= done_at:
+        if k is None or state.kc_done(k, mastery, theta, theta_pre):
             goal = min(open_goals, key=lambda g: (mastery[g], g))
             k = start_node(goal, mastery, graph, theta_pre)
         state.current, kc, agent = k, k, "P"

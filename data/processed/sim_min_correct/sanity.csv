@@ -1,0 +1,5 @@
+policy,e_p_obs,e_p_true,n_done
+random,0.4157,0.0282,0.98
+fixed,0.4155,0.0267,0.95
+knowlp_no_s,0.4157,0.0275,0.96
+knowlp,0.4158,0.0288,1.01

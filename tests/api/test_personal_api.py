@@ -98,6 +98,9 @@ def test_progress_matches_db(client, con):
     assert sum(len(v) for v in p["mastery"].values()) == n_hist
     assert p["summary"]["attempts"] == 16 and p["summary"]["days_active"] == 1
     assert p["profile"]["grammar"]["level_low"]
-    theta = 0.75
-    mastered = {r[0] for r in con.execute("SELECT kc FROM mastery WHERE user_id = 'Lan' AND p >= ?", (theta,))}
+    theta, need = 0.75, 3                                     # vững: >= θ VÀ đủ 3 câu đúng không gợi ý
+    mastered = {r[0] for r in con.execute(
+        "SELECT m.kc FROM mastery m WHERE m.user_id = 'Lan' AND m.p >= ? AND (SELECT COUNT(*) FROM attempt a "
+        "JOIN exercise e ON e.id = a.exercise_id WHERE a.user_id = 'Lan' AND e.kc = m.kc AND a.correct = 1 "
+        "AND a.hinted = 0) >= ?", (theta, need))}
     assert set(p["summary"]["mastered"]) == mastered
