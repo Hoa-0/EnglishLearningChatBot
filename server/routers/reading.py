@@ -93,6 +93,7 @@ def reading_progress(con: sqlite3.Connection, user: str, settings: dict) -> dict
         if rid in h:
             by_level[cefr] = by_level.get(cefr, 0) + 1
     m = reading_mastery(con, user, float(settings["reading"]["init_mastery"]))
+    seen = {r[0] for r in con.execute("SELECT DISTINCT skill FROM reading_attempt WHERE user_id = ?", (user,))}
     return {"read": len(h), "by_level": by_level,
-            "skills": [{"skill": s, "label": SKILL_VI[s], "p": p, "level": mastery_level(p, settings["ui"])}
-                       for s, p in m.items()]}
+            "skills": [{"skill": s, "label": SKILL_VI[s], "p": p, "level": mastery_level(p, settings["ui"]),
+                        "practiced": s in seen} for s, p in m.items()]}

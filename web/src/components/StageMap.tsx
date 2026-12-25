@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Meta, Phase, StageStep, StageSummary } from "../api/types";
 import { critLabel } from "../state/app";
 import { Button } from "./Button";
+import { dec1 } from "./format";
 import { Pill } from "./Pill";
 
 const TYPE = { choose: "Chọn câu đúng", mcq4: "Chọn đáp án", fill: "Điền từ", fix: "Sửa câu", order: "Sắp xếp câu" } as Record<string, string>;
@@ -38,7 +39,7 @@ export function StageHeader({ st, meta, onOpen }: { st: StageSummary; meta: Meta
             : [{ label: `Trung bình ${gs.length} tiêu chí mục tiêu`, b: gs.reduce((x, c) => x + cp.before[c], 0) / gs.length, a: gs.reduce((x, c) => x + cp.after[c], 0) / gs.length }];
           return rows.map((r) => {
             const d = r.a - r.b;
-            return <span key={r.label} className="small num">{r.label} {r.b.toFixed(1)} → <b>{r.a.toFixed(1)}</b> <span className={`delta ${d > 0.005 ? "up" : d < -0.005 ? "down" : "flat"}`}>{d > 0.005 ? "▲" : d < -0.005 ? "▼" : ""}</span></span>;
+            return <span key={r.label} className="small num">{r.label} {dec1(r.b)} → <b>{dec1(r.a)}</b> <span className={`delta ${d > 0.005 ? "up" : d < -0.005 ? "down" : "flat"}`}>{d > 0.005 ? "▲" : d < -0.005 ? "▼" : ""}</span></span>;
           });
         })()}
       </span>

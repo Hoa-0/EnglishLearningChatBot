@@ -100,7 +100,8 @@ def test_wrong_answer_resets_card(tmp_path):
         s.submit(_wrong(s))
     boxes = cards.card_boxes(con, "u", g["words"][:2])
     assert boxes == {g["words"][0]: 1, g["words"][1]: 1}
-    assert cards.due_words(con, "u", 30) == []                    # hạn ngày mai
+    with clock.frozen(D0 + timedelta(days=4)):                  # cùng ngày giả lập, không theo ngày thật
+        assert cards.due_words(con, "u", 30) == []                # hạn ngày mai
     with clock.frozen(D0 + timedelta(days=5)):
         assert set(cards.due_words(con, "u", 30)) == set(g["words"][:2])
 

@@ -291,4 +291,4 @@ export interface ReadingResult {
   results: { question_id: number; correct: boolean; answer: number; key: number; evidence: string | null; skill: string }[];
   skills: { skill: string; label: string; before: number; after: number; level_after: Level }[];
 }
-export interface ReadingProgress { read: number; by_level: Record<string, number>; skills: { skill: string; label: string; p: number; level: Level }[] }
+export interface ReadingProgress { read: number; by_level: Record<string, number>; skills: { skill: string; label: string; p: number; level: Level; practiced: boolean }[] }

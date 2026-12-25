@@ -24,7 +24,9 @@ POLICIES = ("random", "fixed", "knowlp_no_s", "knowlp")
 # ngày 9. Mô hình lấy từ cfg["rl"]["model"] (đối tượng đã nạp) hoặc cfg["rl"]["model_path"] (file .zip).
 POLICIES_RL = POLICIES + ("ppo",)
 # Cải tiến cho triển khai (khối `improve`): KnowLP-G (src/planner/greedy.py) và PPO v3 (src/rl/env_v3.py).
-POLICIES_IMPROVE = ("random", "fixed", "knowlp", "knowlp_g", "ppo_v3")
+# greedy_nograph: đối chứng của KnowLP-G với đồ thị không có cạnh — cùng lợi ích kỳ vọng nhưng ứng viên chỉ là KC
+# thuộc tiêu chí mục tiêu, không có giá trị gián tiếp qua tiên quyết (đo phần đóng góp của cạnh tiên quyết).
+POLICIES_IMPROVE = ("random", "fixed", "knowlp", "knowlp_g", "greedy_nograph", "ppo_v3")
 
 
 def _rng(*parts) -> random.Random:
@@ -105,6 +107,8 @@ def make_policy(name, goals, graph, bank, cfg, crit=None):
         return KnowLPPolicy(goals, graph, bank, cfg, use_s=(name == "knowlp"))
     if name == "knowlp_g":
         return KnowLPGPolicy(goals, graph, bank, cfg, crit or [])
+    if name == "greedy_nograph":      # planner không thấy cạnh nào; người học giả vẫn theo đồ thị thật
+        return KnowLPGPolicy(goals, SkillGraph(edges={"prerequisite": [], "similar": []}), bank, cfg, crit or [])
     if name == "ppo_v3":
         from src.rl.env import load_model
         from src.rl.env_v3 import PPOPolicyV3
