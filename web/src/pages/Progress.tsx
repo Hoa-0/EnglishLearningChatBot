@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import { useApi } from "../api/useApi";
 import type { EssayListItem, ProgressResponse, VocabProgress } from "../api/types";
 import { Card } from "../components/Card";
+import { dec1 } from "../components/format";
 import { ScoreTrend } from "../components/ScoreTrend";
 import { ErrorState, Loading } from "../components/States";
 import { critLabel, useAppData } from "../state/app";
@@ -65,7 +66,7 @@ function ErrorsChart({ rows }: { rows: { name: string; v: number }[] }) {
           <CartesianGrid stroke="#E6EEED" vertical={false} />
           <XAxis dataKey="name" tick={AXIS} tickLine={false} axisLine={{ stroke: "#D5E2E0" }} />
           <YAxis tick={AXIS} tickLine={false} axisLine={false} allowDecimals={false} />
-          <Tooltip formatter={(v) => [Number(v).toFixed(1), "lỗi / 100 từ"]} cursor={{ fill: "#F1F6F5" }} />
+          <Tooltip formatter={(v) => [dec1(Number(v)), "lỗi / 100 từ"]} cursor={{ fill: "#F1F6F5" }} />
           <Bar dataKey="v" fill={SERIES[0]} radius={[4, 4, 0, 0]} maxBarSize={36} isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>
@@ -141,7 +142,7 @@ export function Progress() {
         <p className="muted small">Đã đọc {d.reading.read} bài{Object.keys(d.reading.by_level).length ? ` (${Object.entries(d.reading.by_level).map(([k, v]) => `${k}: ${v}`).join(", ")})` : ""}.</p>
         <table className="compare">
           <thead><tr><th>Kỹ năng đọc</th><th>Mức nắm vững</th></tr></thead>
-          <tbody>{d.reading.skills.map((s) => <tr key={s.skill}><td>{s.label}</td><td className="num">{Math.round(s.p * 100)}% ({s.level.label})</td></tr>)}</tbody>
+          <tbody>{d.reading.skills.map((s) => <tr key={s.skill}><td>{s.label}</td><td className="num">{s.practiced ? `${Math.round(s.p * 100)}% (${s.level.label})` : "chưa luyện"}</td></tr>)}</tbody>
         </table>
       </Card>
       <Card title="Giao tiếp" aside={<Link to="/talk" className="small">Trò chuyện</Link>}>

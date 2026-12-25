@@ -82,3 +82,11 @@ def test_progress_has_reading(client, rcon, keys):
     client.post("/api/reading/passages/r1/submit", json={"answers": _answers(client, "r1")}, headers=h())
     p = client.get("/api/progress", headers=h()).json()["reading"]
     assert p["read"] == 1 and p["by_level"] == {"A2": 1} and len(p["skills"]) == 4
+
+
+def test_progress_marks_reading_skills_unpractised_until_first_passage(client, rcon, keys):
+    before = client.get("/api/progress", headers=h()).json()["reading"]["skills"]
+    assert [s["practiced"] for s in before] == [False] * 4
+    client.post("/api/reading/passages/r1/submit", json={"answers": _answers(client, "r1")}, headers=h())
+    after = client.get("/api/progress", headers=h()).json()["reading"]["skills"]
+    assert all(s["practiced"] for s in after)

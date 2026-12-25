@@ -1,0 +1,48 @@
+{
+  "n_test": 2571,
+  "n_scored": 2571,
+  "overlap_with_train": {
+    "ids": 0,
+    "texts": 0
+  },
+  "words_median": 393.0,
+  "n_over_200_words": 2373,
+  "max_length": 1024,
+  "scored_on": "serve_gpu",
+  "bootstrap": 10000,
+  "seed": 42,
+  "full": {
+    "mcrmse": 0.44942654144660926,
+    "mcrmse_ci95": [
+      0.44246271913981455,
+      0.45627100412741567
+    ],
+    "rmse": {
+      "cohesion": 0.48841555164964084,
+      "syntax": 0.4523043197148945,
+      "vocabulary": 0.4072861410670903,
+      "phraseology": 0.4461675313557432,
+      "grammar": 0.44877425428218554,
+      "conventions": 0.4536114506101014
+    },
+    "baseline_train_mean_mcrmse": 0.6379641650672732,
+    "pred_std_ratio": 0.7808540755326119
+  },
+  "short_200w": {
+    "mcrmse": 0.45982703326763635,
+    "mcrmse_ci95": [
+      0.4528108679131099,
+      0.46684232882954313
+    ],
+    "rmse": {
+      "cohesion": 0.4971125100324965,
+      "syntax": 0.4573783033585025,
+      "vocabulary": 0.4180008995700948,
+      "phraseology": 0.4570666769406494,
+      "grammar": 0.46750762170309973,
+      "conventions": 0.4618961880009752
+    },
+    "baseline_train_mean_mcrmse": 0.6379641650672732,
+    "pred_std_ratio": 0.76442011126402
+  }
+}
