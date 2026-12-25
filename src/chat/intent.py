@@ -13,11 +13,15 @@ RULES_PATH = CONFIG_DIR / "chat_intents.yaml"
 
 
 def load_rules(path=RULES_PATH) -> dict[str, list[str]]:
-    """Ý định → các cụm từ (đã bỏ dấu, viết thường); khóa `learning_cues` giữ riêng. Khóa khác (như `query_stopwords`
+    """Ý định → các cụm từ (đã bỏ dấu, viết thường); khóa `learning_cues` giữ riêng; `followup_kinds`: dạng câu hỏi thêm
+    về một lỗi → các cụm từ. Khóa khác (như `query_stopwords`
     của grounding.py) không phải nhóm luật nên bị bỏ."""
     data = yaml.safe_load(open(path, encoding="utf-8")) or {}
     keep = set(INTENTS) | {"learning_cues"}
-    return {k: [strip_accents(str(p).lower()) for p in v or []] for k, v in data.items() if k in keep}
+    out = {k: [strip_accents(str(p).lower()) for p in v or []] for k, v in data.items() if k in keep}
+    out["followup_kinds"] = {kind: [strip_accents(str(p).lower()) for p in v or []]
+                             for kind, v in (data.get("followup_kinds") or {}).items()}
+    return out
 
 
 def _norm(text: str) -> str:

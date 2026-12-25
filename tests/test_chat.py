@@ -266,13 +266,30 @@ def test_explain_essay_llm_after_label_and_gets_example():
 
     def llm(msgs, **kw):
         seen.append(msgs)
-        return "Vì chủ ngữ She là số ít."
+        return "Vì chủ ngữ She là số ít nên “go” phải thành “goes”."
     text, src = ChatBot(llm=llm, cfg=CFG).explain_essay(_essay_edit_ctx())
     assert src == "llm" and text.index(LLM_LABEL) < text.index("Vì chủ ngữ")
     assert text.startswith(templates.explain_essay(_essay_edit_ctx()))
     joined = "\n".join(m["content"] for m in seen[0])
     k4 = {k["code"]: k for k in load_kcs()}["K4"]
     assert k4["explain_example"]["explanation"] in joined and "She goes to school by bus." in joined
+
+
+def test_explain_essay_model_part_only_for_listed_kcs():
+    calls = []
+
+    def llm(msgs, **kw):
+        calls.append(msgs)
+        return "Trước “new laptop” cần “a”."
+    ctx = _essay_edit_ctx(kc="K5")                                        # K5 không trong chat.llm_explain_kcs
+    text, src = ChatBot(llm=llm, cfg=CFG).explain_essay(ctx)
+    assert calls == [] and src == "template" and text == templates.explain_essay(ctx)
+
+
+def test_explain_essay_model_part_must_pass_vet():
+    bot = ChatBot(llm=lambda msgs, **kw: "Thật ra câu gốc vẫn đúng, “go” cũng được.", cfg=CFG)
+    text, src = bot.explain_essay(_essay_edit_ctx())
+    assert src == "template" and text == templates.explain_essay(_essay_edit_ctx())
 
 
 def test_explain_essay_falls_back_to_template_on_error():

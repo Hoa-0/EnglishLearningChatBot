@@ -103,3 +103,54 @@ learning_cues:
 # tạo căn cứ giả ("zzqx là gì" khớp mọi thẻ có chữ "là", "gì").
 query_stopwords: [là, gì, nào, khi, sao, thế, như, có, không, cho, mình, tôi, bạn, em, anh, chị, vậy, nhé, ạ, ơi,
                   được, cái, này, đó, kia, thì, mà, với, và, hay, hoặc, của, ở, đâu, ra, lại, nữa, rồi, đi, nhỉ, chứ]
+
+# Câu hỏi thêm về MỘT lỗi đang bàn (src/chat/followup.py): dạng nào trả lời được bằng nội dung đã kiểm (gợi ý, nguyên
+# nhân, quy tắc, thẻ ngữ pháp, cặp ví dụ) thì dựng từ đó, Qwen chỉ diễn đạt lại. Chỉ xét khi đang có lỗi được nhắc tới
+# hoặc vừa bàn. Thứ tự ưu tiên = thứ tự khóa. Câu không khớp dạng nào (vì sao, nói đơn giản hơn, câu tự do): xem
+# chat.llm_explain_kcs trong settings.yaml.
+followup_kinds:
+  practice:
+    - luyện thế nào
+    - luyện như thế nào
+    - luyện ra sao
+    - nên luyện
+    - cách luyện
+    - làm sao để hết sai
+    - làm sao để không sai nữa
+  tip:
+    - mẹo
+    - cách nhớ
+    - để nhớ
+    - ghi nhớ
+    - dễ nhớ
+    - nhớ quy tắc
+    - cách nhận ra
+    - nhận biết
+    - tránh lỗi
+    - tránh sai
+  severity:
+    - nghiêm trọng
+    - có sao không
+    - quan trọng không
+    - có nặng không
+    - lỗi nặng
+    - lỗi nhẹ
+    - ảnh hưởng điểm
+    - bị trừ điểm
+  alternative:
+    - cách khác
+    - sửa khác
+    - viết khác
+    - cách sửa khác
+    - chỉ có một cách
+    - còn cách nào
+  scope:
+    - áp dụng cho
+    - có áp dụng
+    - áp dụng được
+    - trường hợp khác
+    - câu khác
+    - ngoại lệ
+    - khi nào thì
+    - khi nào mới đúng
+    - lúc nào thì

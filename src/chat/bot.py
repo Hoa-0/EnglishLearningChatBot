@@ -46,6 +46,16 @@ ONLY_CARD = ("Quy tắc bạn nêu phải lấy từ phần \"Kiến thức đã
 ASK_EXPLAIN_V3 = ASK_EXPLAIN + " " + ONLY_CARD
 ASK_EXPLAIN_ESSAY_V3 = ASK_EXPLAIN_ESSAY + " " + ONLY_CARD
 LLM_LABEL = "**Trợ lý giải thích thêm** _(do mô hình sinh, có thể chưa chính xác)_:"
+PARAPHRASE_LABEL = "**Trợ lý nói lại cho dễ hiểu** _(mô hình viết lại từ nội dung đã kiểm, có thể chưa chính xác)_:"
+# Câu hỏi thêm về một lỗi (src/chat/followup.py): dạng trả lời được bằng nội dung đã kiểm thì Qwen chỉ diễn đạt lại;
+# câu "vì sao" chỉ tự giải thích với các KC trong chat.llm_explain_kcs, theo lời nhắc hẹp.
+ASK_PARAPHRASE = ("Viết lại phần \"Nội dung đã kiểm\" trong ngữ cảnh thành câu trả lời ngắn (2–4 câu), thân thiện, "
+                  "đúng trọng tâm câu hỏi của người học. CHỈ dùng thông tin trong phần đó: không thêm quy tắc, thuật "
+                  "ngữ, ví dụ hay nhận xét mới; không nói câu của người học vẫn đúng.")
+ASK_WHY_NARROW = ("Trả lời câu hỏi của người học về đúng chỗ sửa đang bàn trong 2–3 câu: chỉ ra vì sao câu gốc cần "
+                  "sửa như vậy, dựa vào quy tắc đã cho, có nhắc lại chữ bị sửa. Không nêu quy tắc hay thuật ngữ khác, "
+                  "không đưa ví dụ mới, không nói câu gốc vẫn đúng.")
+ASK_WHY_SIMPLER = ASK_WHY_NARROW + " Người học chưa hiểu lời giải thích trước: dùng lời thật đơn giản."
 ASK_SUMMARY = ("Tóm tắt (gộp cả tóm tắt trước đó nếu có) thành tối đa 5 gạch đầu dòng tiếng Việt: lỗi hoặc kỹ năng "
                "đã bàn, điều người học còn vướng. Không thêm thông tin mới.")
 ASK_ABOUT_ERROR = ("Giải thích lỗi đang bàn theo thứ tự: chỗ sai → quy tắc → lý do → một ví dụ ngắn. Dựa vào nội "
@@ -152,6 +162,12 @@ class ChatBot:
         hist = [{"role": h["role"], "text": h["text"][:cut]} for h in history or []]
         return self._llm("\n\n".join(p for p in parts if p), request, hist)
 
+    def paraphrase(self, context: str, source: str, question: str, history: list[dict] | None = None,
+                   summary: str | None = None) -> str | None:
+        """Qwen diễn đạt lại `source` (nội dung đã kiểm) để trả lời `question`; None khi không có / lỗi máy phục vụ."""
+        return self.answer(f"{context}\n\nNội dung đã kiểm:\n{source}", f"{ASK_PARAPHRASE}\nCâu hỏi của người học: "
+                           f"{question}", history, summary)
+
     def summarize(self, previous: str | None, turns: list[dict]) -> str | None:
         """Tóm tắt các lượt cũ thành tối đa 5 gạch đầu dòng (lỗi đã bàn, kỹ năng, điều người học còn vướng)."""
         if self.llm is None:
@@ -199,8 +215,13 @@ class ChatBot:
 
     def explain_essay(self, ctx: dict) -> tuple[str, str]:
         """Giải thích một lỗi trên bài viết: câu mẫu trước, lời Qwen sau (có nhãn). Qwen nhận thêm một ví dụ giải
-        thích mẫu của cùng KC (few-shot) để giữ đúng giọng và độ dài."""
+        thích mẫu của cùng KC (few-shot) để giữ đúng giọng và độ dài. Chỉ gọi Qwen với KC trong chat.llm_explain_kcs
+        (chỉnh sửa loại OTHER thì không); lời Qwen phải qua src/chat/vet.py, trượt thì chỉ còn câu mẫu."""
+        from src.chat.vet import load_vet_rules, verified_text, vet
         base = templates.explain_essay(ctx)
+        kc = ctx.get("kc")
+        if kc not in (self.cfg.get("llm_explain_kcs") or []) or "OTHER" in (ctx.get("etype") or ""):
+            return base, "template"
         context = essay_edit_text(ctx)
         ex = ctx.get("example")
         if ex:
@@ -214,6 +235,8 @@ class ChatBot:
             if ground:
                 context, ask = f"{context}\n\n{ground}", ASK_EXPLAIN_ESSAY_V3
         out = self._llm(context, ask)
+        out = vet(out, ctx["orig"], ctx["correction"], verified_text(kc), load_vet_rules(), check_terms=False)[0] \
+            if out else None
         return (f"{base}\n\n{LLM_LABEL}\n\n{out}", "llm") if out else (base, "template")
 
     def hint(self, ctx: dict) -> tuple[str, str]:

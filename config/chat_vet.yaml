@@ -1,0 +1,72 @@
+# Kiểm tra lời Qwen giải thích một lỗi (src/chat/vet.py). So khớp không phân biệt hoa thường và dấu, theo nguyên cụm.
+# grammar_terms: thuật ngữ ngữ pháp; lời Qwen chỉ được dùng thuật ngữ có trong nội dung đã kiểm của KC đang bàn
+# (quy tắc, nguyên nhân, gợi ý, thẻ ngữ pháp đã kiểm). Viết dạng gốc, không thêm biến thể có chữ "thì"/"câu" phía trước
+# (cụm dài nhất được khớp trước, nên "thì quá khứ đơn" sẽ không khớp "quá khứ đơn").
+denials:
+  - vẫn đúng
+  - cũng đúng
+  - không sai
+  - không có lỗi
+  - không phải lỗi
+  - không cần sửa
+  - không bắt buộc
+grammar_terms:
+  - mệnh đề phụ
+  - mệnh đề chính
+  - mệnh đề quan hệ
+  - mệnh đề danh từ
+  - mệnh đề trạng ngữ
+  - đại từ quan hệ
+  - cụm động từ
+  - cụm danh từ
+  - cụm giới từ
+  - động từ khuyết thiếu
+  - trợ động từ
+  - động từ bất quy tắc
+  - danh động từ
+  - động từ nguyên mẫu
+  - nguyên mẫu
+  - phân từ
+  - quá khứ phân từ
+  - hiện tại phân từ
+  - bị động
+  - chủ động
+  - câu điều kiện
+  - hiện tại đơn
+  - quá khứ đơn
+  - tương lai đơn
+  - hiện tại hoàn thành
+  - quá khứ hoàn thành
+  - tiếp diễn
+  - chủ ngữ
+  - tân ngữ
+  - vị ngữ
+  - bổ ngữ
+  - mạo từ
+  - giới từ
+  - liên từ
+  - từ nối
+  - trạng từ
+  - tính từ sở hữu
+  - đại từ
+  - từ hạn định
+  - lượng từ
+  - đếm được
+  - không đếm được
+  - số nhiều
+  - số ít
+  - sở hữu cách
+  - so sánh hơn
+  - so sánh nhất
+  - trật tự từ
+  - đảo ngữ
+  - câu ghép
+  - câu phức
+  - mảnh câu
+  - câu chạy
+  - hòa hợp chủ ngữ
+  - chữ cái đôi
+  - phụ âm
+  - nguyên âm
+  - kết hợp từ
+  - collocation

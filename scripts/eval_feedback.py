@@ -3,6 +3,9 @@ cho hai người chấm, tổng hợp điểm và hệ số đồng thuận (kap
 
     python scripts/eval_feedback.py --generate     # cần máy phục vụ; ghi items + bảng chấm
     python scripts/eval_feedback.py --summarize    # sau khi chấm xong hai bảng
+    python scripts/eval_feedback.py --rerun        # chấm lại (data/curated/feedback_rerun_plan.yaml): sinh lại lời giải
+                                                   # thích lỗi bài viết, hỏi lại, câu hỏi kiến thức bằng code hiện tại
+    python scripts/eval_feedback.py --summarize-rerun   # so trước/sau theo cặp với điểm người chấm 1 của lần đầu
 
 Kế hoạch chốt trước: data/curated/feedback_eval_plan.yaml; hướng dẫn chấm: data/curated/feedback_rubric.md.
 Không dùng W&I/FCE/British Council (người chấm thứ hai là người ngoài): bài tập Bissonnette, bài viết ELLIPSE, câu hỏi
@@ -31,6 +34,9 @@ ITEMS = ROOT / "data" / "processed" / "feedback_eval" / "items.jsonl"
 SUMMARY = ROOT / "data" / "processed" / "feedback_eval" / "summary.json"
 SHEETS = ROOT / ".local" / "feedback_eval"
 SHEET_A, SHEET_B = SHEETS / "nguoi_cham_1.csv", SHEETS / "nguoi_cham_2.csv"
+RERUN_PLAN = ROOT / "data" / "curated" / "feedback_rerun_plan.yaml"
+RERUN_DIR = ROOT / "data" / "processed" / "feedback_eval" / "rerun"
+RERUN_SHEETS = SHEETS / "rerun"
 
 CRITERIA = ["dung", "lien_quan", "ro_rang", "huu_ich"]
 SCORE_FIELDS = [*CRITERIA, "co_thong_tin_sai", "ghi_chu"]
@@ -43,6 +49,28 @@ SHAREABLE_BOOKS = {"bissonnette"}
 
 def load_plan(path: Path = PLAN) -> dict:
     return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+
+
+def load_rerun_plan(path: Path = RERUN_PLAN) -> dict:
+    """Kế hoạch chấm lại; seed, số mục, câu hỏi thêm lấy từ kế hoạch lần đầu."""
+    rp = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    return rp
+
+
+def pair_key(item: dict) -> tuple:
+    """Khóa so khớp một mục chấm lại với mục cũ: câu + chỗ sửa (hai dòng đầu ngữ cảnh, bỏ lời giải thích trước đó vì
+    lời đó đổi theo code mới) và câu của người học; câu hỏi kiến thức: câu hỏi."""
+    if item["kind"] == "knowledge":
+        return (item["kind"], item["learner"])
+    return (item["kind"], "\n".join(item["context"].splitlines()[:2]), item["learner"])
+
+
+def match_old(new: list[dict], old: list[dict], kinds: list[str] | None = None) -> list[str]:
+    """id các mục cũ (thuộc `kinds`, mặc định các loại có trong `new`) không có mục mới khớp; rỗng = khớp hết."""
+    kinds = set(kinds) if kinds else {x["kind"] for x in new}
+    by_id = {x["id"]: x for x in new}
+    return [o["id"] for o in old if o["kind"] in kinds
+            and (o["id"] not in by_id or pair_key(by_id[o["id"]]) != pair_key(o))]
 
 
 def shareable_exercise(source: str | None) -> bool:
@@ -94,6 +122,25 @@ def grader_sheets(items: list[dict], plan: dict) -> tuple[list[dict], list[dict]
         by[r["loai"]].append(r)
     second = []
     for g, n in plan["second_grader"]["per_type"].items():
+        second += rng.sample(by[GROUP_VI[g]], n)
+    pos = {r["ma"]: i for i, r in enumerate(rows)}
+    second.sort(key=lambda r: pos[r["ma"]])
+    return rows, [dict(r) for r in second]
+
+
+def rerun_sheets(items: list[dict], rplan: dict, seed) -> tuple[list[dict], list[dict]]:
+    """Như grader_sheets cho lần chấm lại: mã "R…" (khác lần đầu), người chấm 2 theo second_grader của kế hoạch chấm lại."""
+    rng = random.Random(f"{seed}:rerun-sheets")
+    order = list(items)
+    rng.shuffle(order)
+    codes = rng.sample(range(100, 1000), len(order))
+    rows = [{"ma": f"R{c}", "loai": GROUP_VI[GROUP[it["kind"]]], "ngu_canh": it["context"], "nguoi_hoc": it["learner"],
+             "phan_hoi": it["response"], **{f: "" for f in SCORE_FIELDS}} for it, c in zip(order, codes)]
+    by = defaultdict(list)
+    for r in rows:
+        by[r["loai"]].append(r)
+    second = []
+    for g, n in rplan["second_grader"]["per_type"].items():
         second += rng.sample(by[GROUP_VI[g]], n)
     pos = {r["ma"]: i for i, r in enumerate(rows)}
     second.sort(key=lambda r: pos[r["ma"]])
@@ -170,6 +217,35 @@ def summarize(sheet_a: list[dict], sheet_b: list[dict], plan: dict) -> dict:
             "thresholds": th, "passed": passed}
 
 
+def compare_rerun(new: dict[str, dict], old: dict[str, dict]) -> dict:
+    """Điểm theo id mục (người chấm 1) → theo nhóm: trung bình trước/sau trên các mục có cả hai, tỉ lệ có thông tin sai
+    trước/sau, số mục hết sai (false_fixed) và mới sai (false_new)."""
+    out = {}
+    for g in dict.fromkeys(s["loai"] for s in new.values()):
+        ids = [i for i, s in new.items() if s["loai"] == g and i in old]
+        if not ids:
+            continue
+        def stats(src):
+            return {**{c: sum(src[i][c] for i in ids) / len(ids) for c in CRITERIA},
+                    "false_rate": sum(src[i]["co_thong_tin_sai"] == "c" for i in ids) / len(ids)}
+        out[g] = {"n": len(ids), "before": stats(old), "after": stats(new),
+                  "false_fixed": sum(old[i]["co_thong_tin_sai"] == "c" and new[i]["co_thong_tin_sai"] == "k" for i in ids),
+                  "false_new": sum(old[i]["co_thong_tin_sai"] == "k" and new[i]["co_thong_tin_sai"] == "c" for i in ids)}
+    return out
+
+
+def scores_by_item(sheet: list[dict], items: list[dict], codes_of) -> dict[str, dict]:
+    """Điểm hợp lệ của một bảng chấm, đổi mã → id mục theo `codes_of(items)` (danh sách dòng có mã, cùng thứ tự)."""
+    rows = codes_of(items)
+    code_to_id = {}
+    for r in rows:
+        it = next(x for x in items if x["context"] == r["ngu_canh"] and x["learner"] == r["nguoi_hoc"]
+                  and x["response"] == r["phan_hoi"])
+        code_to_id[r["ma"]] = it["id"]
+    sc, _ = _scores(sheet)
+    return {code_to_id[m]: s for m, s in sc.items() if m in code_to_id}
+
+
 # --- sinh phản hồi (cần máy phục vụ) ----------------------------------------------------------------------------------
 def _ellipse_essays(plan: dict) -> list[dict]:
     import pandas as pd
@@ -184,57 +260,14 @@ def _strip(text: str) -> str:
     return (text or "").strip()
 
 
-def generate(plan: dict) -> int:
+def _essay_items(plan, serve, con, kcs, bot, rules, index_all, settings, add) -> None:
+    """Giải thích lỗi bài viết (counts.explain_essay mục đầu) và hỏi lại (counts.followup) trên bài ELLIPSE."""
     from scripts.eval_essay_explain import select_edits
-    from server.routers.roleplay import _side_answerer, error_finder
-    from src import config
-    from src.bank.answers import wrong_answer
-    from src.bkt.store import load_exercise
-    from src.chat import roleplay as rp
-    from src.chat.bot import ChatBot
-    from src.chat.context import edit_context, exercise_context, format_answer, format_key
-    from src.chat.intent import load_rules
+    from server.routers.roleplay import error_finder
+    from src.chat.context import edit_context
     from src.chat.refs import edit_objects
     from src.chat.tutor import respond
-    from src.db import connect
-    from src.diagnosis.service import serve_from_config
-    from src.kb.search import build_index
-    from scripts.eval_talk_goals import SETS, load_cases
-
-    if not plan.get("confirmed"):
-        print("Kế hoạch chưa chốt (confirmed: true).")
-        return 2
-    config.load_env()
-    settings = config.load_settings()
-    serve = serve_from_config(settings)
-    if serve is None:
-        print("Cần máy phục vụ: bật notebooks/model_serve.ipynb và đặt TLCN_SERVE_URL.")
-        return 1
-    tmp = Path(tempfile.mkdtemp()) / "feedback_eval.db"
-    shutil.copy(config.db_path(), tmp)                     # đọc qua bản sao: không ghi gì vào DB của ứng dụng
-    con = connect(tmp)
-    kcs = {k["code"]: k for k in config.load_kcs()}
-    bot, rules = ChatBot(llm=serve.chat, cfg=settings["chat"]), load_rules()
-    index_all = build_index(con, settings, include_unreviewed=True)
-    counts, seed, out = plan["counts"], plan["seed"], []
-
-    def add(kind, context, learner, response, meta):
-        out.append({"id": f"{kind}-{len([x for x in out if x['kind'] == kind]) + 1}", "kind": kind,
-                    "context": context, "learner": learner, "response": _strip(response), "meta": meta})
-        print(f"  {len(out)}/100 {kind}", flush=True)
-
-    # 1. giải thích lỗi — bài Bissonnette, người học trả lời sai
-    ids = [r[0] for r in con.execute("SELECT id, source FROM exercise WHERE owner_user_id IS NULL AND type != 'order'"
-                                     " ORDER BY id").fetchall() if shareable_exercise(r[1])]
-    for eid in random.Random(f"{seed}:exercise").sample(ids, counts["explain_exercise"]):
-        ex = load_exercise(con, eid)
-        ans = wrong_answer(ex)
-        text, src = bot.explain(exercise_context(ex, answer=ans, correct=False))
-        add("explain_exercise", f"Bài tập: {ex['prompt']}" + (f"\nLựa chọn: {' | '.join(ex['options'])}"
-                                                               if ex.get("options") else "")
-            + f"\nĐáp án đúng: {format_key(ex)}", f"Câu trả lời của người học: {format_answer(ex, ans)}", text,
-            {"exercise_id": eid, "kc": ex["kc"], "type": ex["type"], "source": src})
-
+    counts, seed, n_followup = plan["counts"], plan["seed"], [0]
     # 2. giải thích lỗi + hỏi lại — bài viết ELLIPSE, Qwen + ERRANT như trang phân tích
     find = error_finder(serve)
     essays = []
@@ -258,10 +291,16 @@ def generate(plan: dict) -> int:
         reply = respond(q, mode="essay", user_id="feedback-eval", context_text="Bài viết của người học (đánh giá).",
                         objects=objects, focus=n, history=history, summary=None, answer_keys=[], con=con,
                         index_all=index_all, bot=bot, settings=settings, rules=rules, focus_explicit=True)
-        if len([x for x in out if x["kind"] == "followup"]) < counts["followup"]:
+        if n_followup[0] < counts["followup"]:
+            n_followup[0] += 1
             add("followup", f"{shown}\nTrợ lý vừa giải thích: {_strip(explanation)}", q, reply.text,
                 {"essay": es["id"], "kc": p["kc"], "intent": reply.meta.get("intent"), "source": reply.source})
 
+
+def _knowledge_items(plan, con, bot, rules, index_all, settings, add) -> None:
+    """Câu hỏi kiến thức ở trang Trợ lý: counts.knowledge câu chọn theo seed từ kb_eval_questions.yaml."""
+    from src.chat.tutor import respond
+    counts, seed = plan["counts"], plan["seed"]
     # 3. hỏi kiến thức — câu hỏi tự soạn của bộ đo tìm kiếm
     qs = yaml.safe_load((ROOT / "data" / "curated" / "kb_eval_questions.yaml").read_text(encoding="utf-8"))
     for q in random.Random(f"{seed}:knowledge").sample(qs, counts["knowledge"]):
@@ -270,6 +309,68 @@ def generate(plan: dict) -> int:
                         index_all=index_all, bot=bot, settings=settings, rules=rules)
         add("knowledge", "Người học hỏi trợ lý ở trang Trợ lý.", q["q"], reply.text,
             {"group": q["group"], "intent": reply.meta.get("intent"), "source": reply.source})
+
+
+def _open():
+    """(serve, con, kcs, bot, rules, index_all, settings) trên một bản sao tạm của DB; serve None khi không có máy phục vụ."""
+    from src import config
+    from src.chat.bot import ChatBot
+    from src.chat.intent import load_rules
+    from src.db import connect
+    from src.diagnosis.service import serve_from_config
+    from src.kb.search import build_index
+    config.load_env()
+    settings = config.load_settings()
+    serve = serve_from_config(settings)
+    if serve is None:
+        return (None,) * 7
+    tmp = Path(tempfile.mkdtemp()) / "feedback_eval.db"
+    shutil.copy(config.db_path(), tmp)                     # đọc qua bản sao: không ghi gì vào DB của ứng dụng
+    con = connect(tmp)
+    kcs = {k["code"]: k for k in config.load_kcs()}
+    bot = ChatBot(llm=serve.chat, cfg=settings["chat"])
+    return serve, con, kcs, bot, load_rules(), build_index(con, settings, include_unreviewed=True), settings
+
+
+NO_SERVE = "Cần máy phục vụ: bật notebooks/model_serve.ipynb và đặt TLCN_SERVE_URL."
+
+
+def generate(plan: dict) -> int:
+    from server.routers.roleplay import _side_answerer
+    from src.bank.answers import wrong_answer
+    from src.bkt.store import load_exercise
+    from src.chat import roleplay as rp
+    from src.chat.context import exercise_context, format_answer, format_key
+    from scripts.eval_talk_goals import SETS, load_cases
+
+    if not plan.get("confirmed"):
+        print("Kế hoạch chưa chốt (confirmed: true).")
+        return 2
+    serve, con, kcs, bot, rules, index_all, settings = _open()
+    if serve is None:
+        print(NO_SERVE)
+        return 1
+    counts, seed, out = plan["counts"], plan["seed"], []
+
+    def add(kind, context, learner, response, meta):
+        out.append({"id": f"{kind}-{len([x for x in out if x['kind'] == kind]) + 1}", "kind": kind,
+                    "context": context, "learner": learner, "response": _strip(response), "meta": meta})
+        print(f"  {len(out)}/100 {kind}", flush=True)
+
+    # 1. giải thích lỗi — bài Bissonnette, người học trả lời sai
+    ids = [r[0] for r in con.execute("SELECT id, source FROM exercise WHERE owner_user_id IS NULL AND type != 'order'"
+                                     " ORDER BY id").fetchall() if shareable_exercise(r[1])]
+    for eid in random.Random(f"{seed}:exercise").sample(ids, counts["explain_exercise"]):
+        ex = load_exercise(con, eid)
+        ans = wrong_answer(ex)
+        text, src = bot.explain(exercise_context(ex, answer=ans, correct=False))
+        add("explain_exercise", f"Bài tập: {ex['prompt']}" + (f"\nLựa chọn: {' | '.join(ex['options'])}"
+                                                               if ex.get("options") else "")
+            + f"\nĐáp án đúng: {format_key(ex)}", f"Câu trả lời của người học: {format_answer(ex, ans)}", text,
+            {"exercise_id": eid, "kc": ex["kc"], "type": ex["type"], "source": src})
+
+    _essay_items(plan, serve, con, kcs, bot, rules, index_all, settings, add)
+    _knowledge_items(plan, con, bot, rules, index_all, settings, add)
 
     # 4. thực hành — câu đóng vai sau một lượt người học (hội thoại tự soạn), câu hỏi phụ tiếng Việt
     situations = rp.load_situations(settings)
@@ -306,14 +407,85 @@ def generate(plan: dict) -> int:
     return 0
 
 
+def rerun(plan: dict, rplan: dict) -> int:
+    """Sinh lại các loại trong rplan.kinds bằng code hiện tại, đúng các mục của lần đầu (cùng seed, bài, chỉnh sửa, câu
+    hỏi); dừng nếu không khớp. Ghi rerun/items.jsonl và bảng chấm .local/feedback_eval/rerun/."""
+    if not rplan.get("confirmed"):
+        print(f"Kế hoạch chấm lại chưa chốt ({RERUN_PLAN.relative_to(ROOT)}: confirmed: true).")
+        return 2
+    serve, con, kcs, bot, rules, index_all, settings = _open()
+    if serve is None:
+        print(NO_SERVE)
+        return 1
+    out, total = [], sum(plan["counts"][k] for k in rplan["kinds"])
+
+    def add(kind, context, learner, response, meta):
+        out.append({"id": f"{kind}-{len([x for x in out if x['kind'] == kind]) + 1}", "kind": kind,
+                    "context": context, "learner": learner, "response": _strip(response), "meta": meta})
+        print(f"  {len(out)}/{total} {kind}", flush=True)
+
+    _essay_items(plan, serve, con, kcs, bot, rules, index_all, settings, add)
+    _knowledge_items(plan, con, bot, rules, index_all, settings, add)
+    con.close()
+    old = [json.loads(line) for line in ITEMS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    bad = match_old(out, old, rplan["kinds"])
+    RERUN_DIR.mkdir(parents=True, exist_ok=True)
+    if bad:
+        (RERUN_DIR / "items_mismatch.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in out),
+                                                       encoding="utf-8")
+        print(f"Mục mới không khớp mục cũ: {bad} — không ghi bảng chấm (xem rerun/items_mismatch.jsonl).")
+        return 3
+    (RERUN_DIR / "items.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in out),
+                                           encoding="utf-8")
+    a, b = rerun_sheets(out, rplan, plan["seed"])
+    write_sheet(RERUN_SHEETS / "nguoi_cham_1.csv", a)
+    write_sheet(RERUN_SHEETS / "nguoi_cham_2.csv", b)
+    shutil.copy(RUBRIC, RERUN_SHEETS / "huong_dan_cham.md")
+    print(f"Đã ghi {(RERUN_DIR / 'items.jsonl').relative_to(ROOT)} và bảng chấm trong "
+          f"{RERUN_SHEETS.relative_to(ROOT)} (nguoi_cham_1.csv: {len(a)} dòng, nguoi_cham_2.csv: {len(b)} dòng).")
+    return 0
+
+
+def summarize_rerun(plan: dict, rplan: dict) -> dict:
+    """Tổng hợp lần chấm lại: điểm, kappa (như summarize), riêng nhóm lỗi bài viết (giải thích lỗi + hỏi lại) so ngưỡng,
+    và so trước/sau theo cặp với người chấm 1 của lần đầu."""
+    new_items = [json.loads(x) for x in (RERUN_DIR / "items.jsonl").read_text(encoding="utf-8").splitlines() if x]
+    old_items = [json.loads(x) for x in ITEMS.read_text(encoding="utf-8").splitlines() if x]
+    sheet_a = read_sheet(RERUN_SHEETS / "nguoi_cham_1.csv")
+    sheet_b = read_sheet(RERUN_SHEETS / "nguoi_cham_2.csv") if (RERUN_SHEETS / "nguoi_cham_2.csv").exists() else []
+    res = summarize(sheet_a, sheet_b, rplan)
+    new = scores_by_item(sheet_a, new_items, lambda its: rerun_sheets(its, rplan, plan["seed"])[0])
+    old = scores_by_item(read_sheet(SHEET_A), old_items, lambda its: grader_sheets(its, plan)[0])
+    essay = [s for s in new.values() if s["loai"] in (GROUP_VI["explain"], GROUP_VI["followup"])]
+    th = rplan["thresholds"]
+    if essay:
+        mean = {c: sum(s[c] for s in essay) / len(essay) for c in CRITERIA}
+        fr = sum(s["co_thong_tin_sai"] == "c" for s in essay) / len(essay)
+        res["essay_errors"] = {"n": len(essay), "mean": mean, "false_rate": fr,
+                               "passed": {"mean": {c: v >= th["mean_min"] for c, v in mean.items()},
+                                          "false_rate": fr <= th["false_rate_max"]}}
+    res["paired"] = compare_rerun(new, old)
+    return res
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--generate", action="store_true")
     ap.add_argument("--summarize", action="store_true")
+    ap.add_argument("--rerun", action="store_true")
+    ap.add_argument("--summarize-rerun", action="store_true")
     a = ap.parse_args(argv)
     plan = load_plan()
     if a.generate:
         return generate(plan)
+    if a.rerun:
+        return rerun(plan, load_rerun_plan())
+    if a.summarize_rerun:
+        res = summarize_rerun(plan, load_rerun_plan())
+        (RERUN_DIR / "summary.json").write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps({k: res.get(k) for k in ("n_graded", "essay_errors", "by_group", "kappa", "paired")},
+                         ensure_ascii=False, indent=2))
+        return 0
     if a.summarize:
         res = summarize(read_sheet(SHEET_A), read_sheet(SHEET_B) if SHEET_B.exists() else [], plan)
         SUMMARY.parent.mkdir(parents=True, exist_ok=True)
